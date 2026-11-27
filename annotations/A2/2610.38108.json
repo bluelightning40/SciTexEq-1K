@@ -1,0 +1,4777 @@
+{
+ "arxiv_id": "2610.38108",
+ "metadata": {
+  "title": "Safety of layered control systems via control barrier morphisms",
+  "category": "math.CT",
+  "queried_category": "math",
+  "date": "2026-10-28T00:44:51Z",
+  "link": "https://arxiv.org/abs/2610.38108"
+ },
+ "split": "test",
+ "pages": [
+  {
+   "page_num": 1,
+   "image": "2610.38108_page_1.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 2,
+   "image": "2610.38108_page_2.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 3,
+   "image": "2610.38108_page_3.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 4,
+   "image": "2610.38108_page_4.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 5,
+   "image": "2610.38108_page_5.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 6,
+   "image": "2610.38108_page_6.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 7,
+   "image": "2610.38108_page_7.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 8,
+   "image": "2610.38108_page_8.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 9,
+   "image": "2610.38108_page_9.png",
+   "width": 2550,
+   "height": 3300
+  }
+ ],
+ "entities": [
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    235,
+    252,
+    2315,
+    315
+   ],
+   "reading_order": 1,
+   "text": "Safety of Layered Control Systems via Control Barrier Morphisms",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e1"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    598,
+    368,
+    1920,
+    407
+   ],
+   "reading_order": 2,
+   "text": "Aaron D. Ames, Joe Moeller, Massimiliano de Sa, and Paulo Tabuada",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e2"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    591,
+    1250,
+    1372
+   ],
+   "reading_order": 3,
+   "text": "Abstract-Layered control architectures provide a powerful paradigm for synthesizing controllers for complex systems. Yet, translating guarantees at each layer to system-level guarantees is challenging due to the interactions between layers. To address this problem, this paper presents a categorical perspective on layered control architectures. Individual systems are represented as control coalgebras, their interactions are specified as morphisms to mediators, and system-level behaviors are obtained via composition defined categorically as a pullback. To analyze the safety of these systems, we formulate control barrier morphisms (CBMs), the categorical generalization of control barrier functions. We prove that feedback controllers satisfying a CBM condition render the associated safe subobject forward invariant. It is through CBMs that we can establish the safety of layered systems: given a CBM at each layer subject to compatibility conditions, the universal property of the pullback implies the existence of a CBM for the composed system. Safety of a full-order model being safety filtered by a reduced-order model is recovered as a specialization of the categorical framework.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e3"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    565,
+    1477,
+    889,
+    1513
+   ],
+   "reading_order": 4,
+   "text": "I. INTRODUCTION",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e4"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1548,
+    1250,
+    2181
+   ],
+   "reading_order": 5,
+   "text": "Layered control architectures allow complex systems to be controlled through simpler models [1], [2]. A canonical example is the \"planner-tracker\" paradigm, where a planning (or safety) layer computes a reference using a reducedorder model, while a low-level controller on the full-order model tracks this reference signal. These architectures have the advantage of decomposing control problems into simpler subproblems that are tractable, but also introduce a question that cannot be answered by analyzing either layer in isolation: when does a guarantee established on the reduced-order model remain valid on the full-order model? This question has increased in importance due to the need to establish safety guarantees for highly dynamic robotic systems.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e5"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2197,
+    1250,
+    2880
+   ],
+   "reading_order": 6,
+   "text": "The problem of identifying architectures has been investigated frequently over the years from a variety of perspectives, including: aggregation [3], hierarchies [4], supervision [5], behavioral interconnection [6], and symbolic abstractions [7], to name a few. More recent approaches formulate layered architectures through contracts [8], [9] and multi-rate control [10]. These complementary perspectives indicate the fundamental nature of control architectures, and the need to make guarantees for complex systems by studying constituent components and their interactions. This paper studies layered architectures from the perspective of safety utilizing the framework of category theory, enabling us to determine how the safety of layered control architectures can be established from the safety of individual layers and their interactions.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e6"
+  },
+  {
+   "type": "text_block",
+   "subtype": "footnote",
+   "bbox": [
+    204,
+    2937,
+    1250,
+    3040
+   ],
+   "reading_order": 7,
+   "text": "The authors are with the California Institute of Technology, Pasadena CA 91125, U.S.A. {ames, jmoeller, mdesa}@caltech.edu and UCLA, Los Angeles CA 90095-1594, tabuada@ee.ucla.edu.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e7"
+  },
+  {
+   "type": "text_block",
+   "subtype": "footnote",
+   "bbox": [
+    204,
+    3049,
+    1250,
+    3115
+   ],
+   "reading_order": 8,
+   "text": "This research is funded by the AFOSR SCHEMA CoE and MURI grant Hybrid Dynamics - Deconstruction and Aggregation (HyDDRA).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e8"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1300,
+    1563,
+    2346,
+    1703
+   ],
+   "reading_order": 9,
+   "text": "Fig. 1. A classic layered control architecture represented categorically, for which the closed loop system is the pullback. Each layer has an associated control barrier morphism, and the universal property of the pullback implies the existence of a control barrier morphism for the layered architecture.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e10"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1773,
+    2346,
+    2357
+   ],
+   "reading_order": 10,
+   "text": "As an illustration of the results in this paper, consider Figure 2 where a Control Barrier Function (CBF)-based safety filter [11], designed for a Reduced Order Model (RoM), is implemented in a Full Order Model (FoM) via an existing tracking controller. The safety filter utilizes a CBF on the RoM to transform a desired input signal into an input signal that guarantees safety. The FoM realizes the input via a tracking controller, introducing tracking error. Prior results combine the RoM barrier with tracking guarantees on the FoM to obtain a safety guarantee for the FoM [12], [13]. This paradigm provides a starting point for building a theory of composition that yields safety guarantees.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e11"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2377,
+    2346,
+    2861
+   ],
+   "reading_order": 11,
+   "text": "Category theory gives a natural language in which to reason about the composition. Coalgebras provide a general formulation for systems and their structure-preserving maps [14]. Pullbacks describe heterogeneous composition of tagged systems [15] and nonlinear feedback interconnection [16]. Diagrams allow for the interconnection of open dynamical systems [17], for hybrid systems to be composed [18], and for the composition of Lyapunov certificates via assume-guarantee reasoning [19]. This paper explores categorical composition through the lens of safety.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e12"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2882,
+    2346,
+    3116
+   ],
+   "reading_order": 12,
+   "text": "The first contribution of this paper is a categorical formu- lation of CBFs. To this end, we generalize control systems to a categorical setting by modeling them as coalgebras. Taking inspiration from categorical Lyapunov theory [20], [21], we formulate a control barrier morphism (CBM) as a",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e13"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    241,
+    1250,
+    526
+   ],
+   "reading_order": 1,
+   "text": "map from a control coalgebra to a target comparison system. The collection of safe actions is represented by the admissible locus of a CBM. The existence of a feedback controller (section) of the admissible locus yields a closed loop system that is safe: it renders a subobject defined by the CBM forward invariant.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e14"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    543,
+    1250,
+    1276
+   ],
+   "reading_order": 2,
+   "text": "The second contribution is to frame composition as the categorical pullback. This endows composition with a universal property. Given two control systems, their interaction is framed as morphisms to a mediator, and the interconnected system is the pullback. The universal property of the pullback together with barrier morphisms enables the main result: given CBMs on each system that agree on the mediator, the result is a CBM for the composed system implying safety of a subobject. We apply this result to the motivating problem: a CBF-safety filter utilizing a RoM and tracked by a FoM, thus demonstrating that specialization of the main result leads to a CBF guaranteeing safety of the layered architecture. Importantly, the CBF for the layered system emerges as a consequence of the categorical framework, rather than from heuristic constructions, demonstrating its value.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e15"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    328,
+    1368,
+    1126,
+    1403
+   ],
+   "reading_order": 3,
+   "text": "II. MOTIVATION: LAYERED SAFETY FILTERS",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e16"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1446,
+    1250,
+    1531
+   ],
+   "reading_order": 4,
+   "text": "Consider a layered architecture (cf. Fig. 2) consisting of a reduced-order model (RoM) and full-order model (FoM):",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e17"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    383,
+    1573,
+    1069,
+    1678
+   ],
+   "reading_order": 5,
+   "text": null,
+   "latex": "\\begin{aligned}\\text{RoM}\\quad&\\dot{z}=f_{\\mathrm{R}}(z,\\nu):=f(z)+g(z)\\nu,\\\\ \\text{FoM}\\quad&\\dot{x}=f_{\\mathrm{F}}(x,v),\\end{aligned}",
+   "eq_number": "(1)",
+   "page_num": 2,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e18"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1715,
+    1250,
+    2306
+   ],
+   "reading_order": 6,
+   "text": "where the states z and x range over open subsets Z ⊆ Rnz and X ⊆ Rnx , and the inputs ν and v range over Uν = Rm and Uv = Rm, respectively. We keep separate names for the two input spaces, even though they coincide, because the safety filter in Section V treats them as distinct interfaces. The inputs to the RoM and FoM have the same dimension because we are implicitly assuming that fF is obtained from the \"true\" dynamics of the system, ˙x = F(x)+G(x)u together with a tracking controller u = K(x, v) wherein fF(x, v) = F(x)+G(x)K(x, v). Based on the inputs ν of the RoM and the state x of the FoM, the tracking controller forces the FoM to converge to the RoM's behavior.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e19"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2323,
+    1250,
+    2458
+   ],
+   "reading_order": 7,
+   "text": "The RoM and FoM are coupled by a safety filter. Given the state projection Π: X → Z and a safety function h: Z →R the safe set for the FoM is given by:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e20"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    478,
+    2508,
+    973,
+    2550
+   ],
+   "reading_order": 8,
+   "text": null,
+   "latex": "\\mathcal{C}=\\{x\\in X:h(\\Pi(x))\\geq0\\}.",
+   "eq_number": "(2)",
+   "page_num": 2,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e21"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2599,
+    1250,
+    2686
+   ],
+   "reading_order": 9,
+   "text": "We assume that h is a control barrier function (CBF) for the RoM, with the corresponding CBF-QP safety filter:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e22"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    223,
+    2730,
+    1229,
+    2890
+   ],
+   "reading_order": 10,
+   "text": null,
+   "latex": "\\begin{array}{l}\\kappa_{\\mathrm{safe}}(z)=\\underset{\\nu\\in U_{\\nu}}{\\operatorname{argmin}}\\ \\frac{1}{2}\\|\\nu-\\nu_{\\mathrm{des}}(z)\\|^{2}\\\\ \\qquad\\text{s.t.}\\quad L_{f}h(z)+L_{g}h(z)\\nu\\geq-\\alpha h(z)+\\frac{\\|L_{g}h(z)\\|^{2}}{4\\gamma\\rho}\\end{array}",
+   "eq_number": "(3)",
+   "page_num": 2,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e23"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2930,
+    1250,
+    3116
+   ],
+   "reading_order": 11,
+   "text": "with α > 0 (taken to be a constant for simplicity, although a Ke ∞function would also be possible), Lfh = Dh f and Lgh = Dh g are the Lie derivatives, and the normed squared term is for robustness. In the layered architecture, the safe",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e24"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1300,
+    1013,
+    2346,
+    1154
+   ],
+   "reading_order": 12,
+   "text": "Fig. 2. A layered safety architecture: a reduced-order model is used to synthesize a safe controller, κsafe, which is fed to a full-order model as a reference v = κsafe(Π(x)) that is tracked, where Π is the state projection. The goal is to guarantee safety on the full-order model: h(Π(x)) ≥ 0.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e26"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1259,
+    2346,
+    1348
+   ],
+   "reading_order": 13,
+   "text": "controller is passed to the FoM via the tracking controller, i.e., setting the reference velocity to v = κsafe(Π(x)) wherein:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e25"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1534,
+    1390,
+    2109,
+    1432
+   ],
+   "reading_order": 14,
+   "text": null,
+   "latex": "\\dot{x}=f_{\\mathrm{cl}}(x):=f_{\\mathrm{F}}(x,\\kappa_{\\mathrm{safe}}(\\Pi(x))).",
+   "eq_number": "(4)",
+   "page_num": 2,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e27"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1481,
+    2346,
+    1619
+   ],
+   "reading_order": 15,
+   "text": "The goal is safety of the FoM, i.e., to keep the state of the system within C. To this end, consider the FoM tracking error associated with the reference v = κsafe(Π(x)):",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e28"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1590,
+    1662,
+    2054,
+    1704
+   ],
+   "reading_order": 16,
+   "text": null,
+   "latex": "e(x)=\\Psi(x)-\\kappa_{\\mathrm{safe}}(\\Pi(x))",
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e29"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1749,
+    2346,
+    1939
+   ],
+   "reading_order": 17,
+   "text": "where Ψ: X → Uν is the input projection. That is, the error is the difference between the \"actual velocity\" of the system projected to the RoM input space via Ψ and the \"desired velocity\" encoded by κsafe.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e30"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1950,
+    2346,
+    2037
+   ],
+   "reading_order": 18,
+   "text": "A tracking function V quantifies the ability of the FoM to bound this error via the assumptions:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e31"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1475,
+    2071,
+    2168,
+    2249
+   ],
+   "reading_order": 19,
+   "text": null,
+   "latex": "\\begin{aligned}\\text{tracking function:}\\quad&V(x)\\geq\\rho\\|e(x)\\|^{2},\\\\ \\text{tracking dynamics:}\\quad&\\dot{V}\\leq-\\lambda V,\\\\ \\text{barrier dynamics:}\\quad&\\dot{b}\\geq-\\alpha b-\\gamma V.\\end{aligned}",
+   "eq_number": "(5)",
+   "page_num": 2,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e32"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2291,
+    2346,
+    2378
+   ],
+   "reading_order": 20,
+   "text": "for b := h ◦ Π and γ, ρ > 0. These assumptions can be used to define the composite barrier function for the FoM:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e33"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1552,
+    2423,
+    2092,
+    2465
+   ],
+   "reading_order": 21,
+   "text": null,
+   "latex": "H(x):=(\\lambda-\\alpha)b(x)-\\gamma V(x).",
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e34"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2511,
+    1993,
+    2548
+   ],
+   "reading_order": 22,
+   "text": "The main result of [12] is that if λ > α:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e35"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1427,
+    2593,
+    2219,
+    2635
+   ],
+   "reading_order": 23,
+   "text": null,
+   "latex": "H(c(0))\\geq0\\qquad\\Longrightarrow\\qquad c(t)\\in\\mathcal{C}\\quad\\forall t\\in I",
+   "eq_number": "(6)",
+   "page_num": 2,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e36"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2681,
+    2346,
+    3116
+   ],
+   "reading_order": 24,
+   "text": "where c: I = [0, tf) ⊆ R → X is a solution: ˙c = fcl(c(t)). Therefore, starting from a reduced set of initial conditions defined by the zero superlevel set of H, the state remains within C and, therefore, the FoM is safe. These ideas were generalized in [22] to bounded tracking and in [13] to predictive CBFs. See [23] for a notion of robust CBF, generalizing input-to-state safety used in [12]. This paper will demonstrate in Section V that this result is a natural consequence of categorical composition theory.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e37"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    398,
+    241,
+    1057,
+    277
+   ],
+   "reading_order": 1,
+   "text": "III. CONTROL BARRIER MORPHISMS",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e38"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    323,
+    1250,
+    807
+   ],
+   "reading_order": 2,
+   "text": "Categorical Lyapunov theory [20], [21] generalized Lyapunov theory to a broad class of \"systems\" by leveraging coalgebras. We build upon this framework and refer the reader to these papers for the background content needed. Importantly, this paper extends categorical Lyapunov theory to \"control systems\" through the introduction of control coalgebras. We leverage this to generalize safety-critical control to a categorical setting: defining control barrier morphisms (generalizing CBFs categorically) that imply forward invariance of a subobject (via a categorical Nagumo theorem).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e39"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    823,
+    1250,
+    1109
+   ],
+   "reading_order": 3,
+   "text": "Consider a category C with finite products and terminal object 1. A point of B is a map x: 1 → B, and !X : X → 1 denotes the unique map to the terminal object. In the remainder of the paper we will use F : C → C to denote a functor and π: F ⇒ idC to denote a natural transformation from F to the identity functor on C.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e40"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1169,
+    1250,
+    1406
+   ],
+   "reading_order": 4,
+   "text": "A. Systems, inputs, and feedback: A coalgebra is a morphism f : B → FB. This generalizes \"systems,\" e.g., a smooth vector field ˙x = f(x) is a T-coalgebra f : M → TM where T is the tangent bundle functor on C =Man, manifolds with boundary. Control coalgebras generalize this to include inputs.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e41"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1446,
+    1250,
+    1633
+   ],
+   "reading_order": 5,
+   "text": "Definition 1 (Control coalgebra). Let C be a category with finite products, F : C → C be an endofunctor, and π : F ⇒ idC a natural transformation. A control coalgebra, denoted by P = (p: E →B, f), consists of",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e42"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    241,
+    1660,
+    1042,
+    1698
+   ],
+   "reading_order": 6,
+   "text": "(i) a base object B ∈ C called the state space",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e43"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    229,
+    1710,
+    1103,
+    1748
+   ],
+   "reading_order": 7,
+   "text": "(ii) a bundle p: E →B called the control bundle",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e44"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    218,
+    1760,
+    1250,
+    1900
+   ],
+   "reading_order": 8,
+   "text": "(iii) a bundle map f : (p: E →B) → (πB : FB →B), i.e., a map f : E → FB called the control system, such that πB ◦ f = p as illustrated by the commutative diagram:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e45"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2184,
+    1248,
+    2278
+   ],
+   "reading_order": 9,
+   "text": "A morphism of control coalgebras ϕ = (ϕB , ϕE ) : P → P′ consists of maps ϕB : B →B′ and ϕE : E →E′ with:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e46"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    356,
+    2324,
+    1093,
+    2370
+   ],
+   "reading_order": 10,
+   "text": null,
+   "latex": "p'\\circ\\phi^{E}=\\phi^{B}\\circ p,\\qquad f'\\circ\\phi^{E}=\\mathcal{F}\\phi^{B}\\circ f.",
+   "eq_number": "(7)",
+   "page_num": 3,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e47"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2424,
+    1116,
+    2464
+   ],
+   "reading_order": 11,
+   "text": "These objects and maps form the category CtrlF(C).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e48"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2477,
+    1250,
+    2614
+   ],
+   "reading_order": 12,
+   "text": "A feedback controller is a section k : B →E, i.e., p◦k = idB. It produces the autonomous system fcl = f ◦k : B → FB as illustrated by a commutative diagram:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e49"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2902,
+    1250,
+    2992
+   ],
+   "reading_order": 13,
+   "text": "Autonomous systems are the control coalgebras with p = idB, i.e., (idB : B →B, fcl), and therefore satisfy πB ◦ fcl = idB.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e50"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    3029,
+    1250,
+    3116
+   ],
+   "reading_order": 14,
+   "text": "Example 1 (Continuous-time control systems). For C = Man and F = T, the tangent bundle functor, the natural projection",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e51"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    240,
+    2346,
+    327
+   ],
+   "reading_order": 15,
+   "text": "is πM : TM →M. In the case that E = M ×U and p = pM, a control coalgebra is illustrated by:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e52"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    593,
+    2215,
+    629
+   ],
+   "reading_order": 16,
+   "text": "In local coordinates, we recover the classical notions:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e53"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    1341,
+    650,
+    2054,
+    687
+   ],
+   "reading_order": 17,
+   "text": "control system: ˙x = f(x, u) for u ∈ U,",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e54"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    1341,
+    700,
+    2034,
+    737
+   ],
+   "reading_order": 18,
+   "text": "feedback controller: k(x) = (x, κ(x)),",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e55"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    1341,
+    750,
+    2080,
+    790
+   ],
+   "reading_order": 19,
+   "text": "closed-loop system: fcl(x) = f(x, κ(x)).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e56"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    825,
+    2346,
+    1161
+   ],
+   "reading_order": 20,
+   "text": "Let T be a time object in C, i.e., an object equipped with a distinguished point 0T : 1 → T. Following [24], consider a collection of intervals I consisting of subobjects ι : I ↪→ T with initial point 0I : 1 → I satisfying ι ◦ 0I = 0T . On these intervals, a unit clock 1I : I →FI is a system with πI ◦1I = idI. A solution of an autonomous system fcl : B →FB is a map c: I →B satisfying 1 :",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e57"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1417,
+    1201,
+    2241,
+    1390
+   ],
+   "reading_order": 21,
+   "text": null,
+   "latex": "\\begin{array}{ccc}I&\\xrightarrow{\\ c\\ }&B\\\\ {\\scriptstyle\\mathbf{1}_{I}}\\downarrow&&\\downarrow{\\scriptstyle f_{\\mathrm{cl}}}\\\\ \\mathcal{F}I&\\xrightarrow[\\mathcal{F}c]{}&\\mathcal{F}B\\end{array}\\quad\\rightsquigarrow\\quad\\mathcal{F}c\\circ\\mathbf{1}_{I}=f_{\\mathrm{cl}}\\circ c",
+   "eq_number": "(8)",
+   "page_num": 3,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e58"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1431,
+    2346,
+    1521
+   ],
+   "reading_order": 22,
+   "text": "For Example 1, T = R, I = [0, tf ) ⊆ R with tf > 0, 1I(t) = (t, 1) and (8) implies that ˙c(t) = fcl(c(t)).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e59"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1561,
+    2307,
+    1596
+   ],
+   "reading_order": 23,
+   "text": "B. Lax equalizers, barrier morphisms and safe subobjects:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e60"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1635,
+    2346,
+    1825
+   ],
+   "reading_order": 24,
+   "text": "Definition 2 (Orders). An object R ∈ C is preordered if, for every object X ∈ C, the hom-set C(X,R) is equipped with a preorder, f1 ≤ f2, and precomposition is order-preserving: if g1 ≤ g2 : Y →R and f : X → Y , then g1 ◦ f ≤ g2 ◦ f.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e61"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1834,
+    2346,
+    1925
+   ],
+   "reading_order": 25,
+   "text": "A preordered object R is posetal if the preorder on C(X, R) is antisymmetric: f1 ≤ f2 and f2 ≤ f1 implies f1 = f2.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e62"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1961,
+    2346,
+    2046
+   ],
+   "reading_order": 26,
+   "text": "This notion of preordered objects allows for the formulation of lax equalizers defined via a universal property.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e63"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2084,
+    2346,
+    2221
+   ],
+   "reading_order": 27,
+   "text": "Definition 3 (Lax equalizers). Let R be preordered. The lax equalizer of a pair of maps a, b: X → R is an object Eq≤(a, b) and map e: Eq≤(a, b) →X satisfying:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e64"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1467,
+    2268,
+    2196,
+    2460
+   ],
+   "reading_order": 28,
+   "text": null,
+   "latex": "\\begin{array}{ccc}\\mathrm{Eq}^{\\leq}(a,b)&\\xrightarrow{\\ e\\ }&X\\\\ {\\scriptstyle e}\\downarrow&\\leq&\\downarrow{\\scriptstyle b}\\\\ X&\\xrightarrow[a]{}&R\\end{array}\\quad\\rightsquigarrow\\quad a\\circ e\\leq b\\circ e,",
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e65"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2498,
+    1831,
+    2535
+   ],
+   "reading_order": 29,
+   "text": "such that for every q : Q→X,",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e66"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1322,
+    2567,
+    2274,
+    2617
+   ],
+   "reading_order": 30,
+   "text": null,
+   "latex": "a\\circ q\\leq b\\circ q\\iff\\exists!\\,u\\colon Q\\to\\mathrm{Eq}^{\\leq}(a,b)\\ \\text{with}\\ e\\circ u=q.",
+   "eq_number": "(9)",
+   "page_num": 3,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e67"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2657,
+    2346,
+    2992
+   ],
+   "reading_order": 31,
+   "text": "For a set X with a, b: X → R, the lax equalizer is Eq≤(a, b) = {x ∈ X : a(x) ≤ b(x)}. Thus a lax commuting diagram describes an inequality, and the lax equalizer describes the locus on which it holds. Lax equalizers always exist in Set and Top, but need not exist in Man. For instance, if 0 is a not regular value of h, then Eq≤(0, h) = {x ∈ X : 0 ≤ h(x)} may not be an object of Man, as it may have",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e68"
+  },
+  {
+   "type": "text_block",
+   "subtype": "footnote",
+   "bbox": [
+    1300,
+    3043,
+    2346,
+    3115
+   ],
+   "reading_order": 32,
+   "text": "1 For the benefit of the reader less familiar with (lax) commuting diagrams, we use ⇝ to indicate the (in)equality the diagram represents.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e69"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    241,
+    1250,
+    327
+   ],
+   "reading_order": 1,
+   "text": "a nonsmooth boundary. Throughout, we assume that the lax equalizers we use exist in the ambient category.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e70"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    338,
+    1250,
+    574
+   ],
+   "reading_order": 2,
+   "text": "Choose a posetal measurement object R with distinguished point 0R : 1 → R, an autonomous comparison system σ : R → FR, a preorder on FR, and write 0X := 0R◦!X : X → R. The posetal order on R and preorder on FR are distinct and related via the following essential assumption.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e71"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    610,
+    1250,
+    797
+   ],
+   "reading_order": 3,
+   "text": "Assumption 1 (Barrier comparison lemma). The comparison system σ: R→FR, together with the order structures on R and FR, and the distinguished point 0R, satisfies the following for every time domain I and map u: I →R:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e72"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    265,
+    830,
+    1117,
+    867
+   ],
+   "reading_order": 4,
+   "text": null,
+   "latex": "u\\circ0_{I}\\geq0_{R},\\quad\\mathcal{F}u\\circ\\mathbf{1}_{I}\\geq\\sigma\\circ u\\quad\\Longrightarrow\\quad u\\geq\\mathbf{0}_{I}.",
+   "eq_number": "(10)",
+   "page_num": 4,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e73"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    900,
+    1250,
+    1135
+   ],
+   "reading_order": 5,
+   "text": "This assumption is the categorical version of the comparison lemma [25], which is recovered when we make the choice R = R with comparison system ˙r = σ(r) := -αr for α > 0. The classical comparison lemma gives u(t) ≥ e-αtu(0) ≥ 0 for any curve with ˙u(t) ≥ -αu(t) and u(0) ≥ 0.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e74"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1171,
+    1250,
+    1308
+   ],
+   "reading_order": 6,
+   "text": "Definition 4 (Barrier morphism and safe subobject). For an autonomous system fcl : B → FB, a morphism h: B → R is a barrier morphism if:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e75"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    358,
+    1338,
+    1104,
+    1530
+   ],
+   "reading_order": 7,
+   "text": null,
+   "latex": "\\begin{array}{ccc}B&\\xrightarrow{\\ h\\ }&R\\\\ {\\scriptstyle f_{\\mathrm{cl}}}\\downarrow&\\geq&\\downarrow{\\scriptstyle\\sigma}\\\\ \\mathcal{F}B&\\xrightarrow[\\mathcal{F}h]{}&\\mathcal{F}R\\end{array}\\quad\\rightsquigarrow\\quad\\mathcal{F}h\\circ f_{\\mathrm{cl}}\\geq\\sigma\\circ h.",
+   "eq_number": "(11)",
+   "page_num": 4,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e76"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1559,
+    1054,
+    1609
+   ],
+   "reading_order": 8,
+   "text": "Its safe subobject is s: Sh := Eq≤(0B, h) ↪→B.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e77"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1642,
+    1250,
+    1845
+   ],
+   "reading_order": 9,
+   "text": "A subobject s: S ↪→ B is forward invariant if every solution c: I → B starting in S factors through s. That is, c ◦ 0I = s ◦ x0 for some x0 : 1 → S implies c = s ◦ ˜c for a (necessarily unique) ˜c: I →S.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e78"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1864,
+    1250,
+    1954
+   ],
+   "reading_order": 10,
+   "text": "Theorem 1 (Categorical Nagumo theorem). Under Assumption 1, a barrier morphism h renders Sh forward invariant.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e79"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1987,
+    1250,
+    2074
+   ],
+   "reading_order": 11,
+   "text": "Proof. Given a solution c starting in Sh, pasting the solution diagram (8) with the lax barrier diagram (11) yields:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e80"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2326,
+    1250,
+    2466
+   ],
+   "reading_order": 12,
+   "text": "Then u = h ◦ c satisfies (10), so 0I ≤ h ◦ c. The universal property (9) gives the unique factorization of c through Sh implying that Sh is forward invariant.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e82"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2494,
+    1250,
+    2730
+   ],
+   "reading_order": 13,
+   "text": "C. Control barrier morphisms: Barrier morphisms can be extended to a control setting yielding control barrier morphisms. Consider a control coalgebra P = (p: E → B, f) and a target comparison system σ: R → FR with R posetal and FR preordered.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e83"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2766,
+    1250,
+    2856
+   ],
+   "reading_order": 14,
+   "text": "Definition 5 (Admissible locus). For a map h: B → R, define the admissible locus Ah of h as the lax equalizer:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e84"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    227,
+    2883,
+    1151,
+    3124
+   ],
+   "reading_order": 15,
+   "text": null,
+   "latex": "\\mathcal{A}_{h}:=\\mathrm{Eq}^{\\leq}(\\sigma\\circ h\\circ p,\\mathcal{F}h\\circ f)\\ \\begin{array}{ccccccc}&\\overset{a_{h}}{\\nearrow}&E&\\xrightarrow{\\ p\\ }&B&\\xrightarrow{\\ h\\ }&R\\\\ &&&&&\\geq&\\downarrow{\\scriptstyle\\sigma}\\\\ &\\underset{a_{h}}{\\searrow}&E&\\xrightarrow[f]{}&\\mathcal{F}B&\\xrightarrow[\\mathcal{F}h]{}&\\mathcal{F}R\\end{array}",
+   "eq_number": "(12)",
+   "page_num": 4,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e85"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    240,
+    2346,
+    327
+   ],
+   "reading_order": 16,
+   "text": "Definition 6 (Control barrier morphism). A morphism h: B →R is a control barrier morphism (CBM) if:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e86"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    1337,
+    351,
+    2162,
+    391
+   ],
+   "reading_order": 17,
+   "text": "(i) πh := p ◦ ah : Ah -→B is an epimorphism,",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e87"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    1325,
+    395,
+    2346,
+    488
+   ],
+   "reading_order": 18,
+   "text": "(ii) πh is point-surjective 2 : C(1, πh): C(1,Ah) → C(1,B) is surjective.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e88"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    527,
+    2346,
+    713
+   ],
+   "reading_order": 19,
+   "text": "Because πh is point-surjective, every state x: 1 → B admits an admissible point ˜ x: 1 → Ah satisfying πh ◦ ˜ x = x. In categories with an underlying set structure, this condition for a CBM recovers the classical CBF feasibility condition",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e89"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1355,
+    758,
+    2287,
+    800
+   ],
+   "reading_order": 20,
+   "text": null,
+   "latex": "\\forall x\\in B,\\qquad\\exists e_{x}\\in E_{x}\\quad{\\mathrm{s.t.}}\\quad{\\mathcal{F}}h\\circ f(e_{x})\\geq\\sigma\\circ h(x).",
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e90"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    845,
+    1906,
+    885
+   ],
+   "reading_order": 21,
+   "text": "where Ex = {ex ∈ E : p(ex) = x}.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e91"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    921,
+    2346,
+    1107
+   ],
+   "reading_order": 22,
+   "text": "Theorem 2 (Safe control theorem). Let h: B → R be a CBM. Under Assumption 1, any section uh : B → Ah of πh = p ◦ ah : Ah → B yields a safe controller: kh := ah ◦uh : B → E. That is, h is a barrier morphism for the closed-loop system:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e92"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1617,
+    1153,
+    2029,
+    1192
+   ],
+   "reading_order": 23,
+   "text": null,
+   "latex": "f_{\\mathrm{cl}}:=f\\circ k_{h}\\colon B\\to\\mathcal{F}B",
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e93"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1229,
+    2173,
+    1279
+   ],
+   "reading_order": 24,
+   "text": "and Sh = Eq≤(0B, h) is forward invariant for fcl.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e94"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1315,
+    2346,
+    1554
+   ],
+   "reading_order": 25,
+   "text": "Proof. The diagram for Ah given in (12) and the section uh : B → Ah paste to give the barrier inequality (11) for the closed-loop system: Fh ◦ fcl ≥ σ ◦ h. It follows that h is a barrier morphism for the autonomous closed-loop coalgebra fcl. Therefore, by Theorem 1, Sh is forward invariant.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e95"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1600,
+    2346,
+    1737
+   ],
+   "reading_order": 26,
+   "text": "Remark 1 (Control Lyapunov morphisms). Let V : B →R be a morphism. Then the same construction as above with the inequality reversed gives the admissible locus:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e96"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1449,
+    1774,
+    2195,
+    1823
+   ],
+   "reading_order": 27,
+   "text": null,
+   "latex": "a_{V}\\colon\\mathcal{A}_{V}=\\mathrm{Eq}^{\\leq}(\\mathcal{F}V\\circ f,\\sigma_{V}\\circ V\\circ p)\\to E.",
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e97"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1868,
+    2346,
+    2254
+   ],
+   "reading_order": 28,
+   "text": "Let V be positive definite (as defined categorically in [20], [21]) and πV := p ◦ aV be a point surjective epi, then V is a control Lyapunov morphism (CLM) 3 . It is straightforward to prove that any section uV : B → AV yields a stabilizing controller aV ◦uV . Namely, for the closed loop system fcl := f ◦ aV ◦ uV : B → FB the Lyapunov inequality is satisfied: FV ◦ fcl ≤ σV ◦ V . We will leverage this reverse inequality in the context of certificates for the tracking controller.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e98"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2293,
+    2346,
+    2536
+   ],
+   "reading_order": 29,
+   "text": "Example 2 (Continuous-time CBFs). Returning to Example 1, pick the comparison object R = R with the canonical order ≥ and equip TR ∼= R2 with the order: (r, ˙r) ≥ (r′ , ˙r′ ) iff r = r′ and ˙r ≥ ˙r′ . Define the comparison system σh : R → TR by σh(r) = (r,-α(r)), for α ∈ Ke∞ extended class K∞.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e99"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1341,
+    2543,
+    1866,
+    2580
+   ],
+   "reading_order": 30,
+   "text": "For h: M →R, the safe set is",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e100"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1583,
+    2625,
+    2061,
+    2667
+   ],
+   "reading_order": 31,
+   "text": null,
+   "latex": "S_{h}=\\{x\\in M\\ :\\ h(x)\\geq0\\}",
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e101"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2713,
+    1934,
+    2749
+   ],
+   "reading_order": 32,
+   "text": "and the admissible locus is given by:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e102"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1336,
+    2794,
+    2308,
+    2836
+   ],
+   "reading_order": 33,
+   "text": null,
+   "latex": "\\mathcal{A}_{h}=\\{(x,u)\\in M\\times U\\ :\\ Dh(x)f(x,u)\\geq-\\alpha(h(x))\\}\\,.",
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e103"
+  },
+  {
+   "type": "text_block",
+   "subtype": "footnote",
+   "bbox": [
+    1300,
+    2889,
+    2346,
+    3036
+   ],
+   "reading_order": 34,
+   "text": "2 It is possible for epimorphisms to not be surjective on points. For example, the inclusion R2 \\{(0, 0)} ↪→ R2 is an epimorphism in Man. This is because two smooth functions on the plane that agree everywhere away from the origin must also agree at the origin.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e104"
+  },
+  {
+   "type": "text_block",
+   "subtype": "footnote",
+   "bbox": [
+    1300,
+    3043,
+    2346,
+    3115
+   ],
+   "reading_order": 35,
+   "text": "3 The purpose of this paper is not to develop the theory of CLM, although it is quite interesting as the \"dual\" to control barrier morphisms.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e105"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    240,
+    1250,
+    280
+   ],
+   "reading_order": 1,
+   "text": "Point-surjectivity of πh : Ah → M is the usual CBF condition:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e106"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    237,
+    326,
+    1214,
+    368
+   ],
+   "reading_order": 2,
+   "text": null,
+   "latex": "\\forall x\\in M,\\qquad\\exists u\\in U\\quad\\text{s.t.}\\quad Dh(x)f(x,u)\\geq-\\alpha(h(x)).",
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e107"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    417,
+    1250,
+    504
+   ],
+   "reading_order": 3,
+   "text": "A section uh(x) = (x, κh(x)) is a feedback controller such that the barrier condition is satisfied:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e108"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    457,
+    552,
+    995,
+    594
+   ],
+   "reading_order": 4,
+   "text": null,
+   "latex": "Dh(x)f(x,\\kappa_{h}(x))\\geq-\\alpha(h(x))",
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e109"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    643,
+    1250,
+    780
+   ],
+   "reading_order": 5,
+   "text": "and therefore Sh is forward invariant for the closed-loop system: fcl(x) = f(x, κh(x)). We have thus captured the classic CBF results categorically.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e110"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    269,
+    870,
+    1185,
+    906
+   ],
+   "reading_order": 6,
+   "text": "IV. COMPOSITION OF SYSTEMS AND CERTIFICATES",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e111"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    947,
+    1250,
+    1083
+   ],
+   "reading_order": 7,
+   "text": "The key idea, inspired by [15], [16], is that composition can be described by a pullback. We now make this idea precise in the context of control coalgebras and CBMs.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e112"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1138,
+    1250,
+    1377
+   ],
+   "reading_order": 8,
+   "text": "A. Composition over a mediator: Consider the case of two control coalgebras P1 and P2 (this framework can be extended to any number of systems via the limit). The essential concept is that control systems must communicate through a mediator M, resulting in a cospan of morphisms in CtrlF(C):",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e113"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    262,
+    1419,
+    1120,
+    1475
+   ],
+   "reading_order": 9,
+   "text": null,
+   "latex": "\\mathbf{P}_{1}\\xrightarrow{\\ \\boldsymbol{\\phi}_{1}\\ }\\mathbf{M}\\xleftarrow{\\ \\boldsymbol{\\phi}_{2}\\ }\\mathbf{P}_{2},\\qquad\\mathbf{M}=(p_{0}\\colon E_{0}\\to B_{0},f_{0}).",
+   "eq_number": "(13)",
+   "page_num": 5,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e114"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1525,
+    1250,
+    1710
+   ],
+   "reading_order": 10,
+   "text": "The mediator specifies which state and input information must agree. The cospan defines constraints between states and inputs that are imposed by the interconnection between two systems. Composition enforces this agreement via the pullback.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e115"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1750,
+    1161,
+    1788
+   ],
+   "reading_order": 11,
+   "text": "Assumption 2 (Existence of pullbacks). The pullbacks:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e116"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2092,
+    911,
+    2129
+   ],
+   "reading_order": 12,
+   "text": "exist, and F preserves the state pullback:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e118"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    313,
+    2177,
+    1139,
+    2223
+   ],
+   "reading_order": 13,
+   "text": null,
+   "latex": "\\mathcal{F}B=\\mathcal{F}(B_{1}\\times_{B_{0}}B_{2})\\cong\\mathcal{F}(B_{1})\\times_{\\mathcal{F}(B_{0})}\\mathcal{F}(B_{2}).",
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e119"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2272,
+    1250,
+    2358
+   ],
+   "reading_order": 14,
+   "text": "For smooth manifolds, transverse pullbacks are sufficient and are preserved by T. Arbitrary pullbacks need not exist.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e120"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2397,
+    1250,
+    2484
+   ],
+   "reading_order": 15,
+   "text": "Proposition 1 (Composition of control coalgebras). Under Assumption 2, there is a unique control coalgebra:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e121"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    427,
+    2533,
+    1025,
+    2575
+   ],
+   "reading_order": 16,
+   "text": null,
+   "latex": "\\mathbf{P}:=\\mathbf{P}_{1}\\times_{\\mathbf{M}}\\mathbf{P}_{2}=(p\\colon E\\to B,f)",
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e122"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2624,
+    806,
+    2664
+   ],
+   "reading_order": 17,
+   "text": "given by the pullback in CtrlF(C):",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e123"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2936,
+    920,
+    2987
+   ],
+   "reading_order": 18,
+   "text": "with projections pi = (pBi , pEi ) satisfying:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e125"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    233,
+    3022,
+    1147,
+    3070
+   ],
+   "reading_order": 19,
+   "text": null,
+   "latex": "p_{i}^{B}\\circ p=p_{i}\\circ p_{i}^{E},\\qquad{\\mathcal{F}}p_{i}^{B}\\circ f=f_{i}\\circ p_{i}^{E},\\quad i=1,2.",
+   "eq_number": "(14)",
+   "page_num": 5,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e126"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    241,
+    2346,
+    377
+   ],
+   "reading_order": 20,
+   "text": "Remark 2. The universal property of the pullback is essential to understanding properties of the composed system. It is summarized by the following system-level diagrams:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e127"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    698,
+    2346,
+    885
+   ],
+   "reading_order": 21,
+   "text": "Hence, for a system Z with compatible maps to the subsystems P1 and P2, there is a unique induced map to P. This map will be essential in extending certificates (e.g., barrier morphisms) from subsystems to the composed closed-loop system.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e128"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    922,
+    2009,
+    958
+   ],
+   "reading_order": 22,
+   "text": "Proof. The following diagram commutes.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e129"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1331,
+    2346,
+    1524
+   ],
+   "reading_order": 23,
+   "text": "So the maps fi ◦ pEi : E → FBi, i = 1, 2, form a cone over FB1 →FB0 ←FB2. Since F preserves the state pullback, universal property of pullback gives a unique f : E → FB such that the following diagram commutes:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e130"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1900,
+    2346,
+    2039
+   ],
+   "reading_order": 24,
+   "text": "Setting p := πB ◦ f makes (p, f) into a control coalgebra automatically. By standard arguments, P satisfies the universal property of the desired pullback in CtrlF(C).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e131"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2073,
+    2346,
+    2263
+   ],
+   "reading_order": 25,
+   "text": "Example 3 (Continuous-time interconnection). Consider again continuous-time systems cf. Example 1. Namely, for F = T , let Pi have Ei = Mi×Ui and dynamics in coordinates ˙xi = fi(xi, ui). A stateless port mediator is",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e132"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1333,
+    2295,
+    2312,
+    2337
+   ],
+   "reading_order": 26,
+   "text": null,
+   "latex": "\\mathbf{M}_{W}=(p_{0}:=!_{W}\\colon W\\to1,\\ f_{0}:=!_{W}),\\qquad T1\\cong1=\\{*\\}",
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e133"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2373,
+    2346,
+    2510
+   ],
+   "reading_order": 27,
+   "text": "where f0(w) =!W(w) ≡ ∗. Any map θi : Ei → W defines a morphism of control systems θi := (!Mi , θi): Pi →MW. Consequently,",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e134"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1348,
+    2545,
+    2227,
+    2587
+   ],
+   "reading_order": 28,
+   "text": null,
+   "latex": "B=M_{1}\\times M_{2},\\quad E=(M_{1}\\times U_{1})\\times_{W}(M_{2}\\times U_{2}).",
+   "eq_number": "(15)",
+   "page_num": 5,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e135"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2646,
+    2346,
+    2786
+   ],
+   "reading_order": 29,
+   "text": "Cascade interconnection: Take W = U1 wherein p0 : U1 → 1, θ1(x1, u1) = u1, and θ2(x2, u2) = y2(x2) for any y2 : M2 → U1. Then u1 = y2(x2), so E ∼=M1 ×M2 ×U2 and:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e136"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1460,
+    2818,
+    2184,
+    2860
+   ],
+   "reading_order": 30,
+   "text": null,
+   "latex": "\\dot{x}_{1}=f_{1}(x_{1},y_{2}(x_{2})),\\qquad\\dot{x}_{2}=f_{2}(x_{2},u_{2}).",
+   "eq_number": "(16)",
+   "page_num": 5,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e137"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2896,
+    2346,
+    2983
+   ],
+   "reading_order": 31,
+   "text": "The remaining external input is u2, resulting in the cascade interconnection:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e138"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    240,
+    1250,
+    330
+   ],
+   "reading_order": 1,
+   "text": "Feedback interconnection: Let W = U1 ×U2, p0(u1, u2) ≡ ∗, and pick outputs y1 : M1 → U2, y2 : M2 → U1. With",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e140"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    257,
+    365,
+    1196,
+    407
+   ],
+   "reading_order": 2,
+   "text": null,
+   "latex": "\\theta_{1}(x_{1},u_{1})=(u_{1},y_{1}(x_{1})),\\quad\\theta_{2}(x_{2},u_{2})=(y_{2}(x_{2}),u_{2}),",
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e141"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    446,
+    1250,
+    536
+   ],
+   "reading_order": 3,
+   "text": "the pullback enforces u1 = y2(x2) and u2 = y1(x1). Hence E ∼=M1 ×M2 and the composition is autonomous:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e142"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    293,
+    571,
+    1089,
+    613
+   ],
+   "reading_order": 4,
+   "text": null,
+   "latex": "\\dot{x}_{1}=f_{1}(x_{1},y_{2}(x_{2})),\\qquad\\dot{x}_{2}=f_{2}(x_{2},y_{1}(x_{1})).",
+   "eq_number": "(17)",
+   "page_num": 6,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e143"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    652,
+    1202,
+    688
+   ],
+   "reading_order": 5,
+   "text": "This yields the familiar feedback interconnection diagram:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e144"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1113,
+    1250,
+    1451
+   ],
+   "reading_order": 6,
+   "text": "B. Comparison systems and compatible certificates: To compose guarantees for systems framed as certificates, e.g., control barrier morphisms, it is necessary to compose the target comparison systems for the layered system architecture: P1 →M← P2. Choose autonomous targets Ri = (Ri, σi), i = 0 (for M) and i = 1, 2 (for Pi), and connecting maps ni = (ni, ni):",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e145"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    303,
+    1482,
+    1080,
+    1527
+   ],
+   "reading_order": 7,
+   "text": null,
+   "latex": "\\mathbf{R}_{1}\\xrightarrow{\\ \\boldsymbol{n}_{1}\\ }\\mathbf{R}_{0}\\xleftarrow{\\ \\boldsymbol{n}_{2}\\ }\\mathbf{R}_{2},\\qquad\\mathcal{F}n_{i}\\circ\\sigma_{i}=\\sigma_{0}\\circ n_{i}.",
+   "eq_number": "(18)",
+   "page_num": 6,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e146"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1568,
+    1250,
+    1655
+   ],
+   "reading_order": 8,
+   "text": "Assume R = R1 ×R0 R2 exists and is preserved by F. Proposition 1 gives the autonomous pullback:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e147"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    334,
+    1692,
+    1044,
+    1906
+   ],
+   "reading_order": 9,
+   "text": null,
+   "latex": "\\mathbf{Q}=(R,\\sigma):=\\begin{array}{ccc}\\mathbf{R}_{1}\\times_{\\mathbf{R}_{0}}\\mathbf{R}_{2}&\\xrightarrow{\\ \\boldsymbol{p}_{1}^{R}\\ }&\\mathbf{R}_{1}\\\\ {\\scriptstyle\\boldsymbol{p}_{2}^{R}}\\downarrow&&\\downarrow{\\scriptstyle\\boldsymbol{n}_{1}}\\\\ \\mathbf{R}_{2}&\\xrightarrow[\\boldsymbol{n}_{2}]{}&\\mathbf{R}_{0}\\end{array}",
+   "eq_number": "(19)",
+   "page_num": 6,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e148"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1944,
+    1250,
+    2087
+   ],
+   "reading_order": 10,
+   "text": "with projections pRi = (pRi , pRi ) where pRi : R → Ri. Give each FRi, i = 1, 2, a preorder ≥i and equip FR with the projection-induced preorder:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e149"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    276,
+    2119,
+    1107,
+    2168
+   ],
+   "reading_order": 11,
+   "text": null,
+   "latex": "\\xi\\ge\\eta\\quad\\iff\\quad{\\mathcal{F}}p_{i}^{R}\\circ\\xi\\ge_{i}{\\mathcal{F}}p_{i}^{R}\\circ\\eta,\\quad i=1,2,",
+   "eq_number": "(20)",
+   "page_num": 6,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e150"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2206,
+    1250,
+    2691
+   ],
+   "reading_order": 12,
+   "text": "for every pair ξ, η : X → FR. Precomposition preserves this preorder. The two component orders need not compare the same quantities or use the same direction of scalar inequality. For example, if we are considering a control barrier function h: M1 → R1 = R and a control Lyapunov function V : M2 → R2 = R≥0, the corresponding preorders on TR and TR≥0 would be ≥1 =≥ and ≥2 =≤ (since Lyapunov and barrier functions have flipped orders). If the target mediator is terminal, R0 = 1, this induces a mixed componentwise order on the composed target.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e151"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2732,
+    1250,
+    2868
+   ],
+   "reading_order": 13,
+   "text": "C. Main Result: We can now present the main result on the composition of certificates, i.e., control barrier morphisms. For this theorem, under Assumption 2, let",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e152"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    385,
+    2901,
+    986,
+    3005
+   ],
+   "reading_order": 14,
+   "text": null,
+   "latex": "\\begin{aligned}\\mathbf{P}=(p\\colon E\\to B,f)&=\\mathbf{P}_{1}\\times_{\\mathbf{M}}\\mathbf{P}_{2},\\\\ \\mathbf{Q}=(R,\\sigma)&=\\mathbf{R}_{1}\\times_{\\mathbf{R}_{0}}\\mathbf{R}_{2}\\end{aligned}",
+   "eq_number": "(21)",
+   "page_num": 6,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e153"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    241,
+    2346,
+    377
+   ],
+   "reading_order": 15,
+   "text": "be the composed control system from Proposition 1 and the autonomous target system (19), respectively, where R is posetal and FR has the projection-induced preorder (20).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e154"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    414,
+    2346,
+    650
+   ],
+   "reading_order": 16,
+   "text": "Theorem 3 (Composition of control barrier morphisms). Let P be the composed control system and Q be the autonomous target as in (21). Suppose there are CBMs χi : B →Ri, i = 1, 2, for P with admissible loci Aχi such that the diagram below commutes:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e155"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1450,
+    679,
+    2204,
+    848
+   ],
+   "reading_order": 17,
+   "text": null,
+   "latex": "\\begin{array}{ccc}B&\\xrightarrow{\\ \\chi_{1}\\ }&R_{1}\\\\ {\\scriptstyle\\chi_{2}}\\downarrow&&\\downarrow{\\scriptstyle n_{1}}\\\\ R_{2}&\\xrightarrow[n_{2}]{}&R_{0}\\end{array}\\quad\\rightsquigarrow\\quad n_{1}\\circ\\chi_{1}=n_{2}\\circ\\chi_{2},",
+   "eq_number": "(22)",
+   "page_num": 6,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e156"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    885,
+    2346,
+    921
+   ],
+   "reading_order": 18,
+   "text": "and the following pullback exists, inducing a map a: A→E:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e157"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1364,
+    958,
+    2299,
+    1155
+   ],
+   "reading_order": 19,
+   "text": null,
+   "latex": "\\begin{array}{ccc}\\mathcal{A}:=\\mathcal{A}_{\\chi_{1}}\\times_{E}\\mathcal{A}_{\\chi_{2}}&\\xrightarrow{\\ p_{1}^{\\mathcal{A}}\\ }&\\mathcal{A}_{\\chi_{1}}\\\\ {\\scriptstyle p_{2}^{\\mathcal{A}}}\\downarrow&&\\downarrow{\\scriptstyle a_{\\chi_{1}}}\\\\ \\mathcal{A}_{\\chi_{2}}&\\xrightarrow[a_{\\chi_{2}}]{}&E\\end{array}\\quad\\rightsquigarrow\\quad\\begin{aligned}a&:=a_{\\chi_{1}}\\circ p_{1}^{\\mathcal{A}}\\\\ &=a_{\\chi_{2}}\\circ p_{2}^{\\mathcal{A}}\\end{aligned}",
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e158"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1192,
+    2346,
+    1328
+   ],
+   "reading_order": 20,
+   "text": "If πA := p ◦ a: A → B is an epi and point-surjective, there exists a unique CBM χ: B → R with pRi ◦ χ = χi, i = 1, 2, satisfying",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e159"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1301,
+    1376,
+    2343,
+    1680
+   ],
+   "reading_order": 21,
+   "text": null,
+   "latex": "\\begin{array}{ccccccc}&&&\\overset{\\pi_{\\mathcal{A}}}{\\curvearrowright}&&&\\\\ &&E&\\xrightarrow{\\ p\\ }&B&\\xrightarrow{\\ \\chi\\ }&R\\\\ \\mathcal{A}_{\\chi}\\cong\\mathcal{A}&\\overset{a}{\\nearrow}&&&&\\geq&\\downarrow{\\scriptstyle\\sigma}\\\\ &\\underset{a}{\\searrow}&E&\\xrightarrow[f]{}&\\mathcal{F}B&\\xrightarrow[\\mathcal{F}\\chi]{}&\\mathcal{F}R\\end{array}\\ \\rightsquigarrow\\ \\mathcal{F}\\chi\\circ f\\circ a\\geq\\sigma\\circ\\chi\\circ\\pi_{\\mathcal{A}}.",
+   "eq_number": "(23)",
+   "page_num": 6,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e160"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1747,
+    2313,
+    1783
+   ],
+   "reading_order": 22,
+   "text": "Remark 3. This theorem can be visualized by the diagram:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e161"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2114,
+    2346,
+    2552
+   ],
+   "reading_order": 23,
+   "text": "where the χi are state maps that lax commute on the dynamics according to (22), and the remaining arrows strictly commute. Therefore, certificates (CBMs) from P to each of the targets Ri induce a unique certificate to the composed target. Additionally, if there are component CBMs ¯χi : Bi → Ri associated with each of the subsystems Pi, Theorem 3 can be applied with χi = ¯χi ◦ pBi assuming the conditions of the theorem hold. The existence of sections of πχ1 and πχ2 does not imply the existence of a section of πA.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e163"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2587,
+    2346,
+    2723
+   ],
+   "reading_order": 24,
+   "text": "Proof. The compatibility of χi in (22) gives a unique map χ: B → R with pRi ◦ χ = χi. For any q : X → E, strictness of the target projections and the induced preorder give:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e164"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1381,
+    2757,
+    2262,
+    2982
+   ],
+   "reading_order": 25,
+   "text": null,
+   "latex": "\\begin{aligned}&\\mathcal{F}\\chi\\circ f\\circ q\\geq\\sigma\\circ\\chi\\circ p\\circ q\\\\ \\iff\\quad&\\mathcal{F}\\chi_{i}\\circ f\\circ q\\geq_{i}\\sigma_{i}\\circ\\chi_{i}\\circ p\\circ q,\\quad i=1,2.\\\\ \\iff\\quad&q\\text{ factors through both }a_{\\chi_{1}},a_{\\chi_{2}},\\\\ \\iff\\quad&q\\text{ factors through }a.\\end{aligned}",
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e165"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    241,
+    1250,
+    626
+   ],
+   "reading_order": 1,
+   "text": "Here, the first equivalence follows from the induced preorder (20), the identities pRi ◦ χ = χi, and strictness of the target projections pRi . The remaining equivalences follow from the universal properties of the admissible loci and their pullback. Therefore, A satisfies the universal property of the admissible locus of χ, and thus Aχ ∼= A over E and πχ can be identified with πA. Taking q = a yields (23) and χ is a control barrier morphism.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e166"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    663,
+    1250,
+    899
+   ],
+   "reading_order": 2,
+   "text": "Corollary 1 (Safety by certificate composition). Suppose that there is a composed target system Q = (R, σ), where R is posetal with distinguished zero 0R : 1 → R and FR has the induced order (20), such that Assumption 1 is satisfied. Under Theorem 3, every section u: B →A renders",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e167"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    522,
+    931,
+    932,
+    981
+   ],
+   "reading_order": 3,
+   "text": null,
+   "latex": "S_{\\chi}=\\mathrm{Eq}^{\\leq}(\\mathbf{0}_{B},\\chi)\\hookrightarrow B",
+   "eq_number": "(24)",
+   "page_num": 7,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e168"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1018,
+    1036,
+    1059
+   ],
+   "reading_order": 4,
+   "text": "forward invariant for fcl = f ◦ a ◦ u: B →FB.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e169"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1084,
+    1250,
+    1180
+   ],
+   "reading_order": 5,
+   "text": "Note that if R+ := Eq≤(0R, idR) exists, the universal property of the lax equalizer and the pullback imply that:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e170"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    586,
+    1219,
+    867,
+    1261
+   ],
+   "reading_order": 6,
+   "text": null,
+   "latex": "S_{\\chi}\\cong B\\times_{R}R_{+}.",
+   "eq_number": "(25)",
+   "page_num": 7,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e171"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1299,
+    1250,
+    1438
+   ],
+   "reading_order": 7,
+   "text": "Indeed, q : X → B satisfies 0X ≤ χ ◦ q exactly when χ ◦ q factors through R+. Thus the standard safe subobject is the inverse image of target positivity: Sχ = χ-1 (R+).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e172"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1461,
+    1250,
+    1697
+   ],
+   "reading_order": 8,
+   "text": "Remark 4 (General composition). Composition as the pullback extends to any number of systems. In this case, a graph Γ describes the interconnection structure, with a system Pv at each node v and a mediator Me at each edge e, giving the cospan",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e173"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    461,
+    1709,
+    991,
+    1752
+   ],
+   "reading_order": 9,
+   "text": null,
+   "latex": "\\mathbf{P}_{\\mathrm{source}(e)}\\to\\mathbf{M}_{e}\\leftarrow\\mathbf{P}_{\\mathrm{target}(e)},",
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e174"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1789,
+    1250,
+    2073
+   ],
+   "reading_order": 10,
+   "text": "and the composed system is the limit of the resulting diagram, provided this limit exists and F preserves the corresponding limit of state spaces (cf. [15] for tagged systems). For example, the classic three-layer control architecture, consisting of a planning layer, a trajectory generation layer, and a real-time control layer, composes into a single control coalgebra",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e175"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    284,
+    2112,
+    1168,
+    2154
+   ],
+   "reading_order": 11,
+   "text": null,
+   "latex": "\\mathbf{P}:=\\lim\\left(\\mathbf{P}_{1}\\longrightarrow\\mathbf{M}_{12}\\longleftarrow\\mathbf{P}_{2}\\longrightarrow\\mathbf{M}_{23}\\longleftarrow\\mathbf{P}_{3}\\right).",
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e176"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2194,
+    1250,
+    2478
+   ],
+   "reading_order": 12,
+   "text": "We expect Theorem 3 to extend to this case: given CBMs χv : B → Rv for P, one for each node, that are compatible over a diagram of target systems of the same shape, the universal property of the limit induces a CBM on the composed system, provided the joint admissible locus projects onto B by a point-surjective epi.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e177"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    247,
+    2548,
+    1208,
+    2584
+   ],
+   "reading_order": 13,
+   "text": "V. LAYERED SAFETY FOR REDUCED-ORDER MODELS",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e178"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2611,
+    1250,
+    2946
+   ],
+   "reading_order": 14,
+   "text": "We return to the motivation given in Section II: layered safety architectures leveraging RoMs to guarantee safety on FoMs (see Fig. 2 for an illustration of this architecture). The goal of this section is to apply the categorical results on composition to this specific case. We show that the result in (6) follows systematically as a result of the categorical framework. Throughout this section we work in C =Man.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e179"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2960,
+    1250,
+    3045
+   ],
+   "reading_order": 15,
+   "text": "We begin by noting that assumptions on the interface between the RoM and FoM can be understood categorically.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e180"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    240,
+    2346,
+    380
+   ],
+   "reading_order": 16,
+   "text": "Assumption 3 (Projection compatibility). There are smooth maps Π: X → Z and Ψ: X → Uν such that, for every (x, v) ∈ X ×Uv, it follows that:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e181"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1523,
+    415,
+    2121,
+    457
+   ],
+   "reading_order": 17,
+   "text": null,
+   "latex": "D\\Pi(x)f_{\\mathrm{F}}(x,v)=f_{\\mathrm{R}}(\\Pi(x),\\Psi(x)).",
+   "eq_number": "(26)",
+   "page_num": 7,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e182"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    497,
+    2251,
+    532
+   ],
+   "reading_order": 18,
+   "text": "Equivalently, the following dynamics square commutes:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e183"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1612,
+    570,
+    2031,
+    777
+   ],
+   "reading_order": 19,
+   "text": null,
+   "latex": "\\begin{array}{ccc}X\\times U_{v}&\\xrightarrow{\\ (\\Pi,\\Psi)\\ }&Z\\times U_{\\nu}\\\\ {\\scriptstyle f_{\\mathrm{F}}}\\downarrow&&\\downarrow{\\scriptstyle f_{\\mathrm{R}}}\\\\ TX&\\xrightarrow[T\\Pi]{}&TZ.\\end{array}",
+   "eq_number": "(27)",
+   "page_num": 7,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e184"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    817,
+    1918,
+    854
+   ],
+   "reading_order": 20,
+   "text": "where (Π, Ψ)(x, v) = (Π(x), Ψ(x)).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e185"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    891,
+    2346,
+    1081
+   ],
+   "reading_order": 21,
+   "text": "Since the FoM is obtained from a tracking controller u = K(x, v) applied to the full order dynamics: fF(x, v) = F(x)+ G(x)K(x, v), sufficient conditions [13] for (27) to hold are: DΠ(x) G(x) = 0 and DΠ(x) F (x) = fR(Π(x), Ψ(x)).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e186"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1119,
+    2346,
+    1255
+   ],
+   "reading_order": 22,
+   "text": "A. The safety-filter mediator and the closed-loop pullback: We can mirror the conceptual safety architecture in Figure 2 with a precise categorical representation as a cospan:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e187"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1929,
+    2346,
+    2165
+   ],
+   "reading_order": 23,
+   "text": "Here, the mediator has copies of Uν and Uv to receive control interfaces from the RoM and FoM. It is these interfaces that encode the safety filter itself, κsafe. Throughout this section, let κsafe be a smooth safety filter satisfying the constraint in (3), not necessarily its exact optimizer, which exist by [26].",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e189"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1341,
+    2179,
+    2242,
+    2215
+   ],
+   "reading_order": 24,
+   "text": "The closed-loop system is obtained via the pullback.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e190"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2252,
+    2346,
+    2339
+   ],
+   "reading_order": 25,
+   "text": "Proposition 2 (Composition is the safety filtered FoM). Under Assumption 3, the cospan (28) has the pullback",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e191"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1369,
+    2378,
+    2206,
+    2420
+   ],
+   "reading_order": 26,
+   "text": null,
+   "latex": "\\mathbf{P}_{\\mathrm{cl}}:=\\mathbf{P}_{\\mathrm{RoM}}\\times_{\\mathbf{M}_{\\mathrm{sf}}}\\mathbf{P}_{\\mathrm{FoM}}\\cong(\\mathrm{id}_{X}\\colon X\\to X,f_{\\mathrm{cl}}),",
+   "eq_number": "(29)",
+   "page_num": 7,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e192"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2458,
+    1735,
+    2498
+   ],
+   "reading_order": 27,
+   "text": "where fcl is given by (4).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e193"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2533,
+    2230,
+    2570
+   ],
+   "reading_order": 28,
+   "text": "Proof. The pullback imposes equality in the mediator:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e194"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1537,
+    2608,
+    2109,
+    2650
+   ],
+   "reading_order": 29,
+   "text": null,
+   "latex": "(z,\\nu,\\kappa_{\\mathrm{safe}}(z))=(\\Pi(x),\\Psi(x),v).",
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e195"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2688,
+    2346,
+    2974
+   ],
+   "reading_order": 30,
+   "text": "This determines z = Π(x), ν = Ψ(x), and v = κsafe(Π(x)) uniquely. Hence the state space pullback and control bundle pullback are both X, with the identity bundle projection. The FoM projection determines the dynamics of the pullback as fF(x, κsafe(Π(x))). Assumption 3 verifies the RoM projection, completing the pullback cone.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e196"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    3013,
+    2346,
+    3102
+   ],
+   "reading_order": 31,
+   "text": "As in Section II, and specifically (5), we consider a smooth non-negative tracking function V : X →R≥0 satisfying:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e197"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    240,
+    1250,
+    327
+   ],
+   "reading_order": 1,
+   "text": "Assumption 4 (Tracking). On X, for constants γ, ρ > 0 and λ > α ≥ 0, assume:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e198"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    371,
+    351,
+    1082,
+    461
+   ],
+   "reading_order": 2,
+   "text": null,
+   "latex": "\\begin{aligned}V(x)&\\geq\\rho\\|\\Psi(x)-\\kappa_{\\mathrm{safe}}(\\Pi(x))\\|^{2},\\\\ DV(x)f_{\\mathrm{cl}}(x)&\\leq-\\lambda V(x).\\end{aligned}",
+   "eq_number": "(30)",
+   "page_num": 8,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e199"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    494,
+    1250,
+    581
+   ],
+   "reading_order": 3,
+   "text": "Let b := h ◦ Π. To recover the barrier dynamics in (5), by Assumption 3, the RoM CBF inequality, and Assumption 4:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e200"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    216,
+    611,
+    1236,
+    866
+   ],
+   "reading_order": 4,
+   "text": null,
+   "latex": "\\begin{aligned}\\dot{b}&=Dh(\\Pi(x))f_{\\mathrm{R}}(\\Pi(x),\\Psi(x))\\\\ &=L_{f}h(\\Pi(x))+L_{g}h(\\Pi(x))\\kappa_{\\mathrm{safe}}(\\Pi(x))+L_{g}h(\\Pi(x))e(x)\\\\ &\\geq-\\alpha b+\\frac{\\|L_{g}h(z)\\|^{2}}{4\\gamma\\rho}+L_{g}h(z)e\\\\ &\\geq-\\alpha b-\\gamma\\rho\\|e\\|^{2}\\geq-\\alpha b-\\gamma V.\\end{aligned}",
+   "eq_number": "(31)",
+   "page_num": 8,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e201"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    904,
+    1250,
+    1243
+   ],
+   "reading_order": 5,
+   "text": "where here z = Π(x) and the last inequalities follow from completing the square and (30). The end result is two certificates on the closed loop: b, built from the RoM barrier h, satisfying ˙b ≥ -αb - γV , and the tracking function V , satisfying ˙V ≤ -λV . These two certificates will form the basis for constructing the target systems, and will ultimately generate the induced certificate for Pcl.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e202"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1282,
+    1250,
+    1421
+   ],
+   "reading_order": 6,
+   "text": "B. Comparison targets and their pullback: The barrier lower bound (31) and the tracking decay assumption (30) are encoded by the comparison systems Rh and RV via the cospan:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e203"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1961,
+    1159,
+    2002
+   ],
+   "reading_order": 7,
+   "text": "At equal base points, the preorders on Rh and RV are:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e204"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    250,
+    2026,
+    1132,
+    2135
+   ],
+   "reading_order": 8,
+   "text": null,
+   "latex": "\\begin{aligned}\\text{Preorder on }T\\mathbb{R}^{2}_{b,r}\\colon\\quad&(\\dot{b},\\dot{r})\\geq_{h}(\\dot{b}',\\dot{r}')\\iff\\dot{b}\\geq\\dot{b}',\\\\ \\text{Preorder on }T\\mathbb{R}_{s}\\colon\\quad&\\dot{s}\\geq_{V}\\dot{s}'\\iff\\dot{s}\\leq\\dot{s}'.\\end{aligned}",
+   "eq_number": "(33)",
+   "page_num": 8,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e205"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2172,
+    1250,
+    2257
+   ],
+   "reading_order": 9,
+   "text": "The first order tests the barrier lower bound, while the second order tests the tracking upper bound.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e206"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2259,
+    1250,
+    2556
+   ],
+   "reading_order": 10,
+   "text": "The goal is to find a composed comparison system Q ∼= Rh ×R0 RV such that the conditions of Corollary 1 are satisfied. Set a := λ - α > 0. The composed comparison system Q is given in (b, ℓ)-coordinates with corresponding projections pRh and pRV as given in the following pullback diagram (see Remark 5 for additional details on choosing Q):",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e207"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    240,
+    2346,
+    382
+   ],
+   "reading_order": 11,
+   "text": "The fact that Q is the pullback of (32) follows from the observation that L: R2(b,r) → R2(b,ℓ) , given by L(b, r) = (b, ab -γr) is invertible and satisfies TL ◦ σh = σ ◦ L.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e208"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    385,
+    2346,
+    530
+   ],
+   "reading_order": 12,
+   "text": "The dynamics preorder on Q, i.e., the preorder on TR2(b,ℓ) , is the one induced by the projections in (34) per (20). In (b, ℓ)- coordinates at a fixed base point this is given by:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e209"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1344,
+    560,
+    2302,
+    612
+   ],
+   "reading_order": 13,
+   "text": null,
+   "latex": "(\\dot{b},\\dot{\\ell})\\geq_{\\mathbf{Q}}(\\dot{b}',\\dot{\\ell}')\\iff\\dot{b}\\geq\\dot{b}',\\quad\\dot{\\ell}-\\dot{\\ell}'\\geq a(\\dot{b}-\\dot{b}').",
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e210"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    649,
+    2346,
+    785
+   ],
+   "reading_order": 14,
+   "text": "Since a > 0, this implies the ordinary componentwise preorder on TR2(b,ℓ) . Finally, the dynamics on Q imply that R2≥0 is forward invariant verifying Assumption 1.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e211"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    811,
+    2346,
+    1246
+   ],
+   "reading_order": 15,
+   "text": "Remark 5 (Finding the comparison system). It is important to note that the choice of Q was guided by the need to satisfy Assumption 1 for the induced preorder (20) as required by Corollary 1. For example, a naive (but valid) choice for the pullback is Rh = (R2(b,r) , σh) ∼= Rh ×R0 RV . Yet the dynamics σh for this system do not satisfy Assumption 1: at b = 0, r > 0, it follows that ˙b = -γr < 0. Now, to understand how we arrived at Q, we can determine the largest forward invariant subset of {(b, r) : b ≥ 0}:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e212"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1517,
+    1284,
+    2127,
+    1326
+   ],
+   "reading_order": 16,
+   "text": null,
+   "latex": "K:=\\{(b,r):b\\geq0,\\ ab-\\gamma r\\geq0\\}.",
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e213"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1365,
+    2346,
+    1501
+   ],
+   "reading_order": 17,
+   "text": "Defining L(b, r) = (b, ab-γr) as above, it follows that K = {(b, r) : L(b, r) ≥ 0} and L(K) = R2≥0 . Transporting the pullback through L yields Q as defined above.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e214"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1543,
+    2346,
+    1885
+   ],
+   "reading_order": 18,
+   "text": "C. The induced certificate and full-order model safety: The goal is now to apply the main result, Theorem 3, to obtain a control barrier function for the closed-loop system Pcl representing the layered architecture. To this end, consider the barrier certificate χh := (b, V ): X →R2(b,r) and the tracking certificate χV := V : X → Rs. These are compatible since prr ◦χh = χV . Moreover, (31) and (30) imply that:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e215"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1386,
+    1917,
+    2257,
+    1956
+   ],
+   "reading_order": 19,
+   "text": null,
+   "latex": "T\\chi_{h}\\circ f_{\\mathrm{cl}}\\geq_{h}\\sigma_{h}\\circ\\chi_{h},\\qquad T\\chi_{V}\\circ f_{\\mathrm{cl}}\\geq_{V}\\sigma_{V}\\circ\\chi_{V}",
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e216"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1998,
+    2015,
+    2034
+   ],
+   "reading_order": 20,
+   "text": "for the chosen target systems (by design).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e217"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1341,
+    2047,
+    2218,
+    2084
+   ],
+   "reading_order": 21,
+   "text": "The target pullback Q induces a unique morphism:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e218"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2426,
+    2346,
+    2563
+   ],
+   "reading_order": 22,
+   "text": "where the χ arrows denote state maps satisfying lax dynamics inequalities (30), (31). Applying Theorem 3 with pRh and pRV implies that the universal property uniquely determines:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e219"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1347,
+    2601,
+    2228,
+    2643
+   ],
+   "reading_order": 23,
+   "text": null,
+   "latex": "\\chi(x)=(b(x),H(x)),\\qquad H(x)=a\\,b(x)-\\gamma V(x).",
+   "eq_number": "(35)",
+   "page_num": 8,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e220"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2682,
+    2235,
+    2722
+   ],
+   "reading_order": 24,
+   "text": "Moreover, the conclusion that Tχ ◦ fcl ≥ σ ◦ χ yields:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e221"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1557,
+    2749,
+    2087,
+    2796
+   ],
+   "reading_order": 25,
+   "text": null,
+   "latex": "\\dot{b}\\geq-\\lambda b+H,\\qquad\\dot{H}\\geq-\\alpha H.",
+   "eq_number": "(36)",
+   "page_num": 8,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e222"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2839,
+    2346,
+    2980
+   ],
+   "reading_order": 26,
+   "text": "This allows us to establish through categorical means safety of Pcl, and specifically the closed-loop FoM first considered in (4). Since Pcl is autonomous, Aχh ∼= AχV ∼=X.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e223"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    240,
+    1250,
+    380
+   ],
+   "reading_order": 1,
+   "text": "Theorem 4 (Layered safety). Suppose Assumptions 3 and 4 hold, and that there exists a smooth safe controller ν = κsafe(z) for the RoM ˙z = fR(z, ν) satisfying:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e224"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    337,
+    406,
+    1115,
+    474
+   ],
+   "reading_order": 2,
+   "text": null,
+   "latex": "D h(z)f_{\\mathrm{R}}(z,\\kappa_{\\mathrm{safe}}(z))\\ge-\\alpha h(z)+\\frac{||L_{g}h(z)||^{2}}{4\\gamma\\rho}.",
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e225"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    503,
+    927,
+    540
+   ],
+   "reading_order": 3,
+   "text": "If λ > α, for closed-loop FoM (4) the set:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e226"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    360,
+    578,
+    1093,
+    621
+   ],
+   "reading_order": 4,
+   "text": null,
+   "latex": "S_{\\chi}=\\{x\\in X:(\\lambda-\\alpha)h(\\Pi(x))\\geq\\gamma V(x)\\}",
+   "eq_number": "(37)",
+   "page_num": 9,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e227"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    659,
+    1250,
+    749
+   ],
+   "reading_order": 5,
+   "text": "is forward invariant. Therefore, since Sχ ⊆ C, for all solutions c: I →X of ˙x = fcl(x) = fF(x, κsafe(Π(x))):",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e228"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    292,
+    784,
+    1161,
+    827
+   ],
+   "reading_order": 6,
+   "text": null,
+   "latex": "c(0)\\in S_{\\chi}~~~~~~~\\Longrightarrow~~~~~~~~h(\\Pi(c(t)))\\ge0~~~\\forall t\\in I.",
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e229"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    864,
+    1250,
+    1011
+   ],
+   "reading_order": 7,
+   "text": "Proof. Safety of Sχ follows from Corollary 1. It only remains to verify the form of Sχ given in (37). With the componentwise order on R = R2(b,ℓ) :",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e230"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    233,
+    1041,
+    1220,
+    1152
+   ],
+   "reading_order": 8,
+   "text": null,
+   "latex": "\\begin{aligned}S_{\\chi}=\\mathrm{Eq}^{\\leq}(\\mathbf{0}_{X},\\chi)&=\\{x\\in X:\\chi(x)\\geq0\\}\\\\ &=\\{x\\in X:h(\\Pi(x))\\geq0,\\ H(x)\\geq0\\},\\end{aligned}",
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e231"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1184,
+    1250,
+    1221
+   ],
+   "reading_order": 9,
+   "text": "since b = h◦Π. But a = λ-α > 0 and V ≥ 0, and therefore:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e232"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    219,
+    1260,
+    1233,
+    1302
+   ],
+   "reading_order": 10,
+   "text": null,
+   "latex": "H(x)\\geq0\\quad\\Longrightarrow\\quad a h(\\Pi(x))\\geq\\gamma V(x)\\implies\\ h(\\Pi(x))\\geq0.",
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e233"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1340,
+    1145,
+    1380
+   ],
+   "reading_order": 11,
+   "text": "This implies that Sχ is given by (37) and that Sχ ⊆ C.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e234"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1415,
+    1250,
+    1658
+   ],
+   "reading_order": 12,
+   "text": "Note that the barrier morphism in this case, χ, takes values in R2 . We can obtain a classical scalar barrier as well. To this end, consider the projection prℓ : Q → (R, σα), where σα(y) = -αy, is a strict dynamics-preserving morphism. Therefore, pasting with χ gives the scalar barrier H = prℓ ◦χ:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e235"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2122,
+    1250,
+    2209
+   ],
+   "reading_order": 13,
+   "text": "This, again, implies that Sχ = {x ∈ X : H(x) ≥ 0} is forward invariant and the conclusions of Theorem 4 follow.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e236"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    567,
+    2279,
+    887,
+    2315
+   ],
+   "reading_order": 14,
+   "text": "VI. CONCLUSION",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e237"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2342,
+    1250,
+    3025
+   ],
+   "reading_order": 15,
+   "text": "This paper presented a categorical framework in which to represent and analyze layered control architectures. To this end, we formulated \"control systems\" categorically via control coalgebras. While C = Man was considered in this paper for simplicity, the framework is general and can be applied to a wide range of system types. Composition can be understood categorically as the pullback over a mediator. The main result showed how the universal property of the pullback yields CBMs on the composed system given CBMs on each subsystem. We applied this result to a layered architecture representing safety filtering a FoM with a RoM, recapturing previous results as a specialization. Looking forward, the goal is to apply this categorical framework to more complex layered architectures with heterogeneous control systems.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e238"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1707,
+    241,
+    1939,
+    277
+   ],
+   "reading_order": 16,
+   "text": "REFERENCES",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e239"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1317,
+    309,
+    2346,
+    412
+   ],
+   "reading_order": 17,
+   "text": "N. Matni, A. D. Ames, and J. C. Doyle, \"A quantitative framework for layered multirate control: Toward a theory of control architecture,\" IEEE Control Systems Magazine, vol. 44, no. 3, pp. 52-94, 2024.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e240"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1317,
+    421,
+    2346,
+    524
+   ],
+   "reading_order": 18,
+   "text": "M. H. Cohen, T. G. Molnar, and A. D. Ames, \"Safety-critical control for autonomous systems: Control barrier functions via reduced-order models,\" Annual Reviews in Control, vol. 57, p. 100947, 2024.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e241"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1317,
+    532,
+    2346,
+    599
+   ],
+   "reading_order": 19,
+   "text": "M. Aoki, \"Control of large scale dynamic systems by aggregation,\" IEEE Transactions on Automatic Control, vol. 13, pp. 246-253, Jun. 1968.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e242"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1317,
+    607,
+    2346,
+    711
+   ],
+   "reading_order": 20,
+   "text": "M. D. Mesarovic, D. Macko, and Y. Takahara, Theory of Hierarchical, Multilevel, Systems, ser. Mathematics in Science and Engineering. New York: Academic Press, 1970, vol. 68.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e243"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1317,
+    719,
+    2346,
+    823
+   ],
+   "reading_order": 21,
+   "text": "H. Zhong and W. M. Wonham, \"On the consistency of hierarchical supervision in discrete-event systems,\" IEEE Transactions on Automatic Control, vol. 35, no. 10, pp. 1125-1134, Oct. 1990.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e244"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1317,
+    832,
+    2346,
+    935
+   ],
+   "reading_order": 22,
+   "text": "J. C. Willems, \"The behavioral approach to open and interconnected systems,\" IEEE Control Systems Magazine, vol. 27, no. 6, pp. 46-99, Dec. 2007.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e245"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1317,
+    943,
+    2346,
+    1010
+   ],
+   "reading_order": 23,
+   "text": "P. Tabuada, Verification and Control of Hybrid Systems: A Symbolic Approach. New York: Springer, 2009.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e246"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1317,
+    1018,
+    2346,
+    1122
+   ],
+   "reading_order": 24,
+   "text": "M. Mazo Jr., W. Compton, M. H. Cohen, and A. D. Ames, \"A contract theory for layered control architectures,\" 2024, arXiv preprint arXiv:2409.14902.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e247"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1317,
+    1130,
+    2346,
+    1234
+   ],
+   "reading_order": 25,
+   "text": "N. V. Naik, A. Pinto, and P. Nuzzo, \"Contract embeddings for layered control architectures,\" ACM Trans. Embed. Comput. Syst., vol. 24, no. 5s, Sep. 2025. [Online]. Available: https://doi.org/10.1145/3764587",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e248"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    1243,
+    2346,
+    1346
+   ],
+   "reading_order": 26,
+   "text": "U. Rosolia, A. Singletary, and A. D. Ames, \"Unified multirate control: From low-level actuation to high-level planning,\" IEEE Transactions on Automatic Control, vol. 67, no. 12, pp. 6627-6640, 2022.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e249"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    1355,
+    2346,
+    1458
+   ],
+   "reading_order": 27,
+   "text": "A. D. Ames, X. Xu, J. W. Grizzle, and P. Tabuada, \"Control barrier function based quadratic programs for safety critical systems,\" IEEE Transactions on Automatic Control, vol. 62, no. 8, pp. 3861-3876, 2017.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e250"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    1467,
+    2346,
+    1570
+   ],
+   "reading_order": 28,
+   "text": "T. G. Molnár, R. K. Cosner, A. W. Singletary, W. Ubellacker, and A. D. Ames, \"Model-free safety-critical control for robotic systems,\" IEEE Robotics and Automation Letters, vol. 7, no. 2, pp. 944-951, 2022.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e251"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    1579,
+    2346,
+    1757
+   ],
+   "reading_order": 29,
+   "text": "W. D. Compton, M. H. Cohen, and A. D. Ames, \"Learning for layered safety-critical control with predictive control barrier functions,\" in Proceedings of the 7th Annual Learning for Dynamics & Control Conference, ser. Proceedings of Machine Learning Research, vol. 283, 2025, pp. 153-165.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e252"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    1766,
+    2346,
+    1831
+   ],
+   "reading_order": 30,
+   "text": "J. J. M. M. Rutten, \"Universal coalgebra: A theory of systems,\" Theoretical Computer Science, vol. 249, no. 1, pp. 3-80, 2000.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e253"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    1840,
+    2346,
+    1981
+   ],
+   "reading_order": 31,
+   "text": "A. D. Ames, A. Sangiovanni-Vincentelli, and S. Sastry, \"Homogeneous semantics preserving deployments of heterogeneous networks of embedded systems,\" in Networked Embedded Sensing and Control. Springer, 2006, pp. 127-154.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e254"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    1989,
+    2346,
+    2056
+   ],
+   "reading_order": 32,
+   "text": "P. Tabuada, \"Controller synthesis for bisimulation equivalence,\" Systems & Control Letters, vol. 57, no. 6, pp. 443-452, 2008.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e255"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    2064,
+    2346,
+    2168
+   ],
+   "reading_order": 33,
+   "text": "D. Vagner, D. I. Spivak, and E. Lerman, \"Algebras of open dynamical systems on the operad of wiring diagrams,\" Theory and Applications of Categories, vol. 30, no. 51, pp. 1793-1822, 2015.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e256"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    2177,
+    2346,
+    2280
+   ],
+   "reading_order": 34,
+   "text": "J. Culbertson, P. Gustafson, D. E. Koditschek, and P. F. Stiller, \"Formal composition of hybrid systems,\" Theory and Applications of Categories, vol. 35, no. 45, pp. 1634-1682, 2020.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e257"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    2289,
+    2346,
+    2354
+   ],
+   "reading_order": 35,
+   "text": "M. Capucci and D. J. Myers, \"Compositionality of Lyapunov functions via assume-guarantee reasoning,\" 2026, arXiv:2604.03017.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e258"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    2363,
+    2346,
+    2467
+   ],
+   "reading_order": 36,
+   "text": "A. D. Ames, J. Moeller, and P. Tabuada, \"Categorical Lyapunov theory I: Stability of flows,\" Applied Categorical Structures, vol. 34, no. 60, 2026.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e259"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    2475,
+    2346,
+    2541
+   ],
+   "reading_order": 37,
+   "text": "A. D. Ames, S. Mattenet, and J. Moeller, \"Categorical Lyapunov theory II: Stability of systems,\" 2025, arXiv:2505.22968.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e260"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    2550,
+    2346,
+    2691
+   ],
+   "reading_order": 38,
+   "text": "M. H. Cohen, N. Csomay-Shanklin, W. D. Compton, T. G. Molnar, and A. D. Ames, \"Safety-critical controller synthesis with reduced-order models,\" in 2025 American Control Conference (ACC). IEEE, 2025, pp. 5216-5221.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e261"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    2700,
+    2346,
+    2803
+   ],
+   "reading_order": 39,
+   "text": "R. Nanayakkara, A. D. Ames, and P. Tabuada, \"Safety under state uncertainty: Robustifying control barrier functions,\" 2026. [Online]. Available: https://arxiv.org/abs/2508.17226",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e262"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    2812,
+    2346,
+    2877
+   ],
+   "reading_order": 40,
+   "text": "J. Moeller and A. D. Ames, \"Hybrid systems as coalgebras: Lyapunov morphisms for Zeno stability,\" arXiv preprint arXiv:2604.05255, 2026.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e263"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    2886,
+    2346,
+    2952
+   ],
+   "reading_order": 41,
+   "text": "H. K. Khalil, Nonlinear Systems, 3rd ed. Upper Saddle River, NJ: Prentice Hall, 2002.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e264"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    2961,
+    2346,
+    3064
+   ],
+   "reading_order": 42,
+   "text": "M. H. Cohen, P. Ong, G. Bahati, and A. D. Ames, \"Characterizing smooth safety filters via the implicit function theorem,\" IEEE Control Systems Letters, vol. 7, pp. 3890-3895, 2023.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e265"
+  }
+ ],
+ "preannotation": {
+  "tool": "docling (layout + text layer) + pix2tex (LaTeX)",
+  "version": "2.145.0",
+  "pix2tex_version": "0.1.4",
+  "date": "2026-11-16T02:19:09+00:00",
+  "options": {
+   "do_ocr": false,
+   "do_table_structure": false,
+   "do_formula_enrichment": false
+  },
+  "dpi": 300,
+  "pages_total": 9,
+  "pages_kept": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "max_pages": 0,
+  "dropped_labels": {
+   "picture": 13
+  },
+  "suspect_equations": [
+   "e34",
+   "e58",
+   "e65",
+   "e76",
+   "e93",
+   "e139",
+   "e156",
+   "e158",
+   "e162",
+   "e184",
+   "e195",
+   "e210",
+   "e213",
+   "e220",
+   "e222",
+   "e229"
+  ],
+  "status": "needs_human_correction"
+ },
+ "anotasi": {
+  "role": "A2",
+  "rev": 14,
+  "status": "selesai",
+  "pages_done": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "updated": "2026-11-24T22:36:41+07:00"
+  }
+}

@@ -1,0 +1,2224 @@
+{
+ "arxiv_id": "2610.38634",
+ "metadata": {
+  "title": "\"Close enough?\" An investigation into multiplication errors in LLMs",
+  "category": "cs.AI",
+  "queried_category": "cs",
+  "date": "2026-10-28T10:51:03Z",
+  "link": "https://arxiv.org/abs/2610.38634"
+ },
+ "split": "train",
+ "pages": [
+  {
+   "page_num": 1,
+   "image": "2610.38634_page_1.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 2,
+   "image": "2610.38634_page_2.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 3,
+   "image": "2610.38634_page_3.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 4,
+   "image": "2610.38634_page_4.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 5,
+   "image": "2610.38634_page_5.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 6,
+   "image": "2610.38634_page_6.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 7,
+   "image": "2610.38634_page_7.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 8,
+   "image": "2610.38634_page_8.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 9,
+   "image": "2610.38634_page_9.png",
+   "width": 2550,
+   "height": 3300
+  }
+ ],
+ "entities": [
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    459,
+    422,
+    2080,
+    569
+   ],
+   "reading_order": 1,
+   "text": "\"Close enough?\" An investigation into multiplication errors in LLMs",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e1"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    596,
+    744,
+    866,
+    781
+   ],
+   "reading_order": 2,
+   "text": "William Bolton",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e2"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    487,
+    791,
+    975,
+    964
+   ],
+   "reading_order": 3,
+   "text": "School of Engineering Maths & Technology University of Bristol tv24888@bristol.ac.uk",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e3"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1145,
+    744,
+    1405,
+    781
+   ],
+   "reading_order": 4,
+   "text": "Bezawit Tilaye",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e4"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1037,
+    791,
+    1513,
+    872
+   ],
+   "reading_order": 5,
+   "text": "School of Computer Science University of Bristol",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e5"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1182,
+    1092,
+    1368,
+    1137
+   ],
+   "reading_order": 6,
+   "text": "Abstract",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e6"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    599,
+    1196,
+    1957,
+    1823
+   ],
+   "reading_order": 7,
+   "text": "Large language models (LLMs) frequently fail at multi-digit arithmetic, but the underlying mechanisms governing these failures remain poorly understood. While recent work demonstrates that addition errors follow a \"noisy quantisation\" model localised around carry boundaries, whether this framework generalises to multiplication remains an open question. In this work, we evaluate multiplication capabilities across several small base LLMs on a dataset of 16,991 problems spanning varied operand lengths. We show that multiplication errors do not conform to the addition-style noisy quantisation model. Instead, we uncover a novel error regime in small Qwen models: errors in lower-order columns predominantly preserve parity. Conversely, higher-order digit errors shift toward off-by-one carry failures. Our findings suggest that arithmetic computation in LLMs relies on distinct, multi-periodic internal representations where parity is tracked more robustly than exact digit identity, providing new mechanistic insights into numerical reasoning in transformers.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e7"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    450,
+    1917,
+    795,
+    1962
+   ],
+   "reading_order": 8,
+   "text": "1 Introduction",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e8"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    450,
+    2020,
+    2107,
+    2420
+   ],
+   "reading_order": 9,
+   "text": "Despite empirical evidence of Large Language Models (LLMs) being useful mathematical tools, helping to solve difficult Olympiad problems [1, 2] and more recently resolving open research problems including some Erd˝os conjectures [3], producing a proof for Navier-Stokes and several other problems in mathematics [4, 5], they are notoriously unreliable at arithmetic [6] and unpredictable in how they represent numbers in embedding space [7]. This is largely unsurprising given they are probabilistic and designed to produce fluent natural language rather than accurate arithmetic. However, it is concerning given how many people use LLMs as a general oracle of information [8]. Production LLMs have improved at arithmetic and will often use tooling for larger calculations to guarantee a correct answer [9]. Despite this, they are still fallible.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e9"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    449,
+    2452,
+    2107,
+    2715
+   ],
+   "reading_order": 10,
+   "text": "The way in which they do make errors when not permitted to use tooling is interesting. Arithmetic provides us with a useful playground for understanding how LLMs struggle with precise information in general since it is an easy, verifiable, controlled task. For this reason, lots of work has been done recently to use arithmetic as a way of understanding how LLMs handle precise information. Understanding the mechanisms by which LLMs make errors in arithmetic should allow for the development of models that are better at dealing with precise information.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e10"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    450,
+    2774,
+    2107,
+    2947
+   ],
+   "reading_order": 11,
+   "text": "Contribution: in this work, we investigate the modes of errors in multiplication over a range of small LLMs and explore whether models for addition failure (such as the 'noisy quantisation model' [10]) transfer to multiplication. We then propose future work using mechanistic interpretability techniques to validate our hypotheses.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e11"
+  },
+  {
+   "type": "text_block",
+   "subtype": "footnote",
+   "bbox": [
+    449,
+    3030,
+    2102,
+    3097
+   ],
+   "reading_order": 12,
+   "text": "40th Conference on Neural Information Processing Systems (NeurIPS 2026). Workshop: New in Machine Learning (NewInML) at NeurIPS 2026.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e12"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1735,
+    744,
+    1903,
+    781
+   ],
+   "reading_order": 13,
+   "text": "Huw Day",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e13"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1575,
+    791,
+    2063,
+    964
+   ],
+   "reading_order": 14,
+   "text": "School of Engineering Maths & Technology University of Bristol huw.day@bristol.ac.uk",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e14"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    450,
+    307,
+    821,
+    352
+   ],
+   "reading_order": 1,
+   "text": "2 RelatedWork",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e15"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    450,
+    408,
+    2107,
+    807
+   ],
+   "reading_order": 2,
+   "text": "Rather than simply recalling arithmetic tables from its training data, LLMs are required to do arithmetic. In a 2024 study, the authors found that LLMs use 'Fourier features' (periodic, trigonometric functions, sparse in the frequency domain) to represent numbers [11]. Studying a fine-tuned GPT2-XL alongside in-context-prompted GPT-J and Phi-2, and extending their analysis to the closed source GPT-3.5 and GPT-4, the authors showed that models have learned to represent numbers on an oscillating wave, encoding information about how they relate to each other mathematically. This study also found that different components of the LLM perform different roles. Namely, the MLP layers approximate the magnitude of an answer with low-frequency waves and attention layers use high-frequency features for modular arithmetic.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e16"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    443,
+    840,
+    2107,
+    967
+   ],
+   "reading_order": 3,
+   "text": "Baeumel et al. found that LLMs perform arithmetic tasks digit-by-digit, employing specific circuits for units, tens, hundreds etc. despite some models representing 3 digit numbers as a single token (e.g. '347' would be a single token for Llama 3 8B) [12, 13].",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e17"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    449,
+    999,
+    2107,
+    1171
+   ],
+   "reading_order": 4,
+   "text": "Aligning with Zhou et al.'s work, which suggests numbers are represented trigonometrically, Kantamneni and Tegmark have shown that LLMs represent numbers on a helix [14]. This helix is causally implicated in addition and relevant for multiplication and division. For addition, they found that an a + b helix is constructed by manipulating the helices for a and b.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e18"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    449,
+    1209,
+    2107,
+    1563
+   ],
+   "reading_order": 5,
+   "text": "To try to better understand arithmetic errors, Štefánik et al. demonstrate that LLMs share universal, sinusoidal representations of numbers across model families [15]. Within this framework they find that the accuracy of arithmetic can be predicted by the sinusoidal fidelity of the output representation. Focusing specifically on addition, Wen et al. defined the 'noisy quantisation model' for interpreting errors [10]. In this model errors in large (e.g. ten-digit) addition tend to be 'off-by-one' as a result of noise pushing a latent carry signal over a digit boundary. Since multiplication can be seen as a series of repeated additions we investigate if a similar noise-driven carry error explains errors in multiplication.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e19"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    450,
+    1635,
+    796,
+    1680
+   ],
+   "reading_order": 6,
+   "text": "3 Experiments",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e20"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    449,
+    1736,
+    2104,
+    1909
+   ],
+   "reading_order": 7,
+   "text": "To investigate multiplication in LLMs empirically, we examine a series of small open weight models: Qwen3.5-2B, Llama-3.2-3B, Gemma-4-E2B, Qwen3.5-0.8B and Qwen2.5-Math-1.5B [16-20]. Our code is available at https://github.com/w-bolton/ Close-Enough-An-Investigation-into-Multiplication-Errors-in-LLMs.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e21"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    448,
+    1941,
+    2107,
+    2340
+   ],
+   "reading_order": 8,
+   "text": "We construct a dataset of 16,991 multiplication problems comprised of numbers with an increasing number of digits (1-digit×1-digit, 1-digit×2-digit, 2-digit×2-digit, 2-digit×3-digit, 2-digit×4-digit, 3-digit × 3-digit, 3-digit × 4-digit). The full breakdown is shown in Table 1. For the three smallest tiers (1-digit × 1-digit, 1-digit × 2-digit, 2-digit × 2-digit) every possible operand pair is included since the number of problems is small enough (81, 810 and 8,100 respectively). However, for the four largest tiers, exhaustive enumeration is intractable, e.g. 2-digit × 3-digit alone has 81,000 pairs. Instead, we sample uniformly at random without replacement from the full set of pairs, capped at 3,000 pairs for 2-digit × 3-digit and 3-digit × 3-digit, and 1,000 pairs for 2-digit × 4-digit and 3-digit × 4-digit.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e22"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    448,
+    2372,
+    2107,
+    2681
+   ],
+   "reading_order": 9,
+   "text": "We use a minimal prompt format (e.g. 'x1 × x2 =') requiring the models to fill in their answer. All models were run using greedy decoding with a maximum of 10 new tokens. We use regular expressions to extract answers from the models' output, accounting for some models which produce numbers with comma separators. We determine model accuracy by calculating the proportion of correct answers, those where each digit in the answer is correct. We also calculate errors on a per digit basis. We do this since previous work has found that LLMs conduct arithmetic on a per digit basis [12].",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e23"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    448,
+    2713,
+    1699,
+    2753
+   ],
+   "reading_order": 10,
+   "text": "We borrow the definition of carry potential Φp fromWen et al. (2026) [10],",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e24"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1114,
+    2775,
+    2103,
+    2904
+   ],
+   "reading_order": 11,
+   "text": null,
+   "latex": "\\Phi_{p}=\\sum_{j=1}^{P-1-p}\\frac{r_{p+j}}{10^{j}},",
+   "eq_number": "(1)",
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e25"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    449,
+    2926,
+    2101,
+    3009
+   ],
+   "reading_order": 12,
+   "text": "where rp+j is the sum of the digits at relative position j to the right of the current position p and P is the total number of digit positions in the number. Carry potential represents the ‘thrust’ to carry",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e26"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    450,
+    1032,
+    2100,
+    1113
+   ],
+   "reading_order": 1,
+   "text": "from previous columns [10]. Figure 1 shows an example of the carry potential being calculated for a particular addition problem.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e27"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    449,
+    301,
+    2100,
+    428
+   ],
+   "reading_order": 2,
+   "text": "Table 1: Multiplication dataset by operand-size tier. Three smallest tiers are exhaustive over all possible operand pairs while the remaining four are uniform samples (without replacement) from the full set of pairs.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e28"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    829,
+    482,
+    1362,
+    517
+   ],
+   "reading_order": 3,
+   "text": "Digit size Count Sampling",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e29"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    829,
+    547,
+    921,
+    584
+   ],
+   "reading_order": 4,
+   "text": "1 × 1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e30"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1112,
+    549,
+    1386,
+    584
+   ],
+   "reading_order": 5,
+   "text": "81 Exhaustive",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e31"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    829,
+    593,
+    921,
+    629
+   ],
+   "reading_order": 6,
+   "text": "1 × 2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e32"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1091,
+    594,
+    1386,
+    630
+   ],
+   "reading_order": 7,
+   "text": "810 Exhaustive",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e33"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    829,
+    638,
+    921,
+    675
+   ],
+   "reading_order": 8,
+   "text": "2 × 2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e34"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1060,
+    640,
+    1386,
+    675
+   ],
+   "reading_order": 9,
+   "text": "8,100 Exhaustive",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e35"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    829,
+    684,
+    921,
+    720
+   ],
+   "reading_order": 10,
+   "text": "2 × 3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e36"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1060,
+    685,
+    1669,
+    721
+   ],
+   "reading_order": 11,
+   "text": "3,000 Random sample (of 81,000)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e37"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    829,
+    729,
+    921,
+    765
+   ],
+   "reading_order": 12,
+   "text": "2 × 4",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e38"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1060,
+    730,
+    1690,
+    766
+   ],
+   "reading_order": 13,
+   "text": "1,000 Random sample (of 810,000)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e39"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    829,
+    775,
+    921,
+    811
+   ],
+   "reading_order": 14,
+   "text": "3 × 3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e40"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1060,
+    776,
+    1690,
+    812
+   ],
+   "reading_order": 15,
+   "text": "3,000 Random sample (of 810,000)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e41"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    829,
+    820,
+    921,
+    856
+   ],
+   "reading_order": 16,
+   "text": "3 × 4",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e42"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1060,
+    821,
+    1721,
+    857
+   ],
+   "reading_order": 17,
+   "text": "1,000 Random sample (of 8,100,000)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e43"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    829,
+    887,
+    920,
+    924
+   ],
+   "reading_order": 18,
+   "text": "Total",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e44"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1039,
+    887,
+    1153,
+    924
+   ],
+   "reading_order": 19,
+   "text": "16,991",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e45"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    847,
+    1532,
+    1703,
+    1568
+   ],
+   "reading_order": 20,
+   "text": "Figure 1: Carry Potential demonstrated for addition",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e46"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    449,
+    1624,
+    2107,
+    1933
+   ],
+   "reading_order": 21,
+   "text": "This carry potential is then floored to produce a discrete carry used in computation. Wen et al. propose their 'Noisy Quantisation' model whereby when carry potential falls close to a digit boundary, neural noise corrupts that carry potential which is then floored to calculate the discrete carry, leading to off-by-one (±1) digit-wise errors [10]. This hypothesis is supported via their empirical testing, which shows that errors accumulate around the integer boundaries of carry potential and are low elsewhere. Given that multiplication can be viewed as a series of additions, perhaps a similar phenomenon occurs during multiplication.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e47"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    450,
+    2007,
+    680,
+    2052
+   ],
+   "reading_order": 22,
+   "text": "4 Results",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e48"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    450,
+    2108,
+    2101,
+    2372
+   ],
+   "reading_order": 23,
+   "text": "Figure 2 shows the digit-level error rate against carry potential for each 2-digit×2-digit multiplication in our dataset. For multiplication on our dataset we were unable to find the bathtub shape Wen et al. (2026) found for addition whereby errors accumulate when carry potential nears an integer boundary and are very low otherwise [10]. This is likely because of how entangled these errors are in multiplication of larger numbers where a series of partial products must be computed and then summed to produce the final result.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e49"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    449,
+    2405,
+    2105,
+    2849
+   ],
+   "reading_order": 24,
+   "text": "Another difference between our task of multiplication and theirs of 10-digit addition is that the magnitude of carry potentials is far more variable. Figure 3 shows how carry potential is calculated for an example multiplication problem; contrasting this with Figure 1 which shows the same calculation for addition, makes clear that the carry potential for multiplication is a much larger and more volatile quantity since it compounds across partial products. The carry potential along any column for addition of 3 numbers is capped at 3 since it can only be as large as the number of digits summed. However, for multiplication of two 2-digit numbers it can be as large as 17. For example in 99 × 99 the tens column raw sum is (9×9)+(9×9) = 162 which combines with the carry from the previous column of 8 (since 9 × 9 = 81) to give a carry potential of 170/10 = 17. It is possible that this is impeding the reproduction of a clean bathtub shape that Wen et al. found for 10-digit addition [10].",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e50"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    450,
+    2882,
+    2101,
+    3009
+   ],
+   "reading_order": 25,
+   "text": "Despite this, carry does play a role in the accuracy of multiplication as those calculations without any carries did perform better than those with low (≤2 carry columns) and high carry (> 2 carry columns). A carry column here is simply a column in the long multiplication which contributes a",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e51"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    450,
+    1691,
+    2105,
+    2182
+   ],
+   "reading_order": 1,
+   "text": "carry to the next column. For example 40 × 22 = 880 has no carry columns, while 99 × 55 = 5445 has three carry columns so would be classed as an example of high-carry. This is demonstrated in Figure 4 as the first example (left) has no carries whilst the second (right) has a carry in three columns (indicated with green arrows and yellow highlighting). Figure 5 shows that other than for 3-digit × 4-digit multiplications where there are too few no-carry scenarios to be informative, accuracy decreases monotonically as the amount of carry increases. This phenomenon is unsurprising given the increased complexity that high-carry scenarios possess. We define the relative error of an incorrect answer as |ˆy −y|/y where ˆy is the model’s prediction and y is the ground truth. The relative error mean was just 1.1% for Qwen3.5-2B indicating that failures tended to have a correct general magnitude. This is consistent with prior work [11], showing that LLM numerical representations contain components associated with both approximate magnitude and precise calculation.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e52"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    450,
+    909,
+    2107,
+    1127
+   ],
+   "reading_order": 2,
+   "text": "Figure 2: Carry Potential against error percentage for 2-digit×2-digit multiplication using Qwen3.52B. The dashed line shows the best-fit noisy quantisation model fromWen et al. (2026), with fitted noise standard deviation of σ = 0.13 and goodness-of-fit R2 = -1.74. The negative R2 indicates that the noisy quantisation fit is worse than a flat baseline, confirming the model does not cleanly transfer from addition to multiplication.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e53"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    799,
+    1556,
+    1751,
+    1591
+   ],
+   "reading_order": 3,
+   "text": "Figure 3: Carry Potential demonstrated for multiplication",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e54"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    450,
+    2693,
+    2100,
+    2820
+   ],
+   "reading_order": 4,
+   "text": "Figure 4: Two examples of long multiplication to show an example of no carry columns (left) and one with three carry columns (right). Carries which contribute to those three carry columns are highlighted in yellow. The green arrows indicate those columns with carries.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e55"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    448,
+    2882,
+    2105,
+    3009
+   ],
+   "reading_order": 5,
+   "text": "Wen et al. (2026) [10] found for 10 digit addition that errors were often off-by-one. In contrast, we found that for multiplication using small Qwen3.5 models (2B and 0.8B parameter variants) errors in lower order columns, especially the tens-column, were substantially more likely to be of the",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e56"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    450,
+    1183,
+    2100,
+    1400
+   ],
+   "reading_order": 1,
+   "text": "same parity as the correct answer than not. For Qwen3.5-2B there were 3,542 incorrect digits in the tens-column and these errors had the same parity as the correct digit 92.7% of the time versus the data-derived chance baseline of 44.4%. Equivalently, errors in that column were 12.7 times more likely to fall an even distance away from the correct digit than an odd distance. Figure 6 shows this parity preservation rate varies across all columns in the dataset.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e57"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    450,
+    1002,
+    2101,
+    1083
+   ],
+   "reading_order": 2,
+   "text": "Figure 5: Comparison of the accuracy of multiplications for different operand sizes (i.e. 2-digit x 2-digit up to 3-digit×4-digit) for different carry types (no, low and high).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e58"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    450,
+    2376,
+    2100,
+    2457
+   ],
+   "reading_order": 3,
+   "text": "Figure 6: Error parity preservation rate on a per column basis compared to the null baseline and the ground-truth digit even fraction among incorrect digits in that column.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e59"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    450,
+    2518,
+    2105,
+    3009
+   ],
+   "reading_order": 4,
+   "text": "If the model were randomly guessing a digit, errors would be parity preserving 4/9 (44.4%) of the time. Because models can have digit biases we also compute a null baseline from the model’s own output digit distribution per column: for an error with the correct answer being y, the probability of a parity match is the sum of the probability of all digits with the same parity as y excluding y itself, divided by the summed probability of all digits that are not y. We average this over the errors in the column. This gives 44.3-44.5% for all columns other than the units (79.1%), where outputs skew even for Qwen3.5-2B. This null baseline is indicated with a red-dashed line in Figure 6. We use a binomial hypothesis test treating each error as a Bernoulli trial with a binary outcome (parity is preserved or not). This assumes independence which does not strictly hold since LLMs generate digits in an autoregressive manner, so each depends on those before it. The p-values should be read as indicative rather than exact. Setting the null hypothesis to be the model based null baseline",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e60"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    449,
+    314,
+    2105,
+    986
+   ],
+   "reading_order": 1,
+   "text": "for each column (errors preserve parity with the probability given by that column’s baseline) and the alternative hypothesis that parity preservation is different from that baseline, we reject the null hypothesis for all columns at the 1% significance level shown in Figure 6, other than the thousands column (103). The units baseline is high (79.1%) because the model’s outputs skew even, mirroring the ground truth even digit percentage which is 75% across all products (84.7% among incorrect units digits). This arises because a product’s units digit is only odd when both operands in the units-column are odd (odd × odd = odd); in the other three of the four combinations (even × odd, odd × even, even × even) the product is even. The model might be producing even digits with a higher probability as it is aware of this imbalance from its training data. Accounting for this, the parity preservation rate in the units column (89.8%) is above the baseline but only modestly. However, in the tens column ground truth even digit percentage is just 54% across all products (49.5% among incorrect tens digits) while the parity preservation rate is 92.7%. The very high order columns (104, 105) have drastically few errors which preserve parity, but these are less well statistically powered with only the largest multiplications populating them. Rather than parity preserving errors, for those columns (104, 105), 64% and 85% of errors respectively are off by one (±1).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e61"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    450,
+    1081,
+    789,
+    1119
+   ],
+   "reading_order": 2,
+   "text": "4.1 Other Models",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e62"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    448,
+    1178,
+    2107,
+    1987
+   ],
+   "reading_order": 3,
+   "text": "As well as Qwen3.5 0.8B and 2B models we also tested Qwen2.5-Math-1.5B (specifically post-trained for mathematics), Gemma 4 E2B from Google and Llama3.2 3B from Meta [16, 19, 20, 18, 17]. Although the Qwen3.5-0.8B model showed a similar parity preservation effect in the tens column, it was weaker (69%) and models from other model families essentially sat at that null, chance baseline. Llama3 represents whole numbers up to 3 digits as a single token whilst Qwen models tokenise on a digit-by-digit basis meaning that the way in which these two models handle multiplication is likely very different. Gemma does tokenise on a digit-by-digit basis but still does not show the same pattern. Perhaps this is due to accuracy being too poor (40% 2x2, 18% 2x3, 11.6% 2x4, 2.6% 3x3, 0.8% 3x4) meaning that it is almost guessing at random for larger multiplications. However, Qwen3.5-2B shows the effect for both easier and harder multiplications (when accuracy is high and relatively lower). Parity preservation rate sits at 94% in the tens-column for simple calculations (1-digit×1-digit, 1-digit×2-digit, 2-digit×2-digit, wrong digits n=2920) when the accuracy is 66.6%, but is still 91% in the hundreds-column for 3-digit×3-digit (n=1670) when accuracy is just 26.5%. We also test Llama3 by forcing it to represent each digit as a single token by adding a space separator between them. Even in this configuration the effect cannot be replicated but again this could be because accuracy is simply too low (25.0% across all multiplications). Qwen2.5-Math-1.5B shows a mild effect in tens column (67.9%). Accuracy and parity preservation in the tens-column are shown in Table 2.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e63"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    449,
+    2056,
+    2103,
+    2138
+   ],
+   "reading_order": 4,
+   "text": "Table 2: Multiplication accuracy across similarly sized models tested on the same dataset (n=16,991 and null parity preservation baseline is 44.5-45.2%)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e64"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    699,
+    2191,
+    807,
+    2227
+   ],
+   "reading_order": 5,
+   "text": "Model",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e65"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1094,
+    2191,
+    1851,
+    2227
+   ],
+   "reading_order": 6,
+   "text": "Accuracy (%) Tens Parity Preservation (%)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e66"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    699,
+    2258,
+    912,
+    2294
+   ],
+   "reading_order": 7,
+   "text": "Qwen3.5-2B",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e67"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1253,
+    2258,
+    1325,
+    2294
+   ],
+   "reading_order": 8,
+   "text": "56.4",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e68"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1779,
+    2258,
+    1851,
+    2294
+   ],
+   "reading_order": 9,
+   "text": "92.7",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e69"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    699,
+    2304,
+    943,
+    2340
+   ],
+   "reading_order": 10,
+   "text": "Qwen3.5-0.8B",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e70"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1253,
+    2304,
+    1325,
+    2340
+   ],
+   "reading_order": 11,
+   "text": "60.8",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e71"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1779,
+    2304,
+    1851,
+    2340
+   ],
+   "reading_order": 12,
+   "text": "69.5",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e72"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    699,
+    2349,
+    1045,
+    2385
+   ],
+   "reading_order": 13,
+   "text": "Qwen2.5-Math-1.5B",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e73"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1253,
+    2349,
+    1325,
+    2385
+   ],
+   "reading_order": 14,
+   "text": "50.4",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e74"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1779,
+    2349,
+    1851,
+    2385
+   ],
+   "reading_order": 15,
+   "text": "67.9",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e75"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    699,
+    2395,
+    933,
+    2430
+   ],
+   "reading_order": 16,
+   "text": "Llama-3.2-3B",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e76"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1253,
+    2395,
+    1325,
+    2430
+   ],
+   "reading_order": 17,
+   "text": "25.0",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e77"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1779,
+    2395,
+    1851,
+    2430
+   ],
+   "reading_order": 18,
+   "text": "45.2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e78"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    699,
+    2440,
+    943,
+    2476
+   ],
+   "reading_order": 19,
+   "text": "gemma-4-E2B",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e79"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1253,
+    2440,
+    1325,
+    2476
+   ],
+   "reading_order": 20,
+   "text": "28.8",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e80"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1779,
+    2440,
+    1851,
+    2476
+   ],
+   "reading_order": 21,
+   "text": "44.0",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e81"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    449,
+    2609,
+    2107,
+    3009
+   ],
+   "reading_order": 22,
+   "text": "Although Qwen3.5-0.8B achieves higher overall accuracy on our multiplication benchmark than Qwen3.5-2B (60.8% vs. 56.4%), Qwen3.5-2B exhibits a substantially stronger parity-preserving error pattern in the tens column (92.7% vs. 69.5%). This suggests that overall arithmetic accuracy and the structure of arithmetic errors are not necessarily correlated. The difference may reflect differences in the internal representations or computational strategies adopted by the two models, with the larger model potentially encoding coarse numerical properties such as parity more strongly while not necessarily translating this representation into more accurate digit-level multiplication. Other factors, including differences in training dynamics, post-training, or the allocation of model capacity, may also contribute to the observed discrepancy.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e82"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    450,
+    307,
+    1133,
+    352
+   ],
+   "reading_order": 1,
+   "text": "5 Discussion and FutureWork",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e83"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    450,
+    410,
+    730,
+    448
+   ],
+   "reading_order": 2,
+   "text": "5.1 Discussion",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e84"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    450,
+    496,
+    2107,
+    759
+   ],
+   "reading_order": 3,
+   "text": "Our results reveal that multiplication errors in small language models do not manifest as uniform noise. Instead they diverge significantly from existing addition-based error frameworks [10]. While Wen et al. [10] demonstrated that addition errors follow a noisy quantisation model localised tightly around carry boundaries, this phenomenon does not directly transfer to multiplication. In our experiments, errors remain distributed across carry potentials, likely due to the complex entanglement of generating and summing multiple partial products.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e85"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    450,
+    792,
+    1526,
+    827
+   ],
+   "reading_order": 4,
+   "text": "Instead, we identify two distinct error regimes across digit order:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e86"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    564,
+    876,
+    2107,
+    1140
+   ],
+   "reading_order": 5,
+   "text": "Low-Order Parity Preservation: In lower-order columns (most prominently the tenscolumn, with 92.7% parity preservation in Qwen3.5-2B versus a 44.4% null baseline), errors consistently retain the parity of the ground truth. This suggests that parity (mod 2) information is encoded and preserved more robustly than fine-grained digit identity (mod 10), aligning with findings that transformers represent numerical values via periodic Fourier components [11] and helical trajectories [14].",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e87"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    564,
+    1160,
+    2100,
+    1295
+   ],
+   "reading_order": 6,
+   "text": "High-Order Carry Degradation: In higher-order columns (104 , 105 ), parity preservation drops sharply, replaced instead by off-by-one errors (>64%), suggesting that accumulated carry noise dominates the final output tokens.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e88"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    450,
+    1345,
+    2100,
+    1562
+   ],
+   "reading_order": 7,
+   "text": "Notably, this strong parity-preservation effect was pronounced in the Qwen family but absent in similarly sized models from Llama and Gemma suites (Table 2). While differences in tokenization granularity (sub-word vs. digit-level) and baseline task accuracy play a role, this discrepancy also suggests that architectural choices or pre-training dynamics in Qwen may prioritize modular periodic numerical circuits more heavily.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e89"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    450,
+    1629,
+    776,
+    1666
+   ],
+   "reading_order": 8,
+   "text": "5.2 FutureWork",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e90"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    449,
+    1715,
+    2034,
+    1750
+   ],
+   "reading_order": 9,
+   "text": "To build on these empirical observations, future research should explore three primary avenues:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e91"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    548,
+    1799,
+    2107,
+    1972
+   ],
+   "reading_order": 10,
+   "text": "Causal Circuit Analysis: Employ activation patching and targeted ablation across residual streams and attention heads on parity-varying counterfactual pairs. Training linear probes across intermediate layers will help verify whether the mod 2 representation remains linearly decodable while the mod 10 signal degrades.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e92"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    548,
+    1999,
+    2100,
+    2127
+   ],
+   "reading_order": 11,
+   "text": "Cross-Architecture Representations: Investigate why parity-preserving circuits emerge distinctly across tokenization strategies and training regimes, clarifying why Qwen exhibits higher numerical fidelity than its peers.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e93"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    548,
+    2159,
+    2107,
+    2332
+   ],
+   "reading_order": 12,
+   "text": "Unsupervised Activation Steering: Building on the work of Štefánik et al. [15], who steered output representations toward higher sinusoidal fidelity using known ground-truth targets, future work should test whether answer-agnostic steering objectives can autonomously restore sinusoidal coherence and mitigate arithmetic failure modes at inference time.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e94"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    450,
+    2409,
+    840,
+    2454
+   ],
+   "reading_order": 13,
+   "text": "Acknowledgments",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e95"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    448,
+    2514,
+    2102,
+    2641
+   ],
+   "reading_order": 14,
+   "text": "WB is grateful for the EPSRC Vacation Internship funding that supported this work. BT thanks UK Research and Innovation (UKRI) [Grant ref EP/Y030796/1] and the University of Bristol. HD thanks the EPSRC funded VIVO Hub for Enhanced Independent Living (UKRI142) for their support.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e96"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    450,
+    2718,
+    681,
+    2763
+   ],
+   "reading_order": 15,
+   "text": "References",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e97"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    471,
+    2800,
+    2101,
+    2881
+   ],
+   "reading_order": 16,
+   "text": "Trieu H. Trinh, Yuhuai Wu, Quoc V. Le, H. He, and Thang Luong. Solving olympiad geometry without human demonstrations. Nature, 625(7995):476-482, 2024.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e98"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    471,
+    2928,
+    2107,
+    3009
+   ],
+   "reading_order": 17,
+   "text": "Yuri Chervonyi, Trieu H. Trinh, Miroslav Olšák, Xiaomeng Yang, Hoang Nguyen, Marcelo Menegali, Junehyuk Jung, Junsu Kim, Vikas Verma, Quoc V. Le, and Thang Luong. Gold-",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e99"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    539,
+    314,
+    2100,
+    396
+   ],
+   "reading_order": 1,
+   "text": "medalist performance in solving olympiad geometry with alphageometry2. Journal of Machine Learning Research, 26(241):1-39, 2025.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e100"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    471,
+    440,
+    2105,
+    703
+   ],
+   "reading_order": 2,
+   "text": "George Tsoukalas, Anton Kovsharov, Sergey Shirobokov, Anja Surina, Moritz Firsching, Gergely Bérczi, Francisco J. R. Ruiz, Arun Suggala, Adam Zsolt Wagner, Eric Wieser, Lei Yu, Aja Huang, Miklós Z. Horváth, Andrew Ferraiuolo, Henryk Michalewski, Edward Lockhart, Codrut Grosu, Thomas Hubert, Matej Balog, Pushmeet Kohli, and Swarat Chaudhuri. Advancing mathematics research with ai-driven formal proof search, 2026. URL https://arxiv.org/ abs/2605.22763.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e101"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    471,
+    747,
+    2104,
+    829
+   ],
+   "reading_order": 3,
+   "text": "OpenAI. On the Navier-Stokes millennium prize problem. https://openai.com/index/ navier-stokes-solution/, September 2026. Accessed: 2026-10-26.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e102"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    471,
+    872,
+    2104,
+    954
+   ],
+   "reading_order": 4,
+   "text": "OpenAI. Sharing AI progress in mathematics. https://openai.com/index/ sharing-ai-progress-in-mathematics/, October 2026. Accessed: 2026-10-26.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e103"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    471,
+    998,
+    2111,
+    1170
+   ],
+   "reading_order": 5,
+   "text": "Haoyang Li, Xuejia Chen, Zhanchao XU, Darian Li, Nicole Hu, Fei Teng, Yiming Li, Luyu Qiu, Chen Jason Zhang, Qing Li, and Lei Chen. Exposing numeracy gaps: A benchmark to evaluate fundamental numerical abilities in large language models, 2025. URL https: //arxiv.org/abs/2502.11075.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e104"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    471,
+    1214,
+    2100,
+    1296
+   ],
+   "reading_order": 6,
+   "text": "Alex O. Davies, Roussel Nzoyem, Nirav Ajmeri, and Telmo M. Silva Filho. Language models do not embed numbers continuously, 2025. URL https://arxiv.org/abs/2510.08009.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e105"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    471,
+    1339,
+    2115,
+    1467
+   ],
+   "reading_order": 7,
+   "text": "Michelle Brachman, Amina El-Ashry, Casey Dugan, and Werner Geyer. Current and future use of large language models for knowledge work, 2025. URL https://arxiv.org/abs/2503. 16774.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e106"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    471,
+    1510,
+    2107,
+    1637
+   ],
+   "reading_order": 8,
+   "text": "Timo Schick, Jane Dwivedi-Yu, Roberto Dessì, Roberta Raileanu, Maria Lomeli, Luke Zettlemoyer, Nicola Cancedda, and Thomas Scialom. Toolformer: Language models can teach themselves to use tools, 2023. URL https://arxiv.org/abs/2302.04761.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e107"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    450,
+    1681,
+    2115,
+    1808
+   ],
+   "reading_order": 9,
+   "text": "Liuyuan Wen, Xun Zhu, Lihao Huang, Wenbin Li, and Yang Gao. The shape of addition: Geometric structures of arithmetic in large language models, 2026. URL https://arxiv. org/abs/2606.03645.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e108"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    450,
+    1852,
+    2100,
+    1934
+   ],
+   "reading_order": 10,
+   "text": "Tianyi Zhou, Deqing Fu, Vatsal Sharan, and Robin Jia. Pre-trained large language models use fourier features to compute addition, 2024. URL https://arxiv.org/abs/2406.03445.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e109"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    450,
+    1977,
+    2115,
+    2104
+   ],
+   "reading_order": 11,
+   "text": "Tanja Baeumel, Daniil Gurgurov, Yusser al Ghussin, Josef van Genabith, and Simon Ostermann. Modular arithmetic: Language models solve math digit by digit, 2025. URL https://arxiv. org/abs/2508.02513.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e110"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    450,
+    2148,
+    2105,
+    2230
+   ],
+   "reading_order": 12,
+   "text": "Aaron Grattafiori, Abhimanyu Dubey, and Abhinav Jauhri et al. The llama 3 herd of models, 2024. URL https://arxiv.org/abs/2407.21783.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e111"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    450,
+    2273,
+    2105,
+    2355
+   ],
+   "reading_order": 13,
+   "text": "Subhash Kantamneni and Max Tegmark. Language models use trigonometry to do addition, 2025. URL https://arxiv.org/abs/2502.00873.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e112"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    450,
+    2404,
+    2107,
+    2758
+   ],
+   "reading_order": 14,
+   "text": "Michal Štefánik, Timothee Mickus, Marek Kadlˇcík, Bertram Højer, Michal Spiegel, Raúl Vázquez, Aman Sinha, Josef Kuchaˇr, Philipp Mondorf, and Pontus Stenetorp. Language models learn universal representations of numbers and here's why you should care. In Maria Liakata, Viviane P. Moreira, Jiajun Zhang, and David Jurgens, editors, Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers), pages 30663-30681, San Diego, California, United States, July 2026. Association for Computational Linguistics. ISBN 979-8-89176-390-6. doi: 10.18653/v1/2026.acl-long.1415. URL https://aclanthology.org/2026.acl-long.1415/.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e113"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    450,
+    2802,
+    2100,
+    2883
+   ],
+   "reading_order": 15,
+   "text": "Qwen Team. Qwen3.5-2b. https://huggingface.co/Qwen/Qwen3.5-2B, 2026. Model card. Accessed 2026.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e114"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    450,
+    2928,
+    2107,
+    3009
+   ],
+   "reading_order": 16,
+   "text": "Meta AI. Llama-3.2-3b. https://huggingface.co/meta-llama/Llama-3.2-3B, 2024. Model card. Accessed 2026.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e115"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    450,
+    314,
+    2105,
+    396
+   ],
+   "reading_order": 1,
+   "text": "Google DeepMind. Gemma-4-e2b. https://huggingface.co/google/gemma-4-E2B, 2026. Model card. Accessed 2026.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e116"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    450,
+    439,
+    2107,
+    520
+   ],
+   "reading_order": 2,
+   "text": "Qwen Team. Qwen3.5-0.8b. https://huggingface.co/Qwen/Qwen3.5-0.8B, 2026. Model card. Accessed 2026.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e117"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    450,
+    563,
+    2105,
+    644
+   ],
+   "reading_order": 3,
+   "text": "Qwen Team. Qwen2.5-math-1.5b. https://huggingface.co/Qwen/Qwen2.5-Math-1.5B, 2024. Model card. Accessed 2026.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e118"
+  }
+ ],
+ "preannotation": {
+  "tool": "docling (layout + text layer) + pix2tex (LaTeX)",
+  "version": "2.145.0",
+  "pix2tex_version": "0.1.4",
+  "date": "2026-11-16T02:05:09+00:00",
+  "options": {
+   "do_ocr": false,
+   "do_table_structure": false,
+   "do_formula_enrichment": false
+  },
+  "dpi": 300,
+  "pages_total": 9,
+  "pages_kept": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "max_pages": 0,
+  "dropped_labels": {
+   "table": 3,
+   "picture": 5
+  },
+  "suspect_equations": [],
+  "status": "needs_human_correction"
+ }
+}

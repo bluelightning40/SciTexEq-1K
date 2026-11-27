@@ -1,0 +1,3625 @@
+{
+ "arxiv_id": "2610.38888",
+ "metadata": {
+  "title": "Inertial Steering and Motion Prediction of Tracked Vehicles on Low-Adherence Surfaces",
+  "category": "cs.RO",
+  "queried_category": "cs",
+  "date": "2026-10-28T20:50:07Z",
+  "link": "https://arxiv.org/abs/2610.38888"
+ },
+ "split": "train",
+ "pages": [
+  {
+   "page_num": 1,
+   "image": "2610.38888_page_1.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 2,
+   "image": "2610.38888_page_2.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 3,
+   "image": "2610.38888_page_3.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 4,
+   "image": "2610.38888_page_4.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 5,
+   "image": "2610.38888_page_5.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 6,
+   "image": "2610.38888_page_6.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 7,
+   "image": "2610.38888_page_7.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 8,
+   "image": "2610.38888_page_8.png",
+   "width": 2550,
+   "height": 3300
+  }
+ ],
+ "entities": [
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    352,
+    324,
+    2198,
+    467
+   ],
+   "reading_order": 1,
+   "text": "Inertial Steering and Motion Prediction of Tracked Vehicles on Low-Adherence Surfaces",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e1"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    334,
+    545,
+    2198,
+    706
+   ],
+   "reading_order": 2,
+   "text": "Mathis Turgeon-Roy 1 , Mohamed Ounally 12 , Veronica Vannini 1 , Olivier Roy 1 , Franc¸ois Pomerleau 1 1 Northern Robotics Laboratory (Norlab), Universit´e Laval, Qu´ebec, QC, Canada 2 TSCF, INRAE, Clermont-Ferrand, France",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e2"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    224,
+    808,
+    1245,
+    1755
+   ],
+   "reading_order": 3,
+   "text": "Abstract-Tracked vehicles are widely used in off-road applications, but their conventional motion models often rely on no-slip assumptions that become inaccurate on low-adherence surfaces. Rather than treating inertial effects arising from slip as a disturbance to be minimized, this work investigates how inertial effects arising from a moving mass can be deliberately exploited for steering on low-friction surfaces. A dynamic model for an articulated tracked vehicle with a passive trailer is developed, allowing inertial effects from trailer motion to be captured. The approach is experimentally evaluated on ice, where our dynamic model outperforms the kinematic baseline. We also propose a mixed dynamic-kinematic model to adapt predictions to both surface and situation by exploiting predictions from both methods. Finally, we demonstrate inertial steering on a mono-track vehicle without a conventional steering mechanism, showing that controlled movements of an internal mass can generate turning motion on ice. The resulting behavior can be predicted using the proposed dynamic model by representing the internal mass as a frictionless trailer, revealing the analogous dynamics between the two configurations. These results demonstrate the feasibility of inertial steering as an alternative steering mechanism for tracked vehicles operating in low-adherence environments.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e3"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    543,
+    1792,
+    927,
+    1828
+   ],
+   "reading_order": 4,
+   "text": "I. INTRODUCTION",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e4"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    224,
+    1854,
+    1245,
+    2687
+   ],
+   "reading_order": 5,
+   "text": "Tracked vehicles are a well-established design for offroad heavy-duty tasks in variable ground conditions due to their augmented surface of contact [1]. Their popularity makes motion modeling of tracked vehicles an important concern for autonomous systems acting in domains such as agriculture [2], mining [3], and defense [4]. While skid steer remains the most common track configuration, tracked vehicle designs have diversified [5], and articulated vehicles that steer by reorienting a passive trailer relative to the towing body are one example, as pictured in Fig. 1 a). Traditionally, motion models for tracked vehicles assume perfect adherence to the ground at a point of the track and determine the Instantaneous Center of Rotation (ICR) accordingly through simple kinematic models [6]. Nonetheless, on low-adherence surfaces such as ice, the ability to generate lateral forces diminishes, and the accuracy of simple kinematic models is severely hindered [7].",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e5"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    224,
+    2700,
+    1245,
+    3084
+   ],
+   "reading_order": 6,
+   "text": "In the past, slip has been mainly treated as an unknown disturbance to be estimated, compensated, or minimized, rather than as a locomotion mechanism to be deliberately exploited [8]. One estimation approach augments classical kinematic models with slip parameters identified either on- line or from prior terrain characterization [9, 10]. In control publications, these models are commonly integrated into Model Predictive Control (MPC) to regulate slip as ground",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e6"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    1826,
+    2326,
+    2459
+   ],
+   "reading_order": 7,
+   "text": "adherence changes [11]. The resulting behavior is safe but conservative, as the vehicle slows down precisely where friction saturates, limiting potential mobility. Yet for certain robots, losing ground adherence also opens the opportunity for an alternative steering mechanism, with articulated ve- hicles serving as a representative example. As illustrated in Fig. 1 b), when reorienting its trailer, an articulated vehicle also moves a mass m relative to its towing body, which generates an inertial steering wrench. On ice, as the kine- matic model loses fidelity, the trailer can accelerate and move faster, increasing its inertial contribution to steering. Inertial steering then appears as a complementary mechanism to maintain or even increase mobility on low-friction surfaces.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e7"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1305,
+    1490,
+    2326,
+    1780
+   ],
+   "reading_order": 8,
+   "text": "Fig. 1. Motion of the MTT-154 on high- and low-adherence ground. (a) On grass, the articulated vehicle follows the classic kinematic model ICR computation, which depends only on the track speed and the articulation angle. (b) On ice, the angular acceleration of the trailer mass becomes relevant to the motion of the articulated vehicle. (c) The same inertial effect steers a mono-track, which has no steering mechanism, through an actuated internal mass. Low friction degrades kinematic models but opens the opportunity for a steering mechanism based on inertia.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e8"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    2478,
+    2326,
+    2912
+   ],
+   "reading_order": 9,
+   "text": "In this paper, we investigate the mixed use of kinematic and dynamic motion models for an articulated tracked vehicle with a passive trailer to reduce prediction error in adverse traction conditions. Moreover, we pushed the concept of dynamic modeling further by predicting the motion of a vehicle without classical steering. As depicted in Fig. 1 c), we implemented a mass-shifting system on a stand-alone track that we will refer to as a mono-track configuration in this text.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e9"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1347,
+    2931,
+    2253,
+    2967
+   ],
+   "reading_order": 10,
+   "text": "More specifically, the contributions of this paper are:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e10"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    1347,
+    2999,
+    2326,
+    3084
+   ],
+   "reading_order": 11,
+   "text": "An adaptation of a modular contact friction model for articulated track and mono-track vehicles on ice;",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e11"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    266,
+    247,
+    1245,
+    382
+   ],
+   "reading_order": 1,
+   "text": "A derivation and an experimental validation of a mixed inertial and friction steering model for an articulated vehicle; and",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e12"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    266,
+    396,
+    1245,
+    532
+   ],
+   "reading_order": 2,
+   "text": "An experimental validation of a mono-track vehicle steered exclusively through intentional inertial variation.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e13"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    560,
+    593,
+    910,
+    628
+   ],
+   "reading_order": 3,
+   "text": "II. RELATED WORK",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e14"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    224,
+    668,
+    543,
+    704
+   ],
+   "reading_order": 4,
+   "text": "A. Track modeling",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e15"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    224,
+    740,
+    1245,
+    1921
+   ],
+   "reading_order": 5,
+   "text": "On rigid ground, track models usually treat friction as the only horizontal interaction force, neglecting bulldozing and track sinkage [12]. Wong et al. [13] laid the basis of track-to-rigid-ground interaction by modeling shear stress as a function of shear displacement. Then, they applied the model to a skid-steer tracked vehicle, integrating the shear stress over the track contact surface to obtain the total friction wrench during steady-state operation [13]. ¨Ozdemir et al. [14] extended this theory to transient states, improving predictions at near-zero track speed. Later variants of these models reduced computation time [15] or added factors such as air resistance at high speed [16]. Meanwhile, other works suggest that wheel models can predict the track behavior well [17], and Zhang et al. [18] used a wheel model to approximate the dynamics of a steel tracked skid-steer vehicle. Similarly, Maclaurin [19] developed a skid-steer model computing the interaction of the rubber track and the ground with a tire model. One limitation of the research on tracked modeling is that it has heavily focused on skidsteer track configurations, and very little has been done to assess track dynamics under different configurations. Given the diversity of vehicle track configurations in robotics [5], there is a need to evaluate track models outside of the skidsteer configuration.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e16"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    224,
+    1981,
+    716,
+    2017
+   ],
+   "reading_order": 6,
+   "text": "B. Articulated vehicle model",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e17"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    224,
+    2053,
+    1245,
+    3084
+   ],
+   "reading_order": 7,
+   "text": "Early work on articulated vehicles has been motivated by the gain in maneuverability obtained by connecting two skid-steer vehicles in series through a passive joint [20]. Articulated vehicles with a redundantly actuated joint have also been modeled [21], but this literature usually treats steering as coming from differential drive of the track. For the tractor-trailer articulated configuration, motion models in the literature pursue different objectives with different methods. Slip estimation was incorporated into the kinematics of a vehicle with a passive trailer for off-road trailer path follow- ing by Cariou et al. [22]. Similarly, Moll et al. [23] consid- ered trailer path following and derived models for multiple trailer configurations, including actuated articulation. Trailers with actuated wheel orientations [24] or braking [25] have similarly been studied to improve handling performance and reduce energy consumption in road scenarios. The addition of an actuated hitch to reduce off-tracking of the trailer has also been considered for road vehicles with trailer attachments [26]. Although actuated articulations typically assist trailer path following, they can also generate steering yaw for an unsteered towing body, effectively reducing the",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e18"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    247,
+    2326,
+    332
+   ],
+   "reading_order": 8,
+   "text": "total system actuator count. To the best of our knowledge, the motion of such a system has not been modeled yet.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e19"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1305,
+    378,
+    2326,
+    464
+   ],
+   "reading_order": 9,
+   "text": "C. Center of Mass (COM) control and inertial steering in wheeled and track robots",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e20"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    494,
+    2326,
+    1177
+   ],
+   "reading_order": 10,
+   "text": "COM control has been extensively investigated within mobile wheeled and tracked robotics to enhance platform stability and traction. For example, early foundational work by Iagnemma et al. [27] introduced a control algorithm for articulated suspension rovers, demonstrating that dynamic COM shifting relative to terrain contact points mitigates tip-over risk on rough terrain. Building upon this framework, Nakamura et al. [28] established that active inertial positioning not only preserves tip-over stability but also optimizes traction distribution across ground contact interfaces. Expanding these principles to dynamic regimes, Zhang et al. [29] leveraged the articulated degrees of freedom in quadrupedal wheeled systems to stabilize high-speed maneuvers via active COM relocation.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e21"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    1191,
+    2326,
+    1576
+   ],
+   "reading_order": 11,
+   "text": "Full inertial steering, where internal mass movement serves as the primary directional control mechanism, has been successfully realized in spherical robots [30], aerial platforms [31], and narrow single-track disks [32]. A critical distinction in these platforms is that ground friction does not actively oppose the generated inertial wrench. Conversely, tracked vehicles feature extended contact patches that generate substantial turning resistance [1].",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e22"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    1590,
+    2326,
+    2523
+   ],
+   "reading_order": 12,
+   "text": "Yet, Goodarzi et al. [33] showed that on low-adherence surfaces, such as ice, inertial effects can become increasingly significant relative to wheel-ground interactions. To exploit this phenomenon, they investigated an inertial steering mechanism for improving the stability of a car on icy roads. Their approach relied on a stabilizing pendulum system, which numerical simulations showed to be effective under very low-friction conditions for which conventional tirebased stabilization becomes ineffective. These results suggested that inertial control could provide advantages over conventional approaches in low-friction conditions. However, the study was limited to numerical simulations, leaving the feasibility of physical implementation experimentally unverified. Furthermore, inertial control was considered only as a supplementary steering mechanism, with the front wheels still generating the majority of the turning force. Consequently, the feasibility of using inertial steering as a primary steering mechanism for tracked ground robots on low-friction surfaces remains an open question.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e23"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1701,
+    2569,
+    1930,
+    2605
+   ],
+   "reading_order": 13,
+   "text": "III. THEORY",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e24"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1305,
+    2635,
+    1674,
+    2670
+   ],
+   "reading_order": 14,
+   "text": "A. Problem definition",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e25"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    2700,
+    2326,
+    3088
+   ],
+   "reading_order": 15,
+   "text": "In this work, the robot state comprises the body-frame twist of the COM of the towing body, denoted Q, given by the longitudinal velocity, lateral velocity, and yaw rate, ξ = (v,w,ω), together with the articulation angle, angular rate, and angular acceleration, (ϕ, ˙ϕ, ¨ϕ), and the longitudinal track drive speed vt. The two input signals are the articulation and track actuator actions. The models take the measured actuator states u = (vt, ¨ϕ) as inputs rather than commands,",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e26"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    224,
+    247,
+    1245,
+    432
+   ],
+   "reading_order": 1,
+   "text": "abstracting away the low-level controllers of both actuators. This approach generalizes more easily to systems with differ- ent actuators and prevents a poor low-level controller model from degrading the motion model’s performance.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e27"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    224,
+    447,
+    1245,
+    1280
+   ],
+   "reading_order": 2,
+   "text": "Although an articulated vehicle and a mono-track with an internal moving mass may look like two very different dynamic systems, their multi-body dynamics are analogous. As shown in Fig. 2, the articulated vehicle and the monotrack can both share the same reference frame and geometric variables. Indeed, the COM of the towing body, which serves as the reference point for the reference frame, is shared between both systems. The mechanical arm joint of the mono-track and the articulation of the articulated vehicle are oriented the same way and are offset from Q by their respective distances dx along the longitudinal axis, swinging a mass m at a distance L from the pivot. From a dynamic point of view, the only difference is that the passive trailer of an articulated vehicle interacts with the ground, while the internal moving mass of a mono-track does not. The articulated model is therefore supplemented with a lateral force P perpendicular to its trailer.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e28"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    224,
+    2066,
+    1245,
+    2468
+   ],
+   "reading_order": 3,
+   "text": "Fig. 2. Planar model of the two configurations: (a) Articulated vehicle: the actuated hitch, at a distance dx behind Q, swings a passive wheeled trailer of mass m, whose wheels receive the lateral ground force P, perpendicular to the trailer. (b) Mono-track: an actuated arm pivoting also at a distance dx behind the main-body center of mass Q swings the mass m, which shifts the COM of the vehicle. In both cases, a mass m lies at a distance L from the pivot, and the articulation angle ϕ is measured from -x, positive counterclockwise. The body twist ξ = (v,w,ω) is expressed in the body frame, with axes x and y, attached to Q. Both configurations follow the same equations of motion, except for the trailer ground force, which is zero for the mono-track, and the trailer weight, which does not load the track.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e29"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    224,
+    2533,
+    775,
+    2569
+   ],
+   "reading_order": 4,
+   "text": "B. Track-ground contact models",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e30"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    224,
+    2600,
+    1245,
+    3084
+   ],
+   "reading_order": 5,
+   "text": "In this work, we adapted a tire-based track model designed for skid-steer configuration to a modular formulation appli- cable to both articulated and mono-track configurations. As opposed to shear-displacement-based models, tire models do not require tracking previous contact times, making them faster to compute. As illustrated in Fig. 3 a), for both the mono-track and articulated configurations, we use discrete contact, where friction forces Fi = [Fx,i,Fy,i]T are concen- trated at single points i on each contact pad rather than distributed over the track surface. Discrete load distribution",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e31"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    247,
+    2326,
+    536
+   ],
+   "reading_order": 6,
+   "text": "has been used for wheel track models [18] and accurately reflects how a track is supported on rigid surfaces such as ice. The net ground wrench T1 sums the local friction forces across N discretized contact points along the track. For the contact points i located at position ri = [xi,yi]T relative to the vehicle frame, T1 is expressed as",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e32"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1345,
+    555,
+    2326,
+    722
+   ],
+   "reading_order": 7,
+   "text": null,
+   "latex": "T_{1}(\\varphi,\\nu_{t},\\xi)=\\sum_{i=1}^{N}\\left[\\begin{array}{c}{{F_{x,i}}}\\\\ {{F_{y,i}}}\\\\ {{F_{y,i}}}\\\\ {{F_{y,i}}}\\\\ {{(r_{i}\\times F_{i})_{z}\\right]=\\sum_{i=1}^{N}\\left[x_{i}F_{y,i}-y_{i}F_{x,i}\\right].}}\\end{array}\\right.\\eqno\\left(1\\right)\\left(\\begin{array}{c}{{H_{x,i}}}\\\\ {{M_{y,i}}}\\\\ {{\\left(\\frac{1}{k_{1}}\\right)^{2}\\left(\\begin{array}{c}{{M_{x,i}}}\\\\ {{M_{z,i}}}\\end{array}\\right)_{i}^{2}\\left(\\begin{array}{c}{{M_{x,i}}}\\\\ {{M_{y,i}}}\\end{array}\\right)_{i}^{2}\\left(\\begin{array}{c l}{{1}}}\\right)_{i}",
+   "eq_number": "(1)",
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e33"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    753,
+    2326,
+    938
+   ],
+   "reading_order": 8,
+   "text": "This parameterization decouples local contact physics from global track geometry, making it suitable for arbitrary track configurations. Because the ground is assumed rigid, track sinkage and bulldozing are neglected.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e34"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    950,
+    2326,
+    1136
+   ],
+   "reading_order": 9,
+   "text": "To compute the local friction forces Fi, our tire model reuses the contact force calculations used by Maclaurin [19], with resultant friction force modeled through Pacejka's magic formula [34] as",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e35"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1332,
+    1157,
+    2326,
+    1217
+   ],
+   "reading_order": 10,
+   "text": null,
+   "latex": "||F_{i}||=D_{i}\\sin\\left(C\\arctan\\left(B s_{i}-E\\left(B s_{i}-\\arctan\\left(B s_{i}\\right)\\right)\\right),",
+   "eq_number": "(2)",
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e36"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1303,
+    1255,
+    2326,
+    1690
+   ],
+   "reading_order": 11,
+   "text": "where B, C, D and E are Pacejka's stiffness, shape, peak and curvature factor, and the local combined slip si combines the longitudinal and lateral components of the slip at the contact point, following the definition of Maclaurin [19]. While B, C and E are treated as empirical parameters and fitted on subsets of data, D, which also represents the peak friction force, is computed according to the maximum measured friction coefficient µ and the vertical load Fz,i carried by each contact point such that",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e37"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1724,
+    1725,
+    2326,
+    1766
+   ],
+   "reading_order": 12,
+   "text": null,
+   "latex": "D_{i}\\underline{{{l}}}=M F_{z.i.}.",
+   "eq_number": "(3)",
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e38"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    1799,
+    2326,
+    1984
+   ],
+   "reading_order": 13,
+   "text": "The normal load Fz,i is obtained from a two-stage trapezoidal pressure distribution driven by an effective eccentricity (ex, ey) of the vehicle COM illustrated in Fig. 3 b) and c) and given by",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e39"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1521,
+    2008,
+    2326,
+    2101
+   ],
+   "reading_order": 14,
+   "text": null,
+   "latex": "e_{y}=y_{c m}-{\\frac{h{\\dot{w}}}{g}},\\qquad e_{x}=x_{c m}-{\\frac{h{\\dot{v}}}{g}}.",
+   "eq_number": "(4)",
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e40"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    2125,
+    2326,
+    2311
+   ],
+   "reading_order": 15,
+   "text": "where xcm, ycm and h are the position and height of the system's COM, while ˙ v and ˙w are the linear accelerations and g is the gravitational acceleration. The load is first split laterally between the contact strips",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e41"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1450,
+    2334,
+    2326,
+    2427
+   ],
+   "reading_order": 16,
+   "text": null,
+   "latex": "F_{s,1}=F_{g}\\Bigl(\\frac{1}{2}-\\frac{e_{v}}{W}\\Bigr),\\qquad F_{s,2}=F_{g}\\Bigl(\\frac{1}{2}+\\frac{e_{v}}{W}\\Bigr).",
+   "eq_number": "(5)",
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e42"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    2441,
+    2326,
+    2727
+   ],
+   "reading_order": 17,
+   "text": "with W being the distance between the contact strips and Fg the total weight supported by the track. Then, following the pressure distribution formulation of Wong et al. [13], we adapt the approach to our system by defining a line-load distribution q(x) along each strip of contact over the track length ℓ given by",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e43"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1581,
+    2750,
+    2326,
+    2847
+   ],
+   "reading_order": 18,
+   "text": null,
+   "latex": "q_{n}(x)=\\frac{F_{s,n}}{\\ell}\\left(1+\\frac{12\\,e_{x}x}{\\ell^{2}}\\right),",
+   "eq_number": "(6)",
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e44"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    2873,
+    2326,
+    3009
+   ],
+   "reading_order": 19,
+   "text": "where n corresponds to the contact strip index. Sampling the resulting load qi at each contact point gives the per-point normal load as",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e45"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1706,
+    3001,
+    2326,
+    3098
+   ],
+   "reading_order": 20,
+   "text": null,
+   "latex": "F_{z,i}\\underline{{{l-}}}\\;q_{i}\\cdot\\frac{\\ell}{N_{s}},",
+   "eq_number": "(7)",
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e46"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    224,
+    246,
+    1095,
+    286
+   ],
+   "reading_order": 1,
+   "text": "where Ns is the number of contact points per strip.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e47"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    224,
+    830,
+    1245,
+    1195
+   ],
+   "reading_order": 2,
+   "text": "Fig. 3. Illustration of the discrete track contact and load-distribution model from three orthogonal views. (a) Bottom view (x,y) showing the contact points along the track and the corresponding friction forces Fi, computed from Fz,i, the contact-point position ri relative to Q, and the track speed vt . (b) Front view (y,z) showing the lateral eccentricity ey and the resulting distribution of the total normal load Fg between the two contact strips, with strip reactions Fs,1 and Fs,2 of Eq. (5). (c) Side view (x,z) showing the longitudinal eccentricity ex and the resulting continuous line-load distribution q(x), from which the discrete contact-point loads Fz,i of Eq. (7) are obtained.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e48"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    224,
+    1253,
+    867,
+    1289
+   ],
+   "reading_order": 3,
+   "text": "C. Articulated and mono-track model",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e49"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    224,
+    1319,
+    1245,
+    1455
+   ],
+   "reading_order": 4,
+   "text": "The classical baseline kinematic model for an articulated vehicle, assuming perfect adherence at a single contact point [35], is given by the twist ξ = (v,w,ω):",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e50"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    362,
+    1497,
+    1245,
+    1595
+   ],
+   "reading_order": 5,
+   "text": null,
+   "latex": "\\nu=\\nu_{t},\\qquad w=0,\\qquad\\omega=-\\frac{\\nu_{t}\\sin\\varphi+L\\dot{\\varphi}}{d_{x}\\cos\\varphi+L}.",
+   "eq_number": "(8)",
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e51"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    224,
+    1623,
+    1245,
+    2157
+   ],
+   "reading_order": 6,
+   "text": "The design of a dynamic motion model for an articulated vehicle must take both the towing body and trailer into account. However, modular tracks are designed to be configured with different trailer types, and modeling individual trailers is difficult, especially since they are not meant to be instrumented with wheel encoders or force sensors. Therefore, we abstract the trailer ground reaction wrench T2, which is set to 0 for a mono-track configuration, with a single-tire model based on Pacejka's magic formula. All model components are expressed in the body frame, relative to Q (Fig. 2), and the trailer ground wrench is given by",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e52"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    436,
+    2201,
+    1245,
+    2348
+   ],
+   "reading_order": 7,
+   "text": null,
+   "latex": "T_{2}(\\varphi,\\dot{\\varphi},\\xi)=P(\\alpha)\\left[\\begin{array}{c c}{{\\sin\\varphi}}\\\\ {{-\\cos\\varphi}}\\\\ {{{\\cal L}+d_{x}\\cos\\varphi}}\\end{array}\\right].",
+   "eq_number": "(9)",
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e53"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    224,
+    2381,
+    1245,
+    2469
+   ],
+   "reading_order": 8,
+   "text": "Here, P is computed with Pacejka's magic formula in Eq. (2) as a function of α, the slip angle of the trailer given by",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e54"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    305,
+    2542,
+    1245,
+    2639
+   ],
+   "reading_order": 9,
+   "text": null,
+   "latex": "\\alpha=\\arctan\\left({\\frac{-\\nu\\sin\\varphi+(w-\\omega d_{x})\\cos\\varphi-L\\psi}{\\nu\\cos\\varphi+(w-\\omega d_{x})\\sin\\varphi}}\\right)",
+   "eq_number": "(10)",
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e55"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    224,
+    2667,
+    1119,
+    2706
+   ],
+   "reading_order": 10,
+   "text": "with ψ =ω+ ˙ϕ the total angular speed of the lever.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e56"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    224,
+    2719,
+    1245,
+    2855
+   ],
+   "reading_order": 11,
+   "text": "Then, the dynamic model is derived using the Lagrangian formulation and expressed in the standard rigid-body matrix form:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e57"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    260,
+    2887,
+    1245,
+    2984
+   ],
+   "reading_order": 12,
+   "text": null,
+   "latex": "A(\\varphi)\\dot{\\xi}\\,=\\,T_{1}(\\varphi,\\nu_{t},\\xi)+T_{2}(\\varphi,\\dot{\\varphi},\\xi)-c(\\varphi,\\xi)-b(\\varphi)\\,\\dot{\\varphi},",
+   "eq_number": "(11)",
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e58"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    224,
+    2998,
+    1245,
+    3086
+   ],
+   "reading_order": 13,
+   "text": "where T1 comes from Eq. (1) and T2 from Eq. (9), A(ϕ) is the configuration-dependent mass matrix, b(ϕ) ¨ϕ is the",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e59"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    247,
+    2326,
+    432
+   ],
+   "reading_order": 14,
+   "text": "reaction inertial wrench from the arm’s angular acceleration, and c(ϕ,ξ) collects the velocity-dependent Coriolis and body-arm coupling terms. The explicit matrix formulations are given by",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e60"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1355,
+    501,
+    2326,
+    648
+   ],
+   "reading_order": 15,
+   "text": null,
+   "latex": "A(\\varphi)=\\left[\\begin{array}{c c c}{{M+m}}&{{0}}&{{m L_{y}}}\\\\ {{0}}&{{M+m}}&{{-m(d_{x}+L_{x})}}\\\\ {{m L_{y}}}&{{-m(d_{x}+L_{x})}}&{{I_{z}+m\\sigma}}\\end{array}\\right],",
+   "eq_number": "(12)",
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e61"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1369,
+    689,
+    2326,
+    836
+   ],
+   "reading_order": 16,
+   "text": null,
+   "latex": "b(\\varphi)=m\\left[\\begin{array}{c}{{L_{y}}}\\\\ {{L_{x}^{-L_{x}}}}\\\\ {{\\left[L^{2}+d_{x}L_{x}\\right]}}\\end{array}\\right.,",
+   "eq_number": "(13)",
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e62"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1331,
+    876,
+    2326,
+    1094
+   ],
+   "reading_order": 17,
+   "text": null,
+   "latex": "c(\\varphi,\\xi)=\\left[\\begin{array}{c}{{m(d_{x}\\omega^{2}+L_{x}\\psi^{2})-\\omega w(M+m)}}\\\\ {{m L_{y}\\psi^{2}+\\omega v(M+m)}}\\\\ {{-m(L_{y}d_{x}\\dot{\\varphi}(\\psi+\\omega)+\\omega(L_{x}+d_{x}))\\right],}}\\end{array}\\right],",
+   "eq_number": "(14)",
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e63"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    1129,
+    1406,
+    1165
+   ],
+   "reading_order": 18,
+   "text": "where",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e64"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1637,
+    1169,
+    2326,
+    1222
+   ],
+   "reading_order": 19,
+   "text": null,
+   "latex": "\\sigma=L^{2}+d_{x}^{2}+2L_{x}d_{x},",
+   "eq_number": "(15)",
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e65"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    1256,
+    2326,
+    1392
+   ],
+   "reading_order": 20,
+   "text": "M and Iz are the mass and yaw inertia of the track, Lx = Lcosϕ and Ly = Lsinϕ are the body-frame projections of the hitch length L.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e66"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    1407,
+    2326,
+    1691
+   ],
+   "reading_order": 21,
+   "text": "Trajectory predictions are obtained by integrating Eq. (11) forward in time from the measured state and inputs. The measured inputs are replayed over the horizon, so both models are driven by the same sequence, and Eq. (11) is integrated with the forward Euler method at a fixed step of 0.05 s.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e67"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    1706,
+    2326,
+    2040
+   ],
+   "reading_order": 22,
+   "text": "Thus, the articulated vehicle model has two complementary formulations: one that assumes no-slip, in Eq. (8), and another that accounts for inertial effects, in Eq. (11). Following Costa et al. [36], who blend the kinematic and dynamic models of a racing car through a linear weight λk, our mixed model predicts the state at horizon h from the state and input at time k as",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e68"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1394,
+    2081,
+    2326,
+    2122
+   ],
+   "reading_order": 23,
+   "text": null,
+   "latex": "\\xi_{k,h}=\\lambda_{k}f_{d y n,h}(\\xi_{k},u_{k})+(1-\\lambda_{k})f_{k i n,h}(\\xi_{k},u_{k})",
+   "eq_number": "(16)",
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e69"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    2159,
+    2326,
+    2595
+   ],
+   "reading_order": 24,
+   "text": "where fdyn,h and fkin,h are the predictions of the dynamic and kinematic models at horizon h. As an illustration of the phenomena at hand, Fig. 4 shows the effect of different values for λk for the same trajectory. When the trailer swings from one side to the other, the high deceleration that occurs at the end of its range generates a torque opposite to the curvature predicted by the classical kinematic model. Consequently, kinematic and inertial dynamic-based models often yield diverging predictions.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e70"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1383,
+    2637,
+    2247,
+    2673
+   ],
+   "reading_order": 25,
+   "text": "IV. METHODOLOGY AND EXPERIMENTAL SETUP",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e71"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    2700,
+    2326,
+    3084
+   ],
+   "reading_order": 26,
+   "text": "To test our motion model, we deployed a robotic platform on an ice rink and a grass field to compare with standard conditions. The platform used is called Martel Transportation Technology 154 (MTT-154). It consists of a modular, single- rubber-track vehicle with attachments and an actuated hitch. It is designed to enable different configurations with other MTT-154s or with passive implements such as a wheeled trailer or a winter sled. To evaluate the quality of our motion",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e72"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    224,
+    1105,
+    1245,
+    2187
+   ],
+   "reading_order": 1,
+   "text": "models, we need a reference trajectory. To measure this reference, we equipped the platform with an Xsens MTi-100 Inertial Measurement Unit (IMU) and a Hesai XT-32 lidar as shown in Fig. 5. On ice, large longitudinal and lateral slip makes track odometry unreliable, so we estimated vehicle motion from these two sensors only. We registered each lidar scan against an incrementally built map using an Iterative Closest Point (ICP) mapper built on libpointmatcher [37], with the IMU providing the motion prior. The ice surface is flat and offers few geometric features, so the point-to- plane minimization is limited to four degrees of freedom (i.e., three translations and yaw), with roll and pitch taken from the IMU. Position and heading are constrained by the rink boards and the surrounding structures, using points up to 80 m away. The resulting poses are available at nearly 20 Hz, and the reference twist ξ is obtained by differentiating consecutive poses. Since the models are compared through the Relative Pose Error (RPE) over horizons of at most 5 s, the reference only needs to be locally consistent over a few seconds. Furthermore, the signal remains independent of track speed and the articulation angle, preventing track slip from biasing the evaluation metric.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e73"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    224,
+    877,
+    1245,
+    1055
+   ],
+   "reading_order": 2,
+   "text": "Fig. 4. Simulated trajectory of 10 s on ice with the mixed kinematicdynamic model predictions for different λ values. λ = 0 is equivalent to a kinematic model, while λ =1 corresponds to the predictions of our dynamic model. The trajectory represents a typical aggressive maneuver on ice where kinematic and dynamic models diverge.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e74"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    224,
+    2201,
+    1245,
+    2784
+   ],
+   "reading_order": 3,
+   "text": "Our experimental validation is twofold. First, we attached a passive wheeled trailer to our modular track to form an articulated system configuration. Second, to isolate and demonstrate inertial steering effects, we designed, built, and integrated a custom 1-Degree of Freedom (DOF) arm mechanism to move a mass along a fixed radius to emulate the inertia of a trailer without ground-reaction friction. The arm is able to rotate at 3.7 rads-1 with the equivalent of a 45kg mass around a radius of 0.40m. Physical parameters for both configurations are detailed in Table I, while Pacejka's parameters fitted on a subset of data and measured µ are summarized in Table II.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e75"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    625,
+    2824,
+    844,
+    2860
+   ],
+   "reading_order": 4,
+   "text": "V. RESULTS",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e76"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    224,
+    2886,
+    760,
+    2922
+   ],
+   "reading_order": 5,
+   "text": "A. Impact of terrain on models",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e77"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    224,
+    2949,
+    1245,
+    3084
+   ],
+   "reading_order": 6,
+   "text": "The first phase of our experiments evaluated the articulated configuration to demonstrate the impact of terrain character- istics on the predictive accuracy of kinematic and dynamic",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e78"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    1778,
+    2326,
+    2461
+   ],
+   "reading_order": 7,
+   "text": "models. To compare with standard no-slip conditions, we recorded 3.4 km of driving on grass and 1.5 km on ice, performed over three days of deployment. We collected trajectories to sample the full command space by driving at speeds up to 4.5 ms−1 and performing different articulation maneuvers. Fig. 6 presents the pose and heading prediction error of our dynamic model and the classical kinematic model over the set of trajectories collected. The error of the dynamic model on grass is higher than that of the kinematic model at all horizons in both position and heading. In contrast, on ice, our dynamic model had lower position error across all horizons and lower heading error up to four-second horizons. These results confirm the literature’s claim that kinematic models perform well on adherent surfaces, while",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e79"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    224,
+    247,
+    1245,
+    1129
+   ],
+   "reading_order": 1,
+   "text": "the dynamic model drifted at longer prediction horizons. On ice, conversely, the kinematic model predicts position poorly, while a dynamic model predicts it significantly better, with the kinematic median RPE exceeding the dynamic model’s interquartile range (IQR) upper bound. Heading, on the other hand, is better predicted by the dynamic model on short horizons, but the trend reverses on longer horizons, where the dynamic model starts to drift and the kinematic model becomes more accurate. These results also show that ice is more challenging than grass for any motion model to predict. However, this comparison is not entirely direct: the limited space of an ice rink means ice trajectories include more turning maneuvers at higher average speed, and high ground friction on grass naturally damps aggressive maneuvers that instead become extreme on ice. Nonetheless, neither model alone can predict beyond a 5 s horizon with RPE below 5 m, underscoring how challenging ice navigation is for motion models.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e80"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1305,
+    877,
+    2326,
+    980
+   ],
+   "reading_order": 8,
+   "text": "Fig. 5. Experimental platform in mono-track configuration with mechanical arm installed and loaded, as well as sensors used to obtain our reference trajectories.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e81"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1353,
+    1021,
+    2277,
+    1149
+   ],
+   "reading_order": 9,
+   "text": "TABLE I PHYSICAL PARAMETERS OF THE PLATFORM IN THE MONO-TRACK (MONO.) AND ARTICULATED (ART.) CONFIGURATIONS.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e82"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1359,
+    1213,
+    1587,
+    1247
+   ],
+   "reading_order": 10,
+   "text": "Characteristic",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e83"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1867,
+    1213,
+    2316,
+    1247
+   ],
+   "reading_order": 11,
+   "text": "Symbol Unit Mono. Art.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e84"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    1423,
+    1339,
+    1556
+   ],
+   "reading_order": 12,
+   "text": "Physical",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e85"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1359,
+    1284,
+    1551,
+    1316
+   ],
+   "reading_order": 13,
+   "text": "Swung mass",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e86"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1914,
+    1283,
+    2072,
+    1316
+   ],
+   "reading_order": 14,
+   "text": "m kg",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e87"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2151,
+    1284,
+    2312,
+    1316
+   ],
+   "reading_order": 15,
+   "text": "45 156",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e88"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1359,
+    1332,
+    1629,
+    1364
+   ],
+   "reading_order": 16,
+   "text": "Pivot lever length",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e89"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1917,
+    1331,
+    2326,
+    1364
+   ],
+   "reading_order": 17,
+   "text": "L m 0.40 1.515",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e90"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1359,
+    1379,
+    1773,
+    1411
+   ],
+   "reading_order": 18,
+   "text": "Pivot-Q longitudinal offset",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e91"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1910,
+    1379,
+    2326,
+    1415
+   ],
+   "reading_order": 19,
+   "text": "dx m 0.308 1.624",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e92"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1359,
+    1427,
+    1676,
+    1459
+   ],
+   "reading_order": 20,
+   "text": "Contact patch length",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e93"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1920,
+    1426,
+    2067,
+    1459
+   ],
+   "reading_order": 21,
+   "text": "ℓ m",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e94"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2184,
+    1427,
+    2250,
+    1459
+   ],
+   "reading_order": 22,
+   "text": "1.20",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e95"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1359,
+    1475,
+    1720,
+    1507
+   ],
+   "reading_order": 23,
+   "text": "Contact points per strip",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e96"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1909,
+    1474,
+    1944,
+    1510
+   ],
+   "reading_order": 24,
+   "text": "Ns",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e97"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2044,
+    1475,
+    2062,
+    1507
+   ],
+   "reading_order": 25,
+   "text": "-",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e98"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2208,
+    1475,
+    2226,
+    1507
+   ],
+   "reading_order": 26,
+   "text": "9",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e99"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1359,
+    1523,
+    1580,
+    1555
+   ],
+   "reading_order": 27,
+   "text": "Contact points",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e100"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1914,
+    1522,
+    1939,
+    1554
+   ],
+   "reading_order": 28,
+   "text": "N",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e101"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2044,
+    1523,
+    2062,
+    1555
+   ],
+   "reading_order": 29,
+   "text": "-",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e102"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2198,
+    1523,
+    2236,
+    1555
+   ],
+   "reading_order": 30,
+   "text": "18",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e103"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1359,
+    1570,
+    1721,
+    1602
+   ],
+   "reading_order": 31,
+   "text": "Distance between strips",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e104"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1909,
+    1570,
+    2067,
+    1602
+   ],
+   "reading_order": 32,
+   "text": "W m",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e105"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2184,
+    1570,
+    2250,
+    1602
+   ],
+   "reading_order": 33,
+   "text": "0.46",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e106"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1359,
+    1618,
+    1742,
+    1650
+   ],
+   "reading_order": 34,
+   "text": "Towing body yaw inertia",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e107"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1915,
+    1610,
+    2095,
+    1654
+   ],
+   "reading_order": 35,
+   "text": "Iz kgm 2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e108"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2184,
+    1618,
+    2250,
+    1650
+   ],
+   "reading_order": 36,
+   "text": "51.1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e109"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1359,
+    1666,
+    1647,
+    1698
+   ],
+   "reading_order": 37,
+   "text": "Towing body mass",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e110"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1911,
+    1665,
+    2072,
+    1698
+   ],
+   "reading_order": 38,
+   "text": "M kg",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e111"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2189,
+    1666,
+    2245,
+    1698
+   ],
+   "reading_order": 39,
+   "text": "318",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e112"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1353,
+    2502,
+    2278,
+    2680
+   ],
+   "reading_order": 40,
+   "text": "TABLE II PACEJKA TIRE MODEL PARAMETERS OF THE TRACK MODEL AND TRAILER FITTED ON ICE AND GRASS. THE PEAK FACTOR D IS NOT FITTED, IT FOLLOWS EQ. (3).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e113"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1712,
+    2744,
+    1760,
+    2777
+   ],
+   "reading_order": 41,
+   "text": "Ice",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e114"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2107,
+    2744,
+    2200,
+    2777
+   ],
+   "reading_order": 42,
+   "text": "Grass",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e115"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    2812,
+    1475,
+    2846
+   ],
+   "reading_order": 43,
+   "text": "Parameter",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e116"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1580,
+    2812,
+    1675,
+    2846
+   ],
+   "reading_order": 44,
+   "text": "Track",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e117"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1781,
+    2812,
+    1892,
+    2846
+   ],
+   "reading_order": 45,
+   "text": "Trailer",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e118"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1998,
+    2812,
+    2092,
+    2846
+   ],
+   "reading_order": 46,
+   "text": "Track",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e119"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2198,
+    2812,
+    2309,
+    2846
+   ],
+   "reading_order": 47,
+   "text": "Trailer",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e120"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    2883,
+    1328,
+    2915
+   ],
+   "reading_order": 48,
+   "text": "B",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e121"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1609,
+    2882,
+    1675,
+    2915
+   ],
+   "reading_order": 49,
+   "text": "6.20",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e122"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1818,
+    2882,
+    1884,
+    2915
+   ],
+   "reading_order": 50,
+   "text": "2.10",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e123"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2026,
+    2882,
+    2093,
+    2915
+   ],
+   "reading_order": 51,
+   "text": "1.32",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e124"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2243,
+    2882,
+    2310,
+    2915
+   ],
+   "reading_order": 52,
+   "text": "2.80",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e125"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1303,
+    2930,
+    1328,
+    2962
+   ],
+   "reading_order": 53,
+   "text": "C",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e126"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1609,
+    2930,
+    1675,
+    2963
+   ],
+   "reading_order": 54,
+   "text": "1.95",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e127"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1818,
+    2930,
+    1884,
+    2963
+   ],
+   "reading_order": 55,
+   "text": "1.92",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e128"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2026,
+    2930,
+    2093,
+    2963
+   ],
+   "reading_order": 56,
+   "text": "1.97",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e129"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2243,
+    2930,
+    2310,
+    2963
+   ],
+   "reading_order": 57,
+   "text": "1.61",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e130"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    2978,
+    1328,
+    3010
+   ],
+   "reading_order": 58,
+   "text": "E",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e131"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1609,
+    2977,
+    1675,
+    3011
+   ],
+   "reading_order": 59,
+   "text": "1.91",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e132"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1818,
+    2977,
+    2093,
+    3011
+   ],
+   "reading_order": 60,
+   "text": "3.27 -1.13",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e133"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2214,
+    2977,
+    2310,
+    3011
+   ],
+   "reading_order": 61,
+   "text": "-0.30",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e134"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1306,
+    3032,
+    1327,
+    3060
+   ],
+   "reading_order": 62,
+   "text": "µ",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e135"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1713,
+    3026,
+    1759,
+    3058
+   ],
+   "reading_order": 63,
+   "text": "0.1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e136"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2130,
+    3026,
+    2177,
+    3058
+   ],
+   "reading_order": 64,
+   "text": "0.6",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e137"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    224,
+    1947,
+    1245,
+    2162
+   ],
+   "reading_order": 2,
+   "text": "Fig. 6. RPE in position (left column) and yaw heading (right column) of the dynamic and kinematic models over 3.4km of trajectories performed on grass and 1.5km on ice. The first row shows the results for driving on grass, while the second one shows results on ice. The full lines represent the median error, while the shaded areas represent the IQR. Note that the scale of RPE for both terrains is an order of magnitude different.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e138"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    224,
+    2234,
+    1129,
+    2270
+   ],
+   "reading_order": 3,
+   "text": "B. Advantage of the mixed kinematic-dynamic model",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e139"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    224,
+    2302,
+    1245,
+    3084
+   ],
+   "reading_order": 4,
+   "text": "Since neither model alone can make reliable predictions on ice, the mixed dynamic-kinematic model becomes a relevant tool. Over a full dataset, the optimal value of λ converges to 0 for grass and 1 for ice. However, the optimal mixing term λ depends not only on the driving surface, but also on the maneuver performed. To evaluate our mixed model, we swept λ from 0 to 1 in increments of 0.1 over every 5 s window of the grass and ice datasets. Fig. 7 shows the distribution of the best-performing λ per window. On grass, pure kinematics (λ = 0) performs best in 61 % of the windows, followed by pure dynamics (λ = 1). On ice, λ = 1 is most frequently op- timal, while λ = 0 ranks second. The distribution is bimodal and concentrated toward the extremes, suggesting a transition between inertial-dominated and adherence-dominated motion regimes. On ice, high longitudinal and lateral slip, along with high speed and acceleration, are plausible causes for the",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e140"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    247,
+    2326,
+    482
+   ],
+   "reading_order": 5,
+   "text": "kinematic model to behave erratically and the dynamic model to outperform it. These results open the door to investigate the use of an adaptive λk that not only adapts to the driving surface, but also responds to a metric such as slip ratio and slip angle.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e141"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1305,
+    1084,
+    2326,
+    1225
+   ],
+   "reading_order": 6,
+   "text": "Fig. 7. Share of 5 s windows in which each λ gives the lowest position prediction error, over the full grass and ice articulated datasets, where λ =0 is the kinematic model alone and λ = 1 the dynamic model alone. Fig. 4 shows the trajectories these two ends predict.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e142"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1305,
+    1288,
+    1895,
+    1323
+   ],
+   "reading_order": 7,
+   "text": "C. Extension to mono-track model",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e143"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    1354,
+    2326,
+    2287
+   ],
+   "reading_order": 8,
+   "text": "The second phase of our experiments aimed to demonstrate the inertial steering concept by removing the vehicle's standard steering component and replacing it with a mechanical arm that never contacts the ground. Because the armdriven mono-track is underactuated and the space to drive on an ice rink is limited, continuous driving was not possible. Therefore, the mono-track evaluation dataset consists of short segments in which the robot was driven with a repeatable command heuristic. The robot starts from a static state with the arm set at ±85◦ and is given a maximum track speed command of 4.5ms-1 . Once longitudinal slip exceeding 50% is detected, the arm mechanism is commanded back to position 0 at its maximum speed of ±3.7rads-1 . The track speed command is then maintained until the vehicle reaches the rink boards or a steady state. This protocol ensures repeatability and maximizes the influence of inertial effects by providing maximum acceleration and deceleration precisely when slip is high, and therefore the friction wrench is low.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e144"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    2302,
+    2326,
+    3084
+   ],
+   "reading_order": 9,
+   "text": "To the best of our knowledge, unlike articulated systems, no prior work has proposed a kinematic or dynamic motion model for a system of the type considered in this study. Therefore, as a baseline, we consider a constant velocity model, a commonly used simple non-maneuvering model in motion prediction and target tracking [38]. At the beginning of each prediction window, the predictor is initialized with the current estimated body-frame velocities (v,w,ω) from the ICP odometry. These quantities are then assumed constant over the prediction horizon, while the control inputs are ignored. Because the yaw rate is maintained constant, the predicted trajectory follows a constant-curvature arc when ω̸ = 0, rather than a straight line. Despite its simplicity, in trajectory prediction, the constant-velocity model has been shown to be a surprisingly strong baseline [39]. As shown in Fig. 8, the dynamic model yielded lower error than the",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e145"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    224,
+    247,
+    1245,
+    532
+   ],
+   "reading_order": 1,
+   "text": "constant-velocity baseline at all horizons. These experiments demonstrate that inertial steering is predictable and relevant for track driving on low-friction surfaces. The model reduces the error by approximately a factor of two across all the horizons. The IQR of the model is well below the baseline, which indicates significant performance improvement.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e146"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    224,
+    1111,
+    1245,
+    1289
+   ],
+   "reading_order": 2,
+   "text": "Fig. 8. RPE of the dynamic model against the constant-velocity baseline over recordings of 30 trajectories totaling 818m with mono-track configuration on ice performed with the experimental protocol described in Section VC. The full lines represent the median error, while the shaded areas represent the IQR.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e147"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    224,
+    1330,
+    1245,
+    2162
+   ],
+   "reading_order": 3,
+   "text": "The experiments show that the model reduces error on the mono-track trajectory relative to the available baseline and can also predict the end state of the trajectories. We use Fig. 9 to present qualitative results of the models on the ice rink. We can see examples of mono-track trajectories after an arm swing followed one of two patterns. For the trajectory (a), the vehicle turns and then straightens out its trajectory, while for the trajectory (b) the vehicle keeps turning with high slip angle and reaches a drifting steady state. Although the dynamic model yields larger errors in the drifting scenario, it still predicts the steady drifting behavior from the initial measured input and the trajectory duration. These results also demonstrate that inertial steering can produce turning motion and high curvature for a vehicle without a conventional steering mechanism. Our model's performance in predicting mono-track motion suggests these effects are predictable enough to exploit for closed-loop steering.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e148"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    332,
+    2673,
+    1188,
+    2701
+   ],
+   "reading_order": 4,
+   "text": "Reference Dynamic model Constant velocity Start",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e149"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    224,
+    2757,
+    1245,
+    3047
+   ],
+   "reading_order": 5,
+   "text": "Fig. 9. Mono-track trajectories on the lidar map of the ice rink, with the boards and surrounding structures coloured by height. The reference (dashed) is compared with the predictions of the dynamic model and of the constant velocity baseline over the whole run. (a) The vehicle finishes its curve, straightens its trajectory, and continues in steady forward motion. (b) The vehicle keeps turning with high side slip and finishes in steady circular motion. The constant velocity prediction is shown over its first 10 s, after which it keeps circling.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e150"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1656,
+    247,
+    1975,
+    283
+   ],
+   "reading_order": 6,
+   "text": "VI. CONCLUSION",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e151"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    310,
+    2326,
+    1392
+   ],
+   "reading_order": 7,
+   "text": "In this work, we investigated motion prediction and inertial steering of an articulated tracked vehicle operating under low-adherence conditions. A modular track-ground contact model was combined with a dynamic motion model and experimentally evaluated on grass and ice. On ice, the dynamic model outperformed the standard kinematic baseline for the articulated vehicle, demonstrating the importance of accounting for inertial effects under low-adherence conditions. A mixed kinematic-dynamic model further showed potential for adapting motion prediction not only to the operating surface, but also to the vehicle's maneuver. This suggests that a mixing parameter could be treated as an adaptive parameter within a closed-loop controller to improve tracking performance. The experiments also demonstrated the feasibility of inertial steering for a tracked vehicle. In particular, a mono-track vehicle deprived of a conventional steering mechanism was able to generate turning motion through the controlled motion of an internal mass. The resulting motion could also be predicted using the proposed articulated dynamic model by representing the moving mass as a frictionless trailer, highlighting the analogous dynamics underlying both configurations.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e152"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    1406,
+    2326,
+    1840
+   ],
+   "reading_order": 8,
+   "text": "Future work will focus on integrating the proposed motion model into an adaptive MPC framework to investigate closedloop control of inertial steering and its use for executing useful trajectories. More broadly, inertial steering may offer a promising approach to increase mobility in environments where adherence-based steering models become less effective, such as snow and sand. The proposed platform will therefore be deployed in the field to evaluate the approach under real, unstructured, low-adherence conditions.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e153"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1623,
+    1882,
+    2008,
+    1918
+   ],
+   "reading_order": 9,
+   "text": "ACKNOWLEDGEMENT",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e154"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    1945,
+    2326,
+    2180
+   ],
+   "reading_order": 10,
+   "text": "This work was supported by the Natural Sciences and Engineering Research Council of Canada (NSERC) through grants ALLRP 585289-23 and CGRS M 1882877 and by the Canada Research Chair on Field Robotics (CRC-202300396).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e155"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    2194,
+    2326,
+    2379
+   ],
+   "reading_order": 11,
+   "text": "Generative AI (Claude, Anthropic) was used to assist in generating the plotting code for the data-driven result figures; the underlying data, analysis, and figure content were recorded, produced, and verified by the authors.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e156"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1699,
+    2421,
+    1932,
+    2457
+   ],
+   "reading_order": 12,
+   "text": "REFERENCES",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e157"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1324,
+    2479,
+    2326,
+    2635
+   ],
+   "reading_order": 13,
+   "text": "M. D. Teji, T. Zou, and D. S. Zeleke, \"A Survey of OffRoad Mobile Robots: Slippage Estimation, Robot Control, and Sensing Technology,\" J. Intell. Robot. Syst., vol. 109, no. 2, p. 38, Oct. 2023.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e158"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1324,
+    2645,
+    2326,
+    2801
+   ],
+   "reading_order": 14,
+   "text": "A. Febbraro, M. Dutto, L. Bascetta, and G. Ferretti, \"Objectoriented modelling of a tracked vehicle for agricultural applications,\" Comput. Electron. Agric., vol. 230, p. 109 921, Mar. 2025.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e159"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1324,
+    2811,
+    2326,
+    3009
+   ],
+   "reading_order": 15,
+   "text": "L. Wang, X. Chen, Z. Li, X. Liu, X. Liu, and X. Zhang, \"Investigation of tracked mining vehicles' driving performance at varying travel speeds by experimental and numerical simulation,\" Appl. Ocean Res., vol. 152, p. 104142, Nov. 2024.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e160"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    243,
+    250,
+    1245,
+    406
+   ],
+   "reading_order": 1,
+   "text": "J. Y. Wong, P. Jayakumar, and J. Preston-Thomas, \"Evaluation of the computer simulation model NTVPM for assessing military tracked vehicle cross-country mobility,\" Proc. Inst. Mech. Eng. D, vol. 233, no. 5, pp. 1194-1213, Apr. 2019.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e161"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    243,
+    416,
+    1245,
+    531
+   ],
+   "reading_order": 2,
+   "text": "L. Bruzzone, S. E. Nodehi, and P. Fanghella, \"Tracked Locomotion Systems for Ground Mobile Robots: A Review,\" Machines, vol. 10, no. 8, p. 648, Aug. 2022.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e162"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    243,
+    540,
+    1245,
+    697
+   ],
+   "reading_order": 3,
+   "text": "D. Hong, S. A. Velinsky, and X. Feng, \"Verification of a Wheeled Mobile Robot Dynamic Model and Control Ramifications,\" J. Dyn. Syst. Meas. Control, vol. 121, no. 1, pp. 58-63, Mar. 1999.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e163"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    243,
+    706,
+    1245,
+    821
+   ],
+   "reading_order": 4,
+   "text": "R. Balakrishna and A. Ghosal, \"Modeling of slip for wheeled mobile robots,\" IEEE Trans. Robot. Autom., vol. 11, no. 1, pp. 126-132, Feb. 1995.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e164"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    243,
+    831,
+    1245,
+    987
+   ],
+   "reading_order": 5,
+   "text": "R. Gonzalez and K. Iagnemma, \"Slippage estimation and compensation for planetary exploration rovers. State of the art and future challenges,\" J. Field Robot., vol. 35, no. 4, pp. 564-577, 2018.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e165"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    243,
+    997,
+    1245,
+    1112
+   ],
+   "reading_order": 6,
+   "text": "C. Ward and K. Iagnemma, \"A Dynamic-Model-Based Wheel Slip Detector for Mobile Robots on Outdoor Terrain,\" IEEE Trans. Robot., vol. 24, no. 4, pp. 821-831, Aug. 2008.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e166"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    224,
+    1121,
+    1245,
+    1195
+   ],
+   "reading_order": 7,
+   "text": "F. Gustafsson, \"Slip-based tire-road friction estimation,\" Automatica, vol. 33, no. 6, pp. 1087-1099, Jun. 1997.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e167"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    224,
+    1204,
+    1245,
+    1361
+   ],
+   "reading_order": 8,
+   "text": "K. B. Singh, M. Ali Arat, and S. Taheri, \"An Intelligent Tire Based Tire-Road Friction Estimation Technique and Adaptive Wheel Slip Controller for Antilock Brake System,\" J. Dyn. Syst. Meas. Control, vol. 135, no. 031002, Feb. 2013.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e168"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    224,
+    1370,
+    1245,
+    1444
+   ],
+   "reading_order": 9,
+   "text": "J. Y. Wong, Theory of Ground Vehicles, 5th ed. John Wiley & Sons, 2022.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e169"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    224,
+    1453,
+    1245,
+    1569
+   ],
+   "reading_order": 10,
+   "text": "J. Y. Wong and C. F. Chiang, \"A general theory for skid steering of tracked vehicles on firm ground,\" Proc. Inst. Mech. Eng. D, vol. 215, no. 3, pp. 343-355, Mar. 2001.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e170"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    224,
+    1569,
+    1245,
+    1776
+   ],
+   "reading_order": 11,
+   "text": "M. N. ¨Ozdemir, V. Kılıc¸, and Y. S. ¨Unl¨usoy, \"A new contact & slip model for tracked vehicle transient dynamics on hard ground,\" J. Terramech., Manned/Unmanned Ground Vehicles: Off-Road Dynamics and Mobility, vol. 73, pp. 3-23, Oct. 2017.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e171"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    224,
+    1786,
+    1245,
+    1942
+   ],
+   "reading_order": 12,
+   "text": "R. Zhang, W. Zhou, H. Liu, J. Gong, H. Chen, and A. Khajepour, \"A Terramechanics-based Dynamic Model for Motion Control of Unmanned Tracked Vehicles,\" IEEE Transactions on Intelligent Vehicles, pp. 1-14, 2024.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e172"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    224,
+    1951,
+    1245,
+    2067
+   ],
+   "reading_order": 13,
+   "text": "S. V. Mili´cevi´c and I. A. Blagojevi´c, \"Theoretical model of high-speed tracked vehicle general motion,\" FME Transactions, vol. 51, no. 3, pp. 449-456, 2023.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e173"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    224,
+    2076,
+    1245,
+    2233
+   ],
+   "reading_order": 14,
+   "text": "I. Mahalingam and C. Padmanabhan, \"A novel alternate multibody model for the longitudinal and ride dynamics of a tracked vehicle,\" Vehicle System Dynamics, vol. 59, no. 3, pp. 433-457, Mar. 2021.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e174"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    224,
+    2242,
+    1245,
+    2399
+   ],
+   "reading_order": 15,
+   "text": "R. Zhang, W. Zhou, H. Liu, J. Gong, H. Chen, and A. Khajepour, \"Similarities Between Wheels and Tracks: A \"Tire Model\" for Tracked Vehicles,\" IEEE Trans. Veh. Technol., vol. 73, no. 11, pp. 16416-16431, Nov. 2024.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e175"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    224,
+    2408,
+    1245,
+    2523
+   ],
+   "reading_order": 16,
+   "text": "B. Maclaurin, \"A skid steering model using the Magic Formula,\" J. Terramech., vol. 48, no. 4, pp. 247-263, Aug. 2011.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e176"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    224,
+    2533,
+    1245,
+    2648
+   ],
+   "reading_order": 17,
+   "text": "F. F. Alhimdani, \"Steering analysis of articulated tracked vehicles,\" J. Terramech., vol. 19, no. 3, pp. 195-209, Sep. 1982.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e177"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    224,
+    2657,
+    1245,
+    2855
+   ],
+   "reading_order": 18,
+   "text": "A. Tota, E. Galvagno, M. Velardocchia, E. Rota, and A. Novara, \"Articulated Steering Control for an All-Terrain Tracked Vehicle,\" in Advances in Italian Mechanism Science, V. Niola and A. Gasparetto, Eds., Cham: Springer International Publishing, 2021, pp. 823-830.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e178"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    224,
+    2865,
+    1245,
+    3063
+   ],
+   "reading_order": 19,
+   "text": "C. Cariou, R. Lenain, B. Thuilot, and P. Martinet, \"Path following of a vehicle-trailer system in presence of sliding: Application to automatic guidance of a towed agricultural implement,\" in Proc. IEEE/RSJ IROS, Oct. 2010, pp. 49764981.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e179"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1305,
+    250,
+    2326,
+    448
+   ],
+   "reading_order": 20,
+   "text": "M. Moll and T. Oksanen, \"Kinematic and Dynamic Modeling of a Generalized Tractor-Trailer System with Steering Actuation,\" IFAC-PapersOnLine, 11th Vienna International Conference on Mathematical Modelling MATHMOD 2025, vol. 59, no. 1, pp. 199-204, Jan. 2025.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e180"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1305,
+    457,
+    2326,
+    614
+   ],
+   "reading_order": 21,
+   "text": "M. M. Islam, X. Ding, and Y. He, \"A closed-loop dynamic simulation-based design method for articulated heavy vehicles with active trailer steering systems,\" Vehicle System Dynamics, vol. 50, no. 5, pp. 675-697, May 2012.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e181"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1305,
+    623,
+    2326,
+    780
+   ],
+   "reading_order": 22,
+   "text": "A. Hac, D. Fulk, and H. Chen, \"Stability and control considerations of vehicle-trailer combination,\" SAE Int. J. Passeng. Cars, vol. 1, no. 1, pp. 925-937, 2008, SAE Technical Paper 2008-01-1228.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e182"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1305,
+    789,
+    2326,
+    946
+   ],
+   "reading_order": 23,
+   "text": "A. Percy and I. Spark, \"A numerical control algorithm for a B-double truck-trailer with steerable trailer wheels and active hitch angles,\" Proc. Inst. Mech. Eng. D, vol. 226, no. 3, pp. 289-300, Mar. 2012.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e183"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1305,
+    955,
+    2326,
+    1112
+   ],
+   "reading_order": 24,
+   "text": "K. Iagnemma, A. Rzepniewski, S. Dubowsky, and P. Schenker, \"Control of Robotic Vehicles with Actively Articulated Suspensions in Rough Terrain,\" Autonomous Robots, vol. 14, no. 1, pp. 5-16, Jan. 2003.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e184"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1305,
+    1121,
+    2326,
+    1278
+   ],
+   "reading_order": 25,
+   "text": "S. Nakamura, M. Faragalli, N. Mizukami, I. Nakatani, Y. Kunii, and T. Kubota, \"Wheeled robot with movable center of mass for traversing over rough terrain,\" in Proc. IEEE/RSJ IROS, Oct. 2007, pp. 1228-1233.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e185"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1305,
+    1287,
+    2326,
+    1527
+   ],
+   "reading_order": 26,
+   "text": "Y. Zhang, Z. Zhao, X. Shi, S. Xiao, and X. Rong, \"Steering Control for High-Speed Locomotion of Wheeled-Legged Quadrupedal Robots Based on Vertical Joint Steering,\" in 2025 7th International Conference on Robotics, Intelligent Control and Artificial Intelligence (RICAI), Nov. 2025, pp. 146-150.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e186"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1305,
+    1536,
+    2326,
+    1652
+   ],
+   "reading_order": 27,
+   "text": "V. A. Joshi, R. N. Banavar, and R. Hippalgaonkar, \"Design and analysis of a spherical mobile robot,\" Mechanism and Machine Theory, vol. 45, no. 2, pp. 130-136, Feb. 2010.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e187"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1305,
+    1661,
+    2326,
+    1818
+   ],
+   "reading_order": 28,
+   "text": "T. Haus, M. Orsag, and S. Bogdan, \"Mathematical Modelling and Control of an Unmanned Aerial Vehicle with Moving Mass Control Concept,\" J. Intell. Robot. Syst., vol. 88, no. 2, pp. 219-246, Dec. 2017.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e188"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1305,
+    1827,
+    2326,
+    1984
+   ],
+   "reading_order": 29,
+   "text": "M. Kashki, F. Asadi, and Y. Hurmuzlu, \"Design, analysis, and robust control of inertially actuated two wheeled inverted pendulum,\" Nonlinear Dynamics, vol. 113, no. 16, pp. 21215-21231, Aug. 2025.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e189"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1305,
+    1993,
+    2326,
+    2150
+   ],
+   "reading_order": 30,
+   "text": "A. Goodarzi, M. Naghibian, D. Choodan, and A. Khajepour, \"Vehicle dynamics control by using a three-dimensional stabilizer pendulum system,\" Vehicle System Dynamics, vol. 54, no. 12, pp. 1671-1687, Dec. 2016.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e190"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1305,
+    2159,
+    2326,
+    2274
+   ],
+   "reading_order": 31,
+   "text": "H. B. Pacejka and E. Bakker, \"The Magic Formula Tyre Model,\" Vehicle System Dynamics, vol. 21, no. sup001, pp. 1-18, Jan. 1992.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e191"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1305,
+    2284,
+    2326,
+    2399
+   ],
+   "reading_order": 32,
+   "text": "P. Corke and P. Ridley, \"Steering kinematics for a centerarticulated mobile robot,\" IEEE Trans. Robot. Autom., vol. 17, no. 2, pp. 215-218, Apr. 2001.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e192"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1305,
+    2408,
+    2326,
+    2523
+   ],
+   "reading_order": 33,
+   "text": "G. Costa, J. Pinho, M. A. Botto, and P. U. Lima, \"Online learning of MPC for autonomous racing,\" Robot. Auton. Syst., vol. 167, p. 104469, Sep. 2023.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e193"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1305,
+    2533,
+    2326,
+    2689
+   ],
+   "reading_order": 34,
+   "text": "F. Pomerleau, F. Colas, R. Siegwart, and S. Magnenat, \"Comparing ICP variants on real-world data sets: Open-source library and experimental protocol,\" Autonomous Robots, vol. 34, no. 3, pp. 133-148, Feb. 2013.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e194"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1305,
+    2699,
+    2326,
+    2814
+   ],
+   "reading_order": 35,
+   "text": "X. Rong Li and V. Jilkov, \"Survey of maneuvering target tracking. Part I. Dynamic models,\" IEEE Trans. Aerosp. Electron. Syst., vol. 39, no. 4, pp. 1333-1364, Oct. 2003.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e195"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1305,
+    2823,
+    2326,
+    2980
+   ],
+   "reading_order": 36,
+   "text": "C. Sch¨oller, V. Aravantinos, F. Lay, and A. Knoll, \"What the Constant Velocity Model Can Teach Us About Pedestrian Motion Prediction,\" IEEE Robot. Autom. Lett., vol. 5, no. 2, pp. 1696-1703, Apr. 2020.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e196"
+  }
+ ],
+ "preannotation": {
+  "tool": "docling (layout + text layer) + pix2tex (LaTeX)",
+  "version": "2.145.0",
+  "pix2tex_version": "0.1.4",
+  "date": "2026-11-16T01:53:13+00:00",
+  "options": {
+   "do_ocr": false,
+   "do_table_structure": false,
+   "do_formula_enrichment": false
+  },
+  "dpi": 300,
+  "pages_total": 8,
+  "pages_kept": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "max_pages": 0,
+  "dropped_labels": {
+   "picture": 9,
+   "table": 2
+  },
+  "suspect_equations": [
+   "e33",
+   "e38",
+   "e46"
+  ],
+  "status": "needs_human_correction"
+ }
+}

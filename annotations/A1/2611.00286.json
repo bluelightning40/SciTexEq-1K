@@ -1,0 +1,4541 @@
+{
+ "arxiv_id": "2611.00286",
+ "metadata": {
+  "title": "Quantization of Large Models with Weight Outliers and Sparsity",
+  "category": "cs.LG",
+  "queried_category": "cs",
+  "date": "2026-10-30T19:09:01+00:00",
+  "link": "https://arxiv.org/abs/2611.00286"
+ },
+ "split": "test",
+ "pages": [
+  {
+   "page_num": 1,
+   "image": "2611.00286_page_1.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 2,
+   "image": "2611.00286_page_2.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 3,
+   "image": "2611.00286_page_3.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 4,
+   "image": "2611.00286_page_4.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 5,
+   "image": "2611.00286_page_5.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 6,
+   "image": "2611.00286_page_6.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 7,
+   "image": "2611.00286_page_7.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 8,
+   "image": "2611.00286_page_8.png",
+   "width": 2550,
+   "height": 3300
+  }
+ ],
+ "entities": [
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    751,
+    422,
+    1799,
+    569
+   ],
+   "reading_order": 1,
+   "text": "Quantization of Large Models with Weight Outliers and Sparsity",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e1"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    758,
+    726,
+    1780,
+    818
+   ],
+   "reading_order": 2,
+   "text": "Leonidas Tsigkounakis⋆ Abraham Jaeger Mountain⋆ Yilang Zhang⋆† Georgios B. Giannakis⋆",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e2"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    673,
+    862,
+    1877,
+    954
+   ],
+   "reading_order": 3,
+   "text": "⋆Department of ECE, University of Minnesota, Minneapolis, MN 55455 †ML Research, Morgan Stanley, New York, NY 10019",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e3"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1182,
+    1083,
+    1368,
+    1127
+   ],
+   "reading_order": 4,
+   "text": "Abstract",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e4"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    599,
+    1192,
+    1957,
+    1773
+   ],
+   "reading_order": 5,
+   "text": "Post-training quantization (PTQ) reduces the memory burden of large model deployment by casting the high precision trained weights to fewer bits. While this promotes memory-efficient inference, it also incurs quantization error that impairs model performance. To compensate for quantization error, the present contribution decomposes the original trained weights into a quantized matrix, a low-rank component, and a sparse matrix that accounts for outlier rows in the weights. Due to analytical intractability and the discrete structure of the decomposition, a simulated annealing search is employed to explore candidate decompositions while avoiding poor local minima. Numerical tests demonstrate the effectiveness of this approach across a broad suite of large language models, including Llama 3.2 1B, Llama 3.2 3B, Llama 3.1 8B, and Qwen2.5 7B, evaluated on natural language generation benchmarks using 4-bit NF4 and FP4 quantizers. The novel method can markedly outperform direct quantization while incurring minimal memory overhead.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e5"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    450,
+    1877,
+    795,
+    1921
+   ],
+   "reading_order": 6,
+   "text": "1 Introduction",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e6"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    447,
+    1983,
+    2107,
+    2382
+   ],
+   "reading_order": 7,
+   "text": "Large language models (LLMs) [1, 2] have demonstrated remarkable effectiveness across a wide range of tasks, including natural language understanding [3], code generation [4], and reasoning [5]. Underpinning these capabilities are models with billions of parameters, typically represented in 16-bit floating-point formats (e.g. FP16, BF16). Although training such models requires substantial computational and energy resources, this process is typically performed once. In contrast, the subsequent LLM deployment requires sustained memory and bandwidth throughout the model's lifetime. As models scale, memory-efficient deployment has become an increasingly important challenge, particularly in resource-constrained and latency-sensitive environments such as edge devices and the cloud.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e7"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    449,
+    2415,
+    2100,
+    2633
+   ],
+   "reading_order": 8,
+   "text": "To address this, several model compression techniques have been advocated. For example; pruning [6] reduces the parameter count by removing weights; knowledge distillation [7] transfers knowledge to a smaller student model; and quantization [8, 9] maps model parameters to lower-precision numerical formats. Among these approaches, low-bit quantization is particularly attractive because it can markedly curtail memory footprint and bandwidth requirements.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e8"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    449,
+    2665,
+    2101,
+    2974
+   ],
+   "reading_order": 9,
+   "text": "Post-training quantization (PTQ) is a popular paradigm because it applies quantization to a model after training, as opposed to alternative paradigms that incorporate quantization during pretraining [10] or fine-tuning [11]. Conventional PTQ typically leverages a calibration dataset to determine the quantization parameters [12, 9], whereas zero-shot PTQ directly quantizes model parameters without additional data. This distinction establishes zero-shot PTQ as remarkably attractive in scenarios where representative calibration data is unavailable. However, a central challenge in PTQ is coping with the associated quantization error, especially when compressing to 4 bits or less. For LLMs, the",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e9"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    450,
+    1128,
+    2100,
+    1209
+   ],
+   "reading_order": 1,
+   "text": "performance impairment can be exacerbated because errors propagate in the transformer layers and across output tokens in long-sequence inference [8, 13].",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e10"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    450,
+    870,
+    2101,
+    998
+   ],
+   "reading_order": 2,
+   "text": "Figure 1: From left to right: squared ℓ2 row norms of the quantization error (NF4, block size 64) for the pretrained query, down, and output projection matrices of Llama 3.1 8B, plotted against layer depth. The quantization error exhibits structured high-energy outlier rows across several layers.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e11"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    449,
+    1242,
+    2107,
+    1732
+   ],
+   "reading_order": 3,
+   "text": "A major source of quantization error is the presence of high-magnitude outliers in LLM weight distributions, which can exhibit structured patterns [8, 13]. Directly quantizing such outliers is challenging because they enlarge the quantization range and thereby reduce quantization fidelity for the majority of weights, especially in low-bit regimes. As a result, outliers can contribute disproportionately to quantization error and lead to downstream performance degradation. Prior work has proposed several strategies to mitigate this issue. For instance, Gpt3.int8() [8] and SPQR [13] isolate high-magnitude activation or weight outliers and retain them in higher precision. SmoothQuant [14] transfers activation outliers to weights using per-channel scaling, while AWQ [15] performs saliency-aware weight quantization. QuaRot [16] instead applies rotation matrices to redistribute activation magnitude. Many of these approaches, however, rely on calibration data and can thus be less suitable in fully calibration-free/zero-shot deployment settings.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e12"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    449,
+    1764,
+    2107,
+    2300
+   ],
+   "reading_order": 4,
+   "text": "Rather than directly quantizing pretrained weights, we adopt a calibration-free mixed-precision decomposition framework that factorizes high-precision pretrained weights into three complementary components: a quantized backbone, a high-precision sparse component, and a high-precision lowrank factor. This decomposition is motivated by the observation that, once the high-energy outliers are isolated, the remaining reconstruction error often admits an efficient low-rank approximation capturing the dominant singular directions. Together, the sparse and low-rank components improve reconstruction fidelity while incurring minimal memory overhead and inference latency. Since a global search for an optimal decomposition scales exponentially with weight matrix dimensions, the present contribution leverages a simulated annealing algorithm to explore candidate decompositions while avoiding poor local minima. Experiments on zero-shot natural language generation tasks demonstrate the effectiveness of the proposed approach across a wide range of popular large language models quantized to 4-bit NF4 and FP4 formats.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e13"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    450,
+    2411,
+    812,
+    2456
+   ],
+   "reading_order": 5,
+   "text": "2 Preliminaries",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e14"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    450,
+    2528,
+    2105,
+    2895
+   ],
+   "reading_order": 6,
+   "text": "Consider a general weight matrix W ∈ Rm×n from a pretrained model stored in 16-bit floating-point precision. To reduce the memory footprint during deployment, a quantizer qb : Rm×n → Cm×n b maps entries of W onto a finite b-bit codebook Cb ⊂ R and stores the resulting low-precision representation Q := qb(W) in memory. The stored values are converted back to a higher-precision compute format on the fly through a dequantizer db : Cm×n b →Rm×n . The overall quantize-then-dequantize operator is denoted by ˆ qb := db ◦qb, which is not an identity mapping owing to quantization error. Accordingly, the quantization error is E := W- db(Q), whose magnitude depends on both the quantizer design and the distribution of the weight entries.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e15"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    449,
+    2928,
+    2100,
+    3009
+   ],
+   "reading_order": 7,
+   "text": "A representative example is normal float (NF) quantization [17] that constructs a codebook with a standard Gaussian prior for the weight entries. Letting Φ−1 denote the quantile function of the",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e16"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    450,
+    313,
+    1909,
+    350
+   ],
+   "reading_order": 1,
+   "text": "standard Gaussian distribution N(0, 1), the normalized b-bit NF codebook is defined by",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e17"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    629,
+    379,
+    1921,
+    506
+   ],
+   "reading_order": 2,
+   "text": null,
+   "latex": "C_{b}=\\left\\{\\frac{z_{k}}{\\operatorname*{max}_{1\\le j\\le2^{b}\\left|z_{j}\\right|}}\\right\\}_{k=1}^{2^{b}},\\quad z_{k}=\\frac{1}{2}\\Phi^{-1}\\biggl(\\frac{k}{2^{b}+1}\\biggr)+\\frac{1}{2}\\Phi^{-1}\\biggl(\\frac{k+1}{2^{b}+1}\\biggr)\\,.",
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e18"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    450,
+    530,
+    2101,
+    612
+   ],
+   "reading_order": 3,
+   "text": "Given a scaling factor s = maxi,j |wij| > 0, the reconstruction is obtained via a nearest-neighbor solution in the normalized domain followed by rescaling",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e19"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    945,
+    635,
+    1605,
+    707
+   ],
+   "reading_order": 4,
+   "text": null,
+   "latex": "\\left[\\hat{\\cal{Q}}_{b}(\\mathrm{\\bf{W}})\\right]i j\\longrightarrow s\\cdot\\mathrm{\\bf{arge^{\\cdot}\\mathrm{\\bf{\\tilde{~}n\\bar{l}~}}~}}|s^{-1}w_{i j}\\ -\\mathcal{Z}|\\ .",
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e20"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    449,
+    737,
+    2101,
+    1092
+   ],
+   "reading_order": 5,
+   "text": "That is, the high-precision weights are first normalized to [-1, 1], quantized to the nearest codebook level, and then mapped back to the original range by scaling with the largest absolute entry of the original weights. In low-bit regimes such as 4-bit quantization, NF4 (i.e. the 4-bit instance of NF quantization) has become a popular choice as it can yield lower quantization error than integer or floating-point alternatives. In practice, the weight matrix can be partitioned into B non-overlapping blocks of equal size with scaling factor sB assigned block-wise. While this fine-grained approach can account for variation in weight magnitude, quantization remains sensitive to large-magnitude outliers, which can degrade the quantization fidelity around the majority of small weights.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e21"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    449,
+    1125,
+    2107,
+    1660
+   ],
+   "reading_order": 6,
+   "text": "Pretrained LLM weights, specifically, are observed to exhibit both entry-wise and row-wise outliers, i.e., entire rows with significantly larger entries. This outlier pattern propagates to the quantization error as well, even if quantization is performed block-wise. Figure 1 displays the row-wise energy ∥Ei,:∥22 of the quantization error for the Llama 3.1 8B pretrained weights against layer depth. Direct NF4 weight quantization was applied with a block size of 64 elements. The figure corroborates that outliers concentrate in a small subset of rows, particularly in the multi-layer perceptrons (MLP) of the transformer blocks. Orthogonally, the quantization error can be effectively captured by a low-rank approximation. Although E is typically high-rank, it is observed that the leading singular values can be significantly larger than the remaining spectrum [18]. Prior work [19] has also explored low-rank structure in the quantization error, albeit in a LoRA fine-tuning setting. In contrast, this work investigates outlier-aware zero-shot PTQ, where calibration or fine-tuning data may be unavailable. This motivates a co-design of outlier modeling and low-rank approximation for quantization error.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e22"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    450,
+    1691,
+    2100,
+    2019
+   ],
+   "reading_order": 7,
+   "text": "Notation. Calligraphic uppercase letters denote sets. Bold uppercase letters denote matrices, while bold lowercase characters, vectors. For some matrix Z ∈ Rm×n , Zi,: denotes its i-th row, ∥Z∥F denotes the Frobenius norm, and ∥Z∥2,0 counts the number of nonzero rows. The symbol ◦ denotes function composition, and SVDr(Z) := UrΣrV⊤ r denotes the rank-r truncated SVD approximation of Z. The symbol I(·) is the indicator function, while Hκ : Rm×n ↦→ Rm×n denotes the hard thresholding function Hκ(Z) that preserves the κ ∈ {0, . . . ,m} highest energy rows of Z, while setting the rest to 0⊤n .",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e23"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    450,
+    2086,
+    1663,
+    2130
+   ],
+   "reading_order": 8,
+   "text": "3 Outlier-aware zero-shot PTQ via simulated annealing",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e24"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    449,
+    2188,
+    2101,
+    2364
+   ],
+   "reading_order": 9,
+   "text": "To cope with the quantization error under row outlier patterns, this paper advocates decomposing the trained weights into a quantized matrix Q ∈ Cm×n b , a row-sparse matrix S ∈ Rm×n , and a low-rank matrix L ∈ Rm×n with rank r ≪ min(m, n). This mixed-precision decomposition of W can be captured via the discrete optimization problem",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e25"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    933,
+    2387,
+    1637,
+    2590
+   ],
+   "reading_order": 10,
+   "text": null,
+   "latex": "\\begin{array}{l l l}{{}}&{{}}&{{\\operatorname*{min}_{\\infty}\\operatorname*{min}_{\\infty}\\ \\ \\left\\|\\mathbf{W}-\\mathbf{S}-d_{b}(\\mathbf{Q})-\\mathbf{L}\\right\\|_{\\mathrm{F}}^{2}}}\\\\ {{}}&{{}}&{{\\cot\\mathbf{\\theta}_{\\mathrm{S.t.}\\ \\ \\ r a n k(\\mathbf{L})\\leq r}}}\\\\ {{}}&{{}}&{{\\left\\|\\mathbf{S}\\right\\|_{2,0}\\leq\\kappa}}\\end{array}\\right.",
+   "eq_number": "(1)",
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e26"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    449,
+    2612,
+    2101,
+    2895
+   ],
+   "reading_order": 11,
+   "text": "where ∥S∥2,0 = ∑mi=1 I{∥Si,:∥2 > 0}, and κ ≪m. Although the cost function in (1) is analytically tractable, the caveat is that the search space induced by Q has cardinality 2bmn . This renders an exhaustive combinatorial search for Q computationally intractable with S and L given. An alternative is to adopt block coordinate descent solvers cycling between each component. However, such methods are prone to poor local minima in this highly non-convex and discrete search space, and lack a principled mechanism for global exploration.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e27"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    449,
+    2927,
+    2107,
+    3009
+   ],
+   "reading_order": 12,
+   "text": "To address this limitation, this paper adopts a meta-heuristic simulated annealing algorithm, which performs a search over candidate decompositions using temperature-controlled random perturbations.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e28"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    449,
+    314,
+    2100,
+    405
+   ],
+   "reading_order": 1,
+   "text": "The temperature follows a pre-defined schedule that decreases over time, thus encouraging exploration of the quantized matrix set Cm×n b to expose non-local but potentially superior Q candidates.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e29"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    450,
+    428,
+    2100,
+    584
+   ],
+   "reading_order": 2,
+   "text": "Specifically, the quantized backbone Q is initialized as the direct quantization Q(0) = qb(W), and the row-sparse component is initialized as S(0) = 0m×n. Given a decreasing temperature schedule {θk}K-1 k=0 (e.g. linear, geometric, cosine), the simulated annealing search generates proposals",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e30"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    910,
+    606,
+    1640,
+    855
+   ],
+   "reading_order": 3,
+   "text": null,
+   "latex": "\\begin{array}{l}{{{\\bf I}\\!{\\bf I}_{k+1}\\sim f({\\bf I}_{k+1};\\;\\theta_{k})}}\\\\ {{\\cdot{\\bf\\sigma_{2}}\\!{\\bf\\tilde{L}}^{(k+1)}={\\bf S}\\!{\\mathrm{V}\\!\\mathrm{D}}_{r}({\\bf W}-d_{b}({\\bf Q}^{(k)})+{\\bf I}\\!{\\bf\\tilde{L}}_{k+1}),}}\\\\ {{{\\bf\\tilde{S}}^{(k+1)}=H_{k}({\\bf W}\\!-\\vec{\\bf T}}^{(k+1)})=\\sum}}\\\\ {{{\\bf\\tilde{S}}^{(k+1)}=H_{k}\\!\\left({\\bf W}\\!-\\vec{\\bf\\tilde{L}}^{(k+1)}\\right)-{\\bf\\tilde{L}}^{(k+1)}\\right)}=\\mathrm{\\calH}_{k}\\!\\left({\\bf W}\\!-d_{b}^{(k+1)\\right)-{\\bf\\tilde{L}}^{(k}^{(k+1)}\\right)}}}\\end{array}",
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e31"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    450,
+    883,
+    2102,
+    1126
+   ],
+   "reading_order": 4,
+   "text": "for k = 0, . . . ,K - 1. Πk+1 ∈ Rm×n is sampled from a pre-specified prior f(Πk+1; θk), which can be a Gaussian distribution with standard deviation scaled by θk, for instance. This perturbation in the low-rank component encourages exploration of Q in regions where the error is approximately low rank while avoiding being trapped around the current iterate Q(k) . The cost of the current proposal is ˇ ck+1 = ∥W- ˇS(k+1) - db( ˇQ(k+1) ) - ˇL(k+1) ∥2F, and the next iterate is taken as",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e32"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    736,
+    1149,
+    1726,
+    1323
+   ],
+   "reading_order": 5,
+   "text": null,
+   "latex": "\\begin{array}{l}{{\\left(\\mathbf{L}^{\\left(k+1\\right)},\\ \\mathbf{Q}^{\\left(k+1\\right)},\\ \\mathbf{S}^{\\left(k+1\\right)}\\right)=}}\\\\ {{=\\left\\{\\left(\\mathbf{\\tilde{L}}^{\\left(k+1\\right)},\\ \\mathbf{Q}^{\\left(k+1\\right)},\\ \\mathbf{\\tilde{S}^{\\left(k+1\\right)}\\right)}\\ \\right.\\begin{array}{c}{{\\mathrm{w.p.}\\ P_{\\mathrm{accept}},}}\\\\ {{=\\left(\\mathbf{L}^{\\left(k\\right)},\\ \\mathbf{Q}^{\\left(k\\right)},\\ \\mathbf{Q}^{\\left(k\\right)}\\right)}}\\end{array}\\right.}}\\end{array}",
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e33"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    449,
+    1354,
+    2100,
+    1534
+   ],
+   "reading_order": 6,
+   "text": "where the acceptance probability is Paccept = min{e-(ˇ ck+1-ck)/θk , 1}. Note that a better proposal is always accepted, but a nominally worse proposal can be accepted with probability Paccept, enabling the trajectory to escape sub-optimal local minima. The algorithm outlining this procedure can be found in section A of the Appendix.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e34"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    449,
+    1563,
+    2107,
+    2100
+   ],
+   "reading_order": 7,
+   "text": "At the final iteration K, the algorithm outputs a quantized matrix Qf := Q(K) , together with high-precision row-sparse and low-rank components Sf := S(K) and Lf := L(K) , corresponding to the final accepted iterate. To reduce the additional memory and compute cost of storing the high-precision components densely, the row sparsity of Sf is exploited and the low-rank component is factorized with truncated rank-r SVD. In particular, writing SVDr(Lf ) = UrΣrV⊤ r , the low-rank component is stored through the factors L1 := UrΣr ∈ Rm×r and L2 := Vr ∈ Rn×r where Lf = L1L⊤2 . The row-sparse component is stored only through its nonzero rows and their indices. Letting K ⊆ {1, . . . ,m} denote the index set of kept rows, with |K| = κ, this reduces the storage of Sf frommn to κn high-precision entries along with the negligible κ row indices. Therefore, for an input x ∈ Rn , the per-matrix inference becomes xW⊤ ≈ xQ⊤f +xS⊤f + (xL2)L⊤1 , where the term xS⊤f can be evaluated only on the rows indexed by K.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e35"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    450,
+    2166,
+    867,
+    2211
+   ],
+   "reading_order": 8,
+   "text": "4 Numerical Tests",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e36"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    449,
+    2268,
+    2107,
+    2759
+   ],
+   "reading_order": 9,
+   "text": "This section assesses the proposed zero-shot PTQ method on Llama 3.2 1B, Llama 3.2 3B, Llama 3.1 8B, and Qwen 2.5 7B models, which are evaluated with the LM Evaluation Harness API [20] on GSM8K [21], MBPP [22], and WikiText-2 [23] datasets. Direct quantization, LoFTQ initialization [19], and the proposed method are compared under both NF4 [17] and FP4 quantization. All experiments use a rank r = 32 for L, and K = 300 annealing iterations. To control the row sparsity, a percentage-wise row budget ρ is defined a-priori, where κ = ⌊ρm⌋. Both ρ = 0% (i.e. S = 0m×n) and ρ = 1% are evaluated. The decomposition is applied to all transformer attention and MLP projections (i.e. q_proj, k_proj, v_proj, o_proj, up_proj, down_proj, and gate_proj). Projections of the same type share a common geometrically decreasing annealing temperature schedule, obtained from a Bayesian optimization pre-processing step (cf. [24]). A single NVIDIA A100 40GB GPU is employed for all tests.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e37"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    449,
+    2791,
+    2107,
+    3009
+   ],
+   "reading_order": 10,
+   "text": "The results are summarized in Table 1, comparing direct zero-shot quantization, the LoFTQ initializa- tion, annealing without row sparsity (ρ = 0%), and the proposed row-sparse annealing method with ρ = 1%. Although LoFTQ [19] was originally proposed for LoRA-aware quantization, we include it as a baseline under the same zero-shot PTQ evaluation protocol. Across NF4 and FP4 quantization, the proposed row-sparse plus annealing method achieves the best or near-best performance in most",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e38"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    450,
+    1664,
+    2101,
+    1972
+   ],
+   "reading_order": 1,
+   "text": "settings, and the gains are especially consistent on WikiText-2, where it obtains the lowest perplexity for every model and quantization format except for the NF4 Llama 3.2 3B case. This suggests that explicitly modeling row-structured outliers can better preserve language-modeling performance under low-bit quantization. In GSM8K, it improves over direct quantization in all cases and typically outperforms both the LoFTQ initialization and annealing without row sparsity, indicating that the sparse correction is beneficial for preserving mathematical reasoning performance under low-bit quantization.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e39"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    449,
+    330,
+    2105,
+    502
+   ],
+   "reading_order": 2,
+   "text": "Table 1: Performance comparison on NLG benchmarks using select Llama 3 models and Qwen 2.5 7B. Word perplexity is reported on WikiText-2 (WT-2), while GSM8K and MBPP report exact-match accuracy and pass@1 code-generation accuracy, respectively. Higher is better for GSM8K and MBPP, while lower is better for WT-2.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e40"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    473,
+    558,
+    827,
+    592
+   ],
+   "reading_order": 3,
+   "text": "Model Method",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e41"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1200,
+    538,
+    1269,
+    571
+   ],
+   "reading_order": 4,
+   "text": "NF4",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e42"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1760,
+    538,
+    1824,
+    571
+   ],
+   "reading_order": 5,
+   "text": "FP4",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e43"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    965,
+    600,
+    2067,
+    634
+   ],
+   "reading_order": 6,
+   "text": "GSM8K (↑) MBPP (↑) WT-2 (↓) GSM8K (↑) MBPP (↑) WT-2 (↓)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e44"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    473,
+    748,
+    678,
+    780
+   ],
+   "reading_order": 7,
+   "text": "Llama 3.1 8B",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e45"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    703,
+    665,
+    940,
+    697
+   ],
+   "reading_order": 8,
+   "text": "Original (FP16)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e46"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1016,
+    665,
+    1100,
+    697
+   ],
+   "reading_order": 9,
+   "text": "50.27",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e47"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1214,
+    665,
+    1298,
+    697
+   ],
+   "reading_order": 10,
+   "text": "47.60",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e48"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1399,
+    665,
+    1465,
+    697
+   ],
+   "reading_order": 11,
+   "text": "7.55",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e49"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1580,
+    665,
+    1664,
+    697
+   ],
+   "reading_order": 12,
+   "text": "50.27",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e50"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1778,
+    665,
+    1862,
+    697
+   ],
+   "reading_order": 13,
+   "text": "47.60",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e51"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1963,
+    665,
+    2028,
+    697
+   ],
+   "reading_order": 14,
+   "text": "7.55",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e52"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    703,
+    706,
+    891,
+    738
+   ],
+   "reading_order": 15,
+   "text": "QLoRA init.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e53"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1016,
+    706,
+    1100,
+    738
+   ],
+   "reading_order": 16,
+   "text": "44.73",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e54"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1214,
+    706,
+    1298,
+    738
+   ],
+   "reading_order": 17,
+   "text": "47.00",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e55"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1399,
+    706,
+    1465,
+    738
+   ],
+   "reading_order": 18,
+   "text": "8.04",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e56"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1580,
+    706,
+    1664,
+    738
+   ],
+   "reading_order": 19,
+   "text": "38.29",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e57"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1778,
+    706,
+    1862,
+    738
+   ],
+   "reading_order": 20,
+   "text": "43.40",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e58"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1963,
+    706,
+    2028,
+    738
+   ],
+   "reading_order": 21,
+   "text": "8.51",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e59"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    703,
+    748,
+    862,
+    780
+   ],
+   "reading_order": 22,
+   "text": "LoftQ init.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e60"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1016,
+    748,
+    1100,
+    780
+   ],
+   "reading_order": 23,
+   "text": "44.12",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e61"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1214,
+    748,
+    1298,
+    780
+   ],
+   "reading_order": 24,
+   "text": "44.80",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e62"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1399,
+    748,
+    1465,
+    780
+   ],
+   "reading_order": 25,
+   "text": "7.98",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e63"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1580,
+    748,
+    1664,
+    780
+   ],
+   "reading_order": 26,
+   "text": "38.67",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e64"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1778,
+    748,
+    1862,
+    780
+   ],
+   "reading_order": 27,
+   "text": "44.20",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e65"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1963,
+    748,
+    2028,
+    780
+   ],
+   "reading_order": 28,
+   "text": "8.39",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e66"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    703,
+    789,
+    855,
+    824
+   ],
+   "reading_order": 29,
+   "text": "Oursρ=0%",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e67"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1016,
+    789,
+    1100,
+    821
+   ],
+   "reading_order": 30,
+   "text": "44.96",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e68"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1214,
+    789,
+    1298,
+    821
+   ],
+   "reading_order": 31,
+   "text": "46.80",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e69"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1399,
+    789,
+    1465,
+    821
+   ],
+   "reading_order": 32,
+   "text": "7.93",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e70"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1580,
+    789,
+    1664,
+    821
+   ],
+   "reading_order": 33,
+   "text": "42.68",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e71"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1778,
+    789,
+    1862,
+    821
+   ],
+   "reading_order": 34,
+   "text": "45.60",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e72"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1963,
+    789,
+    2028,
+    821
+   ],
+   "reading_order": 35,
+   "text": "8.32",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e73"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    703,
+    831,
+    855,
+    866
+   ],
+   "reading_order": 36,
+   "text": "Oursρ=1%",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e74"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1016,
+    829,
+    1100,
+    863
+   ],
+   "reading_order": 37,
+   "text": "46.32",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e75"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1214,
+    829,
+    1298,
+    863
+   ],
+   "reading_order": 38,
+   "text": "48.00",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e76"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1399,
+    829,
+    1465,
+    863
+   ],
+   "reading_order": 39,
+   "text": "7.89",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e77"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1580,
+    829,
+    1664,
+    863
+   ],
+   "reading_order": 40,
+   "text": "43.97",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e78"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1778,
+    829,
+    1862,
+    863
+   ],
+   "reading_order": 41,
+   "text": "46.40",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e79"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1963,
+    829,
+    2028,
+    863
+   ],
+   "reading_order": 42,
+   "text": "8.31",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e80"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    473,
+    977,
+    671,
+    1009
+   ],
+   "reading_order": 43,
+   "text": "Qwen 2.5 7B",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e81"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    703,
+    894,
+    940,
+    926
+   ],
+   "reading_order": 44,
+   "text": "Original (FP16)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e82"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1016,
+    894,
+    1100,
+    926
+   ],
+   "reading_order": 45,
+   "text": "83.40",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e83"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1214,
+    894,
+    1298,
+    926
+   ],
+   "reading_order": 46,
+   "text": "63.40",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e84"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1399,
+    894,
+    1465,
+    926
+   ],
+   "reading_order": 47,
+   "text": "8.74",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e85"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1580,
+    894,
+    1664,
+    926
+   ],
+   "reading_order": 48,
+   "text": "83.40",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e86"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1778,
+    894,
+    1862,
+    926
+   ],
+   "reading_order": 49,
+   "text": "63.40",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e87"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1963,
+    894,
+    2028,
+    926
+   ],
+   "reading_order": 50,
+   "text": "8.74",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e88"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    703,
+    935,
+    891,
+    967
+   ],
+   "reading_order": 51,
+   "text": "QLoRA init.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e89"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1016,
+    935,
+    1100,
+    967
+   ],
+   "reading_order": 52,
+   "text": "78.70",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e90"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1214,
+    935,
+    1298,
+    967
+   ],
+   "reading_order": 53,
+   "text": "61.40",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e91"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1399,
+    935,
+    1465,
+    967
+   ],
+   "reading_order": 54,
+   "text": "9.09",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e92"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1580,
+    935,
+    1664,
+    967
+   ],
+   "reading_order": 55,
+   "text": "79.76",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e93"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1778,
+    934,
+    1862,
+    968
+   ],
+   "reading_order": 56,
+   "text": "62.40",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e94"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1963,
+    935,
+    2028,
+    967
+   ],
+   "reading_order": 57,
+   "text": "9.61",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e95"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    703,
+    977,
+    862,
+    1009
+   ],
+   "reading_order": 58,
+   "text": "LoftQ init.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e96"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1016,
+    977,
+    1100,
+    1009
+   ],
+   "reading_order": 59,
+   "text": "79.91",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e97"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1214,
+    977,
+    1298,
+    1009
+   ],
+   "reading_order": 60,
+   "text": "62.60",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e98"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1399,
+    977,
+    1465,
+    1009
+   ],
+   "reading_order": 61,
+   "text": "9.06",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e99"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1580,
+    977,
+    1664,
+    1009
+   ],
+   "reading_order": 62,
+   "text": "79.38",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e100"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1778,
+    977,
+    1862,
+    1009
+   ],
+   "reading_order": 63,
+   "text": "61.80",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e101"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1963,
+    977,
+    2028,
+    1009
+   ],
+   "reading_order": 64,
+   "text": "9.47",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e102"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    703,
+    1018,
+    855,
+    1053
+   ],
+   "reading_order": 65,
+   "text": "Oursρ=0%",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e103"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1016,
+    1018,
+    1100,
+    1051
+   ],
+   "reading_order": 66,
+   "text": "81.50",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e104"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1214,
+    1018,
+    1298,
+    1051
+   ],
+   "reading_order": 67,
+   "text": "60.00",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e105"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1399,
+    1018,
+    1465,
+    1051
+   ],
+   "reading_order": 68,
+   "text": "9.01",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e106"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1580,
+    1018,
+    1664,
+    1051
+   ],
+   "reading_order": 69,
+   "text": "77.03",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e107"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1778,
+    1018,
+    1862,
+    1051
+   ],
+   "reading_order": 70,
+   "text": "57.40",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e108"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1963,
+    1018,
+    2028,
+    1051
+   ],
+   "reading_order": 71,
+   "text": "9.31",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e109"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    703,
+    1060,
+    855,
+    1095
+   ],
+   "reading_order": 72,
+   "text": "Oursρ=1%",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e110"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1016,
+    1058,
+    1100,
+    1092
+   ],
+   "reading_order": 73,
+   "text": "82.49",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e111"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1214,
+    1058,
+    1298,
+    1092
+   ],
+   "reading_order": 74,
+   "text": "62.80",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e112"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1399,
+    1058,
+    1465,
+    1092
+   ],
+   "reading_order": 75,
+   "text": "9.01",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e113"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1580,
+    1058,
+    1664,
+    1092
+   ],
+   "reading_order": 76,
+   "text": "80.14",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e114"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1778,
+    1060,
+    1862,
+    1092
+   ],
+   "reading_order": 77,
+   "text": "62.20",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e115"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1963,
+    1058,
+    2028,
+    1092
+   ],
+   "reading_order": 78,
+   "text": "9.30",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e116"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    473,
+    1206,
+    678,
+    1238
+   ],
+   "reading_order": 79,
+   "text": "Llama 3.2 3B",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e117"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    703,
+    1123,
+    940,
+    1155
+   ],
+   "reading_order": 80,
+   "text": "Original (FP16)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e118"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1016,
+    1123,
+    1100,
+    1155
+   ],
+   "reading_order": 81,
+   "text": "27.45",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e119"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1214,
+    1123,
+    1298,
+    1155
+   ],
+   "reading_order": 82,
+   "text": "38.60",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e120"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1399,
+    1123,
+    1465,
+    1155
+   ],
+   "reading_order": 83,
+   "text": "9.51",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e121"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1580,
+    1123,
+    1664,
+    1155
+   ],
+   "reading_order": 84,
+   "text": "27.45",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e122"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1778,
+    1123,
+    1862,
+    1155
+   ],
+   "reading_order": 85,
+   "text": "38.60",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e123"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1963,
+    1123,
+    2028,
+    1155
+   ],
+   "reading_order": 86,
+   "text": "9.51",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e124"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    703,
+    1165,
+    891,
+    1197
+   ],
+   "reading_order": 87,
+   "text": "QLoRA init.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e125"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1016,
+    1165,
+    1100,
+    1197
+   ],
+   "reading_order": 88,
+   "text": "22.52",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e126"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1214,
+    1165,
+    1298,
+    1197
+   ],
+   "reading_order": 89,
+   "text": "32.60",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e127"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1399,
+    1165,
+    1465,
+    1197
+   ],
+   "reading_order": 90,
+   "text": "9.98",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e128"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1580,
+    1165,
+    1664,
+    1197
+   ],
+   "reading_order": 91,
+   "text": "18.73",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e129"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1778,
+    1165,
+    1862,
+    1197
+   ],
+   "reading_order": 92,
+   "text": "33.40",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e130"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1954,
+    1165,
+    2038,
+    1197
+   ],
+   "reading_order": 93,
+   "text": "10.42",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e131"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    703,
+    1206,
+    862,
+    1238
+   ],
+   "reading_order": 94,
+   "text": "LoftQ init.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e132"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1016,
+    1206,
+    1100,
+    1238
+   ],
+   "reading_order": 95,
+   "text": "21.53",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e133"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1214,
+    1206,
+    1298,
+    1238
+   ],
+   "reading_order": 96,
+   "text": "34.20",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e134"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1399,
+    1206,
+    1465,
+    1238
+   ],
+   "reading_order": 97,
+   "text": "9.93",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e135"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1580,
+    1206,
+    1664,
+    1238
+   ],
+   "reading_order": 98,
+   "text": "19.03",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e136"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1778,
+    1206,
+    1862,
+    1238
+   ],
+   "reading_order": 99,
+   "text": "35.00",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e137"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1954,
+    1206,
+    2038,
+    1238
+   ],
+   "reading_order": 100,
+   "text": "10.30",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e138"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    703,
+    1248,
+    855,
+    1283
+   ],
+   "reading_order": 101,
+   "text": "Oursρ=0%",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e139"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1016,
+    1246,
+    1100,
+    1280
+   ],
+   "reading_order": 102,
+   "text": "24.72",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e140"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1214,
+    1246,
+    1298,
+    1280
+   ],
+   "reading_order": 103,
+   "text": "37.80",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e141"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1399,
+    1246,
+    1465,
+    1280
+   ],
+   "reading_order": 104,
+   "text": "9.83",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e142"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1580,
+    1248,
+    1664,
+    1280
+   ],
+   "reading_order": 105,
+   "text": "19.56",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e143"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1778,
+    1246,
+    1862,
+    1280
+   ],
+   "reading_order": 106,
+   "text": "36.00",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e144"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1954,
+    1248,
+    2038,
+    1280
+   ],
+   "reading_order": 107,
+   "text": "10.20",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e145"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    703,
+    1289,
+    855,
+    1324
+   ],
+   "reading_order": 108,
+   "text": "Oursρ=1%",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e146"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1016,
+    1289,
+    1100,
+    1321
+   ],
+   "reading_order": 109,
+   "text": "23.58",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e147"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1214,
+    1289,
+    1298,
+    1321
+   ],
+   "reading_order": 110,
+   "text": "35.00",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e148"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1399,
+    1289,
+    1465,
+    1321
+   ],
+   "reading_order": 111,
+   "text": "9.86",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e149"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1580,
+    1288,
+    1664,
+    1321
+   ],
+   "reading_order": 112,
+   "text": "22.21",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e150"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1778,
+    1289,
+    1862,
+    1321
+   ],
+   "reading_order": 113,
+   "text": "31.60",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e151"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1954,
+    1288,
+    2038,
+    1321
+   ],
+   "reading_order": 114,
+   "text": "10.18",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e152"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    473,
+    1435,
+    678,
+    1467
+   ],
+   "reading_order": 115,
+   "text": "Llama 3.2 1B",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e153"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    703,
+    1352,
+    940,
+    1384
+   ],
+   "reading_order": 116,
+   "text": "Original (FP16)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e154"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1026,
+    1352,
+    1091,
+    1384
+   ],
+   "reading_order": 117,
+   "text": "5.61",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e155"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1214,
+    1352,
+    1298,
+    1384
+   ],
+   "reading_order": 118,
+   "text": "26.60",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e156"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1399,
+    1352,
+    1465,
+    1384
+   ],
+   "reading_order": 119,
+   "text": "8.07",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e157"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1589,
+    1352,
+    1655,
+    1384
+   ],
+   "reading_order": 120,
+   "text": "5.61",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e158"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1778,
+    1352,
+    1862,
+    1384
+   ],
+   "reading_order": 121,
+   "text": "26.60",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e159"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1963,
+    1352,
+    2028,
+    1384
+   ],
+   "reading_order": 122,
+   "text": "8.07",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e160"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    703,
+    1394,
+    891,
+    1426
+   ],
+   "reading_order": 123,
+   "text": "QLoRA init.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e161"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1026,
+    1394,
+    1091,
+    1426
+   ],
+   "reading_order": 124,
+   "text": "2.81",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e162"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1214,
+    1394,
+    1298,
+    1426
+   ],
+   "reading_order": 125,
+   "text": "18.40",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e163"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1390,
+    1394,
+    1474,
+    1426
+   ],
+   "reading_order": 126,
+   "text": "13.06",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e164"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1589,
+    1394,
+    1655,
+    1426
+   ],
+   "reading_order": 127,
+   "text": "1.36",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e165"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1778,
+    1394,
+    1862,
+    1426
+   ],
+   "reading_order": 128,
+   "text": "13.40",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e166"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1954,
+    1394,
+    2038,
+    1426
+   ],
+   "reading_order": 129,
+   "text": "14.28",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e167"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    703,
+    1435,
+    862,
+    1467
+   ],
+   "reading_order": 130,
+   "text": "LoftQ init.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e168"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1026,
+    1435,
+    1091,
+    1467
+   ],
+   "reading_order": 131,
+   "text": "3.71",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e169"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1214,
+    1435,
+    1298,
+    1467
+   ],
+   "reading_order": 132,
+   "text": "21.60",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e170"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1390,
+    1435,
+    1474,
+    1467
+   ],
+   "reading_order": 133,
+   "text": "12.92",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e171"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1589,
+    1435,
+    1655,
+    1467
+   ],
+   "reading_order": 134,
+   "text": "2.27",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e172"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1778,
+    1435,
+    1862,
+    1467
+   ],
+   "reading_order": 135,
+   "text": "10.20",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e173"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1954,
+    1435,
+    2038,
+    1467
+   ],
+   "reading_order": 136,
+   "text": "13.77",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e174"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    703,
+    1477,
+    855,
+    1512
+   ],
+   "reading_order": 137,
+   "text": "Oursρ=0%",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e175"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1026,
+    1477,
+    1091,
+    1509
+   ],
+   "reading_order": 138,
+   "text": "3.94",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e176"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1214,
+    1477,
+    1298,
+    1509
+   ],
+   "reading_order": 139,
+   "text": "19.40",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e177"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1390,
+    1477,
+    1474,
+    1509
+   ],
+   "reading_order": 140,
+   "text": "12.73",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e178"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1589,
+    1477,
+    1655,
+    1509
+   ],
+   "reading_order": 141,
+   "text": "2.20",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e179"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1778,
+    1475,
+    1862,
+    1509
+   ],
+   "reading_order": 142,
+   "text": "15.40",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e180"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1954,
+    1477,
+    2038,
+    1509
+   ],
+   "reading_order": 143,
+   "text": "13.49",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e181"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    703,
+    1518,
+    855,
+    1553
+   ],
+   "reading_order": 144,
+   "text": "Oursρ=1%",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e182"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1026,
+    1517,
+    1091,
+    1551
+   ],
+   "reading_order": 145,
+   "text": "4.70",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e183"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1214,
+    1517,
+    1298,
+    1551
+   ],
+   "reading_order": 146,
+   "text": "22.20",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e184"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1390,
+    1517,
+    1474,
+    1551
+   ],
+   "reading_order": 147,
+   "text": "12.69",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e185"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1589,
+    1517,
+    1655,
+    1551
+   ],
+   "reading_order": 148,
+   "text": "2.65",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e186"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1778,
+    1518,
+    1862,
+    1551
+   ],
+   "reading_order": 149,
+   "text": "15.20",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e187"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1954,
+    1517,
+    2038,
+    1551
+   ],
+   "reading_order": 150,
+   "text": "13.42",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e188"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    449,
+    2005,
+    2105,
+    2358
+   ],
+   "reading_order": 151,
+   "text": "For code generation with MBPP, our methods achieve the best pass@1 score for NF4 quantization across all four models. With FP4, however, plain quantization is slightly better on Qwen 2.5 7B, and annealing without row sparsity performs better on Llama 3.2 3B and Llama 3.2 1B. This could suggest that the benefits of the low-rank and row-sparse corrections can overlap, and the design choice of explicit outlier modeling depends on the model, task, and structure of the quantization error. Overall, the results support that annealing-based decompositions improve over alternative approaches, and adding row-sparse outlier absorption can boost gains with minimal storage overhead (cf. Appendix B), particularly for perplexity and GSM8K accuracy.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e189"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    450,
+    2434,
+    1123,
+    2478
+   ],
+   "reading_order": 152,
+   "text": "5 Conclusion and future work",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e190"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    449,
+    2537,
+    2107,
+    2891
+   ],
+   "reading_order": 153,
+   "text": "This paper introduced a calibration-free post-training quantization method that decomposes pretrained LLMweights into quantized, low-rank, and row-sparse components. By explicitly modeling rowstructured outliers in the weights, the proposed decomposition improves zero-shot performance over direct quantization and low-rank alternatives across several models and quantization formats. These results suggest that mixed-precision decompositions can be beneficial for low-bit PTQ, particularly when calibration data or fine-tuning data is unavailable. Future work will investigate using the low-rank factors as an initialization for LoRA fine-tuning, exploring whether zero-shot performance correlates with downstream adaptation capacity.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e191"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    450,
+    307,
+    681,
+    352
+   ],
+   "reading_order": 1,
+   "text": "References",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e192"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    471,
+    386,
+    2100,
+    513
+   ],
+   "reading_order": 2,
+   "text": "Albert Q. Jiang, Alexandre Sablayrolles, Arthur Mensch, Chris Bamford, Devendra Singh Chaplot, Diego de las Casas, Florian Bressand, Gianna Lengyel, Guillaume Lample, Lucile Saulnier, et al., \"Mistral 7B,\" arXiv:2310.06825, 2023.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e193"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    471,
+    551,
+    2105,
+    678
+   ],
+   "reading_order": 3,
+   "text": "Aaron Grattafiori, Abhimanyu Dubey, Abhinav Jauhri, Abhinav Pandey, Abhishek Kadian, Ahmad Al-Dahle, Aiesha Letman, Akhil Mathur, Alan Schelten, Alex Vaughan, et al., \"The Llama 3 herd of models,\" arXiv:2407.21783, 2024.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e194"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    471,
+    717,
+    2105,
+    889
+   ],
+   "reading_order": 4,
+   "text": "Alex Wang, Yada Pruksachatkun, Nikita Nangia, Amanpreet Singh, Julian Michael, Felix Hill, Omer Levy, and Samuel Bowman, \"SuperGLUE: A stickier benchmark for general-purpose language understanding systems,\" in Proc. Neural Information Processing Systems (NeurIPS), 2019.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e195"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    471,
+    927,
+    2100,
+    1054
+   ],
+   "reading_order": 5,
+   "text": "Mark Chen, Jerry Tworek, Heewoo Jun, Qiming Yuan, Henrique Ponde de Oliveira Pinto, Jared Kaplan, Harri Edwards, Yuri Burda, Nicholas Joseph, Greg Brockman, et al., \"Evaluating Large Language Models Trained on Code,\" arXiv:2107.03374, 2021.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e196"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    471,
+    1093,
+    2100,
+    1174
+   ],
+   "reading_order": 6,
+   "text": "Yonatan Bisk, Rowan Zellers, Ronan Le Bras, Jianfeng Gao, and Yejin Choi, \"PIQA: Reasoning about Physical Commonsense in Natural Language,\" Proc. AAAI Conf. Artif. Intel., 2020.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e197"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    471,
+    1213,
+    2107,
+    1339
+   ],
+   "reading_order": 7,
+   "text": "Saleh Ashkboos, Maximilian L. Croci, Marcelo Gennari do Nascimento, Torsten Hoefler, and James Hensman, \"SliceGPT: Compress large language models by deleting rows and columns,\" in Proc. Int. Conf. on Learning Representations (ICLR), 2024.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e198"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    471,
+    1378,
+    2107,
+    1550
+   ],
+   "reading_order": 8,
+   "text": "Luyang Fang, Xiaowei Yu, Jiazhang Cai, Yongkai Chen, Shushan Wu, Zhengliang Liu, Zhenyuan Yang, Haoran Lu, Xilin Gong, Yufang Liu, et al., \"Knowledge distillation and dataset distillation of large language models: Emerging trends, challenges, and future directions,\" Artificial Intelligence Review, 2025.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e199"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    471,
+    1589,
+    2101,
+    1715
+   ],
+   "reading_order": 9,
+   "text": "Tim Dettmers, Mike Lewis, Younes Belkada, and Luke Zettlemoyer, \"Gpt3.int8(): 8-bit matrix multiplication for transformers at scale,\" in Proc. Neural Information Processing Systems (NeurIPS), 2022.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e200"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    471,
+    1754,
+    2107,
+    1880
+   ],
+   "reading_order": 10,
+   "text": "Elias Frantar, Saleh Ashkboos, Torsten Hoefler, and Dan Alistarh, \"GPTQ: Accurate Quantization for Generative Pre-trained Transformers,\" in Proc. Int. Conf. on Learning Representations (ICLR), 2023.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e201"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    450,
+    1919,
+    2107,
+    2091
+   ],
+   "reading_order": 11,
+   "text": "Zechun Liu, Barlas Oguz, Changsheng Zhao, Ernie Chang, Pierre Stock, Yashar Mehdad, Yangyang Shi, Raghuraman Krishnamoorthi, and Vikas Chandra, \"LLM-QAT: Data-free quantization aware training for large language models,\" in Proc. Conf. Assoc. Comput. Linguist. Meet. (ACL), 2024.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e202"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    450,
+    2130,
+    2101,
+    2256
+   ],
+   "reading_order": 12,
+   "text": "Quan Wei, Chung-Yiu Yau, Hoi To Wai, Yang Zhao, Dongyeop Kang, Youngsuk Park, and Mingyi Hong, \"RoSTE: An efficient quantization-aware supervised fine-tuning approach for large language models,\" in Proc. Int. Conf. on Machine Learning (ICML), 2025.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e203"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    450,
+    2295,
+    2107,
+    2422
+   ],
+   "reading_order": 13,
+   "text": "Elias Frantar and Dan Alistarh, \"Optimal brain compression: A framework for accurate posttraining quantization and pruning,\" in Proc. Neural Information Processing Systems (NeurIPS), 2022.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e204"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    450,
+    2461,
+    2100,
+    2633
+   ],
+   "reading_order": 14,
+   "text": "Tim Dettmers, Ruslan A. Svirschevski, Vage Egiazarian, Denis Kuznedelev, Elias Frantar, Saleh Ashkboos, Alexander Borzunov, Torsten Hoefler, and Dan Alistarh, \"SpQR: A sparse-quantized representation for near-lossless LLMweight compression,\" in Proc. Int. Conf. on Learning Representations (ICLR), 2024.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e205"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    450,
+    2671,
+    2105,
+    2798
+   ],
+   "reading_order": 15,
+   "text": "Guangxuan Xiao, Ji Lin, Mickael Seznec, Hao Wu, Julien Demouth, and Song Han, \"SmoothQuant: Accurate and efficient post-training quantization for large language models,\" in Proc. Int. Conf. on Machine Learning (ICML), 2023.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e206"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    450,
+    2837,
+    2105,
+    3009
+   ],
+   "reading_order": 16,
+   "text": "Ji Lin, Jiaming Tang, Haotian Tang, Shang Yang, Wei-Ming Chen, Wei-Chen Wang, Guangxuan Xiao, Xingyu Dang, Chuang Gan, and Song Han, \"AWQ: Activation-aware weight quantization for on-device LLM compression and acceleration,\" in Proc. Conf. on Machine Learn. and Syst., 2024.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e207"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    450,
+    314,
+    2105,
+    441
+   ],
+   "reading_order": 1,
+   "text": "Saleh Ashkboos, Amirkeivan Mohtashami, Maximilian L. Croci, Bo Li, Pashmina Cameron, Martin Jaggi, Dan Alistarh, Torsten Hoefler, and James Hensman, \"QuaRot: Outlier-free 4-bit inference in rotated llms,\" in Proc. Neural Information Processing Systems (NeurIPS), 2024.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e208"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    450,
+    484,
+    2107,
+    565
+   ],
+   "reading_order": 2,
+   "text": "Tim Dettmers, Artidoro Pagnoni, Ari Holtzman, and Luke Zettlemoyer, \"QLoRA: Efficient finetuning of quantized llms,\" in Proc. Neural Information Processing Systems (NeurIPS), 2023.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e209"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    450,
+    608,
+    2107,
+    735
+   ],
+   "reading_order": 3,
+   "text": "Rajarshi Saha, Naomi Sagan, Varun Srivastava, Andrea Goldsmith, and Mert Pilanci, \"CALDERA: Compressing large language models using low rank and low precision decomposition,\" in Proc. Neural Information Processing Systems (NeurIPS), 2024.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e210"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    450,
+    778,
+    2107,
+    904
+   ],
+   "reading_order": 4,
+   "text": "Yixiao Li, Yifan Yu, Chen Liang, Nikos Karampatziakis, Pengcheng He, Weizhu Chen, and Tuo Zhao, \"LoftQ: LoRA-fine-tuning-aware quantization for large language models,\" in Proc. Int. Conf. on Learning Representations (ICLR), 2024.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e211"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    450,
+    947,
+    2105,
+    1165
+   ],
+   "reading_order": 5,
+   "text": "Leo Gao, Jonathan Tow, Baber Abbasi, Stella Biderman, Sid Black, Anthony DiPofi, Charles Foster, Laurence Golding, Jeffrey Hsu, Alain Le Noac'h, Haonan Li, Kyle McDonell, Niklas Muennighoff, Chris Ociepa, Jason Phang, Laria Reynolds, Hailey Schoelkopf, Aviya Skowron, Lintang Sutawika, Eric Tang, Anish Thite, Ben Wang, Kevin Wang, and Andy Zou, \"The language model evaluation harness,\" 2024.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e212"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    450,
+    1208,
+    2105,
+    1334
+   ],
+   "reading_order": 6,
+   "text": "Karl Cobbe, Vineet Kosaraju, Mohammad Bavarian, Mark Chen, Heewoo Jun, Lukasz Kaiser, Matthias Plappert, Jerry Tworek, Jacob Hilton, Reiichiro Nakano, Christopher Hesse, and John Schulman, \"Training Verifiers to Solve Math Word Problems,\" arXiv:2110.14168, 2021.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e213"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    450,
+    1377,
+    2100,
+    1504
+   ],
+   "reading_order": 7,
+   "text": "Jacob Austin, Augustus Odena, Maxwell Nye, Maarten Bosma, Henryk Michalewski, David Dohan, Ellen Jiang, Carrie Cai, Michael Terry, Quoc Le, and Charles Sutton, \"Program Synthesis with Large Language Models,\" arXiv:2108.07732, 2021.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e214"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    450,
+    1547,
+    2100,
+    1628
+   ],
+   "reading_order": 8,
+   "text": "Stephen Merity, Caiming Xiong, James Bradbury, and Richard Socher, \"Pointer sentinel mixture models,\" in ICLR, 2017.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e215"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    450,
+    1670,
+    1805,
+    1707
+   ],
+   "reading_order": 9,
+   "text": "Roman Garnett, Bayesian Optimization, Cambridge University Press, 2023.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e216"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    450,
+    307,
+    1016,
+    352
+   ],
+   "reading_order": 1,
+   "text": "A Algorithm pseudocode",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e217"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    449,
+    411,
+    2107,
+    769
+   ],
+   "reading_order": 2,
+   "text": "This Appendix section provides the pseudocode of the present contribution in Algorithm 1. The algorithm inputs are the pretrained high-precision weights W, the number of annealing steps K, the rank r of the low-rank component L, the sparsity-controlling parameter κ for the row-sparse S, and the temperature schedule θk := θ0(θK-1/θ0)k/(K-1) . While the temperatures are geometrically decreasing, alternative schedules such as cosine or linear can be readily employed. Another design choice concerns the perturbation distribution, which in this work is defined as a zero-mean Gaussian with standard deviation proportional to the temperature. We leave alternative schedule and perturbation design choices for future research.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e218"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    449,
+    831,
+    2053,
+    868
+   ],
+   "reading_order": 3,
+   "text": "Algorithm 1 Simulated annealing solver for quantized, low-rank, and row-sparse decomposition",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e219"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    450,
+    1887,
+    1105,
+    1931
+   ],
+   "reading_order": 4,
+   "text": "B Memory overhead analysis",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e220"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    449,
+    1990,
+    2100,
+    2253
+   ],
+   "reading_order": 5,
+   "text": "The memory overhead is measured in bits per parameter, and is calculated for all seven attention and MLP projection types in every layer. The low-rank components L1 and L2 are stored in FP32 and employ a rank r = 32. The non-zero rows of each row-sparse matrix S and their indices are stored in FP16 and FP32 respectively. For both the NF4 and FP4 quantization schemes, one FP32 scaling factor is used per block of 64 weights without double quantization. The remaining parameters are stored in FP16. Table 2 provides a summary of the results.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e221"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    449,
+    2334,
+    2101,
+    2415
+   ],
+   "reading_order": 6,
+   "text": "Table 2: Memory storage comparison across quantization schemes in bits per parameter. Values apply to both NF4 and FP4 quantization schemes.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e222"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    691,
+    2501,
+    793,
+    2535
+   ],
+   "reading_order": 7,
+   "text": "Model",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e223"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    921,
+    2455,
+    1056,
+    2489
+   ],
+   "reading_order": 8,
+   "text": "Original",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e224"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    934,
+    2501,
+    1847,
+    2537
+   ],
+   "reading_order": 9,
+   "text": "(FP16) QLoRA init. LoftQ init. Oursρ=0% Oursρ=1%",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e225"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    691,
+    2566,
+    1039,
+    2598
+   ],
+   "reading_order": 10,
+   "text": "Llama 3.1 8B 16.000",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e226"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1138,
+    2566,
+    1222,
+    2598
+   ],
+   "reading_order": 11,
+   "text": "6.005",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e227"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1348,
+    2566,
+    1432,
+    2598
+   ],
+   "reading_order": 12,
+   "text": "6.339",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e228"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1539,
+    2566,
+    1623,
+    2598
+   ],
+   "reading_order": 13,
+   "text": "6.339",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e229"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1726,
+    2566,
+    1810,
+    2598
+   ],
+   "reading_order": 14,
+   "text": "6.477",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e230"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    691,
+    2607,
+    1039,
+    2639
+   ],
+   "reading_order": 15,
+   "text": "Qwen 2.5 7B 16.000",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e231"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1138,
+    2607,
+    1222,
+    2639
+   ],
+   "reading_order": 16,
+   "text": "6.146",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e232"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1348,
+    2607,
+    1432,
+    2639
+   ],
+   "reading_order": 17,
+   "text": "6.486",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e233"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1539,
+    2607,
+    1623,
+    2639
+   ],
+   "reading_order": 18,
+   "text": "6.486",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e234"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1726,
+    2607,
+    1810,
+    2639
+   ],
+   "reading_order": 19,
+   "text": "6.621",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e235"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    691,
+    2649,
+    1039,
+    2681
+   ],
+   "reading_order": 20,
+   "text": "Llama 3.2 3B 16.000",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e236"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1138,
+    2649,
+    1222,
+    2681
+   ],
+   "reading_order": 21,
+   "text": "5.911",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e237"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1348,
+    2649,
+    1432,
+    2681
+   ],
+   "reading_order": 22,
+   "text": "6.395",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e238"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1539,
+    2649,
+    1623,
+    2681
+   ],
+   "reading_order": 23,
+   "text": "6.395",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e239"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1726,
+    2649,
+    1810,
+    2681
+   ],
+   "reading_order": 24,
+   "text": "6.533",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e240"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    691,
+    2690,
+    1039,
+    2722
+   ],
+   "reading_order": 25,
+   "text": "Llama 3.2 1B 16.000",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e241"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1138,
+    2690,
+    1222,
+    2722
+   ],
+   "reading_order": 26,
+   "text": "6.945",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e242"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1348,
+    2690,
+    1432,
+    2722
+   ],
+   "reading_order": 27,
+   "text": "7.529",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e243"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1539,
+    2690,
+    1623,
+    2722
+   ],
+   "reading_order": 28,
+   "text": "7.529",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e244"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1726,
+    2690,
+    1810,
+    2722
+   ],
+   "reading_order": 29,
+   "text": "7.653",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e245"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    449,
+    2796,
+    2101,
+    2924
+   ],
+   "reading_order": 30,
+   "text": "At a rank of r = 32, our method with ρ = 1% incurs an additional 0.12-0.14 bits per parameter relative to the ρ = 0% or the alternating optimization cases. These estimates include quantization scales and row indices.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e246"
+  }
+ ],
+ "preannotation": {
+  "tool": "docling (layout + text layer) + pix2tex (LaTeX)",
+  "version": "2.145.0",
+  "pix2tex_version": "0.1.4",
+  "date": "2026-11-16T02:03:22+00:00",
+  "options": {
+   "do_ocr": false,
+   "do_table_structure": false,
+   "do_formula_enrichment": false
+  },
+  "dpi": 300,
+  "pages_total": 8,
+  "pages_kept": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "max_pages": 0,
+  "dropped_labels": {
+   "picture": 1,
+   "table": 2,
+   "code": 1
+  },
+  "suspect_equations": [
+   "e31",
+   "e33"
+  ],
+  "status": "needs_human_correction"
+ },
+ "anotasi": {
+  "role": "A1",
+  "rev": 9,
+  "status": "selesai",
+  "pages_done": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "updated": "2026-11-23T10:46:00+0700"
+ }
+}

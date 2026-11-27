@@ -1,0 +1,5802 @@
+{
+ "arxiv_id": "2610.30012",
+ "metadata": {
+  "title": "DiffVortex: A quantum-inspired fast solver for incompressible flows",
+  "category": "physics.comp-ph",
+  "queried_category": "physics",
+  "date": "2026-10-21T16:43:52Z",
+  "link": "https://arxiv.org/abs/2610.30012"
+ },
+ "split": "test",
+ "pages": [
+  {
+   "page_num": 1,
+   "image": "2610.30012_page_1.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 2,
+   "image": "2610.30012_page_2.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 3,
+   "image": "2610.30012_page_3.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 4,
+   "image": "2610.30012_page_4.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 5,
+   "image": "2610.30012_page_5.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 6,
+   "image": "2610.30012_page_6.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 7,
+   "image": "2610.30012_page_7.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 8,
+   "image": "2610.30012_page_8.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 9,
+   "image": "2610.30012_page_9.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 10,
+   "image": "2610.30012_page_10.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 11,
+   "image": "2610.30012_page_11.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 12,
+   "image": "2610.30012_page_12.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 13,
+   "image": "2610.30012_page_13.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 14,
+   "image": "2610.30012_page_14.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 15,
+   "image": "2610.30012_page_15.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 16,
+   "image": "2610.30012_page_16.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 17,
+   "image": "2610.30012_page_17.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 18,
+   "image": "2610.30012_page_18.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 19,
+   "image": "2610.30012_page_19.png",
+   "width": 2550,
+   "height": 3300
+  }
+ ],
+ "entities": [
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    454,
+    224,
+    2113,
+    270
+   ],
+   "reading_order": 1,
+   "text": "DiffVortex: A quantum-inspired fast solver for incompressible flows",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e1"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    785,
+    320,
+    1782,
+    371
+   ],
+   "reading_order": 2,
+   "text": "Yu Jun Loo,∗ Silas Alben, and Shravan Veerapaneni",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e2"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    579,
+    376,
+    1988,
+    409
+   ],
+   "reading_order": 3,
+   "text": "Department of Mathematics, University of Michigan, Ann Arbor, MI 48109, USA",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e3"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    453,
+    459,
+    2114,
+    1451
+   ],
+   "reading_order": 4,
+   "text": "Matrix-product-state (MPS) and quantized tensor-train (QTT) representations have recently emerged as a promising framework for computational fluid dynamics, with run time and memory scaling logarithmically in the mesh size when the bond dimension stays bounded. Existing MPS-based solvers are Eulerian: they encode the velocity field directly as an MPS and enforce immersed-object boundary conditions through static masks or body-fitted coordinates. Generalization to flexible or moving bodies is not straightforward in this framework: a deforming body necessitates a fresh MPS mask at every time step, and high-Reynolds-number flows develop filamentary vorticity structures that are expected to resist low-rank compression of the field itself. We propose a complementary route. Instead of compressing the flow state, we compress the Biot-Savart kernel that links vorticity to velocity, and we evolve the flow with a Lagrangian vortex-particle method, representing each immersed body by a bound vortex sheet on Lagrangian surface points. Our main theoretical result, a lifting theorem, shows that bounded QTT rank r of the kernel implies bounded matrix-product-operator (MPO) rank of the associated convolution operator, independently of grid resolution; for the interleaved ordering used here, the explicit bound is 2d r in d dimensions and is sharp. Combined with quantics tensor cross interpolation, this turns the moment-to-local stage of a single-level fast multipole method into a precomputed tensor-network contraction with quasi-linear complexity, while preserving full Lagrangian flexibility for the embedded bodies. We implement the algorithm (DiffVortex) in PyTorch, so that the entire simulation pipeline is differentiable end-toend; it runs on GPUs and reaches 6.7 × 107 particles on a single device. We validate the solver against reference vortex-method calculations for an impulsively started cylinder and against exact and reference solutions for inviscid elliptical vortices, and demonstrate it on two-dimensional flows past rigidly moving, multiple, and deforming bodies, including gradients propagated through the full time integration.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e4"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    518,
+    1548,
+    953,
+    1581
+   ],
+   "reading_order": 5,
+   "text": "I. INTRODUCTION",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e5"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    1652,
+    1246,
+    2834
+   ],
+   "reading_order": 6,
+   "text": "The discovery that the velocity and pressure fields of incompressible Navier–Stokes flows are often well approx- imated by matrix-product states (MPSs), the tensor net- works that underlie the density-matrix renormalization group (DMRG) for one-dimensional quantum many-body systems, has opened a fast-growing research direction at the interface of tensor networks and computational fluid dynamics. Gourianov et al. [1] first showed that the velocity field of two-dimensional decaying turbulence admits compact MPS representations, with the energy- cascade mechanism playing a role analogous to the local interactions that make one-dimensional quantum states compressible. Peddinti et al. [2] extended this observa- tion into a complete incompressible Navier–Stokes solver. A grid with 2L cells per dimension is reshaped into dL binary modes, where d is the spatial dimension, and the velocity field is encoded as an MPS over these modes (a quantized tensor train, or QTT). Time stepping com- bines finite differences with Chorin projection, the pres- sure Poisson equation being solved with DMRG. Mem- ory and per-step run time then scale as O(L poly(χ)) rather than O(2dL), where χ is the MPS bond dimension, provided χ remains bounded as the grid is refined, such as when fine-scale structure is weakly correlated across scales. H¨olscher et al. [3] accelerated the MPS algorithm",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e6"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1321,
+    1545,
+    2342,
+    2202
+   ],
+   "reading_order": 7,
+   "text": "of Gourianov et al. on GPUs using cuQuantum, simu- lating two-dimensional decaying jets and decaying turbu- lence at Reynolds numbers up to 107, and van H¨ulst et al. [4] developed a tensor-network fractional-step method in body-fitted curvilinear coordinates, demonstrated on stationary and rotating cylinders, with aerodynamic and aeroacoustic applications discussed in [5]. The frame- work has since been extended to three-dimensional turbu- lence and synthetic-turbulence generation [6], compress- ible Euler flows [7], reacting shear flows [8], lattice Boltz- mann discretizations [9], finite-element formulations [10], pseudospectral methods [11], and probability distribu- tion functions of turbulence [12]; Amaral et al. [13] pro- vide a review of this rapidly developing field.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e7"
+  },
+  {
+   "type": "text_block",
+   "subtype": "footnote",
+   "bbox": [
+    231,
+    2970,
+    579,
+    3013
+   ],
+   "reading_order": 8,
+   "text": "∗ looyujun@umich.edu",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e8"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1321,
+    2221,
+    2342,
+    3021
+   ],
+   "reading_order": 9,
+   "text": "Immersed bodies pose a particular challenge for this Eulerian formulation. The state-of-the-art treatment, in- troduced in [2], is the approximate MPS mask: a smooth surrogate m(x) of the body indicator function θ(x) is compressed by TT-cross interpolation [14, 15] and ap- plied element-wise to the velocity MPS at every time step. The construction is elegant for static rigid bodies and has been extended to curvilinear coordinates aligned with simple rotating bodies [4]; the lattice-Boltzmann variant of [9], which enforces no-slip conditions through MPS-compressed bounce-back, is likewise tied to a static geometry. To our knowledge, no MPS/QTT-based CFD solver in the published literature handles deforming bod- ies, or moving bodies beyond these special cases. Two difficulties arise in extending Eulerian MPS solvers in this direction. First, for a deforming body the mask must be rebuilt at every step. Each rebuild is a TT-cross con-",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e9"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    230,
+    1246,
+    505
+   ],
+   "reading_order": 1,
+   "text": "struction whose cost grows with the bond dimension of the mask, and that bond dimension grows quickly for thin or sharp geometries [2]. Rigid translations by an integer number of grid cells can instead be applied exactly with MPO shift operators; no comparable operator exists for a general deformation.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e10"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    526,
+    1246,
+    1182
+   ],
+   "reading_order": 2,
+   "text": "Second, compressibility of the velocity field itself is not guaranteed. Low-rank MPS descriptions have been demonstrated mainly for two-dimensional decaying turbulence and moderate-Reynolds-number flows [1, 2]. At Re = 107 , H¨olscher et al. [3] find that the bond dimension required at a fixed truncation error saturates, but that this truncation no longer reproduces the energy spectrum, and that Kelvin-Helmholtz roll-up of shear layers raises the required bond dimension. Flows past moving bodies are dominated by such structures: vortex sheets shed from the body roll up into thin filaments that are nearly discontinuous at the grid scale, and are therefore expected to inflate the bond dimension needed to represent the velocity field.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e11"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    1203,
+    1246,
+    2146
+   ],
+   "reading_order": 3,
+   "text": "We propose a quantum-inspired solver that addresses both difficulties by compressing the operator rather than the flow state: instead of encoding the velocity field as an MPS, we compress the (regularized) Biot-Savart kernel that maps vorticity to velocity. Because the kernel depends only on relative position, it is fixed for the entire simulation: its matrix-product-operator (MPO) representation is precomputed once in an offline stage, and reused at every time step regardless of how the body and the vortex particles evolve. The flow itself is represented by Lagrangian vortex particles, which naturally trace the vorticity field and accommodate filamentary structures without tensor-compression error; each immersed body is represented by a bound vortex sheet on Lagrangian surface points, which releases vorticity into the particle field. This approach complements the framework of [2] in two respects: it eliminates the need to re-mask the velocity at each time step, and it removes the requirement that the velocity field itself admit a low-rank MPS representation.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e12"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    2167,
+    1246,
+    3014
+   ],
+   "reading_order": 4,
+   "text": "The central technical observation underlying this strat- egy is a lifting theorem. The use of QTT represen- tations for translation-invariant operators goes back to Khoromskij [16] and Kazeev et al. [17], who studied mul- tilevel Toeplitz matrices and high-dimensional convolu- tion; more recently, Chen et al. [18] showed that the dis- crete Fourier transform itself admits a low-rank MPO representation in quantics coordinates. In particular, for the serial (also called fused) ordering of the binary coor- dinates, Kazeev et al. showed that a generating vector of MPS (QTT) rank p yields a general multilevel Toeplitz matrix of MPO rank at most 2p. Their generating vec- tor encodes both positive and negative coordinate dif- ferences. Here we establish the corresponding result for the interleaved ordering used in our algorithm: if a d- dimensional kernel has MPS rank r when sampled on a uniform grid in interleaved binary coordinates, then the associated one-sided (triangular) convolution operator",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e13"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1321,
+    222,
+    2342,
+    601
+   ],
+   "reading_order": 5,
+   "text": "admits an MPO of rank at most 2dr. For the one-sided operators considered here, the corresponding serial and interleaved rank-inflation constants are sharp, as demon- strated by separable exponential kernels. Thus, under either of the two natural bit orderings, grid-independent tensor rank of the kernel implies grid-independent ten- sor rank of the convolution operator, although the kernel ranks themselves depend on the ordering.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e14"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1321,
+    621,
+    2342,
+    2185
+   ],
+   "reading_order": 6,
+   "text": "This lifting theorem suggests that tensor compression is useful not only for storage, but also for accelerating the long-range interaction itself. Corona et al. [19] used QTT to compress and invert discretized boundaryintegral operators, exploiting their translation invariance on uniform grids, and, building on TT-cross interpolation [14], recent advances in quantics tensor cross interpolation (QTCI) [15, 20] have made black-box construction of such tensor representations practical for a wide class of smooth kernels. We use these tools to construct a compact MPO representation of the moment-tolocal (M2L) stage of a single-level fast multipole method (FMM) [21] directly from kernel evaluations. When the M2L operator has bounded MPO rank, the long-range step becomes a tensor-network contraction whose cost scales linearly in the number of boxes, up to logarithmic factors, removing the cost quadratic in the number of boxes that otherwise restricts single-level FMM to O(N 4/3 ) complexity [22]. Tensor compression has previously been used in computational electromagnetics to reduce the storage cost of FMM translation operators and multipole coefficients [23-25]; here the compressed representation instead plays a direct algorithmic role, reducing both memory and application cost. Although ordinary TT compression could in principle provide the same acceleration, this would require low separation rank across the physical coordinates, whereas QTT exposes low-rank structure across binary scales and can therefore remain efficient even when such physical-coordinate separability is absent. Like ordinary TT compression, the rank of the serial QTT ordering depends on the separation rank across physical coordinates, hence we use the interleaved ordering in this work.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e15"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1321,
+    2205,
+    2342,
+    2910
+   ],
+   "reading_order": 7,
+   "text": "We package the resulting algorithm as DiffVortex, implemented in PyTorch [26] so that the entire simulation is differentiable end-to-end (Section IV); gradients of a downstream objective with respect to particle, kernel, or body-shape parameters then follow directly, without hand-derived adjoint equations. Immersed bodies enter only through the surface points, the bound vortex sheet and the wall vorticity flux, so prescribed moving and deforming bodies are handled by the same machinery as rigid ones; freely moving bodies require only coupling to a body model (Section VI). No compression is applied to the instantaneous flow state: all tensor-compression error is confined to the static, precomputed moment-tolocal tensor and can be reduced by tightening the QTCI tolerance, at the cost of a larger rank.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e16"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1321,
+    2930,
+    2342,
+    3014
+   ],
+   "reading_order": 8,
+   "text": "The contributions of this paper are threefold. (i) An interleaved-ordering lifting theorem: a one-sided convolu-",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e17"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    230,
+    1246,
+    1078
+   ],
+   "reading_order": 1,
+   "text": "tion operator generated by a kernel of MPS rank r admits an MPO of rank at most 2dr, complementing the serial- ordering construction of Kazeev et al. [17]; the rank- inflation constants 2 and 2d are sharp for the one-sided operators considered here. (ii) DiffVortex, a differen- tiable single-level fast-multipole vortex-particle solver in which the moment-to-local operator is precomputed once as an MPO and reused unchanged at every time step; combined with the classical bound-vortex-sheet treat- ment of immersed bodies [27], it handles moving and deforming bodies, requiring neither re-masking nor a low- rank velocity field. (iii) Numerical evidence: MPO ranks of the moment-to-local operator that do not grow with grid size, scaling to 6.7 × 107 particles on a single GPU, validation against reference vortex-method and exact so- lutions, demonstrations with moving, multiple and de- forming bodies, and gradients propagated through the full time integration.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e18"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    1089,
+    1246,
+    1460
+   ],
+   "reading_order": 2,
+   "text": "The paper is organized as follows. Section II states the vorticity formulation and the treatment of immersed bodies; Section III states the lifting theorem; Section IV describes the DiffVortex algorithm and its complexity; Section V presents numerical results; and Section VI discusses extensions. The proof of the lifting theorem, the comparison of the two orderings, and the moment-tolocal coefficients are given in the appendices.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e19"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    520,
+    1561,
+    951,
+    1594
+   ],
+   "reading_order": 3,
+   "text": "II. FORMULATION",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e20"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    1666,
+    1246,
+    1750
+   ],
+   "reading_order": 4,
+   "text": "We consider the two-dimensional incompressible Navier-Stokes equations in the fluid domain",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e21"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    578,
+    1779,
+    891,
+    1829
+   ],
+   "reading_order": 5,
+   "text": null,
+   "latex": "\\Omega_{f}(t)=\\Omega\\setminus\\mathcal{B}(t),",
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e22"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    1858,
+    1246,
+    1942
+   ],
+   "reading_order": 6,
+   "text": "where B(t) denotes the region formed by the union of one or more immersed bodies:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e23"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    428,
+    1957,
+    1041,
+    2057
+   ],
+   "reading_order": 7,
+   "text": null,
+   "latex": "\\partial_{t}\\boldsymbol{u}+(\\boldsymbol{u}\\cdot\\nabla)\\boldsymbol{u}=-\\frac{1}{\\varrho}\\nabla p+\\nu\\nabla^{2}\\boldsymbol{u},",
+   "eq_number": "(1)",
+   "page_num": 3,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e24"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    605,
+    2072,
+    786,
+    2108
+   ],
+   "reading_order": 8,
+   "text": null,
+   "latex": "\\nabla\\cdot\\boldsymbol{u}=0.",
+   "eq_number": "(2)",
+   "page_num": 3,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e25"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    2148,
+    1246,
+    2305
+   ],
+   "reading_order": 9,
+   "text": "where ϱ is the fluid density, p the pressure, and ν the kinematic viscosity. On the body surface we prescribe the material velocity u∂B and impose no-slip,",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e26"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    529,
+    2309,
+    939,
+    2357
+   ],
+   "reading_order": 10,
+   "text": null,
+   "latex": "\\boldsymbol{u}=\\boldsymbol{u}_{\\partial\\mathcal{B}}\\qquad\\text{on }\\partial\\mathcal{B}(t).",
+   "eq_number": "(3)",
+   "page_num": 3,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e27"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    267,
+    2388,
+    833,
+    2424
+   ],
+   "reading_order": 11,
+   "text": "Introducing the scalar vorticity",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e28"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    573,
+    2454,
+    894,
+    2504
+   ],
+   "reading_order": 12,
+   "text": null,
+   "latex": "\\omega=\\partial_{x}u_{y}-\\partial_{y}u_{x},",
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e29"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    2532,
+    794,
+    2569
+   ],
+   "reading_order": 13,
+   "text": "and taking the curl of (1) gives",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e30"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    415,
+    2593,
+    1053,
+    2648
+   ],
+   "reading_order": 14,
+   "text": null,
+   "latex": "\\partial_{t}\\omega+\\boldsymbol{u}\\cdot\\nabla\\omega=\\nu\\nabla^{2}\\omega\\qquad\\text{in }\\Omega_{f}(t).",
+   "eq_number": "(4)",
+   "page_num": 3,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e31"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    2677,
+    1246,
+    2809
+   ],
+   "reading_order": 15,
+   "text": "The velocity induced by the fluid vorticity is given by the Biot-Savart law (the contribution of the bound vortex sheet on ∂B is added in Section IIA),",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e32"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    351,
+    2838,
+    1117,
+    3009
+   ],
+   "reading_order": 16,
+   "text": null,
+   "latex": "\\begin{aligned}\\boldsymbol{u}(\\boldsymbol{x},t)&=\\boldsymbol{u}_{\\infty}(\\boldsymbol{x},t)\\\\&\\quad+\\int_{\\Omega_{f}(t)}\\boldsymbol{K}(\\boldsymbol{x}-\\boldsymbol{x}^{\\prime})\\,\\omega(\\boldsymbol{x}^{\\prime},t)\\,dA_{\\boldsymbol{x}^{\\prime}},\\end{aligned}",
+   "eq_number": "(5)",
+   "page_num": 3,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e33"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1321,
+    221,
+    2286,
+    272
+   ],
+   "reading_order": 17,
+   "text": "where, with r⊥ = (-r2, r1), the Biot-Savart kernel is",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e34"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1681,
+    297,
+    1979,
+    406
+   ],
+   "reading_order": 18,
+   "text": null,
+   "latex": "\\boldsymbol{K}(\\boldsymbol{r})=\\frac{1}{2\\pi}\\frac{\\boldsymbol{r}^{\\perp}}{|\\boldsymbol{r}|^{2}}.",
+   "eq_number": "(6)",
+   "page_num": 3,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e35"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1321,
+    438,
+    2342,
+    1047
+   ],
+   "reading_order": 19,
+   "text": "and u∞ is the imposed background (free-stream) velocity. Equation (5) implicitly enforces incompressibility. In the vorticity-velocity formulation, the tangential no-slip condition is not imposed directly on ω. Instead, following Lighthill [28] (see also [29]), the vorticity generated at a viscous solid boundary enters through a Neumann-type vorticity-flux condition on ∂B(t) [27, 30, 31] to cancel the slip velocity. Numerically, this flux is incorporated into the viscous update of the vortex particles so that the reconstructed fluid velocity matches the prescribed wall motion. We use the classical vortex-method treatment of this boundary process [27, 30, 31] and focus here on the acceleration of the resulting Biot-Savart interactions.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e36"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1321,
+    1058,
+    2342,
+    1142
+   ],
+   "reading_order": 20,
+   "text": "The vorticity is represented by a collection of Lagrangian point vortices,",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e37"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1574,
+    1214,
+    2084,
+    1348
+   ],
+   "reading_order": 21,
+   "text": null,
+   "latex": "\\omega(\\boldsymbol{x},t)\\approx\\sum_{j=1}^{N}\\Gamma_{j}(t)\\,\\delta_{\\boldsymbol{x}_{j}(t)}(\\boldsymbol{x}).",
+   "eq_number": "(7)",
+   "page_num": 3,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e38"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1321,
+    1381,
+    2342,
+    2391
+   ],
+   "reading_order": 22,
+   "text": "Here xj and Γj denote the particle positions and circulations, and δxj(t) is the Dirac mass at the particle position xj(t). Whenever a mesh-based approximation of the vorticity is required, these particle strengths are interpolated onto a Cartesian grid with mesh spacing ∆x = O(δ), with δ the blob radius of (9), using the compactly supported interpolating M ′4 kernel [32]. The particles are advected with the local fluid velocity, while viscosity and wall-generated vorticity modify their circulations according to the vortex-particle discretization described in Section IV. The diffusion step is applied with particle strength exchange (PSE) [27] with kernel width σ = √2ν∆t, and the mesh spacing is set to ∆x = 23 σ with blob radius δ =∆x, so that the overlap condition holds; these choices fix the diffusion number at ν∆t/∆x2 = 9/8. The particles are periodically remeshed onto this lattice to control Lagrangian distortion [33], so ∆x is also the particle spacing. In the inviscid calculations of Section VC there is no PSE step and σ plays no role; there ∆x is fixed by the number of particles laid over the vortex support and δ = 32 ∆x.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e39"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1321,
+    2389,
+    2342,
+    2473
+   ],
+   "reading_order": 23,
+   "text": "The velocity associated with the particle distribution is recovered from the regularized Biot-Savart law,",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e40"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1390,
+    2505,
+    2217,
+    2639
+   ],
+   "reading_order": 24,
+   "text": null,
+   "latex": "\\boldsymbol{u}(\\boldsymbol{x},t)=\\boldsymbol{u}_{\\infty}(\\boldsymbol{x},t)+\\sum_{j=1}^{N}\\boldsymbol{K}_{\\delta}(\\boldsymbol{x}-\\boldsymbol{x}_{j}(t))\\,\\Gamma_{j}(t),",
+   "eq_number": "(8)",
+   "page_num": 3,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e41"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1321,
+    2675,
+    2332,
+    2711
+   ],
+   "reading_order": 25,
+   "text": "where, for the vortex-blob regularization used here [34],",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e42"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1627,
+    2742,
+    2033,
+    2850
+   ],
+   "reading_order": 26,
+   "text": null,
+   "latex": "\\boldsymbol{K}_{\\delta}(\\boldsymbol{r})=\\frac{1}{2\\pi}\\frac{\\boldsymbol{r}^{\\perp}}{|\\boldsymbol{r}|^{2}+\\delta^{2}}.",
+   "eq_number": "(9)",
+   "page_num": 3,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e43"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1321,
+    2883,
+    2342,
+    3014
+   ],
+   "reading_order": 27,
+   "text": "This is a regularized point-vortex quadrature of (5); the bound-sheet contribution is treated separately in Section IIA.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e44"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    230,
+    1246,
+    935
+   ],
+   "reading_order": 1,
+   "text": "Like the singular kernel, Kδ depends only on the relative displacement r, so the velocity evaluation is a translation-invariant N-body sum. This is the property that all fast summation methods exploit. In a fast multipole method on a uniform box grid, for example, the moment-to-local translations depend only on relative box positions and are precomputed once [21, 22]; kernelindependent variants further compress them by SVD or FFT [35, 36], and adaptive treecodes apply the same idea to regularized vortex particles [37]. Our departure is in how this fixed operator is compressed. Rather than treating each translation separately, we compress the full moment-to-local tensor, over all box offsets and expansion indices, as a single MPO in quantized coordinates (Sections III and IV).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e45"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    436,
+    1046,
+    1035,
+    1079
+   ],
+   "reading_order": 2,
+   "text": "A. Embedding flexible bodies",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e46"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    1151,
+    1246,
+    1617
+   ],
+   "reading_order": 3,
+   "text": "A flexible body is represented in two dimensions by an ordered set of surface points {yk(t)}N∂ k=1 ; when several bodies are present, N∂ denotes the total number of surface points over all of them. For an actively deforming body the configuration yk(t) is prescribed, while for a passive body it evolves under the appropriate structural equations. The body enters the vortex formulation through a bound vortex sheet supported on ∂B(t), together with the viscous production and release of vorticity from the surface.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e47"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    1630,
+    1246,
+    1762
+   ],
+   "reading_order": 4,
+   "text": "At each time step, the instantaneous bound-sheet strength is determined from the no-penetration (impermeability) condition",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e48"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    249,
+    1811,
+    1146,
+    1861
+   ],
+   "reading_order": 5,
+   "text": null,
+   "latex": "\\boldsymbol{n}(\\boldsymbol{y}_{k},t)\\cdot\\left[\\boldsymbol{u}_{\\omega}(\\boldsymbol{y}_{k},t)+\\boldsymbol{u}_{\\gamma}(\\boldsymbol{y}_{k},t)-\\boldsymbol{u}_{\\partial\\mathcal{B}}(\\boldsymbol{y}_{k},t)\\right]=0,",
+   "eq_number": "(10)",
+   "page_num": 4,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e49"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    1909,
+    331,
+    1945
+   ],
+   "reading_order": 6,
+   "text": "where",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e50"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    423,
+    1986,
+    1044,
+    2120
+   ],
+   "reading_order": 7,
+   "text": null,
+   "latex": "\\boldsymbol{u}_{\\omega}(\\boldsymbol{y}_{k},t)=\\sum_{j=1}^{N}\\boldsymbol{K}_{\\delta}(\\boldsymbol{y}_{k}-\\boldsymbol{x}_{j})\\Gamma_{j}(t)",
+   "eq_number": "(11)",
+   "page_num": 4,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e51"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    2169,
+    1246,
+    2205
+   ],
+   "reading_order": 8,
+   "text": "is the velocity induced by the free vortex particles, while",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e52"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    288,
+    2250,
+    1106,
+    2358
+   ],
+   "reading_order": 9,
+   "text": null,
+   "latex": "\\boldsymbol{u}_{\\gamma}(\\boldsymbol{y}_{k},t)=\\mathrm{p.v.}\\int_{\\partial\\mathcal{B}(t)}\\boldsymbol{K}(\\boldsymbol{y}_{k}-\\boldsymbol{y}^{\\prime})\\gamma(\\boldsymbol{y}^{\\prime},t)\\,ds^{\\prime}",
+   "eq_number": "(12)",
+   "page_num": 4,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e53"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    2404,
+    1246,
+    2822
+   ],
+   "reading_order": 10,
+   "text": "is the velocity induced by the bound vortex sheet, evaluated with the unregularized Biot-Savart kernel (6). Discretizing the sheet at the surface points gives the unknown strengths γk(t) ≈ γ(yk, t), k = 1, . . . ,N∂, from which the circulation released by panel k is γk ∆sk with ∆sk the panel arc length. The resulting boundaryintegral equation is supplemented by the appropriate circulation constraint, so that the bound-sheet solution is consistent with Kelvin's circulation theorem [27, 30-32].",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e54"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    2835,
+    1246,
+    3014
+   ],
+   "reading_order": 11,
+   "text": "The no-penetration condition determines the instanta- neous bound vortex sheet, but does not by itself enforce no-slip. The remaining tangential velocity mismatch on the fluid side of the surface represents the vorticity that",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e55"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1321,
+    230,
+    2342,
+    744
+   ],
+   "reading_order": 12,
+   "text": "must be generated by viscous stresses at the wall. Fol- lowing classical viscous vortex methods [27, 30, 31], the bound vortex sheet is released from the surface into the fluid as a wall vorticity flux and incorporated into the free vortex-particle population. In the present implemen- tation the sheet is re-solved against the current particle field at every step and shed in its entirety, distributed over a diffusion length √ 2ν∆t normal to the surface. In this way the no-slip condition is recovered through vortic- ity production, rather than imposed directly as a bound- ary condition on the vorticity–velocity formulation.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e56"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1321,
+    755,
+    2342,
+    1173
+   ],
+   "reading_order": 13,
+   "text": "The two velocity evaluations therefore play distinct roles. Interactions involving the bound vortex sheet are evaluated with the singular boundary kernel, whereas interactions among free particles use the regularized kernel Kδ. The tensor-network acceleration developed below applies to the latter long-range particle interactions; the body geometry itself remains fully Lagrangian and may translate, rotate, or deform without reconstruction of an Eulerian mask.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e57"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1505,
+    1278,
+    2157,
+    1310
+   ],
+   "reading_order": 14,
+   "text": "III. THE LIFTING THEOREM",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e58"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1343,
+    1380,
+    2320,
+    1413
+   ],
+   "reading_order": 15,
+   "text": "A. Quantized coordinates and MPO contractions",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e59"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1321,
+    1484,
+    2342,
+    1568
+   ],
+   "reading_order": 16,
+   "text": "Following [14, 16, 19, 38], we write a one-dimensional index i ∈ {0, . . . , 2L - 1} in binary as",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e60"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1701,
+    1651,
+    1959,
+    1781
+   ],
+   "reading_order": 17,
+   "text": null,
+   "latex": "i=\\sum_{k=0}^{L-1}i^{(k)}2^{k},",
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e61"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1321,
+    1823,
+    2342,
+    1963
+   ],
+   "reading_order": 18,
+   "text": "and interpret a vector c of length 2L as an L-fold tensor ˜ci(0) ···i(L-1) = ci. A 2L × 2L matrix A is correspondingly reshaped as",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e62"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1587,
+    2002,
+    2073,
+    2065
+   ],
+   "reading_order": 19,
+   "text": null,
+   "latex": "\\widetilde{A}_{i^{(0)}j^{(0)}\\ldots i^{(L-1)}j^{(L-1)}}=A_{ij}.",
+   "eq_number": "(13)",
+   "page_num": 4,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e63"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1321,
+    2105,
+    2342,
+    2285
+   ],
+   "reading_order": 20,
+   "text": "If this tensor admits an MPO representation with maximal bond dimension (rank) r, it can be applied to a dense vector in O(r2L2L) operations by contracting one bit level at a time [19].",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e64"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1321,
+    2296,
+    2342,
+    2639
+   ],
+   "reading_order": 21,
+   "text": "In d dimensions, there are two natural orderings of the quantized coordinates. The serial ordering groups all bits belonging to the same physical coordinate, whereas the interleaved ordering groups the d coordinate bits belonging to the same dyadic level into one core, so that the cores run over levels k = 0, . . . ,L- 1, each carrying (i(k) 1 , . . . , i(k) d ).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e65"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1688,
+    2731,
+    1975,
+    2764
+   ],
+   "reading_order": 22,
+   "text": "B. Statement",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e66"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1321,
+    2826,
+    2342,
+    3014
+   ],
+   "reading_order": 23,
+   "text": "Let a scalar function f : [0, 1]d →R be sampled on the uniform grid xi = i/(2L -1), i = 0, . . . , 2L -1, in each coordinate, giving the sampled kernel fi = f(xi1 , . . . , xid ) with 2Ld entries. We denote the maximal MPS (QTT)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e67"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    230,
+    1246,
+    362
+   ],
+   "reading_order": 1,
+   "text": "ranks of fi in the serial and interleaved orderings by rS and rI, respectively. The associated one-sided (triangular) discrete convolution operator is",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e68"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    246,
+    410,
+    1151,
+    460
+   ],
+   "reading_order": 2,
+   "text": null,
+   "latex": "(T_{f})_{\\boldsymbol{i},\\boldsymbol{j}}=f(x_{i_{1}}-x_{j_{1}},\\ldots,x_{i_{d}}-x_{j_{d}})\\,\\mathbf{1}_{i_{1}\\geq j_{1},\\ldots,i_{d}\\geq j_{d}}.",
+   "eq_number": "(14)",
+   "page_num": 5,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e69"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    509,
+    1246,
+    784
+   ],
+   "reading_order": 3,
+   "text": "Theorem 1 (Lifting). Let rS and rI be the exact maximal MPS ranks of the sampled kernel fi in the serial and interleaved orderings, respectively. Then the convolution operator Tf in (14) admits MPO representations, in the same two orderings, whose maximal ranks RS and RI satisfy",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e70"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    508,
+    828,
+    989,
+    881
+   ],
+   "reading_order": 4,
+   "text": null,
+   "latex": "R_{\\mathrm{S}}\\le\\ 2r_{\\mathrm{S}},\\qquad R_{\\mathrm{I}}\\le2^{d}r_{\\mathrm{I}}.",
+   "eq_number": "(15)",
+   "page_num": 5,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e71"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    930,
+    886,
+    966
+   ],
+   "reading_order": 5,
+   "text": "For L ≥ 2, both constants are sharp.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e72"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    1014,
+    1246,
+    1432
+   ],
+   "reading_order": 6,
+   "text": "These estimates follow from the observation that bitby-bit subtraction generates one borrow bit per coordinate, which can be threaded through the bond dimension as a finite-state machine. Carrying the arithmetic carry on the bond index is the same device used for QTT shift and difference operators [39] and for affine coordinate transformations of quantics variables [40]. The factor 2d counts the possible states of the joint borrow. Sharpness follows from the separable exponential",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e73"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    481,
+    1521,
+    988,
+    1654
+   ],
+   "reading_order": 7,
+   "text": null,
+   "latex": "f(\\boldsymbol{x})=\\prod_{\\mu=1}^{d}a_{\\mu}^{x_{\\mu}},\\qquad a_{\\mu}>0,",
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e74"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    1704,
+    1246,
+    1884
+   ],
+   "reading_order": 8,
+   "text": "which has MPS rank one in either ordering but generates convolution operators of exact MPO rank 2 in the serial ordering and 2d in the interleaved ordering. A complete proof is given in Section A.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e75"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    1896,
+    1246,
+    2149
+   ],
+   "reading_order": 9,
+   "text": "The theorem also transfers to approximate ranks in the max norm. Every entry of Tf is either zero or an entry of the sampled kernel, so if ˜ fi has rank r and maxi |fi- ˜ fi| ≤ ε, then T ˜ f has rank at most 2r (serial) or 2d r (interleaved) and satisfies maxi,j |(Tf -T˜ f )i,j | ≤ ε.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e76"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    2167,
+    1246,
+    3014
+   ],
+   "reading_order": 10,
+   "text": "Remark 1. The two estimates are conditional on the rank of the kernel in their respective orderings and therefore do not imply that either ordering is uniformly preferable. Indeed, rS and rI arise from different tensor unfoldings and need not have the same dependence on either L or d. Consequently, the explicit factors 2 and 2d do not capture the full dimension dependence of the resulting MPO ranks. Furthermore, Theorem 1 concerns exact algebraic tensor ranks. In practice, the kernel and operator are approximated at a prescribed tolerance, and their numerical ranks may be substantially smaller than the exact bounds. Beyond the max-norm transfer noted above, neither estimate in (15) controls this singular-value truncation; the numerical behavior of the two orderings is compared in Section B, where we find that the interleaved ordering has lower (for √b ≥ 32) and more stable maximum ranks for the kernel considered in this study, despite having a larger explicit factor.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e77"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1321,
+    230,
+    2342,
+    648
+   ],
+   "reading_order": 11,
+   "text": "Remark 2. For smooth kernels, the approximate MPS rank of the sampled kernel is controlled by its regularity rather than directly by the mesh, rigorously so in one dimension [38]. The lifting theorem shows that, for either ordering, grid-independent kernel rank (exact, or approximate in the max norm) implies grid-independent operator rank. Numerically, the corresponding MPO ranks remain nearly bounded for the real-analytic kernel considered here (d = 2; see Section B and [15]).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e78"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1321,
+    675,
+    2342,
+    998
+   ],
+   "reading_order": 12,
+   "text": "Remark 3. Combined with rank bounds for smooth kernels, the lifting theorem explains why the convolution operators they induce can be compressed in quantized coordinates even when the kernels are not separable in physical coordinates. It complements the empirical observations of [1-3] that moderate-Reynolds-number velocity fields admit compact MPS representations.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e79"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1321,
+    1025,
+    2342,
+    1157
+   ],
+   "reading_order": 13,
+   "text": "Remark 4. The preceding result extends to two-sided convolution operators. For each subset S ⊆ {1, . . . , d}, define the reflection",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e80"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1481,
+    1201,
+    2179,
+    1249
+   ],
+   "reading_order": 14,
+   "text": null,
+   "latex": "\\alpha_{S}[f](x_{1},\\ldots,x_{d})=f(\\sigma_{1}x_{1},\\ldots,\\sigma_{d}x_{d}),",
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e81"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1321,
+    1294,
+    1427,
+    1331
+   ],
+   "reading_order": 15,
+   "text": "where",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e82"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1652,
+    1362,
+    2004,
+    1494
+   ],
+   "reading_order": 16,
+   "text": null,
+   "latex": "\\sigma_{k}=\\begin{cases}-1, & k\\in S,\\\\ 1, & k\\notin S.\\end{cases}",
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e83"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1321,
+    1532,
+    2342,
+    1720
+   ],
+   "reading_order": 17,
+   "text": "Suppose that the restriction of αS[f] to the grid on [0, 1]d admits a bit-interleaved MPS representation of rank at most r for every S. Then the two-sided convolution operator",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e84"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1486,
+    1755,
+    2174,
+    1814
+   ],
+   "reading_order": 18,
+   "text": null,
+   "latex": "\\widetilde{F}_{i_{1},j_{1},\\ldots,i_{d},j_{d}}=f(x_{1}-y_{1},\\ldots,x_{d}-y_{d})",
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e85"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1321,
+    1858,
+    2228,
+    1894
+   ],
+   "reading_order": 19,
+   "text": "admits an MPO representation with rank at most",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e86"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1725,
+    1934,
+    1938,
+    1981
+   ],
+   "reading_order": 20,
+   "text": null,
+   "latex": "5^{d}r-r+1.",
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e87"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1321,
+    2031,
+    1588,
+    2068
+   ],
+   "reading_order": 21,
+   "text": "To see this, let",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e88"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1340,
+    2115,
+    2320,
+    2164
+   ],
+   "reading_order": 22,
+   "text": null,
+   "latex": "P_{k}=\\mathbf{1}_{\\{i_{k}\\geq j_{k}\\}},\\qquad N_{k}=\\mathbf{1}_{\\{i_{k}\\leq j_{k}\\}},\\qquad D_{k}=\\mathbf{1}_{\\{i_{k}=j_{k}\\}}.",
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e89"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1321,
+    2205,
+    2265,
+    2247
+   ],
+   "reading_order": 23,
+   "text": "Since Pk +Nk -Dk = 1, we have the exact identity",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e90"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1420,
+    2285,
+    2240,
+    2689
+   ],
+   "reading_order": 24,
+   "text": null,
+   "latex": "\\begin{aligned}\\widetilde{F}_{\\mathbf{i},\\mathbf{j}}&=f(\\mathbf{x}-\\mathbf{y})\\prod_{k=1}^{d}(P_{k}+N_{k}-D_{k})\\\\&=\\sum_{K\\subseteq\\{1,\\ldots,d\\}}(-1)^{|K|}\\\\&\\quad\\times\\left(\\prod_{k\\in K}D_{k}\\right)f(\\mathbf{x}-\\mathbf{y})\\prod_{\\ell\\notin K}(P_{\\ell}+N_{\\ell}).\\end{aligned}",
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e91"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1321,
+    2727,
+    2342,
+    3019
+   ],
+   "reading_order": 25,
+   "text": "Expanding the remaining product (i.e. Q ℓ/∈K(Pℓ+ Nℓ)) yields 2d−|K| one-sided convolution operators, each in- volving d−|K| active coordinate differences. By the pre- ceding theorem, each has MPO rank at most 2d−|K|r. Since the 2d−|K| of them are summed, each term in the sum has rank at most 2d−|K| × 2d−|K|r = 4d−|K|r,",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e92"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    230,
+    1246,
+    381
+   ],
+   "reading_order": 1,
+   "text": "with the exception of the term corresponding to K = {1, . . . , d}, f(0)I, which has rank one rather than r. Since there are \u0000d k \u0001 subsets K with |K| = k,",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e93"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    428,
+    418,
+    1040,
+    614
+   ],
+   "reading_order": 2,
+   "text": null,
+   "latex": "\\begin{aligned}\\mathrm{rank}_{\\mathrm{MPO}}(\\widetilde{F})&\\leq\\sum_{k=0}^{d-1}\\binom{d}{k}4^{d-k}r+1\\\\&=(5^{d}-1)r+1.\\end{aligned}",
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e94"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    660,
+    1246,
+    839
+   ],
+   "reading_order": 3,
+   "text": "This covers the moment-to-local tensor of Section IV, which is a two-sided convolution with the near-field stencil masked out; the mask is absorbed into the kernel and does not increase the bound.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e95"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    428,
+    943,
+    1043,
+    977
+   ],
+   "reading_order": 4,
+   "text": "IV. ALGORITHM: DIFFVORTEX",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e96"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    1047,
+    1246,
+    1131
+   ],
+   "reading_order": 5,
+   "text": "The procedure for one time step is summarized in Figure 1.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e97"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    331,
+    1236,
+    1141,
+    1312
+   ],
+   "reading_order": 6,
+   "text": "A. Single-level fast multipole with MPO compression",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e98"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    1348,
+    1246,
+    1945
+   ],
+   "reading_order": 7,
+   "text": "We cover the particle cloud with a uniform √b × √b grid of b square boxes of side h, with centers cp. The compressed operator is built for a fixed choice of x and y limits, box side h and blob radius δ, so the grid is fixed for the whole run and is sized so that the wake does not reach its edge; the few particles that do leave are discarded, and the circulation they carry is monitored as a diagnostic. For two well-separated boxes, with center separation R exceeding (2 + √2)h, the stream function ψ of the blob-regularized Biot-Savart kernel admits a multipole expansion of order P, i.e. truncated after P terms of a logarithmic series (Section C),",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e99"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    449,
+    1991,
+    1019,
+    2091
+   ],
+   "reading_order": 8,
+   "text": null,
+   "latex": "\\psi(\\boldsymbol{t},\\boldsymbol{s})=\\sum_{\\gamma}\\boldsymbol{t}^{\\gamma}\\sum_{\\alpha}C_{\\gamma,\\alpha}(\\boldsymbol{R})\\,\\boldsymbol{s}^{\\alpha},",
+   "eq_number": "(16)",
+   "page_num": 6,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e100"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    2135,
+    1246,
+    2443
+   ],
+   "reading_order": 9,
+   "text": "where t and s are target and source positions relative to their box centers, R is the center-to-center displacement of the boxes, the multi-indices satisfy |γ|+|α| ≤ 2P, and Cγ,α are explicit coefficients derived in Section C. The induced velocity in a target box is then a sum over sourcebox moments Mα(Cq) = ∑j∈Cq Γj sαj , with sj = xj -cq.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e101"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    2428,
+    1246,
+    2517
+   ],
+   "reading_order": 10,
+   "text": "The far-field contribution to the velocity at a particle xi in box p, with ti = xi -cp, is",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e102"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    259,
+    2555,
+    1135,
+    2787
+   ],
+   "reading_order": 11,
+   "text": null,
+   "latex": "\\begin{aligned}u_{i}^{\\mathrm{far}}&=-\\sum_{|\\gamma|\\geq1}\\gamma_{2}\\,\\boldsymbol{t}_{i}^{\\gamma-(0,1)}\\sum_{\\alpha}\\sum_{q}F_{p-q,\\gamma,\\alpha}\\,M_{\\alpha}(\\mathcal{C}_{q}),\\\\v_{i}^{\\mathrm{far}}&=\\sum_{|\\gamma|\\geq1}\\gamma_{1}\\,\\boldsymbol{t}_{i}^{\\gamma-(1,0)}\\sum_{\\alpha}\\sum_{q}F_{p-q,\\gamma,\\alpha}\\,M_{\\alpha}(\\mathcal{C}_{q}),\\end{aligned}",
+   "eq_number": "(17)",
+   "page_num": 6,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e103"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    2835,
+    1246,
+    3014
+   ],
+   "reading_order": 12,
+   "text": "with Fp−q,γ,α = 1{∥p−q∥∞>w} Cγ,α(cp −cq), where 1{∥p−q∥∞>w} excludes the near-field stencil, a (2w +1)× (2w + 1) block of boxes of half-width w. This half-width is dictated by convergence of the multipole series: the",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e104"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1321,
+    230,
+    2342,
+    1571
+   ],
+   "reading_order": 13,
+   "text": "expansion converges for all particle positions provided that R > (2 + √ 2)h ≈3.41h. The nearest box pair on the ring ∥p −q∥∞= m is the axis-aligned one, at sep- aration mh, so convergence requires the first far ring to satisfy m ≥4, i.e. w ≥3. We take w = 4 through- out. The near-field cost is O(N) at fixed box occu- pancy N/b, with (2w + 1)2N/b = 81 N/b pair interac- tions per particle; since the far-field contraction is instead O(bP 2) and independent of N, the two terms trade of against each other and b should be chosen to grow with N (see Section V B). For each fixed (γ, α), Fp−q,γ,α is a translation-invariant function of p −q sampled on a uni- form √ b × √ b grid, essentially the setting of Theorem 1; for any fixed p, q, Fp−q,γ,α has the binomial (Pascal-type) structure of Section C in (γ, α), which in practice also compresses well (Section V A). Indexing the tensor with the interleaved bits of (p, q) followed by the interleaved bits of (γ, α), with the multi-indices packed triangularly (|γ| + |α| ≤2P), and applying quantics tensor cross in- terpolation [15], we obtain an MPO representation bF whose ranks do not grow with b for the kernels stud- ied here (Section V A), consistent with smoothness-based rank bounds [38]. The contraction P q Fp−q,γ,αMα(Cq) is then performed in O(bP 2χ2) operations up to logarith- mic factors, where χ is the MPO bond dimension. Since χ does not grow with b for the kernels studied here (Sec- tion V A), the factor χ2 is a bounded constant and the cost is O(bP 2) in b and P.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e105"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1676,
+    1695,
+    1987,
+    1728
+   ],
+   "reading_order": 14,
+   "text": "B. Complexity",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e106"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1321,
+    1803,
+    2342,
+    1887
+   ],
+   "reading_order": 15,
+   "text": "For uniformly distributed particles with b ∼ N, the cost per velocity evaluation breaks down as",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e107"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1372,
+    1936,
+    2288,
+    2247
+   ],
+   "reading_order": 16,
+   "text": null,
+   "latex": "\\begin{aligned}T(N)&=\\underbrace{\\mathcal{O}(NP^{2})}_{\\text{moments}}+\\underbrace{\\mathcal{O}\\big((2w+1)^{2}N^{2}/b\\big)}_{\\text{near field}}\\\\&\\quad+\\underbrace{\\mathcal{O}(bP^{2}\\log b)}_{\\text{far-field MPO contraction}}+\\underbrace{\\mathcal{O}(NP^{2})}_{\\text{local expansion eval.}}\\\\&=\\mathcal{O}(NP^{2}\\log N).\\end{aligned}",
+   "eq_number": "(18)",
+   "page_num": 6,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e108"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1321,
+    2303,
+    2342,
+    3014
+   ],
+   "reading_order": 17,
+   "text": "i.e. linear in the number of particles, up to a logarithmic factor, for fixed P , w and occupancy N/b. Each RK2 step requires two such evaluations, and the construction of ̂ F is a one-time offline cost (Section D). The boundary coupling adds the cost of the no-penetration solve, O(N 3 ∂ ) when solved directly, together with the evaluation of the sheet-induced velocity at the particles. The latter is performed as a direct O(NN∂) sum over panels, using the unregularized kernel with an analytic near-panel correction; with N∂ = O(√N) under uniform refinement this is O(N 3/2 ) and is the subdominant term only while N∂ remains small compared with the bulk cloud. The classical b2P 4 barrier of single-level FMM [22] is removed by the MPO contraction, whose bounded rank is explained by the lifting theorem.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e109"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    225,
+    966,
+    2342,
+    1317
+   ],
+   "reading_order": 1,
+   "text": "FIG. 1. One time step of DiffVortex. The inputs are the particle positions {xj} and strengths {Γj}, the surface points {yk } with prescribed wall velocity u∂B, and the MPO ̂ F. The moment-to-local operator ̂ F (orange) is constructed once, offline, by quantics tensor cross interpolation of the tensor in (17), and is independent of the body's motion and shape. Phase I evaluates the velocity by contracting ̂ F against the box moments in a single bit-level pass, evaluating the resulting local expansions at the particles, and adding a direct sum over the near-field stencil. Phase II solves for the bound-sheet strengths and adds the sheet-induced velocity, computed with the singular kernel K. Phase III advects the particles, updates the body, and releases wall vorticity into the flow. Everything inside the dashed loop is repeated every time step; with the second-order Runge-Kutta (RK2) integrator, Phases I and II are evaluated at each stage. The total cost per step is O(NP 2 logN).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e110"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    538,
+    1426,
+    933,
+    1459
+   ],
+   "reading_order": 2,
+   "text": "C. Implementation",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e111"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    1539,
+    1246,
+    3014
+   ],
+   "reading_order": 3,
+   "text": "DiffVortex is implemented in PyTorch. All oper- ator structure (the box geometry, the bit-interleaved index pattern of bF, the contraction order, and the near-field stencils) is fixed when the operator is built, so the per-step computation graph is a sequence of dense, differentiable tensor contractions over a fixed in- dex structure. Within the fast summation, the particle- to-moment accumulation, the near-field blob kernel and the local-expansion evaluation are compiled and fused with torch.compile [41] in its shape-polymorphic mode, so the changing particle and per-box counts do not force recompilation at every step. The moment-to-local con- traction itself is left in eager mode. Since every stage is expressed in standard tensor algebra, the full time- stepping loop is compatible with automatic differentia- tion: gradients of a downstream objective (drag, thrust, or a shape functional) with respect to particle strengths, body kinematics, or geometric parameters can be ob- tained directly by backpropagating through the simu- lation, without hand-derived adjoint equations. A few steps are not smooth in the parameters: box assignment, the remeshing lattice and the number of released parti- cles are piecewise constant, so the computed gradient is that of the locally smooth branch. Figure 9 shows that it agrees with centered finite differences to ten significant figures. Reverse mode through the MPO contraction re- quires some care: the interleaved layout that bounds the forward sweep’s working set also holds the number of live intermediates near its maximum for most of the sweep, so naive reverse-mode accumulation retains all O(log b) of them at once. We therefore checkpoint each sweep",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e112"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1321,
+    1423,
+    2342,
+    1698
+   ],
+   "reading_order": 4,
+   "text": "segment, which bounds the backward peak to one or two intermediates in exchange for recomputing the contrac- tion once. This also sidesteps the dynamic tree traversal that complicates classical FMM implementations on ac- celerator hardware, and the solver maps directly onto GPUs (Section V B).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e113"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1539,
+    1809,
+    2124,
+    1842
+   ],
+   "reading_order": 5,
+   "text": "V. NUMERICAL RESULTS",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e114"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1321,
+    1914,
+    2342,
+    2332
+   ],
+   "reading_order": 6,
+   "text": "We organize the numerical results into three groups: (i) MPO rank diagnostics for the compressed M2L operator, which determine the feasibility of the framework; (ii) compute-time scaling for randomly distributed particles, which tests the predicted near-linear, O(N logN), complexity; and (iii) physical benchmarks, namely an impulsively started cylinder, inviscid elliptical vortices, and moving, multiple and deforming bodies, together with a check of gradients through the full time integration.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e115"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1354,
+    2443,
+    2309,
+    2476
+   ],
+   "reading_order": 7,
+   "text": "A. MPO rank diagnostics for the M2L operator",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e116"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1321,
+    2549,
+    2342,
+    3014
+   ],
+   "reading_order": 8,
+   "text": "Figures 2 and 3 report the MPO ranks of the momentto-local tensor Fp-q,γ,α constructed by quantics tensor cross interpolation, as a function of the grid size √b, the regularization parameter δ, and the QTCI relative tolerance. The numerical experiments use the twodimensional blob-regularized Biot-Savart kernel of (9) and the multipole expansion of (17), on the unit square, with the near-field mask 1{∥p-q∥∞>4} of Section IV baked into the compressed tensor. The sweep is a full product grid: for each pair (P, δ) with P ∈ {3, 4} and",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e117"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    221,
+    1246,
+    511
+   ],
+   "reading_order": 1,
+   "text": "δ ∈ {10-1 , 10-2 , 10-3 , 10-4 , 10-5}, the grid size is swept over √b ∈ {256, 512, 1024, 2048, 4096, 8192}. The QTCI relative tolerance is 10-8 in this sweep and is varied separately in Figure 3(b). The bit layout is the interleaved, least-significant-bit-first ordering with triangular packing of the multipole indices (Sections IIIA and IV).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e118"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    523,
+    1246,
+    989
+   ],
+   "reading_order": 2,
+   "text": "Cross-interpolation libraries typically report the error at the most recently selected pivot, but we find that using this pivot error as a convergence criterion leads to premature termination. We therefore determine all reported ranks using a held-out criterion: the tensor train is evaluated on a random sample of index patterns not used as pivots, and the sweep terminates once this validation error reaches the prescribed tolerance. A subsequent TT-rounding sweep then truncates the QTT to the same tolerance [15].",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e119"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    1002,
+    1246,
+    1372
+   ],
+   "reading_order": 3,
+   "text": "These diagnostics are consistent with Theorem 1: the MPO bond dimension of the M2L operator is essentially independent of the grid size b (Figure 2) and increases and then saturates as the kernel's singularity is approached, and grows slowly as the QTCI tolerance is tightened (Figure 3). The construction is therefore robust for the blob-regularized kernels used throughout the rest of this paper.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e120"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    480,
+    1483,
+    991,
+    1515
+   ],
+   "reading_order": 4,
+   "text": "B. Compute-time scaling",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e121"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    1588,
+    1246,
+    1910
+   ],
+   "reading_order": 5,
+   "text": "Table I and Figure 4 report the wall-clock time per velocity evaluation for uniformly distributed random particles on the unit square. Two regimes are reported, because no single experiment covers the whole range: direct O(N 2 ) summation is exact and is the correct baseline, but it is only affordable up to N ∼ 106 , whereas the compressed solver is run well past that.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e122"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    1923,
+    1246,
+    3014
+   ],
+   "reading_order": 6,
+   "text": "The two panels of Figure 4 hold different quantities fixed. In (a) the box count b is held fixed while N varies. This is the regime traversed within a single run, in which b is necessarily fixed: the compressed operator bF is built once, offline, and reused as the particle count grows over the course of a simulation. It also separates the two terms of the complexity estimate cleanly. The far-field contrac- tion costs O(bP 2) and is independent of N, whereas the near field costs (2w + 1)2 N (N/b)—linear in N at fixed occupancy, but growing as the occupancy N/b rises. A run at fixed b therefore traverses a curve on which the far-field cost is flat and the near-field cost grows, and the balance between the two is what determines how b should be sized for a given N. Over the range where direct sum- mation remains affordable, the compressed solver’s cost is dominated by the terms that do not grow with N: the O(bP 2) contraction, and a near-field sweep that visits every occupied box whether that box holds two parti- cles or two hundred. At √ b = 64 and N = 104 there are only ∼2.4 particles per box, and the measured time is dominated by the near-field sweep, essentially a per- box overhead that saturates once most boxes are occu- pied and that accounts for the bulk of the measured time",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e123"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1321,
+    230,
+    2342,
+    696
+   ],
+   "reading_order": 7,
+   "text": "at this occupancy, the cost being dominated by visiting every target box and launching the corresponding GPU kernels rather than by arithmetic. The effect is visible in the two curves: at √ b = 64, where the boxes are already populated at N = 104, the time rises only from 1.06 to 1.17 s as N triples, whereas at √ b = 128, where they are not, it rises from 2.13 to 3.94 s over the same interval as the boxes fill. The curve is correspondingly flat, and the crossover N ∗that (a) reports is the point at which the O(N 2) baseline overtakes that fixed cost.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e124"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1321,
+    708,
+    2342,
+    1227
+   ],
+   "reading_order": 8,
+   "text": "Panel (b) holds the occupancy N/b fixed instead, refining the box grid as √b ∝ √N. Along that line the near-field work per particle is constant by construction and the far-field cost grows in proportion to b, so the total is linear in N. This is also the sizing rule a practitioner should follow: choose b so that the occupancy stays in the range where the per-box work amortizes the per-box overhead, and the method's cost then tracks N over more than two decades on CPU; on GPU the measured slope rises to ≈1.5 above N ≈ 2 × 106 . Section D reports the one-time cost of constructing the compressed operator.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e125"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1321,
+    1320,
+    2342,
+    1919
+   ],
+   "reading_order": 9,
+   "text": "TABLE I. Wall-clock time per velocity evaluation for N uniformly distributed random particles on the unit square, at fixed √b. All runs use P = 4, δ = 10-3 , near-field stencil ∥p - q∥∞ ≤ 4 and QTCI tolerance 10-7 , on a single A100 GPU (MIG 3g.40gb partition). Fast is the MPO-compressed solver (compressed far field plus direct near field); Direct is exact O(N 2 ) pairwise summation on the same device, so each row compares algorithms rather than hardware. Speed-up is direct time divided by fast time. The last column is 104 times the relative L2 error of the fast velocity against the direct result, and is therefore an end-to-end error for the whole pipeline rather than a property of the compressed operator alone. Compression is a one-off cost per (P, √b, δ), amortized over every evaluation in a run (Section D).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e126"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1321,
+    2544,
+    2342,
+    3014
+   ],
+   "reading_order": 10,
+   "text": "We note that the compressed operator's own held-out validation error (i.e., the quantity the QTCI construction converges against) is several orders of magnitude smaller than the end-to-end error of the resulting velocity field. The two measure different things. The former estimates how well the tensor train reproduces the moment-to-local tensor Fp-q,γ,α; the latter also contains the truncation error of the multipole expansion at order P, which for the well-separated pairs retained here scales as |z|P with |z| ≤ (2√2hR + 2h2 )/Λ2 (Section C); at the closest re-",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e127"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    225,
+    1556,
+    2342,
+    1844
+   ],
+   "reading_order": 1,
+   "text": "FIG. 2. MPO bond dimension of the moment-to-local tensor Fp-q,γ,α against the number of boxes per side √b, at QTCI relative tolerance 10-8 . Columns: P = 3 (left) and P = 4 (right); one curve per regularization parameter δ ∈ {10-1 , . . . , 10-5 }. (a) Maximum bond dimension. It does not grow with √b over a 32-fold range: for δ ≤ 10-3 it is essentially constant (about 100 for P = 3 and 110 for P = 4), and for δ = 10-1 and 10-2 it decreases as the grid is refined. This is consistent with Theorem 1 combined with smoothness-based rank bounds for the kernel [38]. (b) Mean bond dimension over the internal bonds, roughly half the maximum, so the maximum overstates the storage cost of the MPO.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e128"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    225,
+    2721,
+    2342,
+    2960
+   ],
+   "reading_order": 2,
+   "text": "FIG. 3. Sensitivity of the maximum MPO bond dimension to the regularization parameter and the QTCI tolerance, at √b = 512, for P = 3 and P = 4. (a) Against δ, at tolerance 10-8 (a fixed-√b slice of the sweep in Figure 2). The bond dimension rises between δ = 10-1 and 10-2 and is essentially constant for δ ≤ 10-3 . (b) Against the QTCI relative tolerance, at δ = 10-5 . Over the three tolerances tested (10-6 , 10-7 , 10-8 ) the bond dimension grows by about 12 per decade of tolerance, consistent with logarithmic growth in 1/tolerance over this range.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e129"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    225,
+    1076,
+    2342,
+    1429
+   ],
+   "reading_order": 1,
+   "text": "FIG. 4. Compute-time scaling of DiffVortex for N particles drawn uniformly on the unit square, at P = 4, δ = 10-3 , near-field stencil ∥p - q∥∞ ≤ 4 and QTCI tolerance 10-7 . GPU timings use a single A100 (MIG 3g.40gb partition); CPU timings use eight cores. \"Fast\" denotes the MPO-compressed solver. (a) Fixed √b, N from 104 to 106 : the compressed solver against exact O(N 2 ) direct summation on the same GPU, which is affordable only up to N = 106 (1012 pairwise evaluations) and supplies the end-to-end error in Table I. Dotted vertical lines mark the crossover N ∗ beyond which the compressed solver is faster: N ∗ ≈ 3.0×105 at √b = 64 and N ∗ ≈ 5.9×105 at √b = 128. (b) Fixed occupancy N/b, so that √b grows as √N. GPU runs extend to N = 3.4 × 107 at occupancies 128 and 512 and to N = 6.7 × 107 at occupancy 256; CPU runs, at occupancies 128 and 256 only, extend to 3.4×107 and 6.7×107 , respectively. Direct summation is unaffordable throughout this range.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e130"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    1533,
+    1246,
+    2106
+   ],
+   "reading_order": 2,
+   "text": "tained separation R = (w + 1)h = 5h this bound is 0.65, and it is attained only by particles in the far corners of the two boxes, so the typical error is far smaller. At the orders used in practice it is the multipole truncation, not the tensor compression, that sets the accuracy of the method: tightening the QTCI tolerance below that level buys nothing but rank. The tolerance should accordingly be chosen just fine enough to remain invisible against the P -truncation error. At fixed √b, both the near-field stencil half-width w and the multipole order P can be raised if more accuracy is required, at the cost of a new offline construction of ̂ F .",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e131"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    489,
+    2206,
+    983,
+    2238
+   ],
+   "reading_order": 3,
+   "text": "C. Physical benchmarks",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e132"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    2310,
+    1246,
+    3014
+   ],
+   "reading_order": 4,
+   "text": "a. Impulsively started cylinder. We first validate the viscous formulation against the high-resolution vortex- method calculations of Koumoutsakos and Leonard [27] for an impulsively started circular cylinder. Starting from an initially irrotational fluid, vorticity is generated at the cylinder surface and released into the fluid through the wall vorticity flux procedure described in Section II. Following [27], we define Re = UD/ν and the nondi- mensional time T = 2Ut/D, where U is the free-stream speed and D the cylinder diameter. Figure 5(a) com- pares the transient drag over 0 ≤T ≤0.5 at Re = 40, 200, 1000, and 104 with the reference calculations of [27]. This interval captures the initial development of the flow following the impulsive start, during which thin bound- ary layers form along the cylinder and separate into vor-",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e133"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1321,
+    1533,
+    2342,
+    2190
+   ],
+   "reading_order": 5,
+   "text": "tex sheets that become thinner as the Reynolds number increases. The same precomputed MPO is used through- out each calculation. The regularization δ may be chosen independently of the compression parameters; here it is tied to the boundary-layer thickness and so varies with Reynolds number. The ranks depend only weakly on it, varying by a factor of 1.4 across four decades of δ (Fig- ure 2), so the compressed interaction costs essentially the same at every Reynolds number considered. Figure 5(b) shows the drag at Re = 9500 over 0 ≤T ≤5. The results are in good agreement over 0 ≤T ≤4, after which the two curves diverge, our drag remaining near CD ≈1.2 where the reference falls to ≈0.9, possibly due to the chaotic evolution of vortices at high Re [42].",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e134"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1321,
+    2208,
+    2342,
+    2483
+   ],
+   "reading_order": 6,
+   "text": "Figure 6 additionally compares the vorticity field at Re = 9500 and T = 5 with the corresponding late-time vortex dynamics reported in [27]. By this time the initially shed layers have rolled up into compact vortices connected to the cylinder by thin sheets, and the two calculations agree well.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e135"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1321,
+    2501,
+    2342,
+    3014
+   ],
+   "reading_order": 7,
+   "text": "b. Inviscid elliptical vortices. To isolate the accu- racy of the particle interaction from viscous vorticity production at immersed boundaries, we next consider freely evolving vortices in the inviscid limit. As an exact benchmark, we use a Kirchhoff vortex: a patch of uni- form vorticity with elliptical support. With this initial condition, the incompressible Euler equations admit an exact solution in which the elliptical vorticity patch ro- tates uniformly, like a rigid body, preserving its elliptical shape [43, 44]. In Figure 7 we compare the measured orientation of the numerical vortex with the exact solu-",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e136"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    2461,
+    1246,
+    2974
+   ],
+   "reading_order": 1,
+   "text": "tion; the agreement is excellent. The aspect ratio is like- wise conserved, to within a relative error of order 10−4 and with no secular growth over the full revolution. We then consider the continuously distributed Gaussian el- liptical vortices studied by Xu and Krasny [44]. Unlike the Kirchhoff patch, these vortices deform internally and generate filamentary structures as they evolve, providing a nontrivial test of the long-range interaction in a setting where no immersed-boundary treatment is involved. The dynamics of the Gaussian vortex agree closely with those reported by Xu and Krasny [44], whose Fig. 7 (column 1)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e137"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    225,
+    1086,
+    2342,
+    1293
+   ],
+   "reading_order": 2,
+   "text": "FIG. 5. Transient drag coefficient CD on an impulsively started circular cylinder, against the nondimensional time T = 2Ut/D, where U is the free-stream speed and D the cylinder diameter. Lines: DiffVortex; crosses: the vortex-method calculations of Koumoutsakos and Leonard [27]. (a) Early-time drag, 0 ≤ T ≤ 0.5, at Re = 40, 200, 1000 and 104 ; the two calculations agree closely at all four Reynolds numbers. (b) Re = 9500 over 0 ≤ T ≤ 5; the curves agree closely up to T ≈ 4 and diverge thereafter (see text).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e138"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    225,
+    2278,
+    2342,
+    2354
+   ],
+   "reading_order": 3,
+   "text": "FIG. 6. Vorticity field ω of the impulsively started cylinder at Re = 9500 and T = 5. (a) DiffVortex. (b) The corresponding calculation of Koumoutsakos and Leonard [27], reproduced from their Fig. 26 with permission.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e139"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1321,
+    2461,
+    2155,
+    2497
+   ],
+   "reading_order": 4,
+   "text": "shows the same vortex at the same five times.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e140"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1321,
+    2549,
+    2342,
+    3014
+   ],
+   "reading_order": 5,
+   "text": "c. Multiple moving and deforming bodies. We next demonstrate the geometric flexibility gained by retaining a Lagrangian description of the immersed boundaries. In the first example, three circular cylinders are placed in tandem and undergo prescribed transverse oscillations with alternating phase. Each cylinder generates its own surface vorticity while interacting with the wakes of the other bodies. In the second example, an ellipse in a uniform stream undergoes a prescribed periodic deformation in which its transverse semi-axis varies sinusoidally",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e141"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    225,
+    1081,
+    2342,
+    1332
+   ],
+   "reading_order": 1,
+   "text": "FIG. 7. Inviscid evolution of elliptical vortices; color shows the vorticity ω. (a) Kirchhoff elliptical vortex patch at t = 0, 9.96, 19.98 and 30, and its measured orientation θ(t) against the exact uniform rotation θ = ΩKt, where ΩK = ω0ab/(a + b)2 for a patch of vorticity ω0 with semi-axes a and b. The patch rotates rigidly and preserves its shape, as the exact solution predicts. (b) Gaussian elliptical vortex of Xu and Krasny [44] at t = 0, 1, 3, 6 and 10. The vortex axisymmetrizes while shedding thin spiral filaments, a strongly deforming test of the long-range interaction. These panels correspond to Fig. 7 (column 1) of Xu and Krasny [44], which shows a wider range of vorticity amplitudes.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e142"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    1438,
+    1246,
+    2238
+   ],
+   "reading_order": 2,
+   "text": "in time, the streamwise semi-axis being slaved to it so that the enclosed area is exactly conserved. The boundary points simply follow the prescribed evolving ellipse, while the same particle and boundary-vorticity machinery is used at every configuration. These examples are intended as demonstrations of moving, multibody, and deforming-boundary functionality rather than as separate physical validation cases (Figure 8). In both cases Re = 200, based on the rest diameter D = 1 and freestream speed U = 1, with ∆t = 1.63 × 10-2 , 368 surface points per body, δ = ∆x = 8.54 × 10-3 , and a compressed operator at P = 4, √b = 128 and near-field stencil w = 4. The three cylinders are spaced two diameters apart and oscillate transversely with amplitude 0.25D at unit frequency, in alternating phase; the ellipse deforms at frequency 0.5 with semi-axis amplitude 0.25, sweeping aspect ratios from 4:1 to 1:2.25.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e143"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    2250,
+    1246,
+    2525
+   ],
+   "reading_order": 3,
+   "text": "d. Differentiation through the flow solver. Finally, we verify that gradients can be propagated through the complete DiffVortex time integration. For the deforming ellipse, let ϵ denote the amplitude of the prescribed shape deformation and define the finite-time drag objective",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e144"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    530,
+    2549,
+    969,
+    2662
+   ],
+   "reading_order": 4,
+   "text": null,
+   "latex": "J(\\epsilon)=\\int_{\\Delta t}^{t_{f}}C_{D}(t;\\epsilon)\\,d t,",
+   "eq_number": "(19)",
+   "page_num": 12,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e145"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    2692,
+    1246,
+    3014
+   ],
+   "reading_order": 5,
+   "text": "where CD is the drag coefficient and tf the final time; the lower limit is ∆t because the impulse derivative supply- ing CD is a centered difference, which leaves no sample at the first or last step. The derivative is evaluated at ϵ = 0.1, with Re = 100, ∆t = 1.78 × 10−2 and a 50-step rollout, so tf ≈0.870. Automatic differentiation gives dJ/dϵ directly through the particle trajectories, surface-",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e146"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1321,
+    1438,
+    2342,
+    1809
+   ],
+   "reading_order": 6,
+   "text": "vorticity generation, and compressed far-field evaluation. We validate this derivative against centered finite differ- ences over a sequence of perturbation sizes (Figure 9). Agreement over the range bounded by round-off errors below provides an end-to-end check that differentiation through the tensor-compressed particle solver recovers the sensitivity of a physical observable to the prescribed body motion.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e147"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1641,
+    1918,
+    2022,
+    1950
+   ],
+   "reading_order": 7,
+   "text": "VI. DISCUSSION",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e148"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1321,
+    2023,
+    2342,
+    2632
+   ],
+   "reading_order": 8,
+   "text": "We have presented a quantum-inspired solver for twodimensional incompressible flows past moving and deforming bodies. Its starting point is that, in Lagrangian vortex methods, the expensive long-range operation is convolution with a fixed, smooth, translation-invariant kernel, so it is the operator, not the field, that should be compressed. In interleaved binary coordinates the onesided convolution operator inherits a low MPO rank from the MPS rank of the kernel itself, with a sharp constant of 2d , and once it is precomputed as an MPO, immersed bodies enter only through their boundary integral: flexible or moving bodies require no additional compression machinery.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e149"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1321,
+    2644,
+    2342,
+    3014
+   ],
+   "reading_order": 9,
+   "text": "The framework complements rather than competes with the Eulerian MPS solvers of [2–4, 6]. Eulerian MPS solvers are at their best when the velocity field it- self admits a low-rank MPS description, a regime docu- mented mainly for two-dimensional decaying turbulence and moderate-Reynolds-number flows in simple geome- tries. The present Lagrangian framework is designed for regimes in which the flow develops thin filamentary struc-",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e150"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    2883,
+    1246,
+    3014
+   ],
+   "reading_order": 1,
+   "text": "tures, when the body deforms in time, or when multiple bodies move independently. In such cases we expect the operator-compression view to be the more natural one,",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e151"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1321,
+    1281,
+    2342,
+    1508
+   ],
+   "reading_order": 2,
+   "text": "although a head-to-head comparison with Eulerian MPS solvers remains to be done. A unified solver that switches between the two compressions adaptively, depending on the local flow regime, is an attractive direction for future work.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e152"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    225,
+    1009,
+    2342,
+    1176
+   ],
+   "reading_order": 3,
+   "text": "FIG. 8. Vorticity ω for flows with time-dependent immersed geometry at Re = 200, at t ≈ 5, 10, 15 and 20. Top: three cylinders in tandem undergoing prescribed transverse oscillations with alternating phase. Bottom: a periodically deforming ellipse with constant area in a uniform stream. In both cases the body geometry changes while the precomputed MPO ̂ F used for the long-range particle interaction remains unchanged.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e153"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    225,
+    2100,
+    1246,
+    2743
+   ],
+   "reading_order": 4,
+   "text": "FIG. 9. End-to-end differentiation through DiffVortex, with the compressed far-field operator engaged at every step. Relative difference between the automatic-differentiation derivative dJ/dϵ of the integrated drag and centered finite differences with step ∆ϵ (solid), against a least-squares O(∆ϵ2 ) guide line (dashed) and the centered-difference round-off floor εmach|J|/(∆ϵ |J ′ |) (dotted). The finite differences converge to the automatic-differentiation result at a fitted order of 2.01 between ∆ϵ = 10-3 and 10-8 . This convergence is non-monotonic since the remeshing lattice makes the particle count piecewise constant in ϵ. The floor rises as ∆ϵ shrinks, since differencing ever closer values of J loses absolute precision. The two smallest steps lie on it, at 1.4 and 0.8 times its value. Hence the rise from ∆ϵ = 10-7 to 10-8 can be explained by round-off errors.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e154"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1321,
+    1560,
+    2342,
+    2169
+   ],
+   "reading_order": 5,
+   "text": "Several extensions are natural. The extension to three dimensions requires the three-dimensional vector BiotSavart kernel together with the vortex-stretching term; Theorem 1 then applies with d = 3, and the worst-case MPO rank inflates by a factor 23 = 8 relative to the kernel rank, which itself may be larger in three dimensions. Fluid-structure interaction proper, in which the body responds to the fluid forces, requires coupling the body update in Phase III of Figure 1 to an elastic body model. Probability-distribution-level descriptions of turbulence, recently computed with MPS by Gourianov et al. [12], are a further direction in which operator and state compression might be combined.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e155"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1321,
+    2222,
+    2342,
+    2783
+   ],
+   "reading_order": 6,
+   "text": "The approach also has limitations. The box grid is uniform, and the moment-to-local contraction runs over all b boxes whether or not they hold particles, so its O(bP 2 ) cost is paid even where the flow is empty (Section VB). The optimal scaling also requires the particles to be uniformly distributed. However, re-meshing is applied frequently to control Lagrangian distortion [33], leaving the particles approximately uniformly distributed within the occupied boxes. The compressed operator depends on δ, P , the box grid and the near-field stencil, so changing any of these requires a new offline construction (Section D). Finally, all results presented here are two-dimensional.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e156"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1321,
+    2835,
+    2342,
+    3014
+   ],
+   "reading_order": 7,
+   "text": "More broadly, the same operator-compression strategy should carry over to other systems governed by smooth, translation-invariant kernels, such as regularized Stokes flow, electrostatics and gravitation.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e157"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    335,
+    233,
+    1136,
+    266
+   ],
+   "reading_order": 1,
+   "text": "Appendix A: Proof of the lifting theorem",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e158"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    337,
+    1246,
+    564
+   ],
+   "reading_order": 2,
+   "text": "Proof of Theorem 1. We prove both estimates using the finite-state representation of binary subtraction. The one-dimensional construction is common to the serial and interleaved orderings; their different rank bounds arise only when the construction is extended to d dimensions.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e159"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    267,
+    576,
+    1189,
+    612
+   ],
+   "reading_order": 3,
+   "text": "We begin with d = 1. Consider the sampled vector",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e160"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    572,
+    641,
+    899,
+    737
+   ],
+   "reading_order": 4,
+   "text": null,
+   "latex": "f_{i}=f\\left(\\frac{i}{2^{L}-1}\\right).",
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e161"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    769,
+    1246,
+    853
+   ],
+   "reading_order": 5,
+   "text": "Throughout this appendix, we order the tensor cores so that the last core carries the least significant bit:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e162"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    560,
+    882,
+    908,
+    1012
+   ],
+   "reading_order": 6,
+   "text": null,
+   "latex": "i=\\sum_{k=0}^{L-1}i^{(k)}2^{L-1-k}.",
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e163"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    1041,
+    1246,
+    1125
+   ],
+   "reading_order": 7,
+   "text": "This reverses the convention of Section III A but does not change the maximal MPS rank.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e164"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    267,
+    1136,
+    1060,
+    1178
+   ],
+   "reading_order": 8,
+   "text": "Suppose that fi has an MPS representation",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e165"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    302,
+    1193,
+    1083,
+    1324
+   ],
+   "reading_order": 9,
+   "text": null,
+   "latex": "\\begin{aligned}f_{i}&=G^{(0)}_{r_{1}}(i^{(0)})G^{(1)}_{r_{1}r_{2}}(i^{(1)})\\\\&\\quad\\cdots G^{(L-2)}_{r_{L-2}r_{L-1}}(i^{(L-2)})G^{(L-1)}_{r_{L-1}}(i^{(L-1)}),\\end{aligned}",
+   "eq_number": "(A1)",
+   "page_num": 14,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e166"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    1350,
+    1246,
+    1578
+   ],
+   "reading_order": 10,
+   "text": "where all bond dimensions are at most r. Naively replacing every bit i(k) by i(k) -j (k) fails because the kth bit of i-j is not, in general, the difference of the corresponding bits of i and j. Working from the least significant bit to the most significant bit, one instead has",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e167"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    297,
+    1599,
+    1174,
+    1958
+   ],
+   "reading_order": 11,
+   "text": null,
+   "latex": "\\begin{aligned}(i-j)^{(L-1)}&=i^{(L-1)}-j^{(L-1)}\\quad(\\mathrm{mod}\\ 2),\\\\(i-j)^{(L-2)}&=i^{(L-2)}-j^{(L-2)}-\\kappa_{L-1}\\quad(\\mathrm{mod}\\ 2),\\\\&\\ \\ \\vdots\\\\(i-j)^{(1)}&=i^{(1)}-j^{(1)}-\\kappa_{2}\\quad(\\mathrm{mod}\\ 2),\\\\(i-j)^{(0)}&=i^{(0)}-j^{(0)}-\\kappa_{1}\\quad(\\mathrm{mod}\\ 2),\\end{aligned}",
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e168"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    1988,
+    1179,
+    2030
+   ],
+   "reading_order": 12,
+   "text": "where κk ∈ {0, 1} is the borrow generated at level k:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e169"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    232,
+    2051,
+    1232,
+    2183
+   ],
+   "reading_order": 13,
+   "text": null,
+   "latex": "\\kappa_{k}=\\begin{cases}0, & \\text{if subtraction at level }k\\text{ requires no borrow,}\\\\ 1, & \\text{otherwise.}\\end{cases}",
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e170"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    2209,
+    1246,
+    2436
+   ],
+   "reading_order": 14,
+   "text": "The borrow can be included in the MPO bond index. Moving from the least to the most significant bit, each core receives the incoming borrow, evaluates the corresponding bit of i - j, and passes the outgoing borrow to the next core. More precisely, define",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e171"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    385,
+    2457,
+    1081,
+    2683
+   ],
+   "reading_order": 15,
+   "text": null,
+   "latex": "\\begin{aligned}H^{(L-1)}_{r_{L-1},\\kappa_{L-1}}(i^{(L-1)},j^{(L-1)})&=G^{(L-1)}_{r_{L-1}}\\left(i^{(L-1)}-j^{(L-1)}\\bmod 2\\right)\\\\&\\quad\\times\\mathbf{1}_{\\{\\kappa_{L-1}=\\mathbf{1}_{i^{(L-1)}-j^{(L-1)}<0}\\}},\\end{aligned}",
+   "eq_number": "(A2)",
+   "page_num": 14,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e172"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    2709,
+    683,
+    2745
+   ],
+   "reading_order": 16,
+   "text": "and, for k = 1, . . . ,L-2,",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e173"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    358,
+    2766,
+    1108,
+    3009
+   ],
+   "reading_order": 17,
+   "text": null,
+   "latex": "\\begin{aligned}H^{(k)}_{r_{k},\\kappa_{k},r_{k+1},\\kappa_{k+1}}(i^{(k)},j^{(k)})&=G^{(k)}_{r_{k}r_{k+1}}\\left(i^{(k)}-j^{(k)}-\\kappa_{k+1}\\bmod 2\\right)\\\\&\\quad\\times\\mathbf{1}_{\\{\\kappa_{k}=\\mathbf{1}_{i^{(k)}-j^{(k)}-\\kappa_{k+1}<0}\\}}.\\end{aligned}",
+   "eq_number": "(A3)",
+   "page_num": 14,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e174"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1321,
+    230,
+    1934,
+    266
+   ],
+   "reading_order": 18,
+   "text": "At the most significant bit, define",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e175"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1354,
+    286,
+    2298,
+    420
+   ],
+   "reading_order": 19,
+   "text": null,
+   "latex": "\\begin{aligned}H^{(0)}_{r_{1},\\kappa_{1}}(i^{(0)},j^{(0)})&=G^{(0)}_{r_{1}}\\left(i^{(0)}-j^{(0)}-\\kappa_{1}\\bmod 2\\right)\\mathbf{1}_{\\{i^{(0)}-j^{(0)}-\\kappa_{1}\\geq0\\}}.\\end{aligned}",
+   "eq_number": "(A4)",
+   "page_num": 14,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e176"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1321,
+    499,
+    2342,
+    679
+   ],
+   "reading_order": 20,
+   "text": "The indicator functions in (A2) and (A3) propagate the unique admissible borrow sequence. The final indicator in (A4) eliminates precisely those pairs for which i < j. Consequently,",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e177"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1381,
+    698,
+    2286,
+    970
+   ],
+   "reading_order": 21,
+   "text": null,
+   "latex": "\\begin{aligned}(T_{f})_{i,j}&=H^{(0)}_{r_{1},\\kappa_{1}}(i^{(0)},j^{(0)})H^{(1)}_{r_{1},\\kappa_{1},r_{2},\\kappa_{2}}(i^{(1)},j^{(1)})\\cdots\\\\&\\quad\\times H^{(L-2)}_{r_{L-2},\\kappa_{L-2},r_{L-1},\\kappa_{L-1}}(i^{(L-2)},j^{(L-2)})\\\\&\\quad\\times H^{(L-1)}_{r_{L-1},\\kappa_{L-1}}(i^{(L-1)},j^{(L-1)})\\\\&=f_{i-j}\\mathbf{1}_{i\\geq j}.\\end{aligned}",
+   "eq_number": "(A5)",
+   "page_num": 14,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e178"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1321,
+    997,
+    2342,
+    1081
+   ],
+   "reading_order": 22,
+   "text": "Every internal bond is indexed by (rk, κk) with κk ∈ {0, 1}, so the maximal MPO rank is at most 2r.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e179"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1321,
+    1092,
+    2342,
+    1558
+   ],
+   "reading_order": 23,
+   "text": "In the serial ordering, the bits belonging to each physical coordinate form a consecutive block. The preceding construction may therefore be applied independently within each coordinate block. At a bond inside a block, the kernel bond index rk is augmented by the single borrow bit for that coordinate. At the most significant bit of each block, the final indicator enforces iµ ≥ jµ, and the borrow state is terminated before the next coordinate is processed. Thus at most one borrow bit is carried across any bond, giving",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e180"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1742,
+    1640,
+    1921,
+    1682
+   ],
+   "reading_order": 24,
+   "text": null,
+   "latex": "R_{\\mathrm{S}}\\leq2r_{\\mathrm{S}}.",
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e181"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1321,
+    1711,
+    2342,
+    1938
+   ],
+   "reading_order": 25,
+   "text": "This gives the same factor of two as the multilevel Toeplitz construction of [17, Theorem 4.6], but here the rank rS refers to the QTT representation of the kernel sampled on [0, 1]d , rather than that of the full signed generating vector.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e182"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1321,
+    1950,
+    2342,
+    2129
+   ],
+   "reading_order": 26,
+   "text": "In the interleaved ordering, by contrast, the bits of all d coordinates at a given dyadic level belong to the same core. Binary subtraction must therefore propagate the joint borrow vector",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e183"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1559,
+    2199,
+    2103,
+    2254
+   ],
+   "reading_order": 27,
+   "text": null,
+   "latex": "\\boldsymbol{\\kappa}_{k}=(\\kappa_{k,1},\\ldots,\\kappa_{k,d})\\in\\{0,1\\}^{d}",
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e184"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1321,
+    2274,
+    2342,
+    2419
+   ],
+   "reading_order": 28,
+   "text": "between consecutive levels. Since this vector has 2d possible states, enlarging each kernel bond index rk to (rk, κk) gives",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e185"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1739,
+    2485,
+    1924,
+    2538
+   ],
+   "reading_order": 29,
+   "text": null,
+   "latex": "R_{\\mathrm{I}}\\leq\\ 2^{d}r_{\\mathrm{I}}.",
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e186"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1362,
+    2567,
+    1864,
+    2603
+   ],
+   "reading_order": 30,
+   "text": "This proves both estimates.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e187"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1321,
+    2644,
+    2342,
+    3014
+   ],
+   "reading_order": 31,
+   "text": "Remark 5. Although the construction above was presented for linear convolution, the same rank bounds apply to periodic convolution: subtraction is then taken modulo 2L, and the final indicator in (A4) is simply dropped. The lifting factor is independent of the grid resolution but depends on the chosen ordering and, through the kernel rank, on the physical dimension. For d ≤ 3, the explicit interleaved factor satisfies 2d ≤ 8.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e188"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    374,
+    233,
+    1097,
+    266
+   ],
+   "reading_order": 1,
+   "text": "1. Sharpness of the lifting constants",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e189"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    337,
+    1246,
+    421
+   ],
+   "reading_order": 2,
+   "text": "We first establish sharpness in one dimension. Let f(x) = ax with a > 0 and define",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e190"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    608,
+    461,
+    860,
+    520
+   ],
+   "reading_order": 3,
+   "text": null,
+   "latex": "q=a^{1/(2^{L}-1)}.",
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e191"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    566,
+    1246,
+    650
+   ],
+   "reading_order": 4,
+   "text": "The sampled kernel factorizes exactly across its binary modes:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e192"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    388,
+    685,
+    1083,
+    817
+   ],
+   "reading_order": 5,
+   "text": null,
+   "latex": "f\\left(\\frac{i}{2^{L}-1}\\right)=q^{i}=\\prod_{k=0}^{L-1}\\left(q^{2^{L-1-k}}\\right)^{i^{(k)}}.",
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e193"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    859,
+    1246,
+    943
+   ],
+   "reading_order": 6,
+   "text": "It therefore has exact MPS rank one [16]. The corresponding one-sided (triangular) convolution operator is",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e194"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    335,
+    982,
+    1133,
+    1043
+   ],
+   "reading_order": 7,
+   "text": null,
+   "latex": "A_{i,i^{\\prime}}=q^{i-i^{\\prime}}\\mathbf{1}_{i\\geq i^{\\prime}},\\qquad i,i^{\\prime}\\in\\{0,\\ldots,2^{L}-1\\}.",
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e195"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    1085,
+    1246,
+    1217
+   ],
+   "reading_order": 8,
+   "text": "We show that every nontrivial unfolding of the quantized operator has rank two. Fix k ∈ {1, . . . , L- 1} and partition the bits into the low sets",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e196"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    220,
+    1251,
+    1259,
+    1308
+   ],
+   "reading_order": 9,
+   "text": null,
+   "latex": "\\mathcal{I}_{\\mathrm{lo}}=\\{i^{(L-k)},\\ldots,i^{(L-1)}\\},\\qquad\\mathcal{I}^{\\prime}_{\\mathrm{lo}}=\\{i^{\\prime(L-k)},\\ldots,i^{\\prime(L-1)}\\},",
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e197"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    1351,
+    537,
+    1388
+   ],
+   "reading_order": 10,
+   "text": "and the high sets",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e198"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    220,
+    1422,
+    1261,
+    1478
+   ],
+   "reading_order": 11,
+   "text": null,
+   "latex": "\\mathcal{I}_{\\mathrm{hi}}=\\{i^{(0)},\\ldots,i^{(L-k-1)}\\},\\qquad\\mathcal{I}^{\\prime}_{\\mathrm{hi}}=\\{i^{\\prime(0)},\\ldots,i^{\\prime(L-k-1)}\\}.",
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e199"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    1513,
+    1246,
+    1606
+   ],
+   "reading_order": 12,
+   "text": "Let Ilo, I ′ lo ∈ {0, . . . , 2k -1} and Ihi, I ′hi ∈ {0, . . . , 2L-k - 1} be the integers represented by these bit sets. Then",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e200"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    415,
+    1642,
+    1053,
+    1697
+   ],
+   "reading_order": 13,
+   "text": null,
+   "latex": "i=I_{\\mathrm{lo}}+2^{k}I_{\\mathrm{hi}},\\qquad i^{\\prime}=I^{\\prime}_{\\mathrm{lo}}+2^{k}I^{\\prime}_{\\mathrm{hi}}.",
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e201"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    1741,
+    751,
+    1777
+   ],
+   "reading_order": 14,
+   "text": "The exponent decomposes as",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e202"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    447,
+    1813,
+    1021,
+    1868
+   ],
+   "reading_order": 15,
+   "text": null,
+   "latex": "i-i^{\\prime}=I_{\\mathrm{lo}}-I^{\\prime}_{\\mathrm{lo}}+2^{k}(I_{\\mathrm{hi}}-I^{\\prime}_{\\mathrm{hi}}),",
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e203"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    1911,
+    1246,
+    1995
+   ],
+   "reading_order": 16,
+   "text": "while the triangular indicator decomposes lexicographically:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e204"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    434,
+    2042,
+    1035,
+    2093
+   ],
+   "reading_order": 17,
+   "text": null,
+   "latex": "\\mathbf{1}_{i\\geq i^{\\prime}}=\\mathbf{1}_{I_{\\mathrm{hi}}>I^{\\prime}_{\\mathrm{hi}}}+\\mathbf{1}_{I_{\\mathrm{hi}}=I^{\\prime}_{\\mathrm{hi}}}\\mathbf{1}_{I_{\\mathrm{lo}}\\geq I^{\\prime}_{\\mathrm{lo}}}.",
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e205"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    2130,
+    482,
+    2166
+   ],
+   "reading_order": 18,
+   "text": "It follows that",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e206"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    426,
+    2196,
+    1046,
+    2481
+   ],
+   "reading_order": 19,
+   "text": null,
+   "latex": "\\begin{aligned}A_{i,i^{\\prime}}&=\\underbrace{q^{I_{\\mathrm{lo}}-I^{\\prime}_{\\mathrm{lo}}}}_{u_{1}(I_{\\mathrm{lo}},I^{\\prime}_{\\mathrm{lo}})}\\underbrace{q^{2^{k}(I_{\\mathrm{hi}}-I^{\\prime}_{\\mathrm{hi}})}\\mathbf{1}_{I_{\\mathrm{hi}}>I^{\\prime}_{\\mathrm{hi}}}}_{v_{1}(I_{\\mathrm{hi}},I^{\\prime}_{\\mathrm{hi}})}\\\\&\\quad+\\underbrace{q^{I_{\\mathrm{lo}}-I^{\\prime}_{\\mathrm{lo}}}\\mathbf{1}_{I_{\\mathrm{lo}}\\geq I^{\\prime}_{\\mathrm{lo}}}}_{u_{2}(I_{\\mathrm{lo}},I^{\\prime}_{\\mathrm{lo}})}\\underbrace{\\mathbf{1}_{I_{\\mathrm{hi}}=I^{\\prime}_{\\mathrm{hi}}}}_{v_{2}(I_{\\mathrm{hi}},I^{\\prime}_{\\mathrm{hi}})}.\\end{aligned}",
+   "eq_number": "(A6)",
+   "page_num": 15,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e207"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    2524,
+    1246,
+    2608
+   ],
+   "reading_order": 20,
+   "text": "Hence the unfolding matrix that separates the high bits from the k low bits can be written as",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e208"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    536,
+    2642,
+    931,
+    2699
+   ],
+   "reading_order": 21,
+   "text": null,
+   "latex": "\\mathcal{A}^{(k)}=\\boldsymbol{u}_{1}\\boldsymbol{v}_{1}^{T}+\\boldsymbol{u}_{2}\\boldsymbol{v}_{2}^{T}.",
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e209"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    2742,
+    1246,
+    2933
+   ],
+   "reading_order": 22,
+   "text": "The vectors v1 and v2 have disjoint nonempty supports and are therefore linearly independent. Likewise, u1 and u2 are linearly independent because u1 is nonzero everywhere, whereas u2 vanishes when Ilo < I ′ lo . Thus",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e210"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    611,
+    2963,
+    859,
+    3012
+   ],
+   "reading_order": 23,
+   "text": null,
+   "latex": "\\mathrm{rank}\\,\\mathcal{A}^{(k)}=2",
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e211"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1321,
+    230,
+    2342,
+    314
+   ],
+   "reading_order": 24,
+   "text": "for every nontrivial unfolding, and the exact onedimensional MPO rank is two.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e212"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1362,
+    326,
+    2251,
+    362
+   ],
+   "reading_order": 25,
+   "text": "For general d, consider the separable exponential",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e213"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1613,
+    406,
+    2047,
+    539
+   ],
+   "reading_order": 26,
+   "text": null,
+   "latex": "f(x_{1},\\ldots,x_{d})=\\prod_{\\mu=1}^{d}a_{\\mu}^{x_{\\mu}}.",
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e214"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1321,
+    584,
+    2342,
+    715
+   ],
+   "reading_order": 27,
+   "text": "Its sampled tensor has exact MPS rank one in both the serial and interleaved orderings. The associated convolution operator is the Kronecker product",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e215"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1647,
+    760,
+    2013,
+    810
+   ],
+   "reading_order": 28,
+   "text": null,
+   "latex": "T_{f}=A_{1}\\otimes\\cdots\\otimes A_{d},",
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e216"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1321,
+    853,
+    2342,
+    937
+   ],
+   "reading_order": 29,
+   "text": "where each Aµ is a one-dimensional one-sided convolution operator of exact MPO rank two.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e217"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1321,
+    949,
+    2342,
+    1128
+   ],
+   "reading_order": 30,
+   "text": "In the serial ordering, the binary modes of the factors Aµ occur in consecutive coordinate blocks. The ranks within each block are two, while the bonds separating consecutive coordinate blocks have rank one. Hence",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e218"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1759,
+    1175,
+    1900,
+    1217
+   ],
+   "reading_order": 31,
+   "text": null,
+   "latex": "R_{\\mathrm{S}}=2.",
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e219"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1321,
+    1266,
+    2342,
+    1350
+   ],
+   "reading_order": 32,
+   "text": "In the interleaved ordering, the kth unfolding factorizes across all d coordinates:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e220"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1601,
+    1381,
+    2058,
+    1444
+   ],
+   "reading_order": 33,
+   "text": null,
+   "latex": "\\mathcal{T}^{(k)}=\\mathcal{A}_{1}^{(k)}\\otimes\\cdots\\otimes\\mathcal{A}_{d}^{(k)}.",
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e221"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1321,
+    1487,
+    1507,
+    1524
+   ],
+   "reading_order": 34,
+   "text": "Therefore,",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e222"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1321,
+    1745,
+    1503,
+    1782
+   ],
+   "reading_order": 35,
+   "text": "and hence",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e223"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1753,
+    1820,
+    1907,
+    1870
+   ],
+   "reading_order": 36,
+   "text": null,
+   "latex": "R_{\\mathrm{I}}=2^{d}.",
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e224"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1321,
+    1911,
+    2342,
+    2003
+   ],
+   "reading_order": 37,
+   "text": "The constants 2 and 2d in Theorem 1 are therefore both sharp.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e225"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1378,
+    2107,
+    2285,
+    2184
+   ],
+   "reading_order": 38,
+   "text": "Appendix B: Numerical comparison of the two orderings",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e226"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1321,
+    2255,
+    2342,
+    2530
+   ],
+   "reading_order": 39,
+   "text": "The sharp constants describe exact rank inflation relative to the kernel rank in the same ordering. They do not compare the kernel ranks rS and rI themselves, since these ranks arise from different tensor unfoldings. In particular, bounded rank in one ordering does not imply bounded rank in the other.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e227"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1321,
+    2542,
+    2342,
+    2823
+   ],
+   "reading_order": 40,
+   "text": "Here we compare the numerical MPO ranks produced by the two orderings at a fixed compression tolerance. Table II reports the ranks of the M2L tensor Fp-q,γ,α on √b× √b grids using least-significant-bit-first ordering and a prescribed relative tolerance of 10-8 . The average is taken over the internal MPO bonds.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e228"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1321,
+    2835,
+    2342,
+    3014
+   ],
+   "reading_order": 41,
+   "text": "The maximum interleaved rank remains nearly constant over the tested range, increasing only from 100 to 103 as √b increases from 16 to 128. By contrast, the maximum serial rank increases from 100 to 140. Thus,",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e229"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1545,
+    1567,
+    2115,
+    1701
+   ],
+   "reading_order": 42,
+   "text": null,
+   "latex": "\\mathrm{rank}\\,\\mathcal{T}^{(k)}=\\prod_{\\mu=1}^{d}\\mathrm{rank}\\,\\mathcal{A}_{\\mu}^{(k)}=2^{d},",
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e230"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    225,
+    259,
+    1246,
+    574
+   ],
+   "reading_order": 1,
+   "text": "TABLE II. Maximum and average MPO ranks of the momentto-local tensor Fp-q,γ,α on √b × √b box grids, for the interleaved and serial orderings, at QTCI relative tolerance 10-8 . Both orderings place the least significant bit first within each coordinate and use triangular packing of the multipole indices. All runs use P = 3, δ = 10-2 and near-field stencil ∥p- q∥∞ ≤ 4; the average is over the internal bonds.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 16,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e231"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    1282,
+    1246,
+    1414
+   ],
+   "reading_order": 2,
+   "text": "despite its larger formal lifting factor, the interleaved ordering exhibits substantially better maximum-rank stability for this kernel.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 16,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e232"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    1481,
+    1246,
+    2043
+   ],
+   "reading_order": 3,
+   "text": "The average ranks give a more qualified comparison. The serial ordering has the smaller average rank at every grid size tested, although the difference is smallest at the largest grid. At √b = 128, the average ranks are 47.30 and 45.19 in the interleaved and serial orderings, respectively. The parameter counts are not governed by the average rank alone, since they scale with the squares of the bond dimensions and the serial rank profile is the more peaked. As the table shows, the serial representation is the smaller at √b ≤ 64, by 28% at √b = 16, but the ordering reverses at √b = 128, where it exceeds the interleaved count by 12%.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 16,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e233"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    2110,
+    1246,
+    2624
+   ],
+   "reading_order": 4,
+   "text": "These results illustrate why the exact lifting constants alone do not determine which ordering is preferable. Serial ordering carries only one borrow bit at a time but contains tensor cuts separating complete physical coordinates. The ranks across these cuts measure global coordinate-separation complexity and may grow with problem size. Interleaved ordering instead groups the coordinates at each dyadic scale. For the kernel considered here, the resulting maximum numerical rank remains nearly bounded even though its universal exact lifting factor is larger.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 16,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e234"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    2692,
+    1246,
+    3014
+   ],
+   "reading_order": 5,
+   "text": "The distinction between exact and approximate rank is also essential. Theorem 1 constructs exact representations and does not characterize the singular-value decay of their tensor unfoldings. The ranks in Table II are instead approximate ranks obtained after truncation at a prescribed tolerance and may be substantially smaller than the exact construction bounds.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 16,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e235"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1371,
+    233,
+    2292,
+    309
+   ],
+   "reading_order": 6,
+   "text": "Appendix C: Derivation of the moment-to-local coefficients",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 16,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e236"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1321,
+    381,
+    2342,
+    805
+   ],
+   "reading_order": 7,
+   "text": "We derive the two-box moment-to-local operator for the blob-regularized Biot-Savart kernel (9), i.e. the explicit coefficients Cγ,α(R) appearing in Section IV. Suppose the targets xi lie in a box Ct with center ct and side length h, and the sources x′j lie in a box Cs with center cs and side length h, with Cs and Ct well separated so that, taking R = ct -cs, we have R := |R| > (2+ √2)h. Let Λ2 := R2 + δ2 and define the box-local coordinates t = x - ct and s = x′ - cs. Define",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 16,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e237"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1406,
+    840,
+    2254,
+    1032
+   ],
+   "reading_order": 8,
+   "text": null,
+   "latex": "\\begin{aligned}\\psi(\\boldsymbol{t},\\boldsymbol{s})&=\\frac{1}{4\\pi}\\log(|\\boldsymbol{x}-\\boldsymbol{x}^{\\prime}|^{2}+\\delta^{2})-\\frac{1}{2\\pi}\\log\\Lambda\\\\&=\\frac{1}{4\\pi}\\log(|\\boldsymbol{t}-\\boldsymbol{s}+\\boldsymbol{R}|^{2}+\\delta^{2})-\\frac{1}{2\\pi}\\log\\Lambda,\\end{aligned}",
+   "eq_number": null,
+   "page_num": 16,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e238"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1321,
+    1077,
+    2341,
+    1169
+   ],
+   "reading_order": 9,
+   "text": "so that the induced velocity components are u = -∂t2 ψ and v = ∂t1 ψ. Expanding,",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 16,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e239"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1376,
+    1206,
+    2283,
+    1638
+   ],
+   "reading_order": 10,
+   "text": null,
+   "latex": "\\begin{aligned}\\psi(\\boldsymbol{t},\\boldsymbol{s})&=\\frac{1}{4\\pi}\\log(|\\boldsymbol{t}-\\boldsymbol{s}|^{2}+2(\\boldsymbol{t}-\\boldsymbol{s})\\cdot\\boldsymbol{R}+R^{2}+\\delta^{2})\\\\&\\quad-\\frac{1}{2\\pi}\\log\\Lambda\\\\&=\\frac{1}{4\\pi}\\log\\left(1+\\frac{|\\boldsymbol{t}-\\boldsymbol{s}|^{2}+2(\\boldsymbol{t}-\\boldsymbol{s})\\cdot\\boldsymbol{R}}{\\Lambda^{2}}\\right)\\\\&=\\frac{1}{4\\pi}\\sum_{n=1}^{\\infty}(-1)^{n+1}\\frac{z^{n}}{n},\\end{aligned}",
+   "eq_number": null,
+   "page_num": 16,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e240"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1321,
+    1685,
+    2342,
+    2272
+   ],
+   "reading_order": 11,
+   "text": "where z = (|t - s|2 + 2(t - s) · R)/Λ2 . To see that the well-separation condition ensures convergence, note that z = (|x-x′ |2 +δ2 -Λ2 )/Λ2 , so |z| < 1 if and only if |xx′ |2 +δ2 < 2Λ2 . Since |t|, |s| ≤ h/√2, we have |x-x′ | ≤ R+√2h, and the series therefore converges for all particle positions in the two boxes provided (R+ √2h)2 < 2R2 , i.e. R > √2h/(√2 - 1) = (2 + √2)h ≈ 3.41h, the wellseparation condition stated above. On the uniform grid of Section IV, this is guaranteed by assigning the boxes with ∥p-q∥∞ ≤ 3 to the near field; the implementation uses the slightly more conservative ∥p - q∥∞ ≤ 4 (see Section IV). Let ξ = t - s. Then",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 16,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e241"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1470,
+    2317,
+    2191,
+    2543
+   ],
+   "reading_order": 12,
+   "text": null,
+   "latex": "\\begin{aligned}z^{n}&=\\frac{1}{\\Lambda^{2n}}\\left(|\\boldsymbol{\\xi}|^{2}+2(\\boldsymbol{\\xi}\\cdot\\boldsymbol{R})\\right)^{n}\\\\&=\\frac{1}{\\Lambda^{2n}}\\sum_{m=0}^{n}\\binom{n}{m}(|\\boldsymbol{\\xi}|^{2})^{m}(2\\boldsymbol{\\xi}\\cdot\\boldsymbol{R})^{n-m},\\end{aligned}",
+   "eq_number": null,
+   "page_num": 16,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e242"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1321,
+    2592,
+    1402,
+    2628
+   ],
+   "reading_order": 13,
+   "text": "with",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 16,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e243"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1411,
+    2667,
+    2252,
+    3006
+   ],
+   "reading_order": 14,
+   "text": null,
+   "latex": "\\begin{aligned}(|\\boldsymbol{\\xi}|^{2})^{m}&=\\sum_{r=0}^{m}\\binom{m}{r}\\xi_{1}^{2r}\\xi_{2}^{2m-2r},\\\\(2\\boldsymbol{\\xi}\\cdot\\boldsymbol{R})^{n-m}&=2^{n-m}\\sum_{p=0}^{n-m}\\binom{n-m}{p}R_{1}^{p}R_{2}^{n-m-p}\\\\&\\quad\\times\\xi_{1}^{p}\\xi_{2}^{n-m-p}.\\end{aligned}",
+   "eq_number": null,
+   "page_num": 16,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e244"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    230,
+    335,
+    266
+   ],
+   "reading_order": 1,
+   "text": "Hence",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e245"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    294,
+    316,
+    1169,
+    512
+   ],
+   "reading_order": 2,
+   "text": null,
+   "latex": "\\begin{aligned}z^{n}&=\\frac{1}{\\Lambda^{2n}}\\sum_{m=0}^{n}\\sum_{r=0}^{m}\\sum_{p=0}^{n-m}2^{n-m}\\binom{n}{m}\\binom{m}{r}\\binom{n-m}{p}\\\\&\\quad\\times R_{1}^{p}R_{2}^{n-m-p}\\xi_{1}^{p+2r}\\xi_{2}^{n+m-p-2r}.\\end{aligned}",
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e246"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    565,
+    1246,
+    649
+   ],
+   "reading_order": 3,
+   "text": "Letting β = (β1, β2) = (p + 2r, n +m- p - 2r) be a multi-index, this becomes",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e247"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    500,
+    696,
+    969,
+    814
+   ],
+   "reading_order": 4,
+   "text": null,
+   "latex": "z^{n}=\\frac{1}{\\Lambda^{2n}}\\sum_{\\beta}A_{n,\\beta}(\\boldsymbol{R})\\,\\boldsymbol{\\xi}^{\\beta},",
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e248"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    264,
+    911,
+    1199,
+    1194
+   ],
+   "reading_order": 5,
+   "text": null,
+   "latex": "\\begin{aligned}A_{n,\\beta}(\\boldsymbol{R})&=\\sum_{\\substack{0\\leq m\\leq n,\\ 0\\leq r\\leq m\\\\0\\leq p\\leq n-m\\\\p+2r=\\beta_{1}\\\\n+m-p-2r=\\beta_{2}}}2^{n-m}\\binom{n}{m}\\binom{m}{r}\\binom{n-m}{p}\\\\&\\quad\\times R_{1}^{p}R_{2}^{n-m-p},\\end{aligned}",
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e249"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    1247,
+    1246,
+    1378
+   ],
+   "reading_order": 6,
+   "text": "where by construction |β| := β1 + β2 = n +m ≤ 2n, so the sum over β is finite. Truncating at multipole order P ,",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e250"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    472,
+    1425,
+    996,
+    1544
+   ],
+   "reading_order": 7,
+   "text": null,
+   "latex": "\\psi(\\boldsymbol{t},\\boldsymbol{s})\\approx\\frac{1}{4\\pi}\\sum_{\\beta}B_{P,\\beta}(\\boldsymbol{R})\\,\\boldsymbol{\\xi}^{\\beta},",
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e251"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    432,
+    1645,
+    1037,
+    1772
+   ],
+   "reading_order": 8,
+   "text": null,
+   "latex": "B_{P,\\beta}(\\boldsymbol{R})=\\sum_{n=1}^{P}\\frac{(-1)^{n+1}}{n\\Lambda^{2n}}A_{n,\\beta}(\\boldsymbol{R}),",
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e252"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    1828,
+    1005,
+    1864
+   ],
+   "reading_order": 9,
+   "text": "with |β| ≤ 2P. By the binomial expansion,",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e253"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    347,
+    1914,
+    1121,
+    2037
+   ],
+   "reading_order": 10,
+   "text": null,
+   "latex": "\\boldsymbol{\\xi}^{\\beta}=(\\boldsymbol{t}-\\boldsymbol{s})^{\\beta}=\\sum_{\\gamma\\leq\\beta}\\binom{\\beta}{\\gamma}(-1)^{|\\beta-\\gamma|}\\boldsymbol{t}^{\\gamma}\\boldsymbol{s}^{\\beta-\\gamma},",
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e254"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    2089,
+    994,
+    2152
+   ],
+   "reading_order": 11,
+   "text": "where (βγ ) = (β1 γ1 )(β2 γ2 ) and |γ| ≤ 2P. Hence",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e255"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    274,
+    2196,
+    1194,
+    2441
+   ],
+   "reading_order": 12,
+   "text": null,
+   "latex": "\\begin{aligned}\\psi(\\boldsymbol{t},\\boldsymbol{s})&=\\frac{1}{4\\pi}\\sum_{\\beta}\\sum_{\\gamma\\leq\\beta}B_{P,\\beta}(\\boldsymbol{R})\\binom{\\beta}{\\gamma}(-1)^{|\\beta-\\gamma|}\\boldsymbol{t}^{\\gamma}\\boldsymbol{s}^{\\beta-\\gamma}\\\\&=\\sum_{\\gamma}\\boldsymbol{t}^{\\gamma}\\sum_{\\alpha}C_{\\gamma,\\alpha}(\\boldsymbol{R})\\boldsymbol{s}^{\\alpha},\\end{aligned}",
+   "eq_number": "(C1)",
+   "page_num": 17,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e256"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    2491,
+    331,
+    2527
+   ],
+   "reading_order": 13,
+   "text": "where",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e257"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    225,
+    2571,
+    1238,
+    3021
+   ],
+   "reading_order": 14,
+   "text": null,
+   "latex": "\\begin{aligned}C_{\\gamma,\\alpha}(\\boldsymbol{R})&=\\frac{1}{4\\pi}\\binom{\\alpha+\\gamma}{\\gamma}(-1)^{|\\alpha|}\\sum_{n=1}^{P}\\frac{(-1)^{n+1}}{n\\Lambda^{2n}}\\\\&\\quad\\times\\sum_{\\substack{0\\leq m\\leq n\\\\0\\leq r\\leq m\\\\0\\leq p\\leq n-m\\\\p+2r=\\alpha_{1}+\\gamma_{1}\\\\n+m-p-2r=\\alpha_{2}+\\gamma_{2}}}2^{n-m}\\binom{n}{m}\\binom{m}{r}\\binom{n-m}{p}\\\\&\\quad\\times R_{1}^{p}R_{2}^{n-m-p}.\\end{aligned}",
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e258"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1438,
+    233,
+    2225,
+    266
+   ],
+   "reading_order": 15,
+   "text": "Appendix D: Operator construction cost",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e259"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1321,
+    337,
+    2342,
+    803
+   ],
+   "reading_order": 16,
+   "text": "Table I reports the cost of applying the compressed operator. The operator must first be built, and that cost is incurred once per (P, √b, δ) and then amortized over every velocity evaluation of every simulation that reuses it: the compressed tensor train depends only on P, √b, δ and the near-field stencil. Table III records that cost, and the size of the resulting operator, including those used in Figure 4. The cost grows with both parameters, but sublinearly in √b: a sixteenfold increase in √b raises it roughly fourfold.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e260"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1321,
+    814,
+    2342,
+    1286
+   ],
+   "reading_order": 17,
+   "text": "The compressed operator is also small. Every entry in Table III is roughly one to two megabytes, and the growth with √b is weak: at P = 4 a sixteenfold increase in √b (a 256-fold increase in the box count), from √b = 32 to 512, enlarges the operator by only 50%. This is the practical consequence of the rank behavior of Figure 2. The tensor train holds O(ncχ2 ) parameters for nc cores and maximal rank χ; refining the grid adds cores only logarithmically in b, while χ stays flat. The ten operators in Table III occupy about 15MB in total.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e261"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1321,
+    1378,
+    2342,
+    1676
+   ],
+   "reading_order": 18,
+   "text": "TABLE III. Cost of constructing the compressed momentto-local operator ̂ F by QTCI, and its size, for P = 3 and P = 4, at δ = 10-3 , near-field stencil ∥p-q∥∞ ≤ 4 and QTCI tolerance 10-7 (including the operators used in Figure 4). Build times are wall-clock seconds on eight CPU cores. Size is the storage of the tensor-train cores: the parameter count times eight bytes (float64).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e262"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1584,
+    2221,
+    2079,
+    2254
+   ],
+   "reading_order": 19,
+   "text": "ACKNOWLEDGMENTS",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e263"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1321,
+    2325,
+    2342,
+    2552
+   ],
+   "reading_order": 20,
+   "text": "SV acknowledges support from NSF under grant DMS2513346. This research was supported in part through computational resources and services provided by Advanced Research Computing at the University of Michigan, Ann Arbor.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e264"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1599,
+    233,
+    2064,
+    266
+   ],
+   "reading_order": 1,
+   "text": "CODE AVAILABILITY",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 18,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e265"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1321,
+    337,
+    2342,
+    421
+   ],
+   "reading_order": 2,
+   "text": "DiffVortex is implemented in PyTorch and will be released under an open-source license soon.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 18,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e266"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    244,
+    612,
+    1246,
+    732
+   ],
+   "reading_order": 3,
+   "text": "N. Gourianov, M. Lubasch, S. Dolgov, Q. Y. van den Berg, H. Babaee, P. Givi, M. Kiffner, and D. Jaksch, Nature Computational Science 2, 30 (2022).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 18,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e267"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    244,
+    743,
+    1246,
+    863
+   ],
+   "reading_order": 4,
+   "text": "R. D. Peddinti, S. Pisoni, A. Marini, P. Lott, H. Argentieri, E. Tiunov, and L. Aolita, Communications Physics 7, 135 (2024).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 18,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e268"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    244,
+    874,
+    1246,
+    994
+   ],
+   "reading_order": 5,
+   "text": "L. H¨ olscher, P. Rao, L. M¨uller, J. Klepsch, A. Luckow, T. Stollenwerk, and F. K. Wilhelm, Physical Review Research 7, 013112 (2025), arXiv:2406.17823.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 18,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e269"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    244,
+    1005,
+    1246,
+    1168
+   ],
+   "reading_order": 6,
+   "text": "N.-L. van H¨ulst, P. Siegl, P. Over, S. Bengoechea, T. Hashizume, M. G. Cecile, T. Rung, and D. Jaksch, Computer Physics Communications 325, 110169 (2026), arXiv:2507.05222.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 18,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e270"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    244,
+    1179,
+    1246,
+    1299
+   ],
+   "reading_order": 7,
+   "text": "N.-L. van H¨ulst, T. Panagos, G. S. Reese, S. Panahiyan, and T. Hashizume, arXiv preprint (2025), arXiv:2507.21683.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 18,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e271"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    244,
+    1310,
+    1246,
+    1430
+   ],
+   "reading_order": 8,
+   "text": "S. Pisoni, R. D. Peddinti, S. E. Guzman, E. Tiunov, and L. Aolita, Physical Review Research 8, 023245 (2026), arXiv:2506.05477.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 18,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e272"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    244,
+    1441,
+    1246,
+    1517
+   ],
+   "reading_order": 9,
+   "text": "R. D. Peddinti, S. Pisoni, E. Tiunov, A. Marini, and L. Aolita, arXiv preprint (2025), arXiv:2506.03833.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 18,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e273"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    244,
+    1528,
+    1246,
+    1648
+   ],
+   "reading_order": 10,
+   "text": "R. Pinkston, N. Gourianov, H. Alipanah, P. Givi, D. Jaksch, and J. J. Mendoza-Arenas, arXiv preprint (2025), arXiv:2512.13661.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 18,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e274"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    244,
+    1658,
+    1246,
+    1778
+   ],
+   "reading_order": 11,
+   "text": "L. Gross, E. Mounzer, D. M. Wawrzyniak, J. M. Winter, and N. A. Adams, Computer Methods in Applied Mechanics and Engineering 460, 119088 (2026).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 18,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e275"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    225,
+    1789,
+    1099,
+    1822
+   ],
+   "reading_order": 12,
+   "text": "E. Kornev et al., Mathematics 12, 3277 (2024).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 18,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e276"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    225,
+    1833,
+    1246,
+    1953
+   ],
+   "reading_order": 13,
+   "text": "J. A. Gidi, P. Garc´ıa-Molina, L. Tagliacozzo, and J. J. Garc´ıa-Ripoll, Journal of Computational Physics 539 (2025), arXiv:2409.02916.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 18,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e277"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    225,
+    1964,
+    1246,
+    2040
+   ],
+   "reading_order": 14,
+   "text": "N. Gourianov, P. Givi, D. Jaksch, and S. B. Pope, Science Advances 11, eads5990 (2025).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 18,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e278"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    225,
+    2051,
+    1246,
+    2171
+   ],
+   "reading_order": 15,
+   "text": "C. A. Amaral, V. L. Oliveira, J. P. L. C. Salazar, and E. I. Duzzioni, Brazilian Journal of Physics 56, 39 (2026), arXiv:2510.14099.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 18,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e279"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    225,
+    2182,
+    1246,
+    2258
+   ],
+   "reading_order": 16,
+   "text": "I. V. Oseledets and E. E. Tyrtyshnikov, Linear Algebra and its Applications 432, 70 (2010).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 18,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e280"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    225,
+    2269,
+    1246,
+    2389
+   ],
+   "reading_order": 17,
+   "text": "Y. N´u˜nez Fern´ andez, M. K. Ritter, M. Jeannin, J.-W. Li, T. Kloss, T. Louvet, S. Terasaki, O. Parcollet, J. von Delft, H. Shinaoka, et al., SciPost Physics 18, 104 (2025).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 18,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e281"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    225,
+    2399,
+    1246,
+    2476
+   ],
+   "reading_order": 18,
+   "text": "B. N. Khoromskij, Constructive Approximation 34, 257 (2011).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 18,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e282"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    225,
+    2487,
+    1246,
+    2563
+   ],
+   "reading_order": 19,
+   "text": "V. A. Kazeev, B. N. Khoromskij, and E. E. Tyrtyshnikov, SIAM Journal on Scientific Computing 35, A1511 (2013).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 18,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e283"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    225,
+    2574,
+    1246,
+    2650
+   ],
+   "reading_order": 20,
+   "text": "J. Chen, E. M. Stoudenmire, and S. R. White, PRX Quantum 4, 040318 (2023).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 18,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e284"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    225,
+    2661,
+    1246,
+    2737
+   ],
+   "reading_order": 21,
+   "text": "E. Corona, A. Rahimian, and D. Zorin, Journal of Computational Physics 334, 145 (2017).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 18,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e285"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    225,
+    2748,
+    1246,
+    2868
+   ],
+   "reading_order": 22,
+   "text": "B. Ghahremani and H. Babaee, Computer Methods in Applied Mechanics and Engineering (2024), arXiv:2403.12826.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 18,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e286"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    225,
+    2879,
+    1246,
+    2955
+   ],
+   "reading_order": 23,
+   "text": "L. Greengard and V. Rokhlin, Journal of Computational Physics 73, 325 (1987).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 18,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e287"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1321,
+    612,
+    2342,
+    689
+   ],
+   "reading_order": 24,
+   "text": "P.-G. Martinsson, Fast direct solvers for elliptic PDEs (SIAM, 2019).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 18,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e288"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1321,
+    700,
+    2342,
+    776
+   ],
+   "reading_order": 25,
+   "text": "C. Qian and A. C. Y¨ucel, IEEE Transactions on Antennas and Propagation 69, 3359 (2021).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 18,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e289"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1321,
+    787,
+    2342,
+    863
+   ],
+   "reading_order": 26,
+   "text": "C. Qian, Z. Chen, and A. C. Y¨ucel, Proc. Appl. Comput. Electromagn. Soc. Symp. (ACES) , 1 (2019).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 18,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e290"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1321,
+    874,
+    2342,
+    950
+   ],
+   "reading_order": 27,
+   "text": "A. C. Y¨ucel, L. J. Gomez, and E. Michielssen, IEEE Antennas and Wireless Propagation Letters 16, 2667 (2017).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 18,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e291"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1321,
+    961,
+    2342,
+    1212
+   ],
+   "reading_order": 28,
+   "text": "A. Paszke, S. Gross, F. Massa, A. Lerer, J. Bradbury, G. Chanan, T. Killeen, Z. Lin, N. Gimelshein, L. Antiga, A. Desmaison, A. K¨ opf, E. Yang, Z. DeVito, M. Raison, A. Tejani, S. Chilamkurthy, B. Steiner, L. Fang, J. Bai, and S. Chintala, in Advances in Neural Information Processing Systems, Vol. 32 (Curran Associates, Inc., 2019).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 18,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e292"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1321,
+    1223,
+    2342,
+    1299
+   ],
+   "reading_order": 29,
+   "text": "P. Koumoutsakos and A. Leonard, Journal of Fluid Mechanics 296, 1 (1995).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 18,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e293"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1321,
+    1310,
+    2342,
+    1430
+   ],
+   "reading_order": 30,
+   "text": "M. J. Lighthill, in Laminar Boundary Layers, edited by L. Rosenhead (Oxford University Press, Oxford, 1963) pp. 46-113.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 18,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e294"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1321,
+    1441,
+    2342,
+    1517
+   ],
+   "reading_order": 31,
+   "text": "J. Wu and J. Wu, Theoretical and computational fluid dynamics 10, 459 (1998).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 18,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e295"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1321,
+    1528,
+    2342,
+    1604
+   ],
+   "reading_order": 32,
+   "text": "P. Koumoutsakos, A. Leonard, and F. Pepin, Journal of Computational Physics 113, 52 (1994).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 18,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e296"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1321,
+    1615,
+    2342,
+    1691
+   ],
+   "reading_order": 33,
+   "text": "P. Ploumhans and G. Winckelmans, Journal of Computational Physics 165, 354 (2000).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 18,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e297"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1321,
+    1702,
+    2342,
+    1778
+   ],
+   "reading_order": 34,
+   "text": "J. D. Eldredge, Journal of Computational Physics 221, 626 (2007).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 18,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e298"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1321,
+    1789,
+    2342,
+    1953
+   ],
+   "reading_order": 35,
+   "text": "P. D. Koumoutsakos, G.-H. Cottet, and D. Rossinelli, in SIGGRAPH 2008-35th International Conference on Computer Graphics and Interactive Techniques (ACM, 2008) pp. 1-73.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 18,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e299"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1321,
+    1963,
+    2342,
+    2040
+   ],
+   "reading_order": 36,
+   "text": "R. Krasny, Journal of Computational Physics 65, 292 (1986).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 18,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e300"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1321,
+    2051,
+    2342,
+    2127
+   ],
+   "reading_order": 37,
+   "text": "L. Ying, G. Biros, and D. Zorin, Journal of Computational Physics 196, 591 (2004).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 18,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e301"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1321,
+    2138,
+    2342,
+    2214
+   ],
+   "reading_order": 38,
+   "text": "W. Fong and E. Darve, Journal of Computational Physics 228, 8712 (2009).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 18,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e302"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1321,
+    2225,
+    2342,
+    2301
+   ],
+   "reading_order": 39,
+   "text": "K. Lindsay and R. Krasny, Journal of Computational Physics 172, 879 (2001).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 18,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e303"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1321,
+    2312,
+    2303,
+    2345
+   ],
+   "reading_order": 40,
+   "text": "M. Lindsey, arXiv preprint (2023), arXiv:2311.12554.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 18,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e304"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1321,
+    2356,
+    2342,
+    2432
+   ],
+   "reading_order": 41,
+   "text": "V. A. Kazeev and B. N. Khoromskij, SIAM Journal on Matrix Analysis and Applications 33, 742 (2012).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 18,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e305"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1321,
+    2443,
+    2342,
+    2563
+   ],
+   "reading_order": 42,
+   "text": "S. Rohshap, M. K. Ritter, H. Shinaoka, J. von Delft, M. Wallerberger, and A. Kauch, Physical Review Research 7, 023087 (2025).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 18,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e306"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1321,
+    2574,
+    2342,
+    2999
+   ],
+   "reading_order": 43,
+   "text": "J. Ansel, E. Yang, H. He, N. Gimelshein, A. Jain, M. Voznesensky, B. Bao, P. Bell, D. Berard, E. Burovski, G. Chauhan, A. Chourdia, W. Constable, A. Desmaison, Z. DeVito, E. Ellison, W. Feng, J. Gong, M. Gschwind, B. Hirsh, S. Huang, K. Kalambarkar, L. Kirsch, M. Lazos, M. Lezcano, Y. Liang, J. Liang, Y. Lu, C. K. Luk, B. Maher, Y. Pan, C. Puhrsch, M. Reso, M. Saroufim, M. Y. Siraichi, H. Suk, M. Suo, P. Tillet, E. Wang, X. Wang, W. Wen, S. Zhang, X. Zhao, K. Zhou, R. Zou, A. Mathews, G. Chanan, P. Wu, and S. Chintala, in Pro-",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 18,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e307"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    301,
+    233,
+    1246,
+    396
+   ],
+   "reading_order": 1,
+   "text": "ceedings of the 29th ACM International Conference on Architectural Support for Programming Languages and Operating Systems, Volume 2 (ASPLOS '24) (ACM, 2024) pp. 929-947.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 19,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e308"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    225,
+    407,
+    1246,
+    484
+   ],
+   "reading_order": 2,
+   "text": "H. Aref, Annual Review of Fluid Mechanics 15, 345 (1983).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 19,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e309"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1321,
+    233,
+    2342,
+    309
+   ],
+   "reading_order": 3,
+   "text": "H. Lamb, Hydrodynamics, 6th ed. (Cambridge University Press, Cambridge, 1932).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 19,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e310"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1321,
+    320,
+    2342,
+    396
+   ],
+   "reading_order": 4,
+   "text": "L. Xu and R. Krasny, Physical Review Fluids 8, 024702 (2023).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 19,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e311"
+  }
+ ],
+ "preannotation": {
+  "tool": "docling (layout + text layer) + pix2tex (LaTeX)",
+  "version": "2.145.0",
+  "pix2tex_version": "0.1.4",
+  "date": "2026-11-16T05:41:58+00:00",
+  "options": {
+   "do_ocr": false,
+   "do_table_structure": false,
+   "do_formula_enrichment": false
+  },
+  "dpi": 300,
+  "pages_total": 19,
+  "pages_kept": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19
+  ],
+  "max_pages": 0,
+  "dropped_labels": {
+   "picture": 9,
+   "table": 3
+  },
+  "suspect_equations": [
+   "e31",
+   "e103",
+   "e108",
+   "e226",
+   "e230",
+   "e259",
+   "e263",
+   "e333",
+   "e334",
+   "e336",
+   "e341"
+  ],
+  "status": "adjudicated_gold"
+ },
+ "anotasi": {
+  "status": "gold",
+  "finalized": "2026-11-25T21:02:31+0700",
+  "sumber": {
+   "A1": 42,
+   "A2": 19
+  },
+  "agreement": {
+   "pairs": 311,
+   "agree": 247,
+   "conflict_pairs": 64,
+   "only_a1": 94,
+   "only_a2": 0
+  },
+  "pilihan": {
+   "A1": 0,
+   "A2": 64,
+   "A1=A2": 247,
+   "dibuang": 94
+  },
+  "page_order": {}
+ }
+}

@@ -1,0 +1,4485 @@
+{
+ "arxiv_id": "2610.38199",
+ "metadata": {
+  "title": "Embodied at Sea: Imitation Learning for Multi-Task Underwater Manipulation",
+  "category": "cs.RO",
+  "queried_category": "cs",
+  "date": "2026-10-28T02:49:53Z",
+  "link": "https://arxiv.org/abs/2610.38199"
+ },
+ "split": "train",
+ "pages": [
+  {
+   "page_num": 1,
+   "image": "2610.38199_page_1.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 2,
+   "image": "2610.38199_page_2.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 3,
+   "image": "2610.38199_page_3.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 4,
+   "image": "2610.38199_page_4.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 5,
+   "image": "2610.38199_page_5.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 6,
+   "image": "2610.38199_page_6.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 7,
+   "image": "2610.38199_page_7.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 8,
+   "image": "2610.38199_page_8.png",
+   "width": 2550,
+   "height": 3300
+  }
+ ],
+ "entities": [
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    320,
+    309,
+    2230,
+    451
+   ],
+   "reading_order": 1,
+   "text": "Embodied at Sea: Imitation Learning for Multi-Task Underwater Manipulation",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e1"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    550,
+    531,
+    2000,
+    633
+   ],
+   "reading_order": 2,
+   "text": "Greta Perez-Haiek *,1 , Luca Macesanu *,1 , Kevin Angers 1 , Mohammed Imam 1 , Timothy Gambin †,2 , Christopher Clark †,1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e2"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    990,
+    665,
+    1560,
+    705
+   ],
+   "reading_order": 3,
+   "text": "* Equal contribution † Advising role",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e3"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    512,
+    721,
+    2038,
+    816
+   ],
+   "reading_order": 4,
+   "text": "1 New York University {gp2583, lim2045, ka3658, mki4908, c.clark}@nyu.edu 2 L-Universit`a ta' Malta timmy.gambin@um.edu.mt",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e4"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    692,
+    843,
+    1858,
+    869
+   ],
+   "reading_order": 5,
+   "text": "https://lair-research-nyu.github.io/Embodied-at-Sea/",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e5"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    225,
+    1681,
+    2325,
+    1881
+   ],
+   "reading_order": 6,
+   "text": "Fig. 1. Overview of Autonomous Underwater Mooring using Action Chunking Transformers (ACT). (Left) Training data collected across shipwreck and marina environments incorporating multi-modal observations and real-world disturbances. These include marine life distractors, tether drag, ocean currents, visual occlusion from water particulate, variable lighting based on depth or time of day, and thruster sway inherent to fluid dynamics. (Right) Autonomous policy execution showing closed-loop mooring trajectory on the Coralita X127 shipwreck.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e6"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    1926,
+    1245,
+    3039
+   ],
+   "reading_order": 7,
+   "text": "Abstract-Behavior Cloning has demonstrated promising generalization capabilities for robotic manipulation in terrestrial environments. However, marine visual distortions and dynamic currents create a severe domain shift that remains a key bottleneck in adapting generalist architectures to underwater field manipulation. To address this, 1616 episodes of underwater manipulation data were collected in calm and turbulent waters and were used to train 14 generalist VisionLanguage-Action (VLA) models (DynamicVLA) with varying proprioception observation configurations. Across three tasks on 1260 gradable on-hardware rollouts in a pool, 10 models outperformed the baseline, with the highest-performing model achieving a 93.3% overall success rate, including partial successes. Results are also introduced from a case study evaluating the performance of a single-task Action Chunking Transformer (ACT) and a generalist VLA (SmolVLA) policy for two tasks in marine archaeology and conservation: grasping and mooring. Experiments are performed on an ROV on and around the WWII wreck Coralita X127 and at Manoel Island Marina, Malta. Across 748 collected episodes and 508 gradable onhardware rollouts, the ACT policy substantially outperformed SmolVLA (47.9% vs. 7.9% pooled success rate), earning a 66.7% success rate on the most successful task at the marine archaeological site. To enable further contributions to embodied intelligence in marine field robotics, the BLUEMBODIED KIT used to collect data, train models, and deploy policies on the ROV has been open sourced.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e7"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1653,
+    1925,
+    1977,
+    1961
+   ],
+   "reading_order": 8,
+   "text": "I. INTRODUCTION",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e8"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    2016,
+    2325,
+    2400
+   ],
+   "reading_order": 9,
+   "text": "Marine conservationists and archaeologists routinely perform tasks such as environmental monitoring and specimen retrieval, constrained by poor visibility, dynamic currents, and the physiological limits of human divers. At deeper depths, monitoring requires repeated dives that are slow, costly, and risky due to lengthy decompression procedures [1]. Automating these operations, e.g. via robots, could accelerate scientific research and reduce diver risk.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e9"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    2419,
+    2325,
+    2703
+   ],
+   "reading_order": 10,
+   "text": "Recent advances in Behavior Cloning (BC) [2] have enabled robust single-task robot policies from relatively little data. While prior works explore the performance of these approaches in aquatic robotics [3], [4], deployment in real marine archaeology and conservation missions remains largely unexplored.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e10"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    2722,
+    2325,
+    3057
+   ],
+   "reading_order": 11,
+   "text": "BC-based policies, particularly Vision-Language-Action (VLA) models, have shown remarkable generalization to novel tasks and objects, making them an appealing candidate for underwater manipulation. However, they are trained almost exclusively on terrestrial datasets featuring stable lighting and fixed-base manipulators, while underwater vehicles operating in marine environments experience unconstrained",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e11"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    225,
+    728,
+    2325,
+    833
+   ],
+   "reading_order": 1,
+   "text": "Fig. 2. Pool Deployment: Experimental tasks evaluated in a controlled environment. Data collection in the Pool (Control Environment) was fully illuminated with a split (see Fig. 3) between calm and turbulent waters created by a human volunteer (see Fig. 5). Rod locations and color order were randomized between episodes. Post location stayed relatively the same, but initial robot and ring configurations varied between episodes as well.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e12"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    941,
+    1245,
+    1126
+   ],
+   "reading_order": 2,
+   "text": "6-DOF motion, drag, turbidity, visual distortion, occlusion, and distractors (see Fig. 1). Whether these policies retain their generalization capabilities under such conditions and across diverse archaeological sites remains an open question.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e13"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    1143,
+    1245,
+    1477
+   ],
+   "reading_order": 3,
+   "text": "By enabling increased levels of autonomy for underwater robotic manipulation tasks, there will be scientific value not just within the field of robotics, but as well in the fields of marine archaeology, oceanography, geology, biology, and environmental conservation. This leads to a motivating question: how can the recent advances in terrestrial behavior cloning be leveraged for underwater environments?",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e14"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    1494,
+    1245,
+    1580
+   ],
+   "reading_order": 4,
+   "text": "In addressing this driving question, the work presented below yields the following contributions:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e15"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    267,
+    1608,
+    1245,
+    1893
+   ],
+   "reading_order": 5,
+   "text": "To our knowledge, the world's first instance of successfully implementing a multi-task VLA underwater on real hardware, where a VLA is defined as a single Vision-Language-Action model that can execute multiple tasks and be commanded to execute a specific task via language based inputs.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e16"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    267,
+    1907,
+    1245,
+    2092
+   ],
+   "reading_order": 6,
+   "text": "A real-world case study of BC manipulation models deployed on an underwater Remotely Operated Vehicle (ROV) at a Mediterranean shipwreck for archaeology and conservation tasks.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e17"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    267,
+    2107,
+    1245,
+    2441
+   ],
+   "reading_order": 7,
+   "text": "A thorough investigation into how different proprioception configurations and underwater sensor modalities in a model's observation and action spaces affect generalist model behavior underwater, including a new action space that leverages an underwater robot depth sensor and feedback control for stable motion in the vertical direction.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e18"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    267,
+    2455,
+    1245,
+    2740
+   ],
+   "reading_order": 8,
+   "text": "Introducing the BLUEMBODIED KIT as an open source repository that enables users to collect underwater teleoperation data, train single (ACT) and multi-task models (DynamicVLA, SmolVLA), and run inference on Blue Robotics' BlueROV2 while staying compatible with BlueOS.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e19"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    556,
+    2818,
+    914,
+    2854
+   ],
+   "reading_order": 9,
+   "text": "II. RELATED WORK",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e20"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    225,
+    2898,
+    971,
+    2933
+   ],
+   "reading_order": 10,
+   "text": "A. Autonomy in Underwater Robot Systems",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e21"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    2971,
+    1245,
+    3057
+   ],
+   "reading_order": 11,
+   "text": "Underwater robot systems (specifically, ROVs (Remotely Operated Vehicles) and AUVs (Autonomous Underwater",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e22"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    1658,
+    2325,
+    2192
+   ],
+   "reading_order": 12,
+   "text": "Vehicles) [5]) have been used for decades, largely for ex- ploration and scientific sampling. However, most AUVs lack manipulation abilities, while many ROVs are equipped with end-effectors. ROV end-effectors are typically remotely oper- ated by humans [6], while autonomous underwater manipu- lation has traditionally relied on classical control techniques, including PID, sliding-mode, and model predictive control [7]. The machine-learned approaches to developing robot manipulation control policies have largely been utilizing reinforcement learning (RL), e.g. [8], [9], but these works lack real-world ocean deployments.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e23"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1305,
+    1404,
+    2325,
+    1546
+   ],
+   "reading_order": 13,
+   "text": "Fig. 3. Pool Deployment: Dataset split. Training data collected in the pool environment incorporates multi-modal observations and human-made turbulent waters. The dataset is broken down into two conditions: a control condition (calm waters) and a turbulent condition.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e24"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1305,
+    2252,
+    2016,
+    2288
+   ],
+   "reading_order": 14,
+   "text": "B. Single-Task BC in Terrestrial Contexts",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e25"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    2324,
+    2325,
+    3057
+   ],
+   "reading_order": 15,
+   "text": "BC for single task policies can be described as training a model to output the appropriate signals that can accomplish a single task. The two most notable single task policy models are Action Chunking Transformers (ACT) [2] and Diffusion Policy [10] (DP). When introduced in [2] the ACT models demonstrated the ability to accomplish highly dexterous tasks with only 100 demonstrations. These models have been augmented in several ways since then, including the addition of mobility [11]. While ACT models have not demonstrated much generalization, DP approaches have often yielded better flexibility but at the cost of needing significantly more demonstrations to achieve high success rates on a task. An advantage of single task policies over most generalist policies is the small size, (e.g. millions of model parameters as opposed to billions of model parameters), which can lead",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e26"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    912,
+    1245,
+    997
+   ],
+   "reading_order": 1,
+   "text": "to faster training times and lower inference latency at model deployment.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e27"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    225,
+    699,
+    2325,
+    804
+   ],
+   "reading_order": 2,
+   "text": "Fig. 4. Marine Deployment: Experimental tasks evaluated across different underwater environments. Data collection in the Pool (Control Environment) was fully illuminated with a split between calm (Control Condition) and turbulent waters. Data collection at the Marina and Coralita X127 shipwreck took place during both day and night, featuring varying disturbances (see Fig. 1).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e28"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    225,
+    1068,
+    998,
+    1104
+   ],
+   "reading_order": 3,
+   "text": "C. Generalist Policies in Terrestrial Contexts",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e29"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    1144,
+    1245,
+    2176
+   ],
+   "reading_order": 4,
+   "text": "BC for generalist policies can be described as training a single model to be able to accomplish many tasks. Vision Language Action models (VLAs), a broad class of generalist models that take images and text-based language commands as inputs and output robot actions, have become increasingly popular for their robustness. Some of the first VLAs included RT-1 [12], RT-2 [13], and RT-X [14], as well as OpenVLA [15]. Later, π0 [16] from Physical Intelligence demonstrated a multi-expert system that leverages the world generalizability of both Vision Language Models (VLMs) and the action fidelity of diffusion-based policies. A key characteristic of the π0 architecture is that it is built upon a large pretrained VLM backbone (i.e. SigLIP + Gemma), providing cross-attention to another action expert that leverages flow matching to generate robot actions, or controls to be sent to a low-level joint control system. This dual architecture has been mimicked by other research teams such as in [17] from NVIDIA. Although VLAs have shown strong performance in terrestrial settings, there is no standing literature describing how they perform in a marine environment, and no standing literature successfully implementing VLAs on an ROV.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e30"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    225,
+    2248,
+    735,
+    2283
+   ],
+   "reading_order": 5,
+   "text": "D. Data Collection Strategies",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e31"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    2324,
+    1245,
+    3057
+   ],
+   "reading_order": 6,
+   "text": "The most popular data source for training models continues to be teleoperation, in which a robot manipulator is teleoperated by a human via a leader-follower control system [18], or VR system [19]. These systems generate high-quality data because the data consists of actual robot trajectories in the identical format the models are being trained to generate. Other approaches, like capturing trajectories from videos of humans completing tasks, are typically noisy and require a difficult re-mapping of the human hand's trajectory to a robot's end-effector trajectory. However, much progress is being made in this area to increase the efficiency of data collection [20]. To note, the data sets generated with large scale human video data have not been collected for use in the underwater domain. When underwater data is collected, it is from human teleoperated demonstrations (e.g., [3], [4]).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e32"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1305,
+    911,
+    2002,
+    947
+   ],
+   "reading_order": 7,
+   "text": "E. Adapting BC to Underwater Contexts",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e33"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    977,
+    2325,
+    1361
+   ],
+   "reading_order": 8,
+   "text": "BC models for robotic manipulation have enabled increasingly generalizable robotic behaviors on terrestrial tasks. Action Chunking Transformers (ACT) [2] learns complex manipulation from low-cost demonstrations, Diffusion Policy [10], SmolVLA [21], and π0 [16] extend this idea via largescale pretraining, and DynamicVLA [22] improves inference efficiency for dynamic tasks by overlapping inference and execution across action chunks.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e34"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    1376,
+    2325,
+    2757
+   ],
+   "reading_order": 9,
+   "text": "Other works adapt BC beyond their training distribution: AirVLA [23] modifies π0 [16] actions via a physics-aware, embodiment-specific module, UMI-Underwater [4] adapts land-trained diffusion policies underwater with a depthbased affordance predictor and land-data collected from a hand-held device meant to replicate a robot's end-effector [24], and AquaBot [3] shows learning-based policies can improve through underwater data collection. These works demonstrate the utility of BC underwater; however, they all lack underwater demonstrations with full VLA capabilities, such as the ability to command the robot with text based instructions to execute one of many underwater tasks that the single model is capable of. Recent work in [25], [26], and [27] has attempted to leverage simulation data in the pursuit of underwater BC, given that ocean data is not accessible for many researchers. While synthetic data from simulation also provides another scalable source of underwater training data [25], many tasks resulting from simulation data suffer from the sim2real gap [28], and typically fails to capture the complexity of the underwater world. Results from [26], [27] are notably not evaluated in the real world. Results from [3] are derived from human teleoperated data and tested in a pool, but are limited to a single task due to the diffusion policy [10] backbone, and cannot perceive color due to their reliance on depth instead of features. Given the standing literature, fine-tuning multi-task models using underwater data and executing these models underwater to perform complex manipulation tasks remains a critical challenge.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e35"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1632,
+    2805,
+    1999,
+    2840
+   ],
+   "reading_order": 10,
+   "text": "III. METHODOLOGY",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e36"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    2872,
+    2325,
+    3057
+   ],
+   "reading_order": 11,
+   "text": "This work presents some of the first applications of BC to underwater environments. Documented below are the different data sets collected and robot control policy model architectures trained with such data, all motivated to provide",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e37"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    990,
+    1245,
+    1076
+   ],
+   "reading_order": 1,
+   "text": "autonomous control of underwater robots for underwater tasks in underwater environments.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e38"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    225,
+    778,
+    2325,
+    882
+   ],
+   "reading_order": 2,
+   "text": "Fig. 5. Pool Deployment: calm vs. turbulent conditions. Mean attitude and few choice IMU observations plotted over all Grab the Red Rod episodes (see Fig. 3). Since all models (except the baseline) observe roll, pitch, and yaw, these measurements illustrate how turbulence manifests in the observation space.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e39"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    225,
+    1119,
+    552,
+    1155
+   ],
+   "reading_order": 3,
+   "text": "A. Data Collection",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e40"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    1183,
+    1245,
+    1269
+   ],
+   "reading_order": 4,
+   "text": "Robot demonstrations were collected across 3 tasks in an in-lab pool, as well as 2 tasks in an ocean setting.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e41"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    1282,
+    1245,
+    1667
+   ],
+   "reading_order": 5,
+   "text": "1) Pool Deployment: To investigate how BC-based policies perform underwater in a controlled environment, three task families were explored (see Fig. 2): grab, approaching an object and grasping it with the end-effector to simulate sampling a specimen, moor, approaching a stationary post or rope and latching on with the end-effector to simulate a docking procedure, and remove, approaching a ring on a post and unhooking it to simulate a rope line release procedure.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e42"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    1682,
+    1245,
+    1917
+   ],
+   "reading_order": 6,
+   "text": "In total, 1616 human-teleoperated episodes were collected on these tasks (see Fig. 3), which are split between calm, turbulence free episodes (established as the \"control\") and turbulent episodes created from a human volunteer manually agitating the water to create a sloshing, \"wave\" like motion.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e43"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    1930,
+    1245,
+    2216
+   ],
+   "reading_order": 7,
+   "text": "2) Marine Deployment: To examine the performance of BC-based policies in real ocean conditions, two task families were explored (see Fig. 4): grab, approaching an object and grasping it with the end-effector, and moor, approaching a stationary post or rope and latching on with the end-effector to simulate a docking procedure.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e44"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    2230,
+    1245,
+    2714
+   ],
+   "reading_order": 8,
+   "text": "In total, 748 human-teleoperated episodes were collected across three sites, progressing from a preliminary controlled test pool set (79 episodes, which is excluded from the Pool Study) to the Coralita X127 shipwreck (335 episodes total) and finally to Manoel Island Marina, Malta (334 episodes total). To improve dataset robustness, our collection pipeline includes recovery trajectories obtained by resampling directly from failure states. To make our policies more robust for field deployment, both data collection and testing rollouts occurred in the daytime and nighttime (see Fig. 4).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e45"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    225,
+    2757,
+    614,
+    2793
+   ],
+   "reading_order": 9,
+   "text": "B. Model Descriptions",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e46"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    2822,
+    1245,
+    3057
+   ],
+   "reading_order": 10,
+   "text": "Unlike fixed-base manipulators, ROVs are continuously jostled by waves and currents across all six degrees of freedom, shifting the camera viewpoint and the vehicle’s pose relative to the target between consecutive actions. As a result, a stationary object to be manipulated in a world frame",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e47"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    990,
+    2325,
+    1474
+   ],
+   "reading_order": 11,
+   "text": "appears to move in the robot frame. In especially turbulent waters, free-floating manipulation objects tend to sway or move as well, adding another dimension of uncertainty to a policy’s predicted trajectory. This turns an otherwise static task into a dynamic one that penalizes any policy too slow to react. As such, three different model architectures were explored, each of which has a promise of faster inference time, a characteristic necessary for dynamic environments. As well, new observation and action spaces are needed for underwater robots. Notably, the use of these observations and",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e48"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1305,
+    2794,
+    2325,
+    3048
+   ],
+   "reading_order": 12,
+   "text": "Fig. 6. Modified DynamicVLA Architecture. The policy outputs a sixdimensional action at each step: four motion commands and two tool commands. The motion commands are sent as MAVLink MANUAL CONTROL messages to the BlueROV2's onboard ArduSub autopilot, which converts them into individual thrust commands for its six thrusters. The policy therefore drives the robot through the same interface used to collect the teleoperated demonstrations it was trained on. Image modified from [22].",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e49"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    228,
+    258,
+    2322,
+    487
+   ],
+   "reading_order": 1,
+   "text": "POOL DEPLOYMENT: SUCCESS RATES AND FORWARD-PASS LATENCY OF MULTI-TASK MODELS. A SUCCESS FOR THE Grab the rod TASK IMPLIES GRABBING THE RIGHT COLOR ROD, WHILE A partial IS WHEN THE MODEL GRABS A ROD OF THE WRONG COLOR. INCLUDING PARTIAL SUCCESSES AND ACROSS 90 TOTAL GRADABLE ON-HARDWARE ROLLOUTS (30 ROLLOUTS PER TASK), 10 DIFFERENT DYNAMICVLA MODELS OUTPERFORMED THE BASELINE. LATENCY IS THE TIME TO PRODUCE ONE 20-STEP ACTION CHUNK (MEAN OVER ALL MODELS: 107.4±11.4MS). FOUR MODELS RUN FASTER THAN THE BASELINE DESPITE A LARGER OBSERVATION SPACE.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e50"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1093,
+    553,
+    2046,
+    587
+   ],
+   "reading_order": 2,
+   "text": "Grab the rod Moor on Post Remove Ring Overall",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e51"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2157,
+    553,
+    2280,
+    587
+   ],
+   "reading_order": 3,
+   "text": "Latency",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e52"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    264,
+    665,
+    596,
+    698
+   ],
+   "reading_order": 4,
+   "text": "# Observation Space",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e53"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    902,
+    621,
+    974,
+    654
+   ],
+   "reading_order": 5,
+   "text": "Obs.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e54"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    899,
+    665,
+    1233,
+    698
+   ],
+   "reading_order": 6,
+   "text": "Dim. succ. part. %",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e55"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1315,
+    621,
+    1347,
+    654
+   ],
+   "reading_order": 7,
+   "text": "%",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e56"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1270,
+    665,
+    1536,
+    698
+   ],
+   "reading_order": 8,
+   "text": "w/ part. %",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e57"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1740,
+    665,
+    1772,
+    698
+   ],
+   "reading_order": 9,
+   "text": "%",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e58"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1901,
+    665,
+    1934,
+    698
+   ],
+   "reading_order": 10,
+   "text": "%",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e59"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2015,
+    621,
+    2048,
+    654
+   ],
+   "reading_order": 11,
+   "text": "%",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e60"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1971,
+    665,
+    2092,
+    698
+   ],
+   "reading_order": 12,
+   "text": "w/ part.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e61"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2183,
+    665,
+    2254,
+    698
+   ],
+   "reading_order": 13,
+   "text": "(ms)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e62"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    244,
+    728,
+    625,
+    770
+   ],
+   "reading_order": 14,
+   "text": "#1 none (images only)†",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e63"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    958,
+    736,
+    1365,
+    770
+   ],
+   "reading_order": 15,
+   "text": "0 8 12 26.7 66.7",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e64"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1486,
+    736,
+    1554,
+    770
+   ],
+   "reading_order": 16,
+   "text": "60.0",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e65"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1723,
+    736,
+    1790,
+    770
+   ],
+   "reading_order": 17,
+   "text": "53.3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e66"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1884,
+    735,
+    2315,
+    770
+   ],
+   "reading_order": 18,
+   "text": "46.7 60.0 101.7 ± 1.5",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e67"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    244,
+    780,
+    697,
+    813
+   ],
+   "reading_order": 19,
+   "text": "#2 attitude, (control dataset)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e68"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    958,
+    780,
+    1365,
+    813
+   ],
+   "reading_order": 20,
+   "text": "3 4 8 13.3 40.0",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e69"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1486,
+    780,
+    1554,
+    813
+   ],
+   "reading_order": 21,
+   "text": "60.0",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e70"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1723,
+    780,
+    1790,
+    813
+   ],
+   "reading_order": 22,
+   "text": "93.3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e71"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1884,
+    778,
+    2319,
+    813
+   ],
+   "reading_order": 23,
+   "text": "55.6 64.4 101.0 ± 0.6",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e72"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    244,
+    823,
+    418,
+    856
+   ],
+   "reading_order": 24,
+   "text": "#3 attitude",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e73"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    958,
+    823,
+    1365,
+    856
+   ],
+   "reading_order": 25,
+   "text": "3 10 19 33.3 96.7",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e74"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1486,
+    823,
+    1554,
+    856
+   ],
+   "reading_order": 26,
+   "text": "86.7",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e75"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1723,
+    823,
+    1790,
+    856
+   ],
+   "reading_order": 27,
+   "text": "96.7",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e76"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1884,
+    822,
+    2309,
+    857
+   ],
+   "reading_order": 28,
+   "text": "72.2 93.3 95.2 ± 5.0",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e77"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    244,
+    866,
+    724,
+    900
+   ],
+   "reading_order": 29,
+   "text": "#4 attitude + ∆ tokens (1.2 s)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e78"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    958,
+    867,
+    1365,
+    900
+   ],
+   "reading_order": 30,
+   "text": "3 8 14 26.7 73.3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e79"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1486,
+    867,
+    1554,
+    900
+   ],
+   "reading_order": 31,
+   "text": "63.3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e80"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1723,
+    867,
+    1790,
+    900
+   ],
+   "reading_order": 32,
+   "text": "46.7",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e81"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1884,
+    865,
+    2315,
+    900
+   ],
+   "reading_order": 33,
+   "text": "45.6 61.1 102.4 ± 1.2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e82"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    244,
+    909,
+    724,
+    943
+   ],
+   "reading_order": 34,
+   "text": "#5 attitude + ∆ tokens (2.0 s)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e83"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    958,
+    910,
+    1365,
+    943
+   ],
+   "reading_order": 35,
+   "text": "3 6 8 20.0 46.7",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e84"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1486,
+    910,
+    1554,
+    943
+   ],
+   "reading_order": 36,
+   "text": "50.0",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e85"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1723,
+    910,
+    1790,
+    943
+   ],
+   "reading_order": 37,
+   "text": "93.3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e86"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1884,
+    909,
+    2319,
+    943
+   ],
+   "reading_order": 38,
+   "text": "54.4 63.3 100.0 ± 0.5",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e87"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    244,
+    952,
+    724,
+    987
+   ],
+   "reading_order": 39,
+   "text": "#6 attitude + ∆ tokens (4.0 s)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e88"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    958,
+    954,
+    1365,
+    987
+   ],
+   "reading_order": 40,
+   "text": "3 11 16 36.7 90.0",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e89"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1486,
+    954,
+    1554,
+    987
+   ],
+   "reading_order": 41,
+   "text": "60.0",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e90"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1723,
+    954,
+    1790,
+    987
+   ],
+   "reading_order": 42,
+   "text": "66.7",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e91"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1884,
+    952,
+    2315,
+    987
+   ],
+   "reading_order": 43,
+   "text": "54.4 72.2 102.8 ± 1.9",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e92"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    244,
+    996,
+    724,
+    1030
+   ],
+   "reading_order": 44,
+   "text": "#7 attitude + ∆ tokens (6.0 s)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e93"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    958,
+    997,
+    1365,
+    1030
+   ],
+   "reading_order": 45,
+   "text": "3 5 18 16.7 76.7",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e94"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1486,
+    997,
+    1554,
+    1030
+   ],
+   "reading_order": 46,
+   "text": "40.0",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e95"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1723,
+    997,
+    1790,
+    1030
+   ],
+   "reading_order": 47,
+   "text": "43.3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e96"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1884,
+    996,
+    2315,
+    1030
+   ],
+   "reading_order": 48,
+   "text": "33.3 53.3 128.7 ± 2.8",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e97"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    244,
+    1039,
+    572,
+    1074
+   ],
+   "reading_order": 49,
+   "text": "#8 attitude + raw ∆",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e98"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    958,
+    1040,
+    1365,
+    1074
+   ],
+   "reading_order": 50,
+   "text": "6 9 15 30.0 80.0",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e99"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1486,
+    1040,
+    1554,
+    1074
+   ],
+   "reading_order": 51,
+   "text": "36.7",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e100"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1723,
+    1040,
+    1790,
+    1074
+   ],
+   "reading_order": 52,
+   "text": "76.7",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e101"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1884,
+    1039,
+    2325,
+    1074
+   ],
+   "reading_order": 53,
+   "text": "47.8 64.4 115.4 ± 11.6",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e102"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    244,
+    1084,
+    542,
+    1117
+   ],
+   "reading_order": 54,
+   "text": "#9 attitude + IMU",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e103"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    939,
+    1084,
+    1365,
+    1117
+   ],
+   "reading_order": 55,
+   "text": "13 10 12 33.3 73.3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e104"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1486,
+    1084,
+    1554,
+    1117
+   ],
+   "reading_order": 56,
+   "text": "73.3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e105"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1723,
+    1084,
+    1790,
+    1117
+   ],
+   "reading_order": 57,
+   "text": "66.7",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e106"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1884,
+    1082,
+    2315,
+    1117
+   ],
+   "reading_order": 58,
+   "text": "57.8 71.1 111.9 ± 9.9",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e107"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    1126,
+    739,
+    1160
+   ],
+   "reading_order": 59,
+   "text": "#10 attitude + IMU + ∆ tokens",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e108"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    939,
+    1127,
+    1365,
+    1160
+   ],
+   "reading_order": 60,
+   "text": "13 12 9 40.0 70.0",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e109"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1486,
+    1127,
+    1554,
+    1160
+   ],
+   "reading_order": 61,
+   "text": "40.0",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e110"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1723,
+    1127,
+    1790,
+    1160
+   ],
+   "reading_order": 62,
+   "text": "73.3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e111"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1884,
+    1126,
+    2325,
+    1161
+   ],
+   "reading_order": 63,
+   "text": "51.1 61.1 116.4 ± 12.0",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e112"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    1170,
+    696,
+    1204
+   ],
+   "reading_order": 64,
+   "text": "#11 attitude + IMU + raw ∆",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e113"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    939,
+    1171,
+    1365,
+    1204
+   ],
+   "reading_order": 65,
+   "text": "16 9 13 30.0 73.3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e114"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1486,
+    1171,
+    1554,
+    1204
+   ],
+   "reading_order": 66,
+   "text": "30.0",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e115"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1723,
+    1171,
+    1790,
+    1204
+   ],
+   "reading_order": 67,
+   "text": "76.7",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e116"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1884,
+    1170,
+    2325,
+    1204
+   ],
+   "reading_order": 68,
+   "text": "45.6 60.0 113.5 ± 11.5",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e117"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    1214,
+    1365,
+    1247
+   ],
+   "reading_order": 69,
+   "text": "#12 attitude + IMU + thruster PWM 19 11 9 36.7 66.7",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e118"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1486,
+    1214,
+    1554,
+    1247
+   ],
+   "reading_order": 70,
+   "text": "46.7",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e119"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1723,
+    1214,
+    1790,
+    1247
+   ],
+   "reading_order": 71,
+   "text": "66.7",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e120"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1884,
+    1213,
+    2309,
+    1247
+   ],
+   "reading_order": 72,
+   "text": "50.0 60.0 98.7 ± 1.6",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e121"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    1256,
+    1365,
+    1291
+   ],
+   "reading_order": 73,
+   "text": "#13 attitude + IMU + PWM + ∆ tokens 19 9 16 30.0 83.3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e122"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1486,
+    1258,
+    1554,
+    1291
+   ],
+   "reading_order": 74,
+   "text": "50.0",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e123"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1723,
+    1258,
+    1790,
+    1291
+   ],
+   "reading_order": 75,
+   "text": "93.3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e124"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1884,
+    1256,
+    2315,
+    1291
+   ],
+   "reading_order": 76,
+   "text": "57.8 75.6 102.6 ± 0.7",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e125"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    1300,
+    1365,
+    1334
+   ],
+   "reading_order": 77,
+   "text": "#14 attitude + IMU + PWM + raw ∆ 22 10 15 33.3 83.3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e126"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1486,
+    1301,
+    1554,
+    1334
+   ],
+   "reading_order": 78,
+   "text": "50.0",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e127"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1723,
+    1301,
+    1790,
+    1334
+   ],
+   "reading_order": 79,
+   "text": "73.3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e128"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1884,
+    1300,
+    2325,
+    1334
+   ],
+   "reading_order": 80,
+   "text": "52.2 68.9 113.9 ± 11.8",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e129"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    649,
+    1360,
+    1901,
+    1396
+   ],
+   "reading_order": 81,
+   "text": "†Baseline: no proprioception. Bold: better than the baseline. Obs. Dims. exclude ∆ tokens.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e130"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    1504,
+    1069,
+    1539
+   ],
+   "reading_order": 82,
+   "text": "actions are novel within the VLA research space.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e131"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    1559,
+    1245,
+    2043
+   ],
+   "reading_order": 83,
+   "text": "1) Model Architectures: The three model architectures explored for this work include ACT [2], SmolVLA [21], and DynamicVLA [22]. Chronologically, ocean deployments occurred before the pool deployments, and all models trained for the ocean were trained on site to reflect realistic field situations. Specifically, one ACT and one SmolVLA policy per task family (from the data set collected) were trained and evaluated on-hardware in the ocean. ACT and SmolVLA were chosen for their ease of use, with ACT being faster to train on site versus SmolVLA.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e132"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    2061,
+    1245,
+    2396
+   ],
+   "reading_order": 84,
+   "text": "For in-lab pool experiments, where a more thorough exploration and ablation studies could be performed, the model architecture DynamicVLA [22] was chosen due to its low computational overhead and reactivity to target object motion and environmental disturbances. Fig. 6 illustrates the DynamicVLA architecture, but with a different observation space and action space.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e133"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    2415,
+    1245,
+    2601
+   ],
+   "reading_order": 85,
+   "text": "2) Observation Spaces: While most aspects of the model architectures do not differ from those published in [2], [21], [22], the observation spaces and even video data content differ greatly.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e134"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    2619,
+    1245,
+    2804
+   ],
+   "reading_order": 86,
+   "text": "For the two model architectures trained for ocean deployment, a six-dimensional observational space was used that includes: roll, pitch, yaw, depth, depth set-point, and the depth controller's output, plus RGB video (see Fig. 1).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e135"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    2822,
+    1245,
+    3060
+   ],
+   "reading_order": 87,
+   "text": "For the DynamicVLA models trained for in-lab pool deployments, a greater observation space was considered. At each control step during an episode of data, the ROV reports a 19-channel telemetry row over MAVLink at 50Hz, from which the maximal observation space is ot =",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e136"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    1502,
+    2328,
+    1592
+   ],
+   "reading_order": 88,
+   "text": "[ϕ, θ, ψ, ax, ay , az , ωx, ωy , ωz , vz , vibx, viby , vibz , u1, u2, u3, u4, u5, u6]T , where:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e137"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    1347,
+    1610,
+    2325,
+    1747
+   ],
+   "reading_order": 89,
+   "text": "The ATTITUDE block consists of roll (ϕ), pitch (θ), and yaw (ψ) (rad), forming a 3-dimensional observation space.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e138"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    1347,
+    1761,
+    2325,
+    2195
+   ],
+   "reading_order": 90,
+   "text": "The IMU block adds ten channels: body-frame linear accelerations ax, ay, and az (m/s2 ) from raw IMU readings; EKF-fused angular rates ωx (rollspeed), ωy (pitchspeed), and ωz (yawspeed) (rad/s) from ATTITUDE; vertical velocity vz (climb) (m/s) from VFR HUD; and the three vibration measurements vibx, viby, and vibz (m/s2 ) from VIBRATION. Combined with the ATTITUDE block, this forms a 13-dimensional observation space.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e139"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    1347,
+    2209,
+    2325,
+    2444
+   ],
+   "reading_order": 91,
+   "text": "The THRUSTER PWM block adds six commanded thruster outputs u1, u2, u3, u4, u5, u6 from the raw server output (µs), with a neutral value of 1500 µs. Combined with the ATTITUDE and IMU blocks, this forms a 19-dimensional observation space.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e140"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    2467,
+    2325,
+    2552
+   ],
+   "reading_order": 92,
+   "text": "From these observations different combinations are selected to evaluate their effect on policy performance.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e141"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    2566,
+    2325,
+    2901
+   ],
+   "reading_order": 93,
+   "text": "To investigate how turbulence affects VLA performance, a 3-dim disturbance channel, raw ∆x,y,z, is derived alongside the 19-dim observation space. At each timestep, the ROV's expected acceleration was estimated from its orientation and thruster commands. The difference between this expected acceleration and the measured acceleration was treated as the environmental disturbance:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e142"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1505,
+    2942,
+    2325,
+    2979
+   ],
+   "reading_order": 94,
+   "text": null,
+   "latex": "a(t)=G\\operatorname{orient}(t)+\\Phi\\,u(t)+\\Delta(t),",
+   "eq_number": "(1)",
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e143"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    1347,
+    3020,
+    2218,
+    3060
+   ],
+   "reading_order": 95,
+   "text": "a(t) = [ax, ay, az]: measured linear acceleration.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e144"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    267,
+    1127,
+    1245,
+    1214
+   ],
+   "reading_order": 1,
+   "text": "Gorient(t): acceleration caused by gravity given the ROV's orientation.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e145"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    267,
+    1227,
+    1238,
+    1264
+   ],
+   "reading_order": 2,
+   "text": "u(t) = PWM(t) -1500: centered thruster commands.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e146"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    267,
+    1277,
+    1213,
+    1314
+   ],
+   "reading_order": 3,
+   "text": "Φ: mapping from thruster commands to acceleration.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e147"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    267,
+    1327,
+    1044,
+    1364
+   ],
+   "reading_order": 4,
+   "text": "∆(t): estimated environmental disturbance.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e148"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    225,
+    954,
+    2325,
+    1021
+   ],
+   "reading_order": 5,
+   "text": "Fig. 7. Pool Deployment: Multi-task models ranked. The median time to completion was calculated for each model over the successful rollouts, (a subste of the 90 total). All models outperformed the baseline in speediness of a successful task completion. †Baseline: no proprioception of any kind.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e149"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    1390,
+    1245,
+    1726
+   ],
+   "reading_order": 6,
+   "text": "However, a single frame of ∆ carries no turbulence history. Because ocean disturbances are low-frequency and periodic, turbulence only becomes legible over a window of frames. Rather than feed this window in as raw floats, the window is then tokenized with the FAST tokenizer [29]. This gives the policy a compressed representation of the various frequency components of the perturbations.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e150"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    1742,
+    1245,
+    2177
+   ],
+   "reading_order": 7,
+   "text": "14 total DynamicVLA models (see Fig. 6) were trained on the pool data with a variety of observation space combinations (see Table I), with the smallest observation space being zero (the baseline model) and the largest space being 22 observation space dims. + 39 dims. for ∆ tokens. ∆ token windows were also varied, from 1.2 seconds to 6.0 seconds. The goal of this ablation study is to investigate what telemetry observations best train DynamicVLA (a VLA built solely on terrestrial data) to succeed underwater.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e151"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    2194,
+    1245,
+    2333
+   ],
+   "reading_order": 8,
+   "text": "3) Action Spaces: The action space for the models is a 6-dimensional action space defined as at = [vx, vy , ωz , zref , ctilt , eref ]T where:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e152"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    267,
+    2356,
+    1245,
+    2446
+   ],
+   "reading_order": 9,
+   "text": "Horizontal velocity commands along the body frame x and y axes are given by vx and vy.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e153"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    267,
+    2456,
+    773,
+    2496
+   ],
+   "reading_order": 10,
+   "text": "Yaw rate is denoted by ωz.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e154"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    267,
+    2506,
+    1245,
+    2642
+   ],
+   "reading_order": 11,
+   "text": "The vertical altitude setpoint is zref, which is tracked by a closed-loop PID controller for stable depth-following (defined as a dive action).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e155"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    267,
+    2655,
+    1186,
+    2696
+   ],
+   "reading_order": 12,
+   "text": "The camera tilt toggle command is denoted by ctilt.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e156"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    267,
+    2705,
+    1118,
+    2745
+   ],
+   "reading_order": 13,
+   "text": "The end-effector setpoint is represented by eref.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e157"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    2768,
+    1245,
+    2905
+   ],
+   "reading_order": 14,
+   "text": "The stable controller compares the depth setpoint zref with the depth read by the on-board ROV pressure-based depth sensor (a BAR30) to establish dive.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e158"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    2921,
+    1245,
+    3057
+   ],
+   "reading_order": 15,
+   "text": "For pool deployments, the dive action was rendered dormant as the pool is shallow, and all pool tasks were performed at equivalent depths. For ocean deployments, the",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e159"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    1129,
+    2325,
+    1314
+   ],
+   "reading_order": 16,
+   "text": "\"dive\" action was active as opposed to dormant. Unlike a pool where the water is shallow, Coralita X127 is anywhere between 8 meters and 25 meters in depth, and both grab and moor were performed on an incline and at varying depths.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e160"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1414,
+    1357,
+    2216,
+    1393
+   ],
+   "reading_order": 17,
+   "text": "IV. EXPERIMENT RESULTS AND DISCUSSION",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e161"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1305,
+    1420,
+    1766,
+    1456
+   ],
+   "reading_order": 18,
+   "text": "A. Hardware and Software",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e162"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    1484,
+    2325,
+    2068
+   ],
+   "reading_order": 19,
+   "text": "Experiments used a Blue Robotics BlueROV2 (a vectorconfigured mini-ROV with six T200 thrusters, see Fig. 1) with the Newton Gripper end-effector installation, controlled via a Raspberry Pi 4 companion computer with visual feedback from a front-facing 1080p wide-angle camera. The BlueROV2 is configured with the BlueOS standard operating system. The BLUEMBODIED KIT is used to collect a LeRobot [30] dataset, hand-annotate the data, launch inference through a tethered configuration to computer, record rollout data, and hand-label model rollout successes/partials/failures. The BlueROV2 was controlled using an XBOX controller in the field and through a keyboard in the pool.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e163"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1305,
+    2110,
+    1786,
+    2146
+   ],
+   "reading_order": 20,
+   "text": "B. Pool Deployment Results",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e164"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    2174,
+    2325,
+    2807
+   ],
+   "reading_order": 21,
+   "text": "Overall, ten models beat the visual-only baseline when partial successes are included, (see Table I). The highest performer in both overall task success and forward pass latency, i.e. ATTITUDE trained on both control and turbulent pool episodes, achieved a 93.3% success rate including partial successes, 17.7 percentage points higher than its runner-up, ATTITUDE + IMU + PWM + ∆ Tokens, at 75.6%. ATTITUDE also has a mean forward pass latency of 95.2 milliseconds, 3.5 milliseconds faster than its runner-up, ATTITUDE + IMU + PWM (see Table I). ATTITUDE, however, is not the fastest model in terms of successful task time to completion: ATTITUDE + IMU + PWM outperformed ATTITUDE by 0.4 s by a pooled task average.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e165"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    2822,
+    2325,
+    3057
+   ],
+   "reading_order": 22,
+   "text": "More proprioception observations did not necessarily lead to better performance: for calm-water manipulation, a smaller observation space provided a better balance between prediction speed and task success, while larger observation spaces, specifically with the addition of IMU and PWM observations,",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e166"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1079,
+    219,
+    1521,
+    251
+   ],
+   "reading_order": 1,
+   "text": "Color grabbed during rollout",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e167"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2246,
+    839,
+    2264,
+    874
+   ],
+   "reading_order": 2,
+   "text": "0",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e168"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    225,
+    901,
+    2325,
+    1006
+   ],
+   "reading_order": 3,
+   "text": "Fig. 8. Pool Deployment: Rod color confusion per multi-task model. Perceptive confusion exists strongly in every single multi-task model, and no model stood out to be perceptually more accurate than the other. The most common confusion is between red and green rods. None implies that the episode was failed, and hence, no rods were grabbed. †Baseline: no proprioception of any kind.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e169"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    1112,
+    1245,
+    1797
+   ],
+   "reading_order": 4,
+   "text": "led to faster overall task completion. Similarly, a 4 second ∆ token window enabled better performance than other window lengths for a controlled environment. There is also found no apparent relationship between manipulation success and color confusion, which can imply that differences in manipulation success is not due to the differences in perception between models, but the observations fed into the models directly. This visual confusion in underwater policies is aligned with what was found in [3], which visual occlusion, warping, and light dissipation can degrade VLA perception underwater. While this can be said about how DynamicVLA performs in our pool in calm waters, limitations of utilizing the pool includes the depth, size, and lack of realistic currents in the pool testing environments.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e170"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    225,
+    1850,
+    756,
+    1885
+   ],
+   "reading_order": 5,
+   "text": "C. Marine Deployment Results",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e171"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    1918,
+    1245,
+    2053
+   ],
+   "reading_order": 6,
+   "text": "Our results of the method described in Fig. 1 can be summarized by Table II, which reports success by task and location over 508 gradable autonomous policy rollouts.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e172"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    2069,
+    1245,
+    2353
+   ],
+   "reading_order": 7,
+   "text": "To test whether a single trained policy could generalize across physically distinct instances of the same task family, one fixed ACT checkpoint was evaluated on three mooring variants without any per-site fine-tuning: on a ladder at the Marina, on a tethered rope on the Shipwreck, and on a post on the Shipwreck (see Fig. 4). Success rates were 56.3%",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e173"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    231,
+    2443,
+    1239,
+    2621
+   ],
+   "reading_order": 8,
+   "text": "TABLE II MARINE DEPLOYMENT: SUCCESS RATE BY TASK AND LOCATION. ACT CONSISTENTLY OUTPERFORMS SMOLVLA, AND MOORING IS THE BEST-PERFORMING TASK FAMILY FOR BOTH ARCHITECTURES.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e174"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    263,
+    2684,
+    324,
+    2712
+   ],
+   "reading_order": 9,
+   "text": "Task",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e175"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    517,
+    2684,
+    635,
+    2712
+   ],
+   "reading_order": 10,
+   "text": "Location",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e176"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    738,
+    2683,
+    1024,
+    2712
+   ],
+   "reading_order": 11,
+   "text": "Policy n SR (%)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e177"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1102,
+    2684,
+    1207,
+    2712
+   ],
+   "reading_order": 12,
+   "text": "95% CI",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e178"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    263,
+    2743,
+    659,
+    2771
+   ],
+   "reading_order": 13,
+   "text": "Grab (red rod) Shipwreck",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e179"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    758,
+    2743,
+    897,
+    2771
+   ],
+   "reading_order": 14,
+   "text": "ACT 150",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e180"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    966,
+    2743,
+    1207,
+    2771
+   ],
+   "reading_order": 15,
+   "text": "33.3 [26.3, 41.2]",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e181"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    263,
+    2780,
+    613,
+    2809
+   ],
+   "reading_order": 16,
+   "text": "Grab (red rod) Marina",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e182"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    758,
+    2780,
+    897,
+    2809
+   ],
+   "reading_order": 17,
+   "text": "ACT 14",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e183"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    966,
+    2780,
+    1207,
+    2809
+   ],
+   "reading_order": 18,
+   "text": "42.9 [21.4, 67.4]",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e184"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    263,
+    2818,
+    897,
+    2846
+   ],
+   "reading_order": 19,
+   "text": "Grab (red rod) Marina SmolVLA 28",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e185"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    983,
+    2818,
+    1207,
+    2846
+   ],
+   "reading_order": 20,
+   "text": "0.0 [0.0, 12.1]",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e186"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    263,
+    2855,
+    578,
+    2883
+   ],
+   "reading_order": 21,
+   "text": "Grab (green rod) Pool",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e187"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    758,
+    2855,
+    897,
+    2883
+   ],
+   "reading_order": 22,
+   "text": "ACT 22",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e188"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    966,
+    2855,
+    1207,
+    2883
+   ],
+   "reading_order": 23,
+   "text": "63.6 [43.0, 80.3]",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e189"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    263,
+    2892,
+    613,
+    2921
+   ],
+   "reading_order": 24,
+   "text": "Moor (ladder) Marina",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e190"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    758,
+    2892,
+    897,
+    2921
+   ],
+   "reading_order": 25,
+   "text": "ACT 206",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e191"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    966,
+    2892,
+    1207,
+    2921
+   ],
+   "reading_order": 26,
+   "text": "56.3 [49.5, 62.9]",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e192"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    263,
+    2930,
+    897,
+    2958
+   ],
+   "reading_order": 27,
+   "text": "Moor (ladder) Marina SmolVLA 48",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e193"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    966,
+    2930,
+    1207,
+    2958
+   ],
+   "reading_order": 28,
+   "text": "12.5 [5.9, 24.7]",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e194"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    263,
+    2967,
+    429,
+    2996
+   ],
+   "reading_order": 29,
+   "text": "Moor (rope)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e195"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    517,
+    2967,
+    659,
+    2996
+   ],
+   "reading_order": 30,
+   "text": "Shipwreck",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e196"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    758,
+    2967,
+    897,
+    2996
+   ],
+   "reading_order": 31,
+   "text": "ACT 21",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e197"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    966,
+    2966,
+    1207,
+    2996
+   ],
+   "reading_order": 32,
+   "text": "66.7 [45.4, 82.8]",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e198"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    263,
+    3004,
+    425,
+    3033
+   ],
+   "reading_order": 33,
+   "text": "Moor (post)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e199"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    517,
+    3004,
+    659,
+    3033
+   ],
+   "reading_order": 34,
+   "text": "Shipwreck",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e200"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    758,
+    3004,
+    897,
+    3033
+   ],
+   "reading_order": 35,
+   "text": "ACT 19",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e201"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    966,
+    3004,
+    1207,
+    3033
+   ],
+   "reading_order": 36,
+   "text": "36.8 [19.1, 59.0]",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e202"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    1113,
+    2325,
+    1548
+   ],
+   "reading_order": 37,
+   "text": "(n=206) on the ladder, 66.7% (n=21) on rope, and 36.8% (n=19) on the mooring post (Table II). The comparable success rates on the ladder and rope tasks suggest that the policy learned a site-agnostic mooring strategy rather than overfitting to the Marina ladder's specific visual features. The lower success rate observed for the post likely results from its less forgiving target geometry compared to the ladder and rope, even though both the rope and post exhibited greater occlusion from algae and marine overgrowth than the ladder.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e203"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    1565,
+    2325,
+    2000
+   ],
+   "reading_order": 38,
+   "text": "ACT consistently outperformed SmolVLA on every task family (Table II) pooled across sites: 37.6% versus 0.0% on grab and 55.7% versus 12.5% on moor. The gap is largest on the tasks with the most training data: at the Marina ladder, ACT reached 56.3% on mooring versus SmolVLA's 12.5%, and 42.9% versus 0.0% on grab red rod, where SmolVLA never succeeded. ACT's best grab result was grab green rod in the pool (63.6%), which is expected given the controlled environment.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e204"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    2017,
+    2325,
+    2651
+   ],
+   "reading_order": 39,
+   "text": "When pooled across all tasks and locations, ACT succeeded on 47.9% of rollouts and demonstrated incredible recovery trajectories during trials, versus 7.9% for SmolVLA which demonstrated no recovery capabilities. ACT produces short, temporally coherent action chunks that are replanned frequently, keeping execution close to closed-loop. This appears to grant comparative robustness to disturbances that are largely absent from the terrestrial data SmolVLA's backbone was pretrained on. SmolVLA, a substantially heavier model, both replans more slowly and was trained on far less task-specific underwater data than our ACT model, so the performance gap likely reflects inference latency and data quantity rather than a fundamental architectural ceiling.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e205"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    2669,
+    2325,
+    3003
+   ],
+   "reading_order": 40,
+   "text": "The inclusion of \"dive\" in the action space enabled both models to perform tasks at various points on the shipwreck (along the sloping deck and at various points against the hull along the port side), by allowing the ROV to adjust its depth during execution. Sensitivity to depth results in emerging behaviors like recovery maneuvers and greater initial approach precision.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e206"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1347,
+    3021,
+    2325,
+    3057
+   ],
+   "reading_order": 41,
+   "text": "Both tasks evaluated across daylight variations show a",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e207"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    231,
+    1245,
+    715
+   ],
+   "reading_order": 1,
+   "text": "consistent performance drop at night. The moor on ladder success rate fell from 63.9% (n=97) in the daytime to 49.5% (n=109) at night, and the grab red rod success rate fell from 42.4% (n=66) to 26.2% (n=84) respectively. The drop was larger for grasping, which is consistent with the grasping trajectories being less forgiving to disturbances: unlike mooring, which tolerates vertical error since the ROV can latch anywhere along the ladder or post, grasping the small, swaying rod leaves little margin for error, especially with the reduced contrast and noise of nighttime.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e208"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    390,
+    746,
+    1080,
+    782
+   ],
+   "reading_order": 2,
+   "text": "V. CONCLUSIONS AND FUTURE WORK",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e209"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    807,
+    1245,
+    1790
+   ],
+   "reading_order": 3,
+   "text": "This work demonstrates the applicability of VLAs and related models to underwater robot tasks. Results from both pool and marine deployments demonstrate that choices in model architecture and observation space matter when adapting ROVs to VLAs, and VLAs to underwater environments. By experimenting with novel action spaces like depth, models like ACT were able to successfully execute tasks in marine archaeological sites. Observation spaces in multi-task models, such as the addition of ∆ tokens or the simplicity of ATTITUDE, can encourage emerging underwater behaviors like speediness, success rates, or forward pass latency speed. The inclusion of an expanded observation space, therefore, enabled better results than the baseline, despite a backbone trained on terrestrial data alone. This suggests that what we give a policy to observe can be just as important as the model itself, and that an underwater backbone is not necessary for multi-task VLA success. Together, these results suggest that effective underwater VLA deployment depends not only on the choice of model, but on how the model's action and observation spaces are adapted to the physical environment.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e210"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    1802,
+    1245,
+    2784
+   ],
+   "reading_order": 4,
+   "text": "The following is recommended for future work: Expanding the BLUEMBODIED KIT repository to include training scripts for a broader set of single and multi-task BC architectures, evaluating said architectures to determine which ones find themselves robust to marine environments, collecting additional trials across Coralita X127 and other wrecks, evaluating longer-horizon tasks such as tether untangling, and progressively extending deployments to greater depths. In addition, investigating domain generalization (whether data collected on land by terrestrial robotics can be successfully mixed with underwater data for underwater VLA training, and vice versa) is a crucial challenge to confront the difficulty of collecting real world underwater data. An investigation of the application of VLAs in untethered AUVs would also be an interesting challenge which can yield beneficial results for the underwater field robotics community. Together, these directions will move the robotics community toward the broader goal of enabling robust, generalizable, and increasingly autonomous embodied intelligence for realworld underwater robotics.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e211"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    554,
+    2815,
+    916,
+    2851
+   ],
+   "reading_order": 5,
+   "text": "ACKNOWLEDGMENT",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e212"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    2876,
+    1245,
+    3052
+   ],
+   "reading_order": 6,
+   "text": "The authors would like to thank Heritage Malta for their support during real-world underwater deployments, Dr. Nana Obayashi and the Prema Lab for their generosity in pool access, and Talula Clark for their field assistance.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e213"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1699,
+    231,
+    1931,
+    267
+   ],
+   "reading_order": 7,
+   "text": "REFERENCES",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e214"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1322,
+    298,
+    2325,
+    439
+   ],
+   "reading_order": 8,
+   "text": "E. Gouin et al., \"Extremely deep bounce dives: planning and physiological challenges based on the experiences of a sample of frenchspeaking technical divers,\" Diving Hyperb. Med., vol. 55, no. 2, p. 203, 2025.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e215"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1322,
+    447,
+    2325,
+    514
+   ],
+   "reading_order": 9,
+   "text": "T. Z. Zhao et al., \"Learning fine-grained bimanual manipulation with low-cost hardware,\" arXiv:2304.13705, 2023.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e216"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1322,
+    522,
+    2325,
+    589
+   ],
+   "reading_order": 10,
+   "text": "R. Liu et al., \"Self-improving autonomous underwater manipulation,\" arXiv:2410.18969, 2024.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e217"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1322,
+    597,
+    2325,
+    663
+   ],
+   "reading_order": 11,
+   "text": "H. Li et al., \"Umi-underwater: Learning underwater manipulation without underwater teleoperation,\" arXiv:2603.27012, 2026.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e218"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1322,
+    672,
+    2325,
+    775
+   ],
+   "reading_order": 12,
+   "text": "Y. R. Petillot et al., \"Underwater robots: From remotely operated vehicles to intervention-autonomous underwater vehicles,\" IEEE Robot. Autom. Mag., vol. 26, no. 2, pp. 94-101, 2019.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e219"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1322,
+    784,
+    2325,
+    850
+   ],
+   "reading_order": 13,
+   "text": "O. Khatib et al., \"Ocean one: A robotic avatar for oceanic discovery,\" IEEE Robot. Autom. Mag., vol. 23, no. 4, pp. 20-29, 2016.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e220"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1322,
+    858,
+    2325,
+    962
+   ],
+   "reading_order": 14,
+   "text": "E. Morgan et al., \"Autonomous underwater manipulation: Current trends in dynamics, control, planning, perception, and future directions,\" Curr. Robot. Rep., vol. 3, pp. 187-198, 2022.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e221"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1322,
+    971,
+    2325,
+    1074
+   ],
+   "reading_order": 15,
+   "text": "Y. Jadhav and Y. Moon, \"Rov manipulation from observation and exploration using deep reinforcement learning,\" J. Adv. Res. Ocean Eng., vol. 3, no. 3, pp. 136-148, 2017.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e222"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1322,
+    1083,
+    2325,
+    1186
+   ],
+   "reading_order": 16,
+   "text": "I. Carlucho et al., \"A reinforcement learning control approach for underwater manipulation under position and torque constraints,\" in Proc. Global OCEANS, 2020.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e223"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1305,
+    1195,
+    2325,
+    1261
+   ],
+   "reading_order": 17,
+   "text": "C. Chi et al., \"Diffusion policy: Visuomotor policy learning via action diffusion,\" arXiv:2303.04137, 2024.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e224"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1305,
+    1269,
+    2325,
+    1336
+   ],
+   "reading_order": 18,
+   "text": "Z. Fu et al., \"Mobile aloha: Learning bimanual mobile manipulation with low-cost whole-body teleoperation,\" arXiv:2401.02117, 2024.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e225"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1305,
+    1344,
+    2325,
+    1410
+   ],
+   "reading_order": 19,
+   "text": "A. Brohan et al., \"RT-1: Robotics Transformer for Real-World Control at Scale,\" in Proc. Robot.: Sci. Syst. (RSS), 2023.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e226"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1305,
+    1419,
+    2325,
+    1523
+   ],
+   "reading_order": 20,
+   "text": "B. Zitkovich et al., \"Rt-2: Vision-language-action models transfer web knowledge to robotic control,\" in Proc. Conf. Robot Learn. (CoRL), 2023, pp. 2165-2183.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e227"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1305,
+    1531,
+    2325,
+    1597
+   ],
+   "reading_order": 21,
+   "text": "A. O'Neill et al., \"Open x-embodiment: Robotic learning datasets and rt-x models,\" arXiv:2310.08864, 2025.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e228"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1305,
+    1606,
+    2325,
+    1672
+   ],
+   "reading_order": 22,
+   "text": "M. J. Kim et al., \"Openvla: An open-source vision-language-action model,\" in Proc. Conf. Robot Learn. (CoRL), 2025, pp. 2679-2713.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e229"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1305,
+    1680,
+    2325,
+    1747
+   ],
+   "reading_order": 23,
+   "text": "K. Black et al., \"π0: A vision-language-action flow model for general robot control,\" arXiv:2410.24164, 2026.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e230"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1305,
+    1755,
+    2325,
+    1821
+   ],
+   "reading_order": 24,
+   "text": "NVIDIA et al., \"Gr00t n1: An open foundation model for generalist humanoid robots,\" arXiv:2503.14734, 2025.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e231"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1305,
+    1830,
+    2325,
+    1896
+   ],
+   "reading_order": 25,
+   "text": "P. Wu et al., \"Gello: A general, low-cost, and intuitive teleoperation framework for robot manipulators,\" arXiv:2309.13037, 2024.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e232"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1305,
+    1904,
+    2325,
+    2008
+   ],
+   "reading_order": 26,
+   "text": "Z. K. Weng et al., \"Levr: A modular vr teleoperation framework for imitation learning in dexterous manipulation,\" arXiv:2509.14349, 2025.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e233"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1305,
+    2017,
+    2325,
+    2083
+   ],
+   "reading_order": 27,
+   "text": "R. Yang et al., \"Egovla: Learning vision-language-action models from egocentric human videos,\" arXiv:2507.12440, 2025.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e234"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1305,
+    2091,
+    2325,
+    2158
+   ],
+   "reading_order": 28,
+   "text": "M. Shukor et al., \"Smolvla: A vision-language-action model for affordable and efficient robotics,\" arXiv:2506.01844, 2025.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e235"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1305,
+    2166,
+    2325,
+    2232
+   ],
+   "reading_order": 29,
+   "text": "H. Xie et al., \"Dynamicvla: A vision-language-action model for dynamic object manipulation,\" arXiv:2601.22153, 2026.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e236"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1305,
+    2240,
+    2325,
+    2307
+   ],
+   "reading_order": 30,
+   "text": "J. Tucker et al., \"π, but make it fly: Physics-guided transfer of vla models to aerial manipulation,\" arXiv:2603.25038, 2026.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e237"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1305,
+    2315,
+    2325,
+    2419
+   ],
+   "reading_order": 31,
+   "text": "C. Chi et al., \"Universal Manipulation Interface: In-The-Wild Robot Teaching Without In-The-Wild Robots,\" in Proc. Robot.: Sci. Syst. (RSS), 2024.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e238"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1305,
+    2427,
+    2325,
+    2531
+   ],
+   "reading_order": 32,
+   "text": "J. Song et al., \"Oceansim: A gpu-accelerated underwater robot perception simulation framework,\" in Proc. IEEE/RSJ Int. Conf. Intell. Robots Syst. (IROS), 2025.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e239"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1305,
+    2540,
+    2325,
+    2606
+   ],
+   "reading_order": 33,
+   "text": "J. Gu et al., \"Usim and u0: A vision-language-action dataset and model for general underwater robots,\" arXiv:2510.07869, 2025.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e240"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1305,
+    2614,
+    2325,
+    2718
+   ],
+   "reading_order": 34,
+   "text": "Z. Wang et al., \"Underwatervla: Dual-brain vision-language-action architecture for autonomous underwater navigation,\" arXiv:2509.22441, 2025.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e241"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1305,
+    2726,
+    2325,
+    2830
+   ],
+   "reading_order": 35,
+   "text": "R. Zhao et al., \"Sim2real-vla: Zero-shot generalization of synthesized skills to realistic manipulation,\" in Proc. Int. Conf. Learn. Represent. (ICLR), 2026.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e242"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1305,
+    2838,
+    2325,
+    2905
+   ],
+   "reading_order": 36,
+   "text": "K. Pertsch et al., \"Fast: Efficient action tokenization for visionlanguage-action models,\" arXiv:2501.09747, 2025.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e243"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1305,
+    2913,
+    2325,
+    2980
+   ],
+   "reading_order": 37,
+   "text": "R. Cadene et al., \"Lerobot: An open-source library for end-to-end robot learning,\" arXiv:2602.22818, 2026.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e244"
+  }
+ ],
+ "preannotation": {
+  "tool": "docling (layout + text layer) + pix2tex (LaTeX)",
+  "version": "2.145.0",
+  "pix2tex_version": "0.1.4",
+  "date": "2026-11-16T01:52:09+00:00",
+  "options": {
+   "do_ocr": false,
+   "do_table_structure": false,
+   "do_formula_enrichment": false
+  },
+  "dpi": 300,
+  "pages_total": 8,
+  "pages_kept": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "max_pages": 0,
+  "dropped_labels": {
+   "picture": 8,
+   "table": 2
+  },
+  "suspect_equations": [],
+  "status": "needs_human_correction"
+ }
+}

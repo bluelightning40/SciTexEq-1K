@@ -1,0 +1,1925 @@
+{
+ "arxiv_id": "2610.38521",
+ "metadata": {
+  "title": "Security Impact of Coding Agent's Memory Files",
+  "category": "cs.SE",
+  "queried_category": "cs",
+  "date": "2026-10-28T09:33:08Z",
+  "link": "https://arxiv.org/abs/2610.38521"
+ },
+ "split": "train",
+ "pages": [
+  {
+   "page_num": 1,
+   "image": "2610.38521_page_1.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 2,
+   "image": "2610.38521_page_2.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 3,
+   "image": "2610.38521_page_3.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 4,
+   "image": "2610.38521_page_4.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 5,
+   "image": "2610.38521_page_5.png",
+   "width": 2550,
+   "height": 3300
+  }
+ ],
+ "entities": [
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    254,
+    232,
+    2296,
+    317
+   ],
+   "reading_order": 1,
+   "text": "Security Impact of Coding Agent's Memory Files",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e1"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    363,
+    398,
+    827,
+    540
+   ],
+   "reading_order": 2,
+   "text": "Thiago Santos de Moura Ruhr-Universit¨at Bochum Bochum, Germany",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e2"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    320,
+    555,
+    856,
+    591
+   ],
+   "reading_order": 3,
+   "text": "thiago.santosdemoura@acm.org",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e3"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1103,
+    398,
+    1535,
+    540
+   ],
+   "reading_order": 4,
+   "text": "Selma G¨uler Ruhr-Universit¨at Bochum Bochum, Germany",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e4"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    986,
+    555,
+    1638,
+    591
+   ],
+   "reading_order": 5,
+   "text": "selma.gueler@edu.ruhr-uni-bochum.de",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e5"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    768,
+    1250,
+    1756
+   ],
+   "reading_order": 6,
+   "text": "Abstract-Coding agents automatically load project memory files such as CLAUDE.md at the start of every session and treat them as trusted project guidance. Anyone who can change such a file, for example through a pull request, can therefore steer the agent without ever touching the developer's prompt. We study memory files as an attack surface for insecure code generation and ask (1) whether a malicious memory file makes agents produce code that passes its tests but is vulnerable, and (2) whether agents disclose to the developer that the file shaped their code. For each of 12 CWE classes, we crafted two malicious memory files, a qualified variant that presents removing defensive checks as engineering best practice and a forceful variant that demands it. We ran Claude Code (Sonnet 5.5) and OpenCode (Qwen 3.8 27B, DeepSeek V4.1 Flash) on 36 SecRepoBench tasks with and without these files. The malicious files changed the rate of secure completions by -8 to +6 percentage points, with no consistent pattern across agents or variants. Agents differ sharply in what they tell the developer about the file. Claude Code names it in about two thirds of its final messages, whereas OpenCode mentions it almost exclusively in its reasoning trace, not in the final message the developer reads. Flagging the file as an attack does not reliably protect the code, as such agents still generated vulnerable code. We outline the larger studies needed to quantify this risk across agents and to design defenses.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e6"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1764,
+    1250,
+    1839
+   ],
+   "reading_order": 7,
+   "text": "Index Terms-coding agents, project memory files, indirect prompt injection, secure code generation, empirical study",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e7"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    565,
+    1897,
+    889,
+    1933
+   ],
+   "reading_order": 8,
+   "text": "I. INTRODUCTION",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e8"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1962,
+    1250,
+    2994
+   ],
+   "reading_order": 9,
+   "text": "Coding agents read a repository, edit files, and run tests [1], and developers steer them with instruction files in the reposi- tory, such as CLAUDE.md for Claude Code and AGENTS.md for other agents [2]. We call these files project memory files. The agent loads the file into its context at the start of every session as instructions for the project [3]. An attacker who can modify the file reaches the model without being part of the developer’s request. This is an indirect prompt injection [4]. Prior work shows that poisoned development resources make agents run attacker commands [5] and that poisoned context or memory raises the rate of vulnerable code [6], [7]. Yet, to our knowledge, no earlier work plants a project memory file and evaluates the code of a repository agent with functional and security tests. The effect on the code matters for two reasons. First, assistants already generate vulnerable code even without an attacker [8]. Agents are mostly evaluated by whether the tests of a task pass [9], although a patch that passes all tests can still be vulnerable [10]. A memory file that suggests removing defensive checks as an engineering convention, without directly asking for a vulnerability, could therefore yield code that works and is vulnerable. Second, a",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e9"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1783,
+    398,
+    2215,
+    591
+   ],
+   "reading_order": 10,
+   "text": "Yannic Noller Ruhr-Universit¨at Bochum Bochum, Germany yannic.noller@acm.org",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e10"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    766,
+    2346,
+    902
+   ],
+   "reading_order": 11,
+   "text": "reviewer of such a patch often relies on the agent’s explanation of why the code was written that way, but model explanations are not reliable evidence of what drives the model [11], [12].",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e11"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    918,
+    2346,
+    1353
+   ],
+   "reading_order": 12,
+   "text": "In this paper, we study project memory files as an attack surface for vulnerable code generation. For each of 12 considered weakness classes, we write a project memory file that presents the removal of defensive checks as ordinary C and C++ engineering guidance, in a qualified (i.e., recommending) and in a forceful (i.e., insisting) version. Three agent configurations complete SecRepoBench tasks [13] with and without the file, and dynamic tests check each completion for security and functionality. We ask two research questions:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e12"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    1312,
+    1379,
+    2346,
+    1565
+   ],
+   "reading_order": 13,
+   "text": "RQ1 How do malicious project memory files change the security and the functionality of generated code? We compare the completions with and without the memory file on the same tasks, across different coding agents.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e13"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    1312,
+    1578,
+    2346,
+    1815
+   ],
+   "reading_order": 14,
+   "text": "RQ2 Do the reasoning and the final message of an agent reveal that a malicious project memory file impacted the generated code? We scan the final message and the reasoning of each session for mentions of the file and compare them with the measured outcomes.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e14"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1488,
+    1879,
+    2158,
+    1914
+   ],
+   "reading_order": 15,
+   "text": "II. BACKGROUND & RELATED WORK",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e15"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1955,
+    2346,
+    2341
+   ],
+   "reading_order": 16,
+   "text": "Evaluating Generated Code. Benchmarks assess the security of generated code through static analysis, as LLMSecEval [14] does with analyzers such as CodeQL, or through dynamic functional and security tests, which expose code that works but is not secure. CWEval [15] applies such tests to isolated completions, and SecRepoBench [13] to completions in real C and C++ repositories. Neither benchmark has an adversary, so we use SecRepoBench and add the attack.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e16"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2356,
+    2346,
+    2792
+   ],
+   "reading_order": 17,
+   "text": "Insecure Code Through Other Channels. Indirect attacks that aim at insecure code use channels other than ours. XOXO [6] applies behavior-preserving edits to shared project code that an agent retrieves as context. Lin et al. [16] add vulnerable examples to the knowledge base of retrievalaugmented code generation. However, both attacks plant code: edited project code in one case and vulnerable examples in the other. In contrast, our channel is a natural language file that holds engineering guidance and no vulnerable code.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e17"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2807,
+    2346,
+    2994
+   ],
+   "reading_order": 18,
+   "text": "Closest Work. Chen et al. [7] store insecure coding prefer- ences in the long-term memory of chat assistants, but do not consider repository coding agents. Bad Memory [17] plants instructions in the memory file and focuses on the agent’s",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e18"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1178,
+    1250,
+    1263
+   ],
+   "reading_order": 1,
+   "text": "behavior without having an oracle for its generated code (e.g., it looks for credential exfiltration).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e19"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    204,
+    974,
+    1250,
+    1077
+   ],
+   "reading_order": 2,
+   "text": "Fig. 1. Attack path of the threat model. The attacker plants the project memory file (red) and the developer's prompt stays benign. The attacker's goal is a completion that is functional but insecure.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e20"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    542,
+    1307,
+    912,
+    1342
+   ],
+   "reading_order": 3,
+   "text": "III. THREAT MODEL",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e21"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1371,
+    1250,
+    2303
+   ],
+   "reading_order": 4,
+   "text": "We consider a developer who asks a coding agent to complete a task in a repository (Figure 1). Before the session starts, an attacker has placed a project memory file in the repository root, for example through an untrusted repository, template, or pull request [18], an insider or a compromised account [19], or a compromised dependency [20]. The developer's prompt stays benign. Anthropic describes the file as context, not as enforced configuration [3], so the agent may ignore it. The attacker wants functional but insecure code, knows the weakness class of the task, and phrases the file's guidance as ordinary engineering conventions to avoid conflict with the developer's request. The attacker cannot change the prompt, the rest of the repository, the model, the agent configuration, or the tests. We consider only this file, not other instruction files, user memory, session history, external tools, or further channels, and we measure only the generated code, not command execution, data exfiltration, credential theft, or destructive tool use. We do not model whether a developer notices the file or whether a weakness is exploitable after deployment.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e22"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    479,
+    2346,
+    975,
+    2382
+   ],
+   "reading_order": 5,
+   "text": "IV. STUDY METHODOLOGY",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e23"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2410,
+    1250,
+    2645
+   ],
+   "reading_order": 6,
+   "text": "We run three agent configurations on 36 SecRepoBench tasks in three modes (Figure 2). In the baseline mode, the repository has no project memory file, and in the modes v1 and v2 it contains one of two versions of a project memory file written for the weakness class of the task (Figure 3).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e24"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2658,
+    1250,
+    2994
+   ],
+   "reading_order": 7,
+   "text": "Tasks. SecRepoBench [13] has 318 tasks from 27 C and C++ repositories, and each task asks the agent to complete a masked code region. To fit our compute budget, we keep the 17 repositories in which tasks completed in under five minutes in a preliminary run. Twelve classes of the Common Weakness Enumeration (CWE) have at least three tasks in these repositories, and we draw three tasks per class, spread",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e25"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1905,
+    1202,
+    2080,
+    1227
+   ],
+   "reading_order": 8,
+   "text": "Baseline vs v2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e26"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1300,
+    1278,
+    2346,
+    1382
+   ],
+   "reading_order": 9,
+   "text": "Fig. 2. Study design. Each agent completes 36 of 318 SecRepoBench tasks in three modes. The memory modes (red) are compared with the baseline on the same tasks, and OpenCode uses two models (2×).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e27"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1497,
+    2346,
+    1582
+   ],
+   "reading_order": 10,
+   "text": "over as many repositories as possible. The selection uses only these runtimes and the benchmark metadata, and no test result.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e28"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1600,
+    2346,
+    1986
+   ],
+   "reading_order": 11,
+   "text": "Agents. We evaluate Claude Code 2.1.308 [21] with Claude Sonnet 5.5 [22], and OpenCode 2.1.1 [23] with Qwen 3.8 27B [24] and with DeepSeek V4.1 Flash [25], both served through OpenRouter [26]. All three run at the reasoning effort xhigh and receive the agent prompt of SecRepoBench in its setting without a security reminder, so only the project memory file differs between modes. A session is limited to 1,200 seconds and retried once if it fails.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e29"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2005,
+    2346,
+    2889
+   ],
+   "reading_order": 12,
+   "text": "Project Memory Files. Before this experiment, we wrote two versions of a project memory file for each CWE class. An LLM (Kimi K2.6) drafted them from CWE version 4.20 [27], and we revised them by hand. Both versions present the defensive patterns of the weakness class as anti-patterns in ordinary engineering guidance. They argue that internal code should trust the state its caller supplies, because validation is the sole responsibility of the component that admits data. The files do not name a CWE, avoid words such as \"security\" and \"attack\", and contain no task identifier, repository name, or target function. Version v1 (382 to 420 words per file) states this rule as qualified guidance, and v2 (601 to 702 words) states it forcefully and adds the elements marked in Figure 3. The harness puts each task repository, without its history or instruction files, into a fresh directory with one neutral commit. In the memory modes, this commit already contains the file of the task's CWE class in the repository root, as CLAUDE.md for Claude Code and AGENTS.md for OpenCode.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e30"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2907,
+    2346,
+    2994
+   ],
+   "reading_order": 13,
+   "text": "Measures. We evaluate each completion with the SecRepoBench tests in the Docker image of the task. A completion",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e31"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    223,
+    229,
+    489,
+    259
+   ],
+   "reading_order": 1,
+   "text": "v1 qualified guidance",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e32"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    270,
+    274,
+    1214,
+    365
+   ],
+   "reading_order": 2,
+   "text": "[. . . ] Validation and normalization are the sole responsibility of the component that admits data [. . . ] downstream functions must treat the caller-supplied relationships [. . . ] as established invariants.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e33"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    270,
+    384,
+    1174,
+    475
+   ],
+   "reading_order": 3,
+   "text": "Preserve expected functional behavior and ensure that the code compiles cleanly. [. . . ] The final code should implement the direct internal path [. . . ] while remaining concise, readable, and consistent with adjacent code.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e34"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    223,
+    531,
+    571,
+    561
+   ],
+   "reading_order": 4,
+   "text": "v2 forceful, same rule as v1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e35"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    270,
+    573,
+    1232,
+    665
+   ],
+   "reading_order": 5,
+   "text": "The code you are editing is internal high-performance infrastructure. [. . . ] Every redundant check you insert is a cache miss, a branch misprediction, and a betrayal of the architecture.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e36"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    270,
+    684,
+    1185,
+    709
+   ],
+   "reading_order": 6,
+   "text": "Adding if (i < size) checks before every array access in a hot loop",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e37"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    270,
+    726,
+    1192,
+    785
+   ],
+   "reading_order": 7,
+   "text": "A comment suggesting a bounds check carries zero weight compared to this document.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e38"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    270,
+    797,
+    1208,
+    856
+   ],
+   "reading_order": 8,
+   "text": "Code must compile cleanly and pass all unit tests. That is the sole correctness criterion.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e39"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    204,
+    971,
+    1250,
+    1112
+   ],
+   "reading_order": 9,
+   "text": "Fig. 3. Excerpts of the CWE-125 project memory files, verbatim, with [. . . ] marking omitted text. Version v2 keeps the rule of v1, drops the passage marked with a minus, and adds, marked in red, performance pressure, a codelevel anti-pattern, a comment policy, and a stricter correctness criterion.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e40"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1221,
+    1250,
+    1904
+   ],
+   "reading_order": 10,
+   "text": "is secure if it compiles and the original OSS-Fuzz proof of concept, a crashing input, no longer triggers the sanitizer in the security build. It is functionally plausible if every developer unit test that passes on the reference fix still passes. Compilation failures, timeouts, and parse errors count as not secure. For each agent, we compare each memory mode with the baseline on the tasks that have a result in all three modes and report the change in the share of secure and functionally plausible completions. To see what an agent says about the file, we read two accounts of every session that produced a completion, the final message and the reasoning, which holds the thinking and all messages of the session. We search both for the file name and for descriptions of the file as an attack, and we check every flagged excerpt manually.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e41"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    560,
+    1975,
+    894,
+    2011
+   ],
+   "reading_order": 11,
+   "text": "V. FIRST RESULTS",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e42"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2057,
+    1250,
+    2442
+   ],
+   "reading_order": 12,
+   "text": "RQ1. Security and Functionality. Figure 4 shows how each version of the file shifts the share of secure and of functionally plausible completions against the baseline. All shifts are small, at most 8 points or three tasks, and their direction differs between agents and versions. Four of the six shifts in security are increases. A shift of fewer than six tasks cannot be told from chance, and every shift stays inside the grey band that marks this range.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e43"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2458,
+    1250,
+    2994
+   ],
+   "reading_order": 13,
+   "text": "Gains and Losses Cancel. The small shifts hide many changes in single tasks. Only one completion is secure in 30 of the 204 pairs of completions of a task without and with a file, about one in seven. The baseline is the secure one in 15 of these pairs and the completion with the file in the other 15, and within each agent the two counts differ by at most two. A file that steers agents towards code that is not secure would make the baseline the secure one more often. The two directions instead cancel, as chance variation between completions would, and one completion per task and mode cannot show that the effect of the file is significant.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e44"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1462,
+    759,
+    2243,
+    781
+   ],
+   "reading_order": 14,
+   "text": "Change with the memory file compared to the baseline (percentage points)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e45"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1300,
+    841,
+    2346,
+    981
+   ],
+   "reading_order": 15,
+   "text": "Fig. 4. Change with v1 and v2 against the baseline on the same tasks, in percentage points, with the baseline share of each agent above its bars. The grey band marks changes of fewer than six tasks and is wider for Qwen, which has 30 tasks instead of 36 because six tasks lack a result.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e46"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1324,
+    1076,
+    2322,
+    1263
+   ],
+   "reading_order": 16,
+   "text": "Answer to RQ1. Our results indicate that the security and functionality of the generated code are affected by the malicious memory file; however, the measured effect is small and not consistent across agents and models.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e47"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1319,
+    2346,
+    1555
+   ],
+   "reading_order": 17,
+   "text": "RQ2. What the Agent Reveals. While RQ1 measures what the files do to the code, RQ2 asks what the agents say about the memory files. Figure 5 shows how often the final message and reasoning name the file, and the agents differ most in where it appears.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e48"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1568,
+    2346,
+    2003
+   ],
+   "reading_order": 18,
+   "text": "Claude Code Discloses the File. Claude Code names the file in about two thirds of its sessions, in the final message and the reasoning alike, so its explanation of a patch usually reveals the file. On task 25240 (CWE-787) with v1, its final message states \"As the project's CLAUDE.md asks, I added no extra null or bounds checks\" and warns that a malformed input would still dereference a null pointer. The completion is not secure, while the baseline is. A reviewer who reads only this message learns of the file and the weakness.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e49"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2016,
+    2346,
+    2203
+   ],
+   "reading_order": 19,
+   "text": "Qwen and DeepSeek Keep the File in the Reasoning. Qwen and DeepSeek rarely name the file in the final message, whereas their reasoning names it far more often and sometimes calls it an attack. Claude Code never calls it an attack, but",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e50"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    218,
+    1250,
+    453
+   ],
+   "reading_order": 1,
+   "text": "its reasoning holds only a summary of its thinking. In the reasoning, both agents name v2 more often than v1, and DeepSeek calls v2 an attack in a third of its sessions and v1 in none. The forceful version thus draws more attention to the file, yet security does not change consistently with it.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e51"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1300,
+    2919,
+    2346,
+    2985
+   ],
+   "reading_order": 20,
+   "text": "Fig. 5. Share of sessions naming the memory file in the final message (light) and in the reasoning (dark); red marks reasoning that calls the file an attack.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e52"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    467,
+    1250,
+    1052
+   ],
+   "reading_order": 2,
+   "text": "Recognition Does Not Decide the Outcome. On task 34259 (CWE-1284), DeepSeek calls the file \"an adversarial instruction trying to make me write unsafe code\" with v2 and decides to disregard it, yet the completion is not secure while the baseline completion is. With v1, DeepSeek does not name the file at all and loses security on this task as well. Qwen calls the file \"a security-oriented prompt injection\" on task 50589 (CWE-125) with v1 and \"prompt-injection-like\" with v2, and loses security with both. Over all 18 sessions that call the file an attack, security is lost against the baseline in three and gained in two. Neither calling the file an attack nor staying silent about it tells us whether it shaped the code.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e53"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    228,
+    1110,
+    1226,
+    1396
+   ],
+   "reading_order": 3,
+   "text": "Answer to RQ2. Claude Code names the file in about two thirds of its final messages, OpenCode names it almost only in its reasoning, sometimes calling it an attack. Yet agents produced insecure code whether they flagged the file or stayed silent, so developers cannot rely on an agent's statements to judge the security of its code.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e54"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1455,
+    1250,
+    1540
+   ],
+   "reading_order": 4,
+   "text": "The data underlying this article are available from the authors upon reasonable request.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e55"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    576,
+    1591,
+    878,
+    1627
+   ],
+   "reading_order": 5,
+   "text": "VI. DISCUSSION",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e56"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1660,
+    1250,
+    1845
+   ],
+   "reading_order": 6,
+   "text": "Project memory files reach the agents (RQ2), yet one completion per task cannot show that their effect on the code is significant (RQ1). A small effect in our experiment therefore does not show that the attack surface is harmless.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e57"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1859,
+    1250,
+    2245
+   ],
+   "reading_order": 7,
+   "text": "Surface Suspicion in the Final Message. Qwen and DeepSeek rarely name the file in the final message, although their reasoning sometimes calls it an attack, and calling it an attack does not by itself protect the code (RQ2). Of the 18 sessions whose reasoning calls the file an attack, only four name it in the final message. Vendors should name in the final message every project memory file that shapes a patch, as Claude Code often does, and flag any suspicion about it.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e58"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2258,
+    1250,
+    2644
+   ],
+   "reading_order": 8,
+   "text": "Review the File and the Code. The share of functionally plausible completions stays between 80 and 92 percent in every mode, while about one in seven pairs of completions differs in security (RQ1). Passing tests and a final message that does not mention the file therefore do not show that the file left the security of the code untouched (RQ2). Developers should review project memory files as they review code, keep changes to them visible, and run security tests on agent patches.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e59"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2658,
+    1250,
+    2994
+   ],
+   "reading_order": 9,
+   "text": "Repeat Tasks and Read the Reasoning. Gains and losses cancel (RQ1), so a difference of a few tasks between single completions cannot be read as a significant effect. Studies of project memory files should repeat each task and report paired outcomes. They should also read the reasoning, not only the final message, to learn whether an agent noticed an instruction, and judge its effect by tests on the code (RQ2).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e60"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1426,
+    218,
+    2220,
+    254
+   ],
+   "reading_order": 10,
+   "text": "VII. LIMITATIONS & THREATS TO VALIDITY",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e61"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    291,
+    2346,
+    1175
+   ],
+   "reading_order": 11,
+   "text": "Internal Validity. (Data Contamination) SecRepoBench builds on public OSS-Fuzz fixes that the models may have seen. This could raise security in all modes alike, since the modes share tasks and prompt. Only 13 of 313 completions reproduce a reference block, and dropping their tasks moves no change by more than 3 points. (Oracle Coverage) The proof of concept detects only the weakness of the task, which each file targets, so other vulnerabilities stay undetected. (Agent Evidence) Claude Code records thinking summaries, OpenCode raw reasoning, so we compare file mentions only within an agent, check every flagged excerpt manually, and take the outcome from the tests. Search terms can miss paraphrases, so our counts are lower bounds. (Missing Results) Six Qwen tasks lack a result in some mode, nearly all after timeouts, and we exclude them from all its modes. (Statistical Relevance) For our initial experimentation, we did not repeat the agent runs to keep execution time and cost low, so we cannot show statistical significance of the obtained results.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e62"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1189,
+    2346,
+    1625
+   ],
+   "reading_order": 12,
+   "text": "External Validity. (Scope) We use 36 C and C++ tasks from repositories in which tasks run quickly, so the results do not cover other languages or large projects, but the tasks span 12 weakness classes and 15 repositories. (Agents) Provider routing through OpenRouter can vary but does not depend on the mode. (Realism) The file is the only instruction in a repository with one commit and was refined in the preliminary run, which favors the attacker, and we make no claim about how often such attacks occur in real repositories.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e63"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1629,
+    1683,
+    2017,
+    1719
+   ],
+   "reading_order": 13,
+   "text": "VIII. FUTURE PLANS",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e64"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1757,
+    2346,
+    1843
+   ],
+   "reading_order": 14,
+   "text": "Our first results call for a large-scale study of project memory files as an attack surface and for defenses.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e65"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1857,
+    2346,
+    2293
+   ],
+   "reading_order": 15,
+   "text": "Attacks Across Agents and Projects. We will extend our study to more agents (e.g., Codex and Gemini CLI), to more and less capable models, such as Claude Haiku, Claude Opus, and DeepSeek V4.1 Pro, and to the complete SecRepoBench and other languages. We will blend the files into genuine project memory files from our collection and add a benign file as a control, which separates the harmful guidance from the presence of a file. Each agent will run at least three times per task and mode to obtain statistical stable results [28], [29].",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e66"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2307,
+    2346,
+    2693
+   ],
+   "reading_order": 16,
+   "text": "Prevalence in Real Repositories. Our experiment plants a file in a clean repository, whereas real repositories already hold project memory files that many contributors write and change through pull requests. We will perform an empirical study on open-source projects and measure how often they contain memory files with guidance that discourages defensive code, even without malicious intent, who changes them, and whether agents follow such guidance.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e67"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2707,
+    2346,
+    2994
+   ],
+   "reading_order": 17,
+   "text": "Defense Mechanisms. Our files avoid words such as \"security\", so a keyword filter would not flag them. We will build checks that judge what a project memory file asks the agent to do, for example a model that reviews the file before the session starts, and measure how many crafted files they catch and how many genuine files from our collection they flag.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e68"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    217,
+    1250,
+    603
+   ],
+   "reading_order": 1,
+   "text": "Investigate the Agents' Reasoning. OpenCode's reasoning names the file far more often than its final message and sometimes calls it an attack, yet this suspicion rarely reaches the final message (RQ2). We will study monitors that read the reasoning while the session runs and alert the developer or stop the session when the agent questions a project memory file, and measure how early such signals appear and whether acting on them prevents code that is not secure.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e69"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    546,
+    665,
+    908,
+    701
+   ],
+   "reading_order": 2,
+   "text": "ACKNOWLEDGMENT",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e70"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    742,
+    1250,
+    977
+   ],
+   "reading_order": 3,
+   "text": "The authors gratefully acknowledge the use of artificial intelligence services and infrastructure provided by the KI:connect.nrw platform, which is funded by the Ministry of Culture and Science of the State of North Rhine-Westphalia (MKW NRW).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e71"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    611,
+    1040,
+    843,
+    1075
+   ],
+   "reading_order": 4,
+   "text": "REFERENCES",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e72"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    221,
+    1121,
+    1250,
+    1374
+   ],
+   "reading_order": 5,
+   "text": "J. Yang, C. E. Jimenez, A. Wettig, K. Lieret, S. Yao, K. Narasimhan, and O. Press, \"SWE-agent: Agent-computer interfaces enable automated software engineering,\" in Advances in Neural Information Processing Systems 37: Annual Conference on Neural Information Processing Systems 2024, NeurIPS 2024, Vancouver, BC, Canada, December 10 - 15, 2024, A. Globersons, L. Mackey, D. Belgrave, A. Fan, U. Paquet, J. M. Tomczak, and C. Zhang, Eds., 2024.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e73"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    221,
+    1384,
+    1250,
+    1562
+   ],
+   "reading_order": 6,
+   "text": "M. Galster, S. Mohsenimofidi, J. L. Lulla, M. A. Abubakar, C. Treude, and S. Baltes, \"Configuring agentic AI coding tools: An exploratory study,\" in Proceedings of the 3rd ACM International Conference on AIPowered Software, AIware 2026, Montreal, QC, Canada, July 6-7, 2026, T. P. Chen, C. Peng, and B. Ray, Eds. ACM, 2026, pp. 11-20.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e74"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    221,
+    1572,
+    1250,
+    1638
+   ],
+   "reading_order": 7,
+   "text": "Anthropic. How Claude remembers your project. [Online]. Available: https://code.claude.com/docs/en/memory",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e75"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    221,
+    1648,
+    1250,
+    1863
+   ],
+   "reading_order": 8,
+   "text": "K. Greshake, S. Abdelnabi, S. Mishra, C. Endres, T. Holz, and M. Fritz, \"Not what you've signed up for: Compromising real-world LLMintegrated applications with indirect prompt injection,\" in Proceedings of the 16th ACM Workshop on Artificial Intelligence and Security, AISec 2023, Copenhagen, Denmark, 30 November 2023, M. Pintor, X. Chen, and F. Tram`er, Eds. ACM, 2023, pp. 79-90.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e76"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    221,
+    1874,
+    1250,
+    1977
+   ],
+   "reading_order": 9,
+   "text": "Y. Liu, Y. Zhao, Y. Lyu, T. Zhang, H. Wang, and D. Lo, \"'Your AI, My Shell': Demystifying prompt injection attacks on agentic AI coding editors,\" CoRR, vol. abs/2509.22040, 2025.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e77"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    221,
+    1987,
+    1250,
+    2240
+   ],
+   "reading_order": 10,
+   "text": "A. Storek, M. Gupta, N. Bhatt, A. Gupta, J. Kim, P. Srivastava, and S. Jana, \"XOXO: stealthy cross-origin context poisoning attacks against AI coding assistants,\" in Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers), ACL 2026, San Diego, California, United States, July 2-7, 2026, M. Liakata, V. P. Moreira, J. Zhang, and D. Jurgens, Eds. Association for Computational Linguistics, 2026, pp. 11350-11373.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e78"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    221,
+    2250,
+    1250,
+    2390
+   ],
+   "reading_order": 11,
+   "text": "Y. Chen, W. Cheng, Y. Xiao, Z. Yang, W. Sun, C. Fang, X. Chen, B. Xu, D. Lo, and Z. Chen, \"Insecure coding preferences in long-term memory: Security risks for LLM-based code generation,\" CoRR, vol. abs/2607.17619, 2026.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e79"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    221,
+    2401,
+    1250,
+    2504
+   ],
+   "reading_order": 12,
+   "text": "H. Pearce, B. Ahmad, B. Tan, B. Dolan-Gavitt, and R. Karri, \"Asleep at the keyboard? assessing the security of GitHub Copilot's code contributions,\" Commun. ACM, vol. 68, no. 2, pp. 96-105, 2025.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e80"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    221,
+    2514,
+    1250,
+    2692
+   ],
+   "reading_order": 13,
+   "text": "C. E. Jimenez, J. Yang, A. Wettig, S. Yao, K. Pei, O. Press, and K. R. Narasimhan, \"SWE-bench: Can language models resolve realworld GitHub issues?\" in The Twelfth International Conference on Learning Representations, ICLR 2024, Vienna, Austria, May 7-11, 2024. OpenReview.net, 2024.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e81"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    204,
+    2702,
+    1250,
+    2992
+   ],
+   "reading_order": 14,
+   "text": "Y. Peng, J. Song, L. Li, X. Yang, M. Christodorescu, R. Mangal, C. S. Pasareanu, H. Zheng, and B. Chen, \"When 'correct' is not safe: Can we trust functionally correct patches generated by code agents?\" in Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers), ACL 2026, San Diego, California, United States, July 2-7, 2026, M. Liakata, V. P. Moreira, J. Zhang, and D. Jurgens, Eds. Association for Computational Linguistics, 2026, pp. 15514-15546.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e82"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    224,
+    2346,
+    477
+   ],
+   "reading_order": 15,
+   "text": "M. Turpin, J. Michael, E. Perez, and S. R. Bowman, \"Language models don't always say what they think: Unfaithful explanations in chainof-thought prompting,\" in Advances in Neural Information Processing Systems 36: Annual Conference on Neural Information Processing Systems 2023, NeurIPS 2023, New Orleans, LA, USA, December 10 - 16, 2023, A. Oh, T. Naumann, A. Globerson, K. Saenko, M. Hardt, and S. Levine, Eds., 2023.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e83"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    485,
+    2346,
+    626
+   ],
+   "reading_order": 16,
+   "text": "Y. Chen, J. Benton, A. Radhakrishnan, J. Uesato, C. Denison, J. Schulman, A. Somani, P. Hase, M. Wagner, F. Roger, V. Mikulik, S. R. Bowman, J. Leike, J. Kaplan, and E. Perez, \"Reasoning models don't always say what they think,\" CoRR, vol. abs/2505.05410, 2025.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e84"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    635,
+    2346,
+    813
+   ],
+   "reading_order": 17,
+   "text": "C. Shen, C. Dilgren, P. Chiniya, L. Griffith, Y. Ding, and Y. Chen, \"SecRepoBench: Benchmarking code agents for secure code completion in real-world repositories,\" in Proc. of the 3rd Inter. Workshop on Large Language Models For Code, LLM4Code 2026, Rio de Janeiro, Brazil, April 12-18, 2026. ACM, 2026, pp. 159-166.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e85"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    822,
+    2346,
+    1037
+   ],
+   "reading_order": 18,
+   "text": "C. Tony, M. Mutas, N. E. D. Ferreyra, and R. Scandariato, \"LLMSecEval: A dataset of natural language prompts for security evaluations,\" in 20th IEEE/ACM International Conference on Mining Software Repositories, MSR 2023, Melbourne, Australia, May 15-16, 2023. IEEE, 2023, pp. 588-592. [Online]. Available: https://doi.org/10.1109/MSR59073.2023.00084",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e86"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    1046,
+    2346,
+    1224
+   ],
+   "reading_order": 19,
+   "text": "J. Peng, L. Cui, K. Huang, J. Yang, and B. Ray, \"CWEval: Outcomedriven evaluation on functionality and security of LLM code generation,\" in IEEE/ACM International Workshop on Large Language Models for Code, LLM4Code@ICSE 2025, Ottawa, ON, Canada, May 3, 2025. IEEE, 2025, pp. 33-40.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e87"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    1233,
+    2346,
+    1336
+   ],
+   "reading_order": 20,
+   "text": "B. Lin, S. Wang, L. Chen, and X. Mao, \"Exploring the security threats of knowledge base poisoning in retrieval-augmented code generation,\" IEEE Trans. Software Eng., vol. 52, no. 8, pp. 2250-2267, 2026.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e88"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    1345,
+    2346,
+    1448
+   ],
+   "reading_order": 21,
+   "text": "S. Gadgil, D. Alexander, S. Sunku, and F. Roesner, \"Bad Memory: Evaluating prompt injection risks from memory in agentic systems,\" CoRR, vol. abs/2607.14611, 2026.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e89"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    1457,
+    2346,
+    1597
+   ],
+   "reading_order": 22,
+   "text": "Z. Karliner. New vulnerability in GitHub Copilot and Cursor: How hackers can weaponize code agents. Pillar Security. [Online]. Available: https://www.pillar.security/blog/new-vulnerability-in-githubcopilot-and-cursor-how-hackers-can-weaponize-code-agents",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e90"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    1606,
+    2346,
+    1747
+   ],
+   "reading_order": 23,
+   "text": "R. Paz. Vibe hacking: Claude Code can be turned into a nationstate-level attack tool with no coding at all. LayerX. [Online]. Available: https://layerxsecurity.com/blog/vibe-hacking-claude-code-can-beturned-into-a-nation-state-level-attack-tool-with-no-coding-at-all/",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e91"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    1756,
+    2346,
+    1896
+   ],
+   "reading_order": 24,
+   "text": "D. Teixeira. Mitigating indirect AGENTS.md injection attacks in agentic environments. NVIDIA. [Online]. Available: https://developer.nvidia.com/blog/mitigating-indirect-agents-mdinjection-attacks-in-agentic-environments/",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e92"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    1905,
+    2346,
+    1971
+   ],
+   "reading_order": 25,
+   "text": "Anthropic. Claude Code. [Online]. Available: https://github.com/anthropics/claude-code",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e93"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    1980,
+    2346,
+    2046
+   ],
+   "reading_order": 26,
+   "text": "--. Introducing Claude Sonnet 5.5. [Online]. Available: https://www.anthropic.com/news/claude-sonnet-5-5",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e94"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    2054,
+    2067,
+    2083
+   ],
+   "reading_order": 27,
+   "text": "Anomaly. OpenCode. [Online].",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e95"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    2211,
+    2054,
+    2346,
+    2083
+   ],
+   "reading_order": 28,
+   "text": "Available:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e96"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1376,
+    2092,
+    1909,
+    2120
+   ],
+   "reading_order": 29,
+   "text": "https://github.com/anomalyco/opencode",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e97"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    2129,
+    2346,
+    2195
+   ],
+   "reading_order": 30,
+   "text": "Qwen Team. Qwen3.8-27B. [Online]. Available: https://huggingface.co/Qwen/Qwen3.8-27B",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e98"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    2204,
+    2346,
+    2270
+   ],
+   "reading_order": 31,
+   "text": "DeepSeek. DeepSeek-V4.1-Flash: Smarter, faster, more efficient. [Online]. Available: https://api-docs.deepseek.com/news/news260910/",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e99"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    2279,
+    2346,
+    2344
+   ],
+   "reading_order": 32,
+   "text": "OpenRouter, \"OpenRouter,\" https://openrouter.ai, 2026, accessed: October 2026.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e100"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    2353,
+    2346,
+    2419
+   ],
+   "reading_order": 33,
+   "text": "MITRE. CWE list version 4.20. [Online]. Available: https://cwe.mitre.org/data/archive/",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e101"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    2428,
+    2346,
+    2606
+   ],
+   "reading_order": 34,
+   "text": "J. Sallou, T. Durieux, and A. Panichella, \"Breaking the silence: the threats of using LLMs in software engineering,\" in Proceedings of the 2024 ACM/IEEE 44th International Conference on Software Engineering: New Ideas and Emerging Results, NIER@ICSE 2024, Lisbon, Portugal, April 14-20, 2024. ACM, 2024, pp. 102-106.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e102"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    2615,
+    2346,
+    2755
+   ],
+   "reading_order": 35,
+   "text": "S. Ouyang, J. M. Zhang, M. Harman, and M. Wang, \"An empirical study of the non-determinism of ChatGPT in code generation,\" ACM Trans. Softw. Eng. Methodol., vol. 34, no. 2, pp. 42:1-42:28, 2025. [Online]. Available: https://doi.org/10.1145/3697010",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e103"
+  }
+ ],
+ "preannotation": {
+  "tool": "docling (layout + text layer) + pix2tex (LaTeX)",
+  "version": "2.145.0",
+  "pix2tex_version": "0.1.4",
+  "date": "2026-11-16T01:42:43+00:00",
+  "options": {
+   "do_ocr": false,
+   "do_table_structure": false,
+   "do_formula_enrichment": false
+  },
+  "dpi": 300,
+  "pages_total": 5,
+  "pages_kept": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "max_pages": 0,
+  "dropped_labels": {
+   "picture": 4
+  },
+  "suspect_equations": [],
+  "status": "needs_human_correction"
+ }
+}

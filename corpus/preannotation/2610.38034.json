@@ -1,0 +1,752 @@
+{
+ "arxiv_id": "2610.38034",
+ "metadata": {
+  "title": "Learning from Relative Action Credit for Escaping Local Minima",
+  "category": "cs.LG",
+  "queried_category": "cs",
+  "date": "2026-10-27T22:38:17Z",
+  "link": "https://arxiv.org/abs/2610.38034"
+ },
+ "split": "train",
+ "pages": [
+  {
+   "page_num": 1,
+   "image": "2610.38034_page_1.png",
+   "width": 2480,
+   "height": 3508
+  },
+  {
+   "page_num": 2,
+   "image": "2610.38034_page_2.png",
+   "width": 2480,
+   "height": 3508
+  }
+ ],
+ "entities": [
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    194,
+    231,
+    2286,
+    433
+   ],
+   "reading_order": 1,
+   "text": "Learning from Relative Action Credit for Escaping Local Minima",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e1"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    435,
+    513,
+    2046,
+    603
+   ],
+   "reading_order": 2,
+   "text": "Giovanni Minelli, Giulio Turrisi, Lorenzo Amatucci, Victor Barasuol, Claudio Semini Istituto Italiano di Tecnologia, Genova, Italy",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e2"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    491,
+    619,
+    1989,
+    655
+   ],
+   "reading_order": 3,
+   "text": "{giovanni.minelli, giulio.turrisi, lorenzo.amatucci, victor.barasuol, claudio.semini}@iit.it",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e3"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    169,
+    768,
+    1215,
+    1507
+   ],
+   "reading_order": 4,
+   "text": "Abstract-Reinforcement learning holds the promise of robots that learn manipulation skills from interaction alone, without pretrained priors or demonstration data. In practice, on-policy methods such as PPO routinely stall on long-horizon, contactrich tasks: dense reward shaping carries the policy through stages, yet stitching them together and discovering sparsely rewarded events rarely succeeds. We trace this failure to the missing action discrimination in state-value credit assignment: a state-value critic judges progress only by episode outcomes, so when the policy converges to a partial solution all outcomes coincide, and improvement stops because no action can prove better than another. We therefore extend PPO with an action conditioned value critic which, can compare the executed action with alternatives sampled at the same state and aid the learning signal. Combined with Generalized Advantage Estimation and a bound on exploration noise, we show how the extended algorithm escapes the plateau and completes precise peg insertion within a training budget where PPO with identical exploration fails.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e4"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    530,
+    1550,
+    854,
+    1586
+   ],
+   "reading_order": 5,
+   "text": "I. INTRODUCTION",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e5"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    169,
+    1613,
+    1215,
+    2545
+   ],
+   "reading_order": 6,
+   "text": "Within the vision of physical AI, a core promise of Reinforcement Learning (RL) is skill acquisition through interaction alone, without pretrained models or demonstration data. The de-facto standard realization of this promise is PPO [1] with dense, stage-wise reward shaping in massively parallel physics simulation [2]. We study it on a Factory-based [3] peginsertion task (Fig. 1), in which a single policy commanding a 7-DoF arm in joint space must reach the peg, grasp it, lift it, transport and align it over the socket, and finally insert it. The failure appears consistently, though not always in same phase. PPO learns the first stages of the sequence and then stalls: most often just before insertion; sometimes as early as grasping, where the penalty for knocking the peg over deters further approach; occasionally it completes the task, but only after a long unproductive plateau. In every case the policy sits in a shaped-reward local minimum: it has collected all the intermediate rewards it can reach, and the reward of the next stage lies behind a low-probability, contact-rich event that Gaussian action noise at the converged policy rarely produces.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e6"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    169,
+    2560,
+    1215,
+    2994
+   ],
+   "reading_order": 7,
+   "text": "Prior remedies attack the exploration side: novelty bonuses reward visiting unfamiliar states [4], and maximum-entropy off-policy learning sustains stochasticity [5]; both add machinery (intrinsic reward, replay) yet leave credit assignment untouched. GRPO [6], introduced for language-model finetuning, reinforces the responses to a prompt that score above the group mean; we apply the same principle at every timestep, forming the group from alternative actions at the same state, scored by a learned critic.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e7"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1265,
+    1167,
+    2311,
+    1271
+   ],
+   "reading_order": 8,
+   "text": "Figure 1. Task scene with detail of the contact-rich insertion stage: the peg, grasped and transported, must be aligned with and inserted into a tight-fitting hole.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e8"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1573,
+    1317,
+    2003,
+    1352
+   ],
+   "reading_order": 9,
+   "text": "II. PROBLEM ANALYSIS",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e9"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1265,
+    1379,
+    2311,
+    2361
+   ],
+   "reading_order": 10,
+   "text": "In the task above, the reward is a sum of terms per each stage (approaching the peg, closing the gripper, gaining height, aligning to the socket). Once every rollout converges to the same partial solution, two effects compound. First, the statevalue critic V (s) fits this common return and Generalized Advantage Estimation (GAE) [7] advantages collapse to nearzero noise. The surrogate gradient loses direction: nothing in the batch says \"this action was better than that one\", because at trajectory resolution nothing was. Second, exploitation pressure shrinks the policy standard deviation faster than the entropy bonus opposes it. Raising the entropy coefficient is not a straightforward remedy: the bonus is global, so enough entropy to discover the next stage also corrupts every stage already mastered, a balance ever harder to tune as stages accumulate. The probability of stumbling through the next contact-rich event by chance thus decays with the required precision and horizon. The two effects also feed each other: less exploration means no new reward samples, hence no advantage signal, hence nothing opposing further exploration decay.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e10"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1265,
+    2374,
+    2311,
+    2659
+   ],
+   "reading_order": 11,
+   "text": "State-value credit assignment also misattributes rare contact events. When an exploratory action causes a damaging outcome, for example knocking the peg over, V lowers its estimate of the surrounding states and deters further search along a path whose actions were mostly right. The longer the horizon, the wider this deterrence propagates.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e11"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1568,
+    2697,
+    2008,
+    2732
+   ],
+   "reading_order": 12,
+   "text": "III. PROPOSED METHOD",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e12"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1265,
+    2759,
+    2311,
+    2994
+   ],
+   "reading_order": 13,
+   "text": "We keep the PPO machinery intact and change only what the critic can express. The critic becomes the action-value function Q(s, a), i.e., the expected return obtained by exe- cuting action a in state s and following the policy there- after [8]. The state value used for bootstrapping is recovered by",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e13"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    169,
+    217,
+    1215,
+    307
+   ],
+   "reading_order": 1,
+   "text": "marginalizing over the current policy with G sampled actions ai ∼π(· | st):",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e14"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    458,
+    337,
+    1215,
+    397
+   ],
+   "reading_order": 2,
+   "text": null,
+   "latex": "V(s_{t})=\\frac{1}{G}\\sum_{i=1}^{G}\\mathcal{D}(s_{t},a_{i}).",
+   "eq_number": "(1)",
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e15"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    169,
+    431,
+    1215,
+    708
+   ],
+   "reading_order": 3,
+   "text": "GAE is computed as usual from Eq. (1), preserving temporal credit assignment along the trajectory. The same G evaluations additionally yield a group-relative advantage in the style of GRPO [6]:AGRPO t = Q(st, at) - 1G ∑Gi=1 Q(st, ai), (2)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e16"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    169,
+    742,
+    1215,
+    1375
+   ],
+   "reading_order": 4,
+   "text": "a contrast between the executed action and counterfactual alternative actions at the same state. The two signals are combined additively in the PPO surrogate, At = AGAE t +AGRPO t . Because they measure different quantities (temporal outcome versus local action ranking), they often disagree in sign, and naively using the group mean cancels the original learning signal; in practice a directional variant, considering the group best or worst according to the sign of AGAE t , is used to reinforce or dampen the signal. Crucially, the group-relative signal stays informative when GAE flattens: even under homogeneous returns, Q still ranks actions within a state, so at the reward plateau the policy gradient is carried almost entirely by the group term.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e17"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    169,
+    1382,
+    1215,
+    1491
+   ],
+   "reading_order": 5,
+   "text": "The critic is trained by plain regression, LQ = (Q(st, at)- Rλ t )2 , where the target is the λ-return of the executed action:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e18"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    337,
+    1521,
+    1215,
+    1574
+   ],
+   "reading_order": 6,
+   "text": null,
+   "latex": "R_{t}^{\\lambda}=r_{t}+\\gamma[(1-\\lambda)\\,V(s_{t+1})+\\lambda\\,R_{t+1}^{\\lambda}],",
+   "eq_number": "(3)",
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e19"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    169,
+    1611,
+    1215,
+    2245
+   ],
+   "reading_order": 7,
+   "text": "i.e., the rewards actually collected after taking at, bootstrapped with the state value from Eq. (1). Finally, the policy standard deviation is clamped to a floor (σmin = 0.25) after every optimizer step: the group contrast can only rank what the sampler proposes, so proposal diversity must not collapse. We use G = 32 throughout; actor and critic are small three-layer MLPs. Overall, the technical delta of the resulting algorithm - PPO+GRPO in the following - over a standard PPO implementation is deliberately minimal: one extra critic input, G-1 extra critic forward passes per step, and one extra advantage term, at negligible additional compute. The escape from minima is powered entirely by local action discrimination.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e20"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    429,
+    2293,
+    955,
+    2329
+   ],
+   "reading_order": 8,
+   "text": "IV. EXPERIMENTAL RESULTS",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e21"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    169,
+    2360,
+    1215,
+    2694
+   ],
+   "reading_order": 9,
+   "text": "Figure 2 compares PPO and the proposed method on the peg-insertion task in GPU-parallel simulation (IsaacLab), averaged over 5 seeds. PPO learns to reach, grasp, and lift, then its return stops improving and the insertion reward remains zero for the entire run. PPO+GRPO reaches the same plateau, escapes it after roughly 650 training iterations, and converges to about 95% of the maximum return with consistent insertion.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e22"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    169,
+    2709,
+    1215,
+    2994
+   ],
+   "reading_order": 10,
+   "text": "The exploration floor proves essential: if the standard devi- ation is allowed to collapse, all group samples coincide, the Q-spread vanishes, and the contrast degenerates, leaving the action-relative signal ineffective. On the other hand, granting vanilla PPO the identical exploration floor does not reliably reproduce the escape: across seeds the reward stalls, or breaks",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e23"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1265,
+    992,
+    2311,
+    1128
+   ],
+   "reading_order": 11,
+   "text": "through only far beyond the budget in which PPO+GRPO converges. Sustained exploration is therefore necessary but not sufficient.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e24"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1265,
+    765,
+    2311,
+    943
+   ],
+   "reading_order": 12,
+   "text": "Figure 2. Normalized training reward on the multi-stage peg-insertion task (5 seeds); horizontal bands mark the reward level of each completed stage. PPO (blue) stalls mid-task without reaching insertion; PPO+GRPO, using grouprelative action credit (yellow), escapes the plateau and converges to consistent insertion.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e25"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1265,
+    1142,
+    2311,
+    1476
+   ],
+   "reading_order": 13,
+   "text": "A negative result worth reporting: our first working variant adapted the exploration scale with a CEM-style rule on elite group actions. It escaped the minimum, but unpredictably, as wide exploratory samples query the critic out of distribution. Replacing standard deviation adaptation with the standard entropy bonus plus a hard floor preserved the escape with fewer hyperparameters.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e26"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1453,
+    1519,
+    2123,
+    1554
+   ],
+   "reading_order": 14,
+   "text": "V. CONCLUSION AND FUTURE WORK",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e27"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1265,
+    1582,
+    2311,
+    2115
+   ],
+   "reading_order": 15,
+   "text": "We showed that PPO stalls on a multi-stage manipulation task because its critic credits states, not the executed actions, and that a group-relative action-value signal restores progress at negligible cost. Both the failure and the solution connect to broader discussions on continual learning [9] and on the exploration-exploitation balance. Ongoing work extends the evaluation to other sequential tabletop tasks, such as multishape peg boards [10], and toward real hardware. A key open question remains: what learning signal is sufficient to drive exploration in long-horizon tasks where informative rewards are sparse and only revealed through world interaction?",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e28"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1672,
+    2157,
+    1904,
+    2193
+   ],
+   "reading_order": 16,
+   "text": "REFERENCES",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e29"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1282,
+    2224,
+    2311,
+    2290
+   ],
+   "reading_order": 17,
+   "text": "J. Schulman et al., \"Proximal policy optimization algorithms,\" arXiv:1707.06347, 2017.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e30"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1282,
+    2299,
+    2311,
+    2365
+   ],
+   "reading_order": 18,
+   "text": "N. Rudin et al., \"Learning to walk in minutes using massively parallel deep reinforcement learning,\" in CoRL, 2022.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e31"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1282,
+    2373,
+    2311,
+    2440
+   ],
+   "reading_order": 19,
+   "text": "Y. Narang et al., \"Factory: Fast contact for robotic assembly,\" in RSS, 2022.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e32"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1282,
+    2448,
+    2311,
+    2515
+   ],
+   "reading_order": 20,
+   "text": "Y. Burda et al., \"Exploration by random network distillation,\" in ICLR, 2019.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e33"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1282,
+    2523,
+    2311,
+    2589
+   ],
+   "reading_order": 21,
+   "text": "T. Haarnoja et al., \"Soft actor-critic: Off-policy maximum entropy deep reinforcement learning with a stochastic actor,\" in PMLR, 2018.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e34"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1282,
+    2598,
+    2311,
+    2664
+   ],
+   "reading_order": 22,
+   "text": "Z. Shao et al., \"DeepSeekMath: Pushing the limits of mathematical reasoning in open language models,\" arXiv:2402.03300, 2024.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e35"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1282,
+    2672,
+    2311,
+    2739
+   ],
+   "reading_order": 23,
+   "text": "J. Schulman et al., \"High-dimensional continuous control using generalized advantage estimation,\" in ICLR, 2016.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e36"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1282,
+    2747,
+    2311,
+    2813
+   ],
+   "reading_order": 24,
+   "text": "R. S. Sutton and A. G. Barto, Reinforcement Learning: An Introduction, 2nd ed. MIT Press, 2018.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e37"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1282,
+    2822,
+    2311,
+    2888
+   ],
+   "reading_order": 25,
+   "text": "S. Dohare et al., \"Loss of plasticity in deep continual learning,\" Nature, vol. 632, 2024.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e38"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1265,
+    2896,
+    2311,
+    2963
+   ],
+   "reading_order": 26,
+   "text": "J. Luo et al., \"FMB: A functional manipulation benchmark for generalizable robotic learning,\" Int. J. Robot. Res., 2024.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e39"
+  }
+ ],
+ "preannotation": {
+  "tool": "docling (layout + text layer) + pix2tex (LaTeX)",
+  "version": "2.145.0",
+  "pix2tex_version": "0.1.4",
+  "date": "2026-11-16T01:42:30+00:00",
+  "options": {
+   "do_ocr": false,
+   "do_table_structure": false,
+   "do_formula_enrichment": false
+  },
+  "dpi": 300,
+  "pages_total": 2,
+  "pages_kept": [
+   1,
+   2
+  ],
+  "max_pages": 0,
+  "dropped_labels": {
+   "picture": 2
+  },
+  "suspect_equations": [],
+  "status": "needs_human_correction"
+ }
+}

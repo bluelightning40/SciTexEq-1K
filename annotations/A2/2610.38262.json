@@ -1,0 +1,4567 @@
+{
+ "arxiv_id": "2610.38262",
+ "metadata": {
+  "title": "Rosemary: Efficient and Adaptable In-Storage Acceleration for Fully Homomorphic Encryption",
+  "category": "cs.CR",
+  "queried_category": "cs",
+  "date": "2026-10-28T04:23:55Z",
+  "link": "https://arxiv.org/abs/2610.38262"
+ },
+ "split": "test",
+ "pages": [
+  {
+   "page_num": 1,
+   "image": "2610.38262_page_1.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 2,
+   "image": "2610.38262_page_2.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 3,
+   "image": "2610.38262_page_3.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 4,
+   "image": "2610.38262_page_4.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 5,
+   "image": "2610.38262_page_5.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 6,
+   "image": "2610.38262_page_6.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 7,
+   "image": "2610.38262_page_7.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 8,
+   "image": "2610.38262_page_8.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 9,
+   "image": "2610.38262_page_9.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 10,
+   "image": "2610.38262_page_10.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 11,
+   "image": "2610.38262_page_11.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 12,
+   "image": "2610.38262_page_12.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 13,
+   "image": "2610.38262_page_13.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 14,
+   "image": "2610.38262_page_14.png",
+   "width": 2550,
+   "height": 3300
+  }
+ ],
+ "entities": [
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    215,
+    254,
+    2335,
+    435
+   ],
+   "reading_order": 1,
+   "text": "Rosemary: Efficient and Adaptable In-Storage Acceleration for Fully Homomorphic Encryption",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e1"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    329,
+    486,
+    2221,
+    581
+   ],
+   "reading_order": 2,
+   "text": "Xuan Wang, Tianqi Zhang, Gabrielle De Micheli, Yujin Nam, Keming Fan, Augusto Vega, Minxuan Zhou Member, IEEE, Tajana Rosing Fellow, IEEE",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e2"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    741,
+    1250,
+    1854
+   ],
+   "reading_order": 3,
+   "text": "Abstract-Fully Homomorphic Encryption (FHE) enables computation on encrypted data and is promising for privacypreserving computing. However, FHE deployment remains constrained due to massive computational, memory, and datamovement overheads. Existing acceleration strategies often overlook the storage I/O bottleneck caused by the enormous size of FHE data in large-scale applications, as most prior works focus on small benchmarks that fit in main memory. Our studies show that state-of-the-art FHE systems spend 71% to 85% of their execution time moving data between storage and compute units rather than performing useful computation. To address the I/O bottleneck, we present Rosemary, a heterogeneous FHE acceleration system that incorporates a novel instorage processing (ISP) architecture with compiler-level and algorithmic optimizations. Our key innovations include 1) an adaptable hardware-aware FHE engine inside a NAND flashbased solid-state drive (SSD) for efficient and cost-effective instorage FHE processing, 2) a Throughput-Data-Aware Program Allocator (TDAP) that partitions FHE workloads into heterogeneous programs, and 3) a Compiler-Level Ciphertext-Aware Optimizer (CLCAO) that exploits ISP-friendly FHE kernels for low-cost ISP execution. Across a diverse set of FHE workloads, including encrypted deep learning inference and cloud database queries, Rosemary achieves geometric-mean speedups of 185.7× over state-of-the-art CPU/GPU implementations and 3.7× over prior FHE accelerators, while improving energy efficiency by up to 3.9× and Energy-Delay-Area-Product (EDAP) by up to 16.5×.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e3"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    565,
+    2005,
+    889,
+    2041
+   ],
+   "reading_order": 4,
+   "text": "I. INTRODUCTION",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e4"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2080,
+    1250,
+    2464
+   ],
+   "reading_order": 5,
+   "text": "As data storage and computation increasingly move to the cloud, preserving data privacy has become critical [49], [66]. Regulations [1], [55] further mandate strong privacy protection. Fully Homomorphic Encryption (FHE) [12], [13], [19] addresses this need by enabling computation on encrypted data without decryption. FHE is especially valuable for privacysensitive cloud applications such as deep learning inference, database analytics, and information retrieval.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e5"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2480,
+    1250,
+    2914
+   ],
+   "reading_order": 6,
+   "text": "However, existing FHE schemes suffer from prohibitive per- formance overhead. With highly customized FHE libraries [4], [16], [48], computations are still 104× to 105× slower than their unencrypted counterparts on CPUs [57]. Fortunately, recent advances in ASIC accelerators [30], [28] have dra- matically improved the performance of FHE, which has nar- rowed the performance gap between FHE operations and their unencrypted counterparts to 2-4 orders of magnitude (e.g., [35], [57]). Previous studies also demonstrated 2-3 orders",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e6"
+  },
+  {
+   "type": "text_block",
+   "subtype": "footnote",
+   "bbox": [
+    204,
+    2974,
+    1250,
+    3040
+   ],
+   "reading_order": 7,
+   "text": "Xuan Wang, Tianqi Zhang, Gabrielle De Micheli, Yujin Nam, Keming Fan and Tajana Rosing are with the University of California San Diego.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e8"
+  },
+  {
+   "type": "text_block",
+   "subtype": "footnote",
+   "bbox": [
+    237,
+    3049,
+    834,
+    3077
+   ],
+   "reading_order": 8,
+   "text": "Augusto Vega is with IBM Research, USA.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e9"
+  },
+  {
+   "type": "text_block",
+   "subtype": "footnote",
+   "bbox": [
+    237,
+    3086,
+    983,
+    3115
+   ],
+   "reading_order": 9,
+   "text": "Minxuan Zhou is with Illinois Institute of Technology.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e10"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1320,
+    2346,
+    1406
+   ],
+   "reading_order": 10,
+   "text": "of magnitude speedup on GPUs [23], [32], [61], [3] compared to CPU implementations.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e7"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1300,
+    1056,
+    2346,
+    1191
+   ],
+   "reading_order": 11,
+   "text": "Fig. 1: Comparison of different FHE architectures. (a) FHEhost-accelerator only; (b) prior ISP designs for FHE; (c) Rosemary.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e11"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1428,
+    2346,
+    2112
+   ],
+   "reading_order": 12,
+   "text": "Despite those advances, adopting FHE acceleration in real systems remains limited by system-level bottlenecks, where the enormous cost of data movement and heavy computational demands severely restrict achievable performance and scalability. Depending on the parameter configuration, ciphertexts may expand to 103× to 105× compared to the size of their corresponding plaintext version [72], [17], [34]. Consequently, the memory footprints of FHE workloads frequently reach hundreds of gigabytes or even terabytes, far exceeding typical main memory capacity. For example, FHE-enabled deep learning inference can require model weights up to hundreds of terabytes [42], [40], [31], while data-intensive workloads, such as database search [8], [46] and information retrieval [6], [65], may operate on datasets of even larger size.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e12"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2134,
+    2346,
+    3116
+   ],
+   "reading_order": 13,
+   "text": "Given the excessive memory footprint, naively connecting the host-side FHE accelerators with large memory to SSD (Figure 1(a)), leads to a significant system bus bottleneck for I/O bound FHE computations. Prior work [17], [44] and our analysis in Section III-A demonstrate 57% to 85% I/O overhead for overall execution time on CPU/GPU/ASIC systems. Motivated by this observation, in-storage-processing (ISP), which moves computation closer to storage, presents a promising approach. Several prior works have explored ISPs to accelerate FHE workloads [17], [44], [34], [65]. How- ever, these works primarily adopt an ISP-only approach (Fig- ure 1(b)), where the limited compute and memory resources within SSDs hinder the adoption of such accelerators to support FHE with large parameter sizes and complex operation patterns. As a result, existing designs either accelerate only lightweight FHE programs [17], [44], [34], [65], or deliver sub-optimal performance [69]. CIPHERMATCH [34] targets exact string matching, while INSPIRE [44] and SmartPIR [17] leverage in-storage PIR (Private Information Retrieval). Al- though Poseidon-NDP [69] supports general FHE, its FPGA-",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e13"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    241,
+    1250,
+    526
+   ],
+   "reading_order": 1,
+   "text": "based design requires over 1000s even for shallow MNIST inference, far behind ASIC accelerators. Consequently, ISP- only designs are largely limited to lightweight or specialized FHE workloads, while ASIC-only accelerators continue to suffer from high storage data-movement overheads, hindering efficient support for large-scale end-to-end FHE applications.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e14"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    539,
+    1250,
+    1573
+   ],
+   "reading_order": 2,
+   "text": "Our goal in this work is to architect an efficient and adaptable FHE acceleration system to tackle the computation and I/O challenges of large-scale privacy-preserving applications by exploiting heterogeneous computing with a novel instorage processing accelerator integrated in host-side ASICaccelerated FHE systems (Figure 1(c)). To achieve our goal of efficiently integrating ISP into a full-stack FHE system, we propose Rosemary, which addresses challenges stemming from the hardware properties of FHE and the architectural characteristics of the storage devices via hardware-software co-design. First, we propose a high-performance ISP architecture with novel hardware components for accelerating general FHE operations in storage, including (i) reconfigurable FHE processing units for cost-effective processing of various kernels and (ii) a hierarchical on-chip buffer architecture for ciphertext and key management. Second, for the heterogeneous system, Rosemary incorporates compiler-driven optimizations to identify HE computations suitable for in-storage execution, partition workloads across the host and SSD, and optimize ciphertext and key movement for efficient heterogeneous execution. The key contributions of this work are as follows:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e15"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    246,
+    1596,
+    1250,
+    1731
+   ],
+   "reading_order": 3,
+   "text": "We propose Rosemary, an efficient, cost-effective, and adaptable heterogeneous FHE acceleration system that exploits ISP for I/O challenges of large-scale applications.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e16"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    246,
+    1746,
+    1250,
+    1980
+   ],
+   "reading_order": 4,
+   "text": "Rosemary introduces coordinated compilation innovations, including the Throughput-Data-Aware Program Allocator (TDAP) for heterogeneous partitioning across the host and SSD, and the Compiler-Level Ciphertext-Aware Optimizer (CLCAO) for memory optimizations.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e17"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    246,
+    1995,
+    1250,
+    2279
+   ],
+   "reading_order": 5,
+   "text": "We conduct workload characterization over FHE workloads and comprehensive design space explorations to derive new insights into I/O-compute tradeoffs. These insights motivate the key architectural choices in RosemarySSD, enabling ISP-friendly execution and improved exploitation of SSD-internal parallelism.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e18"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    246,
+    2293,
+    1250,
+    2528
+   ],
+   "reading_order": 6,
+   "text": "Our evaluation shows that Rosemary delivers geometricmean speedups of 185.7× over state-of-the-art CPU/GPU implementations and 3.7× over prior FHE accelerators [72]. It also improves energy efficiency by up to 3.9× and reduces EDAP by up to 16.5×.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e19"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    567,
+    2602,
+    887,
+    2638
+   ],
+   "reading_order": 7,
+   "text": "II. BACKGROUND",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e20"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    204,
+    2667,
+    801,
+    2703
+   ],
+   "reading_order": 8,
+   "text": "A. Fully Homomorphic Encryption",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e21"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2731,
+    1250,
+    3116
+   ],
+   "reading_order": 9,
+   "text": "1) FHE Basics: Modern FHE schemes include CKKS [19], [21], BGV [13], BFV [12], and GSW [29]. We mainly focus on CKKS for its wide popularity. CKKS is built on the ring learning-with-errors (RLWE) problem over the polynomial ring RQ = ZQ[X]/(XN +1), where N is the ring dimension and Q is the ciphertext modulus. A vector of raw data is first encoded into a polynomial m ∈RQ, then encrypted under secret key s with small error e by sampling uniform",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e22"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    240,
+    2346,
+    327
+   ],
+   "reading_order": 10,
+   "text": "random polynomial a and setting b = −as+m+e, producing ciphertext ct:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e23"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1298,
+    398,
+    2350,
+    524
+   ],
+   "reading_order": 11,
+   "text": null,
+   "latex": "(\\mathbf{c}_{\\mathbf{0}}, \\ldots, \\mathbf{c}_{\\mathbf{N/2-1}}) \\overset{\\mathrm{Encode}}{\\longmapsto} \\mathbf{m}(X) = \\sum_{i=0}^{N-1} k_{i} X^{i} \\overset{\\mathrm{Encrypt}}{\\longmapsto} \\mathbf{ct} = (\\mathbf{a}, \\mathbf{b})",
+   "eq_number": "(1)",
+   "page_num": 2,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e24"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    570,
+    2346,
+    1059
+   ],
+   "reading_order": 12,
+   "text": "A function f(·) can be homomorphically evaluated directly on the ciphertext without decryption. Such evaluation is expressed as a sequence of HE operations, including ciphertext-ciphertext and ciphertext-plaintext addition/multiplication (HAdd/HMult/PMult) and ciphertext slot rotations (HRot). To efficiently support large integers, CKKS uses residue number system (RNS) to represent Q = ∏L-1 i=0 qi as a product of L word-sized primes, decomposing a degreeN polynomial into an L×N layout, where each row is a limb associated with prime qi and can be viewed as a polynomial.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e25"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1068,
+    2346,
+    1602
+   ],
+   "reading_order": 13,
+   "text": "2) Main Functions of CKKS: Homomorphic operations are modular arithmetic on ciphertext polynomials. HAdd and PMult use modular element-wise operations, HRot applies an automorphism that maps coefficient i to ik mod N, corresponding to cyclic slot rotations, and HMult uses modular multiplication and addition. To accelerate polynomial multiplication in RQ, CKKS uses the NTT, which converts RNS limbs to the evaluation domain so negacyclic convolution becomes coefficient-wise multiplication, reducing complexity from O(N 2 ) to O(N logN) [25], [26]. The iNTT converts results back only when coefficient-domain access is needed.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e26"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1616,
+    2346,
+    2502
+   ],
+   "reading_order": 14,
+   "text": "HMult and HRot change the secret key of the result ciphertext, so CKKS invokes key switching to restore the original key. This uses a large evaluation key, often hundreds of MB [2], evk ∈ R2×dnum PQ , where P is an auxiliary modulus and dnum = ⌈ LK ⌉ ≥ 1 is the decomposition number. In RNS form, the evaluation key consists of dnum decomposition components, each containing a pair of (L+K)×N matrices. Key switching also requires base conversion (BConv) to match moduli. BConv mainly performs a matrix-matrix multiplication between an input polynomial and a fixed K × L base table, but it requires coefficient-wise representation. As a result, iNTT → BConv → NTT is a common sequence in key switching and requires coefficient-wise access to the full polynomial. To sustain an unbounded multiplicative budget, FHE uses bootstrapping to refresh the accumulated noise budget from computations and restore depth. However, bootstrapping is very expensive, dominated by a sequence of NTT/iNTT transforms and repeated keyswitching [11], [20].",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e27"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1300,
+    2570,
+    1730,
+    2605
+   ],
+   "reading_order": 15,
+   "text": "B. In-Storage Processing",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e28"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2632,
+    2346,
+    3116
+   ],
+   "reading_order": 16,
+   "text": "1) SSD Basics: A NAND flash-based SSD comprises a controller, host interface, on-device DRAM, and multiple flash channels connected to NAND dies. The controller manages the overall system, while a Direct Memory Access (DMA) engine supports high-throughput host-SSD transfers. An embedded processor runs firmware for Flash Translation Layer (FTL), including logical-to-physical (L2P) address translation and garbage collection [52]. To access flash efficiently, the SSD employs multiple per-channel flash controllers so that channels can operate in parallel and provide high aggregate bandwidth.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e29"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    981,
+    1250,
+    1466
+   ],
+   "reading_order": 1,
+   "text": "2) ISP Architecture: In-Storage Processing (ISP) reduces memory-hierarchy bottlenecks by moving data-intensive computation closer to storage. By integrating compute units within the SSD controller or near-chip/die, ISP exploits the SSD's internal bandwidth and parallelism to reduce host-memory pressure and data movement. Prior non-FHE ISP designs have used programmable logic [64], [41], [17] or specialized hardware accelerators [27], [68], [67] to accelerate I/O-bound workloads such as bioinformatics, retrieval-augmented generation, graph neural networks, and databases.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e66"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    204,
+    790,
+    911,
+    876
+   ],
+   "reading_order": 2,
+   "text": "Fig. 2: The execution time of ResNet with Encrypted and Unencrypted weights.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e30"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1216,
+    790,
+    2105,
+    829
+   ],
+   "reading_order": 3,
+   "text": "Fig. 3: Code example for heterogeneous processing.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e31"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    572,
+    1534,
+    882,
+    1570
+   ],
+   "reading_order": 4,
+   "text": "III. MOTIVATION",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e67"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    204,
+    1596,
+    649,
+    1632
+   ],
+   "reading_order": 5,
+   "text": "A. I/O Overhead Analysis",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e68"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1660,
+    1250,
+    2642
+   ],
+   "reading_order": 6,
+   "text": "FHE drastically increases memory demand due to slotbased encoding and encryption, while FHE computation continues to accelerate, targeting on bridging the gap with unencrypted counterparts. The 103-105× memory overhead therefore makes data movement a dominant bottleneck. This growing imbalance motivates an FHE architecture to mitigate I/O constraints. Figure 2(a) breaks down ResNet inference latency into computation and SSD I/O based on our FHE accelerator performance model with a cold-start HBM. In a host-accelerator-only baseline, SSD accesses account for about 70% of execution time for inference with unencrypted weights and 75% for inference with encrypted weights. Prior studies also report substantial I/O overheads, reaching 57% and 85% in CPU- and GPU- based systems [44], [17]. FHE inference quickly exceeds main-memory capacity. Existing FHE inference systems require up to 512GB RAM due to hundreds of GBs of data, while BERT-Base and Llama3-8B can demand about 1.5TB and 112TB, respectively [42], [40], [31], [71]. Even optimized LLM weights alone can occupy 982GB [31], making storage I/O the scalability bottleneck.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e69"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    204,
+    2718,
+    811,
+    2754
+   ],
+   "reading_order": 7,
+   "text": "B. Limitations of Prior Approaches",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e70"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2782,
+    1250,
+    3116
+   ],
+   "reading_order": 8,
+   "text": "Table I highlights the trade-offs for prior FHE accelerators. Host-accelerators support general workloads and large param- eters but incur high data-movement overhead when ciphertexts exceed main memory [35], [72], [57]. Scale-out systems provide greater compute and memory capacity, yet still suffer substantial inter-device I/O [70], [30]. ISP accelerators reduce data movement but mainly target lightweight workloads and",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e71"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    974,
+    2346,
+    1117
+   ],
+   "reading_order": 9,
+   "text": "smaller parameters (e.g., N = 213 to 214 [44], [17], [65]. Rosemary bridges these approaches through heterogeneous execution that balances compute capability and I/O efficiency.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e32"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1300,
+    1193,
+    2125,
+    1228
+   ],
+   "reading_order": 10,
+   "text": "C. Heterogeneous Computing with ISP for FHE",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e33"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1256,
+    2346,
+    1701
+   ],
+   "reading_order": 11,
+   "text": "To overcome the scalability and generality limitations of prior FHE ISP-only accelerators, Rosemary adopts a heterogeneous architecture that jointly exploits ISP resources and hostside accelerators. ISP is beneficial when its computation fits within the SSD's critical I/O path. Specifically, with b parallel flash channels, NAND-read latency t cycles, page size p bytes, per-operation latency n cycles, and ciphertext size ciphersize, the maximum number of in-storage operations that can be hidden by I/O is approximately ciphersize×t b×p×n .",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e34"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1704,
+    2346,
+    2387
+   ],
+   "reading_order": 12,
+   "text": "Figure 3 gives an example of how heterogeneous processing can benefit a FHE vectorized database search workload. This example queries for a cat candidate younger than 3 years old, preferably a Ragdoll, from a vectorized database with n entries. HE comparison [10], [8], HE gate [10], and HE inner product/HE distance [71], [33] are offloaded to the ISP because they involve intensive direct access to the encrypted database and have shallow multiplicative depth. HE sorting [46], [10] remains on the host due to its deep multiplicative depth, frequent rotations, and potential need for multiple bootstrappings. The identified indices and distance scores are returned to the host for sorting, and the sorted results are then sent back to the SSD for final retrieval from the encrypted database. In summary, ISP reduces data movement",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e35"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1312,
+    2470,
+    2333,
+    2506
+   ],
+   "reading_order": 13,
+   "text": "TABLE I: Trade-offs of prior FHE acceleration approaches.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e36"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    487,
+    638,
+    967,
+    673
+   ],
+   "reading_order": 1,
+   "text": "Fig. 4: Rosemary Overview.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e74"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    768,
+    1250,
+    858
+   ],
+   "reading_order": 2,
+   "text": "by computing near storage, but supporting general-purpose FHE remains challenging under SSD resource constraints.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e75"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    515,
+    910,
+    940,
+    948
+   ],
+   "reading_order": 3,
+   "text": "IV. ROSEMARY DESIGN",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "entity_id": "m1",
+   "annotation_source": "manual",
+   "annotator_id": "A2"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    970,
+    1250,
+    1855
+   ],
+   "reading_order": 4,
+   "text": "Rosemary is an efficient heterogeneous ISP system that supports broad FHE parameters and end-to-end applications. However, building such a system presents both hardware and software challenges. On the hardware side, the host provides abundant compute resources but is constrained by storage I/O bandwidth and memory capacity. SSDs, in contrast, operate closer to the data but offer limited logic and buffering resources and must accommodate flash-specific constraints such as page-granularity access. These limitations complicate support for diverse FHE operators and parameters, particularly because FHE polynomials can occupy several MBs. On the software side, the system must determine when ISP offloading is beneficial, coordinate execution between the host and SSD, and maintain generality across workloads. Rosemary addresses these challenges through hardware-software co-design, combining a Rosemary SSD architecture with algorithmic and compiler optimizations to integrate a cost-effective ISP accelerator into a heterogeneous execution flow.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "entity_id": "m2",
+   "annotation_source": "manual",
+   "annotator_id": "A2"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    204,
+    1923,
+    556,
+    1959
+   ],
+   "reading_order": 5,
+   "text": "A. Rosemary System",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e76"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1986,
+    1250,
+    2669
+   ],
+   "reading_order": 6,
+   "text": "Figure 4 presents an overview of Rosemary system. Rosemary integrates an ISP-enabled SSD, RosemarySSD, with a high-performance host-side accelerator, FHE Accel ( 2 ), to reduce host-SSD data movement while preserving execution flexibility and throughput without overburdening SSD resources. RosemaryHost consists of Host CPU, FHE Accel, and RosemaryCompiler ( 1 ). At compile time, RosemaryCompiler statically analyzes the FHE program and uses the ThroughputData-Aware Program Allocator (TDAP, Section VI-B) to partition operations between FHE Accel and RosemarySSD. It then generates the instructions required for end-to-end execution and orchestrates the heterogeneous system. At runtime, the host follows the precomputed allocation to manage data transfers and issue execution commands over PCIe.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e77"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2682,
+    1250,
+    3116
+   ],
+   "reading_order": 7,
+   "text": "When RosemaryHost receives the user query ciphertexts, Host CPU issues ciphertext requests ( 1 ) and the precompiled mProgram (Section VII-A) to invoke SSD-Segment Execution of the ciphertext-heavy and data-movement-intensive program segments on the Rosemary Engine ( 3 ) within the con- troller. During this SSD-Segment Execution, the SSD con- currently reads required FHE polynomials from the NAND flash backend across all channels ( 3 ) and returns the pro- cessed ciphertexts (intermediate) results ( 4 ) to FHE Accel in",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e78"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1385,
+    3066,
+    2261,
+    3102
+   ],
+   "reading_order": 8,
+   "text": "Fig. 5: RosemarySSD overview and Adaptive Unit.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e98"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    241,
+    2346,
+    476
+   ],
+   "reading_order": 9,
+   "text": "RosemaryHost for the compute-and-memory-bound segments that demand high on-chip throughput. This design embeds specialized FHE support within a commodity SSD controller, whose detailed architecture is described in Section V. Through hardware-software co-design and heterogeneous execution,",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e79"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    491,
+    2388,
+    576
+   ],
+   "reading_order": 10,
+   "text": "Rosemary efficiently supports diverse FHE workloads across a wide range of parameter settings.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e80"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1651,
+    636,
+    1994,
+    672
+   ],
+   "reading_order": 11,
+   "text": "V. ROSEMARYSSD",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e81"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    699,
+    2347,
+    1133
+   ],
+   "reading_order": 12,
+   "text": "RosemarySSD is the SSD-side architecture that enables efficient FHE execution within the heterogeneous Rosemary system. RosemarySSD extends a commodity SSD controller with four key components: 1 an FHE Engine, 2 a scratchpad eDRAM, 3 a heProgram Dispatcher, and 4 the Rosemary FTL. It is designed to address three core challenges: (1) tight resource constraints in a low-power, high-capacity SSD, (2) adaptability across diverse FHE parameter settings and workloads, and (3) limited off-chip DDR DRAM bandwidth.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e82"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1300,
+    1203,
+    1785,
+    1240
+   ],
+   "reading_order": 13,
+   "text": "A. FHE Engine Architecture",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "entity_id": "m3",
+   "annotation_source": "manual",
+   "annotator_id": "A2"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1265,
+    2346,
+    1998
+   ],
+   "reading_order": 14,
+   "text": "Rosemary engine centers on a 2D array of Adaptive Units (AUs), shown in Figure 5, that unifies the dominant FHE kernels on a single reconfigurable datapath. Specifically, each AU contains multiple lanes of butterfly units [9] and modular adders and multipliers. During execution, FHE polynomials are distributed across the lanes of all processing elements (PEs). When the polynomial size exceeds the total lane count, coefficients are streamed through the same lanes over multiple rounds. To reduce SRAM port pressure, Rosemary forwards intermediate data across processing units through vector chaining [57], [56], [18], improving locality while sustaining throughput. Because Rosemary implements arithmetic primitives shared across major FHE schemes, its architecture can be extended to support schemes beyond CKKS with limited scheme-specific modifications.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e83"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2012,
+    2346,
+    2346
+   ],
+   "reading_order": 15,
+   "text": "A key advantage of the AU-based design is that it avoids kernel-specific logic and datapaths while remaining adaptable across FHE parameter and workload settings. Prior accelerators often employ dedicated base-conversion (BConv) units for key switching [35], [72]. In contrast, Rosemary reuses the (i)NTT datapath, whose modular MAC, addition, and multiplication operators already support BConv. This sharing is",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e90"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    241,
+    1250,
+    676
+   ],
+   "reading_order": 1,
+   "text": "efficient because BConv typically executes sequentially within the iNTT-BConv-NTT pipeline rather than concurrently with (i)NTT. Through lightweight multiplexing, the same arithmetic units can also operate as element-wise modular adders or multipliers, efficiently supporting shallower workloads with different operation mixes. This flexibility is particularly valu- able for information-retrieval workloads such as PIR [6], [65], which often have a higher proportion of element-wise operations than key-switching-intensive workloads.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e97"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    691,
+    1250,
+    1474
+   ],
+   "reading_order": 2,
+   "text": "Rosemary centralizes the AU array in a single SSD-level FHE engine instead of distributing smaller accelerators across flash channels. This organization better matches SSD access granularity and FHE execution characteristics. NAND accesses are page-granular, whereas FHE polynomials are substantially larger (e.g., 256,KB) and span many pages and channels. A centralized engine can gather pages from all flash channels without cross-engine coordination, which is particularly important for kernels such as key switching, where the Decompose → iNTT → BConv → NTT sequence operates over the full ciphertext. In contrast, per-channel engines fragment the datapath, create load imbalance, and require costly replication of buffers and arithmetic units. Centralization also enables buffering. A centralized engine can buffer the α limbs from Decompose and generate the remaining ModUp limbs entirely on chip [2]. Section VI-C describes the limb-aware data layout.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e99"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1490,
+    1250,
+    2123
+   ],
+   "reading_order": 3,
+   "text": "To keep AU design under the area and power budgets of the SSD-controller, Rosemary adopts Geometry-Constant NTT (GC-NTT) [54] to reduce permutation complexity. The remaining permutations are decomposed across the 2D PE array into x-axis switching (xshuffle), y-axis shuffling (yshuffle), and intra-PE shuffling (rshuffle) [47], implemented by the X/YSwitch interconnects. Since all PEs can perform these transfers independently at each shuffle step, Rosemary pipelines them across NTT operations to sustain throughput. We support automorphism over the same 2D interconnect [72], use an HEfriendly modular multiplier [53], generate twiddle factors on the fly, and store only half of each KSK while regenerating the pseudo-random half with a PRNG [57], [29], [9].",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e100"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2214,
+    651,
+    2250
+   ],
+   "reading_order": 4,
+   "text": "B. RosemarySSD Memory",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e104"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    725,
+    2282,
+    1250,
+    2967
+   ],
+   "reading_order": 5,
+   "text": "RosemarySSD uses a fourlevel memory hierarchy to keep hot data near the AU array and minimize off-chip accesses, as shown in Figure 5. Each AU uses a local 1R1W RegFile for operands and partial sums, while a shared 32MB SRAM buffers intermediate polynomials. The 256-512MB SRAM capacities used in prior accelerators [35], [72] are impractical for an SSD controller. However, during key switch-",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e105"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    204,
+    2783,
+    675,
+    2919
+   ],
+   "reading_order": 6,
+   "text": "Fig. 6: Performance comparison between different on-chip bandwidths.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e110"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2981,
+    1250,
+    3116
+   ],
+   "reading_order": 7,
+   "text": "ing, a small SRAM buffer forces tens of MB of KSK data to stream from off-chip memory, making performance highly sensitive to the limited DDR bandwidth of SSDs (Figure 6).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e120"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    241,
+    2346,
+    974
+   ],
+   "reading_order": 8,
+   "text": "Rosemary therefore adds a 64MB, 8-bank eDRAM scratchpad directly accessible by the AU array. SRAM buffers active intermediates, while eDRAM retains hot keys and overflow data, reducing off-chip accesses and NAND write-backs. In this hierarchy, SRAM serves as a fine-grained buffer for active intermediates, while eDRAM provides a larger storage layer for hot keys and overflow data that cannot fit in SRAM. eDRAM offers substantially higher density and lower cost under SSD power and thermal constraints, making large-capacity on-chip storage practical inside the controller. eDRAM refresh overhead is negligible for long-running FHE kernels: its 103 -cycle retention time and approximately 34cycle parallel refresh latency can be hidden by computation [43]. Its refresh energy also remains substantially lower than that of an equivalently sized SRAM.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e121"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1300,
+    1033,
+    1691,
+    1068
+   ],
+   "reading_order": 9,
+   "text": "C. Rosemary Dataflow",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e122"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1094,
+    2346,
+    2326
+   ],
+   "reading_order": 10,
+   "text": "Figure 7 illustrates the RosemarySSD dataflow using key switching as an example. Before key switching, the input ciphertext from RosemaryHost is stored in LPDDR and fed to the FHE engine, while the large FHE dataset is streamed from NAND flash into the eDRAM scratchpad through the flash channels. After earlier HE operations and scaling, the ciphertext enters the key-switching flow, which begins with decomposition and modulus raising (ModUp). Decomposition expands the original l polynomials into β digits, each containing α polynomials, and the resulting intermediate polynomials are buffered in SRAM. The engine then executes the KSK inner-product step, where the much larger evaluation keys (KSKs) are supplied directly from the on-chip eDRAM scratchpad. If the required KSK is not resident in eDRAM, RosemarySSD fetches it from LPDDR DRAM. If it is also absent there, it is retrieved from NAND flash. When SRAM capacity is exceeded, intermediate polynomials overflow first into eDRAM, and further spill into LPDDR only if eDRAM capacity is exhausted. In this design, SRAM serves as a fine-grained intra-operation buffer, while eDRAM holds larger hot keys and streamed operands, allowing the AU array to sustain throughput without being throttled by off-chip bandwidth. This hierarchy keeps frequently reused keys and intermediates close to the 2D AU array, reducing repeated off-chip accesses across the iNTT-BConv-NTT sequence.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e123"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1475,
+    2375,
+    2171,
+    2411
+   ],
+   "reading_order": 11,
+   "text": "VI. COMPILATION AND OPTIMIZATION",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e138"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2437,
+    2346,
+    2522
+   ],
+   "reading_order": 12,
+   "text": "To fully exploit Rosemary's heterogeneous architecture, we propose a hardware-aware compilation flow that maps FHE",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e139"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1555,
+    3066,
+    2091,
+    3102
+   ],
+   "reading_order": 13,
+   "text": "Fig. 7: RosemarySSD dataflow.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e141"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    241,
+    1250,
+    875
+   ],
+   "reading_order": 1,
+   "text": "programs across the execution platform. Figure 8 shows the overview of the proposed compilation stack, where the input to this flow is a weighted DAG representation of the FHE program. Specifically, each node corresponds to an FHE primitive operation (e.g., HMult, HAdd, Boot), where the node weight captures the computational cost under the corresponding FHE parameters (e.g., ring dimension N, modulus |q|, and depth l). Each edge represents ciphertext data dependencies, and its weight corresponds to the input or output ciphertext size in bytes. The architecture configuration of Rosemary is taken as an input for the compiler, which is used to statically estimate the execution latency and resource usage of each HE operation, enabling static scheduling given the regularity of FHE.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e142"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    890,
+    1250,
+    1523
+   ],
+   "reading_order": 2,
+   "text": "A Compiler-Level Ciphertext-Aware Optimizer (CLCAO) then applies optimization passes to convert operations in FHE DAG into ISP-friendly kernels and computation flows to improve the efficiency of execution using restricted ISP hardware resources. Then, a Throughput-Data-Aware Program Allocator (TDAP) optimizes the computation partition across the host-side FHE Accel and RosemarySSD using a cost model that captures compute throughput, memory capacity, and data-movement overheads. Finally, the backend generates the corresponding execution formats, including mPrograms for RosemarySSD and APIs for the communication between host and SSD to enable seamless cooperative execution across the heterogeneous FHE system.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e143"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    204,
+    1607,
+    734,
+    1643
+   ],
+   "reading_order": 3,
+   "text": "A. Ciphertext-Aware Optimizer",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e144"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1673,
+    1250,
+    2356
+   ],
+   "reading_order": 4,
+   "text": "Rosemary incorporates a Compiler-Level Ciphertext-Aware Optimizer (CLCAO) that reduces data movement from off-chip LPDDR to ISP processing logic through two memory-capacity- and bandwidth-aware optimizations for FHE kernels and computation flows. The first optimization is rotation-key decomposition. While Rosemary uses its SRAM-eDRAM hierarchy to keep hot data close to the AU array, the working set of rotation keys (i.e., KSK in Figure 7) can still exceed on-chip capacity, creating LPDDR bandwidth pressure that lowers throughput. CLCAO therefore analyzes the required rotation set, R, and removes keys through rotation decomposition. Specifically, it decomposes a rotation r into a short chain of r = s1+s2+· · ·+sk rotations using hot keys s1, . . . , sk, which are already in eDRAM. This reduces the number of distinct",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e145"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    395,
+    3066,
+    1059,
+    3102
+   ],
+   "reading_order": 5,
+   "text": "Fig. 8: Compilation flow of Rosemary.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e152"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    241,
+    2346,
+    526
+   ],
+   "reading_order": 6,
+   "text": "rotation keys for the active working set. The decomposition is applied only when the key read cost exceeds the added compute cost, when τkey > m · τrot, where τkey is the latency of reading the additional rotation key, τrot is the latency of one additional rot relin, and m is the number of extra rotation steps introduced by the decomposition.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e151"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    545,
+    2346,
+    1477
+   ],
+   "reading_order": 7,
+   "text": "Another optimization is static ciphertext placement and scheduling, which exploits the regular structure of FHE programs to determine data placement and execution order ahead of time. Because encrypted data cannot directly drive datadependent control flow, FHE workloads are typically static with fixed execution structure. CLCAO therefore performs compile-time liveness analysis to track ciphertext production, reuse, and lifetime, assigning each live ciphertext a cost of evicting and reloading based factors such as size and level. With this cost model, CLCAO optimizes data placement and execution order to minimize expensive evictions from the SRAM-eDRAM hierarchy. For example, in vectorized database score summation, a straightforward schedule may first calculate many score ciphertexts before defer accumulation, increasing memory pressure and causing short-lived intermediates to spill to LPDDR. CLCAO instead performs partial reductions earlier, consuming scores closer to their production time. This shortens their live ranges, reduces costly spills, and improves sustained throughput.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e153"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1300,
+    1598,
+    1675,
+    1633
+   ],
+   "reading_order": 8,
+   "text": "B. Program Allocator",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e154"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1678,
+    2346,
+    2262
+   ],
+   "reading_order": 9,
+   "text": "Rosemary requires effective allocation of program segments between the host FHE Accel and RosemarySSD to jointly balance computation cost and I/O cost. However, the computation cost of each node is placement-dependent and thus unknown until the partition is fixed. We therefore leverage the Binary-Min-Cut [38] algorithm and propose the ThroughputData-Aware Program Allocator (TDAP), which performs costaware heterogeneous partitioning over the weighted DAG to assigns each segment based on placement-dependent execution cost and host-SSD I/O overhead. TDAP improves end-to-end throughput by jointly considering segment execution efficiency and ciphertext I/O movement between host and SSD.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e155"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2281,
+    2346,
+    2416
+   ],
+   "reading_order": 10,
+   "text": "First, TDAP estimates the execution cost of each homomorphic operation on FHE Accel and RosemarySSD, as well as the associated ciphertext I/O cost:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e156"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1429,
+    2476,
+    2208,
+    2528
+   ],
+   "reading_order": 11,
+   "text": null,
+   "latex": "D_{i}(d) = C_{i,\\mathrm{comp}}(d) + C_{i,\\mathrm{mem}}(d) + C_{i,\\mathrm{key}}(d).",
+   "eq_number": "(2)",
+   "page_num": 6,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e157"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2569,
+    2346,
+    3116
+   ],
+   "reading_order": 12,
+   "text": "where T comm ij = bij BPCIe , and Di(d) is the raw execution cost of operation i on device d ∈ {Host, SSD}, and the three terms capture arithmetic execution, ciphertext buffer, and scratchpad memory traffic, and KSK access overhead, respectively. T comm ij is the I/O cost for the edge (i, j), where bij is the transferred ciphertext volume and BPCIe is the PCIe bandwidth. A caveat is that, for SSD execution, the cost of keyswitching-heavy operators (e.g., HMult and HRot) depends on whether their predecessor nodes are also placed on the SSD. For tractable static estimation, we assume predecessors are assigned to the same execution domain as the current node.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e158"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    240,
+    1250,
+    377
+   ],
+   "reading_order": 1,
+   "text": "Using these estimates, TDAP selects the placement xi ∈ {Host, SSD} with the Binary-Min-Cut [38] algorithm such that it minimizes",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e159"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    333,
+    412,
+    1118,
+    512
+   ],
+   "reading_order": 2,
+   "text": null,
+   "latex": "\\min_{\\{x_{i}\\}} \\left( \\sum_{i \\in \\mathcal{V}} D_{i}(x_{i}) + \\sum_{(i,j) \\in \\mathcal{E}} \\mathbf{1}[x_{i} \\neq x_{j}] \\cdot T_{ij}^{\\mathrm{comm}} \\right).",
+   "eq_number": "(3)",
+   "page_num": 7,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e160"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    548,
+    1250,
+    1281
+   ],
+   "reading_order": 3,
+   "text": "The first term favors the device that executes each segment more efficiently, while the second penalizes cuts across large ciphertext boundaries. As a result, TDAP optimizes end-to-end throughput at the program level rather than making isolated per-segment decisions. To ensure tractable partitioning, we follow the regularized graph-construction constraints in [38], which avoid an NP-hard formulation. Specifically, all weights are required to be positive, and we assume Di(SSD) ≥ Di(Host), reflecting the fact that the SSD is less powerful than the host due to power budget constraints. TDAP performs node-level placement over the FHE DAG, allowing multiple host and SSD subgraphs. Consecutive operators mapped to the same domain are coalesced into an mProgram, while crossdomain dependencies incur ciphertext-transfer costs, discouraging excessive host-SSD switching.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e161"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    204,
+    1369,
+    878,
+    1404
+   ],
+   "reading_order": 4,
+   "text": "C. FHE-Friendly Interleaving and FTL",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e162"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1436,
+    1250,
+    2368
+   ],
+   "reading_order": 5,
+   "text": "The data layout within the SSD has a substantial impact on SSD channel bandwidth utilization. Since FHE ciphertexts are large RNS objects, even a single polynomial/RNS limb can span multiple SSD pages. Rosemary therefore interleaves the pages of each limb across multiple channels, enabling the FHE engine to leverage aggregated internal channel bandwidth during processing, as shown in Figure 8. Specifically, FHE ciphertexts and evaluation keys are initially written through the normal NVMe and FTL path. During pre-computation stage, each FHE object are written according to the channelinterleaved layout through API commands (Section VII and publishes its object descriptor only after all object pages and metadata have been persisted. An update is written out of place as a new immutable object generation and is relayed out before use. After the new generation is complete, the controller atomically changes the active descriptor, and the old generation becomes reclaimable through normal garbage collection. Rosemary therefore does not support in-place modification of an object generation while it is being processed.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e163"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2383,
+    1250,
+    3116
+   ],
+   "reading_order": 6,
+   "text": "The regularity of Rosemary’s data layout also simplifies FTL metadata. Because each polynomial limb is distributed across channels evenly, the controller does not need page- granularity L2P entries. Instead, it only stores a compact object descriptor and derives page locations analytically from the base address and interleaving pattern. For example, with N = 65536 and 4-byte coefficients, 16 KiB SSD pages, a ciphertext with two polynomials and L = 30 limbs occupies 15MB, or 960 pages. Under a conventional page-level FTL with 4-byte entries, this requires ≈3.75KB of metadata. In contrast, Rosemary only needs a small descriptor, e.g., two 4-byte base addresses for the two polynomials with a few bytes for the limb count and layout rule, for a total of 16B per ciphertext. Thus, Rosemary reduces metadata from about 3.75 KB to only 16 B per ciphertext, about 240×, while",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e164"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1022,
+    2346,
+    1158
+   ],
+   "reading_order": 7,
+   "text": "still enabling full internal channel-bandwidth utilization. Prior works also leverage customized FTL approaches to release DRAM capacity [27], [67], [68].",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e165"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1511,
+    227,
+    2135,
+    262
+   ],
+   "reading_order": 8,
+   "text": "TABLE II: Rosemary API Summary",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e166"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1443,
+    599,
+    2203,
+    635
+   ],
+   "reading_order": 9,
+   "text": "TABLE III: mProgram Command Definition",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e175"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1615,
+    1229,
+    2031,
+    1265
+   ],
+   "reading_order": 10,
+   "text": "VII. SYSTEM SUPPORT",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e185"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1300,
+    1292,
+    1812,
+    1328
+   ],
+   "reading_order": 11,
+   "text": "A. End-to-End System Design",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e186"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1356,
+    2346,
+    1940
+   ],
+   "reading_order": 12,
+   "text": "To enable end-to-end heterogeneous FHE execution, Rosemary defines a host-RosemarySSD communication API, together with mProgram, an instruction interface for the ISP FHE engine. Rosemary exposes a uniform API (Table II) to enable input and intermediate ciphertext communication between the host and RosemarySSD. This API is tightly coupled with our heterogeneous compilation flow. After the compiler selects segments offloaded to SSD and generates their corresponding mProgram, the runtime uses these commands to transfer ciphertexts and trigger execution on the ISP FHE engine. Thus, the API bridges compiler-driven partitioning and end-to-end heterogeneous execution.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e187"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1954,
+    2346,
+    2887
+   ],
+   "reading_order": 13,
+   "text": "When the FHE program is offloaded to the SSD, we leverage the vendor-reserved ONFI [51], [59] commands to support two control primitives: config(), which sets FHE parameters and configures the AU array, and init(), which starts execution. Upon init(), the heProgram Dispatcher (Section V-A) drives the FHE engine according to an mProgram, a sequence of simple fixed-format commands summarized in Table III. Reserved ONFI commands are internal controller micro-operations generated after command validation, FTL translation, and channel scheduling; they are not exposed directly to host software. This preserves the protection and resource-management responsibilities of the conventional SSD firmware. All command fields are statically resolved by the compiler, referring only to logical NAND addresses or preallocated buffer/scratchpad locations. Thus, no dynamic allocation or runtime address computation is required beyond standard FTL translation. This makes mProgram compact. For example, an ISP segment of Llama70B needs only 3.8MB of mProgram, even less than the size of a single ciphertext.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e188"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1300,
+    2967,
+    1982,
+    3003
+   ],
+   "reading_order": 14,
+   "text": "B. SSD Management and Control Tasks",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e189"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    3031,
+    2346,
+    3116
+   ],
+   "reading_order": 15,
+   "text": "Rosemary preserves the conventional SSD control plane: the NVMe frontend, embedded cores, FTL, ECC engines, GC,",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e190"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    682,
+    1250,
+    1415
+   ],
+   "reading_order": 1,
+   "text": "and NAND scheduler retain their existing roles. The FHE engine operates as a separate acceleration plane, consuming data after ECC decoding and issuing page requests through the existing FTL and flash scheduler, without involving embedded cores in FHE arithmetic or modifying NAND-channel control. Additional state is limited to the mProgram command queue, FHE configuration registers, a small object-descriptor cache, buffer-ownership state, and arbitration logic between accel- erator and conventional I/O requests. Once FHE metadata is placed, Rosemary enters a dedicated ISP mode and no longer serves conventional host I/O, following prior work [34], [41], [27]. Because Rosemary only reads NAND data and does not generate NAND writes, it introduces no additional write- induced endurance overhead [14] or write-side management such as garbage collection and wear leveling [52], [27], [15].",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e191"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    356,
+    227,
+    1098,
+    262
+   ],
+   "reading_order": 2,
+   "text": "TABLE IV: SSD Simulation Configuration.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e192"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    528,
+    1498,
+    927,
+    1533
+   ],
+   "reading_order": 3,
+   "text": "VIII. METHODOLOGY",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e204"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    204,
+    1569,
+    1083,
+    1605
+   ],
+   "reading_order": 4,
+   "text": "A. Hardware Implementation and System Modeling",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e205"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1638,
+    1250,
+    2620
+   ],
+   "reading_order": 5,
+   "text": "We develop an event-driven, cycle-accurate in-house simulator based on MQSim [62]. The simulator models the latency of traditional SSD components, including embedded processor cores, SSD DRAM, and the multi-level flash backend, as well as the customized multi-level processing engines introduced in our design. The mPrograms, which encode all basic FHE operators and data-movement kernels as ISA-level commands, are used to drive our simulation. We implemented and synthesized the major logic units with a 32-bit word length at the RTL level using the ASAP7 7nm process design kit (PDK)[24] and support bootstrapping with double-scaling operations [35]. The technology node is selected based on the 8nm and 5nm technology nodes for controllers in existing commercial SSD products [63]. We provision a total of 64 MB eDRAM and 32 MB SRAM and use FinCACTI [60] to model the interconnects, register files, SRAM, and eDRAM components with the published information [45], [43]. The FHE engine is composed of 4×4 AU arrays, where each AU contains 128 lanes. We model the SSD with the configuration in Table IV based on a commercial SSD design [63].",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e206"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    204,
+    2712,
+    420,
+    2747
+   ],
+   "reading_order": 6,
+   "text": "B. Baselines",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e207"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2779,
+    1250,
+    2916
+   ],
+   "reading_order": 7,
+   "text": "CPU: We evaluate open-source implementations on an AMD Ryzen Threadripper 9970X with 256GB RAM, using swap files when datasets exceed memory capacity.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e208"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2930,
+    1250,
+    3116
+   ],
+   "reading_order": 8,
+   "text": "Host-Accelerator (HA): Our baseline couples SSD storage with a state-of-the-art FHE accelerator [72], streaming data directly from SSD to accelerator HBM over PCIe [50] and optimistically assuming full PCIe bandwidth. To validate the",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e209"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    241,
+    2346,
+    476
+   ],
+   "reading_order": 9,
+   "text": "model, we compare the non-SSD portion of our simulation against the original paper and find less than 8% difference. INSPIRE: We use INSPIRE [44] as the baseline for ASIC- based FHE ISP acceleration. To ensure a faithful comparison, we validate our INSPIRE model against the original paper.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e210"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1300,
+    548,
+    1535,
+    584
+   ],
+   "reading_order": 10,
+   "text": "C. Workloads",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e211"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    611,
+    2346,
+    846
+   ],
+   "reading_order": 11,
+   "text": "We evaluate Rosemary on diverse FHE workloads, following state-of-the-art open-source implementations and preserving their algorithms, operator structure, bootstrapping placement, and ≥128-bit-secure parameters [5]. We port them into our framework as follows:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e212"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    1300,
+    858,
+    2346,
+    1145
+   ],
+   "reading_order": 12,
+   "text": "Private Information Retrieval (PIR): We evaluate PIR using the SmartPIR protocol [17]. We map its BFV parameters [12], (N, T, logQ) = (213 , 216 + 1218), to BGV with N = 4096 and logQP = 218, supporting multiplicative depth 2. We evaluate on VCall (232 entries, 96B records), Comm (230 , 288B), and Fsys (217 , 10MB) [44].",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e213"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    1300,
+    1157,
+    2346,
+    1692
+   ],
+   "reading_order": 13,
+   "text": "Database (DB): We build our database benchmarks on Engorgio [10] 1 and HEVEC [8] 2 , both CKKS-based designs with customized or quantized encoding. Rosemary supports them through its generic FHE primitive support. For Engorgio, we evaluate VQ1 and VQ2 (Section 6.3 and Appendix D in [10]) with 10K dataset entries. The workload includes homomorphic distance, synchronization, and non-linear topk queries with bootstrapping, using parameters L = 43, N = 217 , and logQP = 3516. HEVEC is an HE database implementation [8] with coefficient encoding (Section 4 in [8]) with N = 4096 and logQP = 109, evaluate it on Deep1B [7].",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e214"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    1300,
+    1699,
+    2346,
+    1941
+   ],
+   "reading_order": 14,
+   "text": "DNN Inference: This benchmark includes ResNet [40] 3 on CIFAR-10. We follow the algorithmic implementation and FHE parameters in [40], consistent with prior accelerators [57], [35], [72], and evaluate both encrypted- and plaintext-weight settings.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e215"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    1300,
+    1948,
+    2346,
+    2189
+   ],
+   "reading_order": 15,
+   "text": "(4) LLM Inference: NEXUS [71] 4 provides an FHE implementation optimized for dominant attention-layer kernels, including plaintext-ciphertext matrix multiplications, ciphertext-ciphertext matrix multiplications, and bootstrapping placement. We evaluate both BERT-Base and Llama3-8B.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e216"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1667,
+    2253,
+    1978,
+    2289
+   ],
+   "reading_order": 16,
+   "text": "IX. EVALUATION",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e217"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1300,
+    2315,
+    1711,
+    2350
+   ],
+   "reading_order": 17,
+   "text": "A. Overall Performance",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e218"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2377,
+    2346,
+    2912
+   ],
+   "reading_order": 18,
+   "text": "1) Speedup: Figure 9 shows the performance of Rosemary, CPU, and Host-Accelerator (HA) across the FHE workloads in Section VIII-C. Rosemary outperforms the CPU/GPU base- lines by 4.6× to 3790.9×, achieving a GM speedup of 185.7×. Relative to HA, Rosemary delivers up to 5.4× speedup and a GM speedup of 3.7×. The large spread in speedup over CPU baselines mainly arises from differences in the platforms and assumptions used in prior work. For instance, the 3790.9× speedup on ResNet is partly driven by a single-threaded SEAL [16] CPU baseline. Meanwhile, gains over recent GPU- based implementations are smaller, at 2.8× for BERT-Base",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e219"
+  },
+  {
+   "type": "text_block",
+   "subtype": "footnote",
+   "bbox": [
+    1333,
+    2957,
+    1883,
+    2991
+   ],
+   "reading_order": 19,
+   "text": "1 https://github.com/Errantry73/Engorgio.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e221"
+  },
+  {
+   "type": "text_block",
+   "subtype": "footnote",
+   "bbox": [
+    1333,
+    2998,
+    1870,
+    3033
+   ],
+   "reading_order": 20,
+   "text": "2 https://github.com/cloneisyou/HEVEC.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e222"
+  },
+  {
+   "type": "text_block",
+   "subtype": "footnote",
+   "bbox": [
+    1333,
+    3039,
+    1921,
+    3074
+   ],
+   "reading_order": 21,
+   "text": "3 https://github.com/snu-ccl/FHE-MP-CNN.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e223"
+  },
+  {
+   "type": "text_block",
+   "subtype": "footnote",
+   "bbox": [
+    1333,
+    3080,
+    2001,
+    3115
+   ],
+   "reading_order": 22,
+   "text": "4 https://github.com/zju-abclab/NEXUS/tree/main.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e224"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1362,
+    1250,
+    1548
+   ],
+   "reading_order": 1,
+   "text": "and 1.1× for Llama3-8B, as these baselines already employ strong GPU backends and incur large plaintext-weight footprints. 5 Overall, more I/O-bound workloads benefit less from HA, which accelerates computation but not storage I/O.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e254"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1069,
+    745,
+    1481,
+    781
+   ],
+   "reading_order": 2,
+   "text": "Fig. 9: Overall speedup.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e252"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    446,
+    1206,
+    1008,
+    1242
+   ],
+   "reading_order": 3,
+   "text": "Fig. 10: PCIe traffic comparison.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e253"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1568,
+    1250,
+    2351
+   ],
+   "reading_order": 4,
+   "text": "Compared to HA, Rosemary provides larger gains on dataintensive workloads. For PIR, it achieves an average speedup of 4.3× across VCALL, COMM, and FSYS. For the database workloads, VQ1 S and VQ2 S achieve 4.6× and 3.6× speedups over HA, while VQ1 L and VQ2 L see more moderate gains of around 2×. The smaller improvement for VQ L comes from its higher baseline slot usage. Since each ciphertext has a fixed number of slots, Rosemary can pack fewer ciphertexts together and obtain less benefit from inSSD reduction. VQ2 also benefits less than VQ1 because its 16-way sort is more constrained by host-side computation than the 4-way sort in VQ1. Among the database workloads, HEVEC achieves the largest speedup over HA because its coefficient-encoded inner product relies primarily on lightweight multiply-add operations while substantially reducing data movement.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e255"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2370,
+    1250,
+    3004
+   ],
+   "reading_order": 5,
+   "text": "For encrypted and unencrypted DNN inference, Rosemary achieves speedups of 2.95× to 3.52× and 3.40× to 4.19× compared to HA, respectively. These results show that Rosemary is not limited to retrieval-style workloads, but also provides robust improvements for model inference pipelines with substantial arithmetic and large working sets. Rosemary improves over HA by 5.37× on BERT-Base and 4.09× on Llama3-8B. The performance gains of Rosemary over HA arise from two main factors: (1) in-storage execution minimizes host-side I/O by reducing ciphertext transfers across the host-storage interface; and (2) heterogeneous execution exposes additional compute parallelism between the host FHE accelerator and the RosemarySSD FHE engine.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e256"
+  },
+  {
+   "type": "text_block",
+   "subtype": "footnote",
+   "bbox": [
+    237,
+    3080,
+    1173,
+    3115
+   ],
+   "reading_order": 6,
+   "text": "5 The Nexus open-source LLM implementations use 4×A100 GPUs.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e257"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    887,
+    2346,
+    1421
+   ],
+   "reading_order": 7,
+   "text": "2) PCIe Traffic: Figure 10 compares the PCIe traffic of HA and Rosemary. Across all workloads, Rosemary reduces host-SSD data movement by a geometric mean of 2207.7×. The largest reductions occur for data-intensive workloads such as PIR and HEVEC, where communication dominates end-to-end execution. LLMs also show substantial reductions in weight traffic, since state-of-the-art implementations often replicate weights to lower compute complexity and accommodate rotation-heavy execution. The results for VQ1 and VQ2 are conservative because we evaluated 10K dataset entries, which is much smaller than real-world deployment scales.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e258"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1300,
+    1516,
+    2014,
+    1551
+   ],
+   "reading_order": 8,
+   "text": "B. Comparison with Previous ISP Design",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e259"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1586,
+    2346,
+    2618
+   ],
+   "reading_order": 9,
+   "text": "Figure 11 compares INSPIRE [44] and Rosemary on PIR workload with various batch sizes. Overall, across all dataset and batch size combinations, INSPIRE achieves a GM speedup of 20.6× over the CPU baseline, whereas Rosemary achieves a 2.7× higher GM speedup than INSPIRE. Here, we renormalize both systems under the CPU baseline. The speedups of both systems are more conservative compared to the original results in [44], as our CPU has a higher frequency and is associated with PCIe4x4 instead of PCIe3x4. We do not directly compare against SmartPIR because its reported results are obtained under a different system stack, which SmartPIR combines protocol-level and CSD-level optimizations on a commercial CSD array, including zero-skipping for variablelength entries and internal peer-to-peer communication support. Rosemary outperforms INSPIRE more significantly at larger batch sizes. The speedup grows from 2.4× at batch size 8 to 3.1× at batch size 32. The reason is that Rosemary sustains higher internal processing throughput and can absorb larger batches without substantial slowdown, whereas INSPIRE degrades as more queries become active because each processing engine has limited buffer capacity.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e260"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1300,
+    2712,
+    1636,
+    2748
+   ],
+   "reading_order": 10,
+   "text": "C. Ablation Studies",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e261"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2782,
+    2346,
+    3116
+   ],
+   "reading_order": 11,
+   "text": "We perform an ablation study to isolate the benefits of the two main compiler optimizations in Rosemary: TDAP and CLCAO. Figure 12 compares three variants. Bare disables both optimizations, TDAP enables only heterogeneous partitioning, and TDAP+CLCAO enables both. Overall, enabling TDAP alone improves performance by a geometric mean of 1.37× over Bare, and the full TDAP+CLCAO configuration",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e262"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1213,
+    1250,
+    1300
+   ],
+   "reading_order": 1,
+   "text": "improves performance by 1.75× on average, corresponding to an additional 1.28× gain over TDAP alone.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e289"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    204,
+    589,
+    1250,
+    674
+   ],
+   "reading_order": 2,
+   "text": "Fig. 11: Performance comparison between Rosemary and INSPIRE [44].",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e279"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    204,
+    1025,
+    1250,
+    1111
+   ],
+   "reading_order": 3,
+   "text": "Fig. 12: The ablation study of our proposed optimizations on Rosemary.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e287"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1313,
+    1250,
+    2345
+   ],
+   "reading_order": 4,
+   "text": "TDAP benefits more for workloads with substantial cross-device communication or sophisticated execution phases, where our baseline allocation manually hints to the compiler and assigns all non-linear FHE segments to the FHE Accel and linear segments to RosemarySSD. For example, TDAP provides 1.62× and 1.21× speedup on VQ_S and VQ_L, and 1.81× and 1.85× on BERT and LLAMA3-8B, respectively. These gains show that cost-aware placement avoids unfavorable offloadings and unnecessary host-SSD transfers. CLCAO further improves efficiency by refining the SSD-resident segments selected by TDAP. Across the evaluated workloads, the full configuration reaches up to 2.35× speedup over Bare. The additional benefit is especially large for RESNET110-EW, where CLCAO increases performance from no gain under TDAP alone to 1.84×. Without CLCAO, the convolutional matrix multiplications and weight-input HMult operations repeatedly fetch new keys and evict recently used ones. RESNET workloads see little benefit from TDAP, as the manual strategy is already well explored and tested. In contrast, for LLM workloads, the full stack achieves 2.30× speedup on BERT and 2.35× on LLAMA3-8B.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e291"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    204,
+    2420,
+    639,
+    2455
+   ],
+   "reading_order": 5,
+   "text": "D. Architectural Analysis",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e303"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2482,
+    1250,
+    3116
+   ],
+   "reading_order": 6,
+   "text": "1) Utilization: Figure 13 shows the utilization of the host, NAND, LPDDR DRAM, and FHE engine. Overall, the high utilization of NAND or DRAM bandwidth indicates that efficient data movement and buffering are critical to end-to-end performance. For compute-light workloads such as PIR and HEVEC, NAND is the primary bottleneck, reaching 99.2% and 99.8% utilization, while FHE-engine utilization remains low at 14.8% and 7.6%, reflecting their data-dominated behavior. For DB workloads, VQ1 and VQ2 place the highest pressure on LPDDR DRAM, both reaching 98.2% utilization, with host utilization also high at 60.8% and 90.2%. Their moderate FHE-engine utilization suggests that performance is limited more by intermediate ciphertext movement than by",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e304"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1160,
+    2346,
+    1495
+   ],
+   "reading_order": 7,
+   "text": "computation. Neural-network workloads are relatively more compute-intensive. Unencrypted RESNET110 achieves the highest FHE-engine utilization at 77.3%, while encrypted RESNET110 reaches 59.9%. BERT-BASE and LLAMA3-8B still show high NAND and DRAM utilization but moderate engine utilization, indicating that weight and key movement remain a major bottleneck.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e335"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1431,
+    595,
+    2214,
+    630
+   ],
+   "reading_order": 8,
+   "text": "Fig. 13: Utilization of Rosemary components.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e333"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1382,
+    1014,
+    2264,
+    1049
+   ],
+   "reading_order": 9,
+   "text": "Fig. 14: Sensitivity to scratchpad size in Rosemary.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e334"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1511,
+    2346,
+    1896
+   ],
+   "reading_order": 10,
+   "text": "2) Scratchpad size: Increasing eDRAM improves performance by buffering more intermediate ciphertexts. Compared to the design without eDRAM, 32MB, 64MB, 96MB, and 128MB scratchpads improve performance by 1.53×, 1.66×, 1.72×, and 1.75× on average, respectively. The gain saturates beyond moderate capacities. For example, BERT already achieves 1.86× speedup at 32MB and improves only marginally to 1.89× at 128MB.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e336"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1912,
+    2346,
+    2297
+   ],
+   "reading_order": 11,
+   "text": "3) FHE engine: We further evaluate Rosemary's sensitivity to ISP FHE-engine size by varying the number of arithmetic units (AUs). With 4, 8, 16, 32, and 64 AUs, Rosemary achieves geometric-mean speedups of 2.4×, 3.5×, 4.1×, 4.3×, and 4.3×, respectively, over the HA baseline. Performance scales substantially up to 16 AUs, but the gains diminish beyond 32 AUs as execution becomes increasingly constrained by the available NAND bandwidth and other components.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e337"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2313,
+    2346,
+    2698
+   ],
+   "reading_order": 12,
+   "text": "4) Scalability: Figures 16 evaluate Rosemary scalability with 16- and 64-AU engines. The Small, Medium, and Large SSDs provide 8, 16, and 32 channels at 1.8, 2.4, and 2.4 GB/s per channel, respectively, with the Large configuration reaching 76.8 GB/s aggregate bandwidth and using LPDDR6 DRAM. Smaller SSDs substantially degrade performance for both engine sizes, especially for PIR, which nearly saturates NAND bandwidth. The Large SSD improves",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e345"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1369,
+    3066,
+    2277,
+    3102
+   ],
+   "reading_order": 13,
+   "text": "Fig. 15: Sensitivity to FHE engine size in Rosemary.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e353"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1198,
+    962,
+    1234
+   ],
+   "reading_order": 1,
+   "text": "geometric-mean performance by about 38%.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e417"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    204,
+    528,
+    1250,
+    613
+   ],
+   "reading_order": 2,
+   "text": "Fig. 16: Rosemary scalability with 16 AUs. The results are normalized to the default 16-AUs with the Medium SSD.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e391"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    271,
+    672,
+    1184,
+    707
+   ],
+   "reading_order": 3,
+   "text": "TABLE V: Area and power breakdown of Rosemary.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e393"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    204,
+    1319,
+    714,
+    1355
+   ],
+   "reading_order": 4,
+   "text": "E. Area and Power Overhead",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e418"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1385,
+    1250,
+    2268
+   ],
+   "reading_order": 5,
+   "text": "1) Area Overhead: Table V summarizes the area and power breakdown of Rosemary. At 7nm, Rosemary occupies 45.6mm 2 and consumes 16.7W, only 2.3% of the total area of a Samsung 990 Pro [63]. This is comparable in scale to prior ISP designs [67], [68], with Beacongnn employs 27.7mm 2 and NDSEARCH employs 43.09mm 2 total area of the customized logic. The area and power employment is much smaller than SHARP [35] (149.2mm 2 /66.2W), excluding their HBM PHY overhead. SmartSSD [41], by comparison, requires about 800mm 2 of logic area alone. NTTU and MODU account for 21.1% of the area and 44.9% of power. SRAM and scratchpad contribute 16.2%/19.8% and 38.2%/11.4% of total area/power, respectively. The interconnect occupies a notable area to support generic NTT data movement, as AUs need to support for complex NTT data patterns across generic parameter sets to maintain high utilization for different schemes. The mProgram dispatcher, descriptor lookup, command queues, and arbitration logic together occupy less than 0.1mm 2 .",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e419"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2282,
+    1250,
+    2817
+   ],
+   "reading_order": 6,
+   "text": "2) Power Budget and Energy Efficiency: ISP accelerators are bounded by the PCIe power budget, about 55W [68], [67]. Our total power consumption of 16.7W stays within this budget. Recent server-oriented EDSFF E3.S devices support power envelopes up to 25,W for standard form factors and 40,W for thicker variants, including computational-storage and accelerator devices [37]. Their enclosure and heatsink designs are optimized for efficient heat transfer to server airflow [37], [58]. At 16.7,W, Rosemary remains below the standard 25,W E3.S envelope, leaving 8.3,W of headroom and fitting within existing server cooling capabilities.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e420"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2832,
+    1250,
+    3116
+   ],
+   "reading_order": 7,
+   "text": "As shown in Figure 17, Rosemary improves energy effi- ciency by up to 3.9×. The energy efficiency improvement is mainly from the decrease in PCIe data movement and overall latency reduction. Relative to HA, Rosemary eliminates sub- stantial SSD I/O by reducing feature-vector transfers. We also evaluate the cost of Rosemary Energy-Delay-Area-Product",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e421"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1133,
+    2346,
+    1320
+   ],
+   "reading_order": 8,
+   "text": "(EDAP). Rosemary reduces EDAP ranging from 6.71× to 16.48×. Overall, Rosemary demonstrates substantial advantages in both cost and energy efficiency, making it a practical and sustainable solution for large-scale FHE deployments.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e378"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1402,
+    593,
+    2244,
+    629
+   ],
+   "reading_order": 9,
+   "text": "Fig. 17: Energy and cost efficiency of Rosemary.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e376"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1300,
+    956,
+    2346,
+    1041
+   ],
+   "reading_order": 10,
+   "text": "Fig. 18: Overall resource utilization for representative ML inference workloads of Rosemary.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e377"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1300,
+    1379,
+    1933,
+    1415
+   ],
+   "reading_order": 11,
+   "text": "F. Case Study: Private ML Inference",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e379"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1441,
+    2346,
+    1975
+   ],
+   "reading_order": 12,
+   "text": "Figure 18 shows host-accelerator, Rosemary SSD, and PCIe utilization during end-to-end private ML inference under TDAP. For ResNet, TDAP keeps compute-intensive nonlinear activations on the host while offloading data-intensive linear layers to ISP. The host is active for 45.0% and 80.2% of execution in ResNet110-EW and ResNet110-UW. The higher utilization for UW arises because plaintext-weight multiplications avoid key switching. For BERT-Base, TDAP executes LayerNorm on the host and offloads large attention and feedforward linear layers to ISP, where their large weight and ciphertext footprints make near-storage execution advantageous.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e380"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1644,
+    2075,
+    2002,
+    2111
+   ],
+   "reading_order": 13,
+   "text": "X. RELATED WORK",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e381"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2136,
+    2346,
+    2472
+   ],
+   "reading_order": 14,
+   "text": "FHE Acceleration: Prior FPGA, GPU, and ASIC accelerators substantially improve FHE latency and throughput [23], [32], [31], [3], [57], [35], [72], [30], while compiler frameworks optimize program generation and bootstrapping placement [39], [22]. These efforts primarily target computation, whereas Rosemary addresses the storage I/O bottleneck of large-scale, data-intensive FHE workloads.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e382"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2483,
+    2346,
+    2869
+   ],
+   "reading_order": 15,
+   "text": "Near-Data Processing for HE: Memory-centric accelerators reduce main-memory traffic but remain capacity-limited [53], [36]. In/near-storage designs reduce I/O for specialized workloads such as PIR, PSI, and string matching [44], [17], [65], [34], while SmartSSD-style platforms are constrained by limited on-device compute [69], [41], [64]. Rosemary instead combines ISP with host-side heterogeneous compute to support general FHE workloads with reduced data movement.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e383"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1663,
+    2920,
+    1983,
+    2955
+   ],
+   "reading_order": 16,
+   "text": "XI. CONCLUSION",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e384"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2981,
+    2346,
+    3116
+   ],
+   "reading_order": 17,
+   "text": "This work presents Rosemary, an efficient and adaptable in-storage FHE acceleration system for large-scale applications. Rosemary combines a novel ISP architecture, Rosemary",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e385"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    241,
+    1250,
+    626
+   ],
+   "reading_order": 1,
+   "text": "SSD, with hardware–software co-design through Compiler- Level Ciphertext-Aware Optimizer (CLCAO) and Throughput- Data-Aware Program Allocator (TDAP). Together, they enable efficient offloading of data-intensive FHE stages and reduce PCIe data movement. Rosemary achieves gmean speedups of 185.7× and 3.7× over state-of-the-art CPU/GPU implementa- tions and the UFC [72] baseline, respectively, while improving energy efficiency by up to 3.9× and EDAP by 16.5×.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e422"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    433,
+    690,
+    1021,
+    726
+   ],
+   "reading_order": 2,
+   "text": "XII. ACKNOWLEDGEMENTS",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e423"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    753,
+    1250,
+    938
+   ],
+   "reading_order": 3,
+   "text": "The authors used the generative AI tool (ChatGPT) solely to polish and improve the readability of the initial draft. All technical content, experimental results, and interpretations were produced and verified by the authors.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e424"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    611,
+    1002,
+    843,
+    1038
+   ],
+   "reading_order": 4,
+   "text": "REFERENCES",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e425"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    221,
+    1068,
+    1250,
+    1135
+   ],
+   "reading_order": 5,
+   "text": "A. Act et al., \"Health insurance portability and accountability act of 1996,\" Public law, vol. 104, p. 191, 1996.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e426"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    221,
+    1143,
+    1250,
+    1284
+   ],
+   "reading_order": 6,
+   "text": "R. Agrawal et al., \"Mad: Memory-aware design techniques for accelerating fully homomorphic encryption,\" in Proceedings of the 56th Annual IEEE/ACM International Symposium on Microarchitecture, 2023, pp. 685-697.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e427"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    221,
+    1292,
+    1250,
+    1434
+   ],
+   "reading_order": 7,
+   "text": "C. Agull´o-Domingo et al., \"FIDESlib: A Fully-Fledged Open-Source FHE Library for Efficient CKKS on GPUs,\" in 2025 IEEE International Symposium on Performance Analysis of Systems and Software (ISPASS). Ghent, Belgium: IEEE, 2025, poster paper.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e428"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    221,
+    1442,
+    1250,
+    1546
+   ],
+   "reading_order": 8,
+   "text": "A. Al Badawi et al., \"Openfhe: Open-source fully homomorphic encryption library,\" in proceedings of the 10th workshop on encrypted computing & applied homomorphic cryptography, 2022, pp. 53-63.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e429"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    221,
+    1554,
+    1250,
+    1620
+   ],
+   "reading_order": 9,
+   "text": "M. Albrecht et al., \"Homomorphic encryption standard,\" in Protecting privacy through homomorphic encryption. Springer, 2022, pp. 31-62.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e430"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    221,
+    1628,
+    1250,
+    1732
+   ],
+   "reading_order": 10,
+   "text": "A. Ali et al., \"{Communication-Computation} trade-offs in {PIR},\" in 30th USENIX security symposium (USENIX Security 21), 2021, pp. 1811-1828.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e431"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    221,
+    1741,
+    1250,
+    1844
+   ],
+   "reading_order": 11,
+   "text": "A. Babenko and V. Lempitsky, \"Efficient indexing of billion-scale datasets of deep descriptors,\" in Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition, 2016, pp. 2055-2063.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e432"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    221,
+    1853,
+    1250,
+    1957
+   ],
+   "reading_order": 12,
+   "text": "Y. Bae et al., \"Privacy-preserving llm interaction with socratic chainof-thought reasoning and homomorphically encrypted vector databases,\" arXiv preprint arXiv:2506.17336, 2025.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e433"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    221,
+    1965,
+    1250,
+    2069
+   ],
+   "reading_order": 13,
+   "text": "U. Banerjee et al., \"Sapphire: A configurable crypto-processor for post-quantum lattice-based protocols,\" arXiv preprint arXiv:1910.07557, 2019.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e434"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    204,
+    2077,
+    1250,
+    2181
+   ],
+   "reading_order": 14,
+   "text": "S. Bian et al., \"Engorgio: An arbitrary-precision unbounded-size hybrid encrypted database via quantized fully homomorphic encryption,\" Cryptology ePrint Archive, 2025.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e435"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    204,
+    2189,
+    1250,
+    2330
+   ],
+   "reading_order": 15,
+   "text": "J.-P. Bossuat et al., \"Efficient bootstrapping for approximate homomorphic encryption with non-sparse keys,\" in Annual International Conference on the Theory and Applications of Cryptographic Techniques, 2021, pp. 587-617.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e436"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    204,
+    2339,
+    1250,
+    2442
+   ],
+   "reading_order": 16,
+   "text": "Z. Brakerski, \"Fully homomorphic encryption without modulus switching from classical gapsvp,\" in Annual cryptology conference. Springer, 2012, pp. 868-886.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e437"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    204,
+    2451,
+    1250,
+    2554
+   ],
+   "reading_order": 17,
+   "text": "Z. Brakerski et al., \"(leveled) fully homomorphic encryption without bootstrapping,\" ACM Transactions on Computation Theory (TOCT), vol. 6, no. 3, pp. 1-36, 2014.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e438"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    204,
+    2563,
+    1250,
+    2704
+   ],
+   "reading_order": 18,
+   "text": "Y. Cai et al., \"Flash correct-and-refresh: Retention-aware error management for increased flash memory lifetime,\" in 2012 IEEE 30th International Conference on Computer Design (ICCD). IEEE, 2012, pp. 94-101.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e439"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    204,
+    2713,
+    1250,
+    2816
+   ],
+   "reading_order": 19,
+   "text": "L.-P. Chang, \"On efficient wear leveling for large-scale flash-memory storage systems,\" in Proceedings of the 2007 ACM symposium on Applied computing, 2007, pp. 1126-1130.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e440"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    204,
+    2824,
+    1250,
+    2928
+   ],
+   "reading_order": 20,
+   "text": "H. Chen et al., \"Simple encrypted arithmetic library-seal v2. 1,\" in International conference on financial cryptography and data security. Springer, 2017, pp. 3-18.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e441"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    204,
+    2936,
+    1250,
+    3040
+   ],
+   "reading_order": 21,
+   "text": "Z. Chen et al., \"Smartpir: A private information retrieval system using computational storage devices,\" in Proceedings of the 58th IEEE/ACM International Symposium on Microarchitecture®, 2025, pp. 1749-1762.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e442"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    204,
+    3049,
+    1250,
+    3115
+   ],
+   "reading_order": 22,
+   "text": "H. Cheng, \"Vector pipelining, chaining, and speed on the ibm 3090 and cray x-mp,\" Computer, vol. 22, no. 9, pp. 31-42, 1989.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e443"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    246,
+    2346,
+    350
+   ],
+   "reading_order": 23,
+   "text": "J. H. Cheon et al., \"Homomorphic encryption for arithmetic of approximate numbers,\" in International Conference on the Theory and Application of Cryptology and Information Security, 2017, pp. 409-437.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e444"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    360,
+    2346,
+    501
+   ],
+   "reading_order": 24,
+   "text": "--, \"Bootstrapping for approximate homomorphic encryption,\" in 37th Annual International Conference on the Theory and Applications of Cryptographic Techniques, EUROCRYPT 2018. Springer Verlag, 2018, pp. 360-384.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e445"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    512,
+    2346,
+    615
+   ],
+   "reading_order": 25,
+   "text": "--, \"A full rns variant of approximate homomorphic encryption,\" in International Conference on Selected Areas in Cryptography. Springer, 2018, pp. 347-368.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e446"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    625,
+    2346,
+    729
+   ],
+   "reading_order": 26,
+   "text": "S. Cheon et al., \"{DaCapo}: Automatic bootstrapping management for efficient fully homomorphic encryption,\" in 33rd USENIX Security Symposium (USENIX Security 24), 2024, pp. 6993-7010.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e447"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    739,
+    2346,
+    880
+   ],
+   "reading_order": 27,
+   "text": "W. Choi et al., \"Cheddar: A swift fully homomorphic encryption library designed for gpu architectures,\" in Proceedings of the 31st ACM International Conference on Architectural Support for Programming Languages and Operating Systems, Volume 1, 2026, pp. 35-49.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e448"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    890,
+    2346,
+    956
+   ],
+   "reading_order": 28,
+   "text": "L. T. Clark et al., \"Asap7: A 7-nm finfet predictive process design kit,\" Microelectronics Journal, vol. 53, pp. 105-115, 2016.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e449"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    967,
+    2346,
+    1070
+   ],
+   "reading_order": 29,
+   "text": "J. W. Cooley and J. W. Tukey, \"An algorithm for the machine calculation of complex fourier series,\" Mathematics of computation, vol. 19, no. 90, pp. 297-301, 1965.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e450"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    1081,
+    2346,
+    1184
+   ],
+   "reading_order": 30,
+   "text": "W. M. Gentleman and G. Sande, \"Fast fourier transforms: for fun and profit,\" in Proceedings of the November 7-10, 1966, fall joint computer conference, 1966, pp. 563-578.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e451"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    1194,
+    2346,
+    1335
+   ],
+   "reading_order": 31,
+   "text": "N. M. Ghiasi et al., \"Megis: High-performance, energy-efficient, and low-cost metagenomic analysis with in-storage processing,\" in 2024 ACM/IEEE 51st Annual International Symposium on Computer Architecture (ISCA). IEEE, 2024, pp. 660-677.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e452"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    1345,
+    2346,
+    1486
+   ],
+   "reading_order": 32,
+   "text": "A. Golder et al., \"Heracles: 8192-way simd programmable scalable fully-homomorphic encryption soc for privacy-preserving cloud computing in intel 3 cmos,\" in 2026 IEEE International Solid-State Circuits Conference (ISSCC), vol. 69, 2026, pp. 424-426.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e453"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    1496,
+    2346,
+    1563
+   ],
+   "reading_order": 33,
+   "text": "S. Halevi and V. Shoup, \"Algorithms in helib,\" in Annual Cryptology Conference. Springer, 2014, pp. 554-571.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e454"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    1573,
+    2346,
+    1714
+   ],
+   "reading_order": 34,
+   "text": "S. Jayashankar et al., \"Cinnamon: A framework for scale-out encrypted ai,\" in Proceedings of the 30th ACM International Conference on Architectural Support for Programming Languages and Operating Systems, Volume 1, 2025, pp. 133-150.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e455"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    1724,
+    2346,
+    1790
+   ],
+   "reading_order": 35,
+   "text": "--, \"A scalable multi-gpu framework for encrypted large-model inference,\" arXiv preprint arXiv:2512.11269, 2025.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e456"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    1800,
+    2346,
+    1904
+   ],
+   "reading_order": 36,
+   "text": "D. Jiao et al., \"Neo: Towards efficient fully homomorphic encryption acceleration using tensor core,\" in Proceedings of the 52nd Annual International Symposium on Computer Architecture, 2025, pp. 107-121.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e457"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    1913,
+    2346,
+    2018
+   ],
+   "reading_order": 37,
+   "text": "C. Juvekar et al., \"{GAZELLE}: A low latency framework for secure neural network inference,\" in 27th USENIX security symposium (USENIX security 18), 2018, pp. 1651-1669.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e458"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    2028,
+    2346,
+    2206
+   ],
+   "reading_order": 38,
+   "text": "M. Kabra et al., \"Ciphermatch: Accelerating homomorphic encryptionbased string matching via memory-efficient data packing and in-flash processing,\" in Proceedings of the 30th ACM International Conference on Architectural Support for Programming Languages and Operating Systems, Volume 2, 2025, pp. 111-130.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e459"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    2216,
+    2346,
+    2357
+   ],
+   "reading_order": 39,
+   "text": "J. Kim et al., \"Sharp: A short-word hierarchical accelerator for robust and practical fully homomorphic encryption,\" in Proceedings of the 50th Annual International Symposium on Computer Architecture, 2023, pp. 1-15.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e460"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    2368,
+    2346,
+    2508
+   ],
+   "reading_order": 40,
+   "text": "--, \"Anaheim: Architecture and algorithms for processing fully homomorphic encryption in memory,\" in 2025 IEEE International Symposium on High Performance Computer Architecture (HPCA). IEEE, 2025, pp. 1158-1173.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e461"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    2519,
+    2346,
+    2622
+   ],
+   "reading_order": 41,
+   "text": "KIOXIA America, Inc., \"EDSFF E3 Form Factor,\" https://americas. kioxia.com/en-us/business/ssd/solution/edsff/e3.html, 2025, accessed: 2026-06-16.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e462"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    2633,
+    2346,
+    2736
+   ],
+   "reading_order": 42,
+   "text": "V. Kolmogorov and R. Zabin, \"What energy functions can be minimized via graph cuts?\" IEEE transactions on pattern analysis and machine intelligence, vol. 26, no. 2, pp. 147-159, 2004.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e463"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    2746,
+    2346,
+    2850
+   ],
+   "reading_order": 43,
+   "text": "A. Krastev et al., \"A tensor compiler with automatic data packing for simple and efficient fully homomorphic encryption,\" Proceedings of the ACM on Programming Languages, vol. 8, no. PLDI, pp. 126-150, 2024.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e464"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    2860,
+    2346,
+    3001
+   ],
+   "reading_order": 44,
+   "text": "E. Lee et al., \"Low-complexity deep convolutional neural networks on fully homomorphic encryption using multiplexed parallel convolutions,\" in International Conference on Machine Learning. PMLR, 2022, pp. 12 403-12 422.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e465"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    3011,
+    2346,
+    3115
+   ],
+   "reading_order": 45,
+   "text": "J. H. Lee et al., \"Smartssd: Fpga accelerated near-storage data analytics on ssd,\" IEEE Computer architecture letters, vol. 19, no. 2, pp. 110-113, 2020.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e466"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    204,
+    246,
+    1250,
+    350
+   ],
+   "reading_order": 1,
+   "text": "J.-W. Lee et al., \"Privacy-preserving machine learning with fully homomorphic encryption for deep neural network,\" iEEE Access, vol. 10, pp. 30039-30054, 2022.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e467"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    204,
+    362,
+    1250,
+    465
+   ],
+   "reading_order": 2,
+   "text": "L. Lei et al., \"Enabling energy-efficient homomorphic encryption evaluation via edram-based in-situ computing in an edge processor,\" IEEE Journal of Solid-State Circuits, 2025.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e468"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    204,
+    477,
+    1250,
+    580
+   ],
+   "reading_order": 3,
+   "text": "J. Lin et al., \"Inspire: in-s torage p rivate i nformation re trieval via protocol and architecture co-design,\" in Proceedings of the 49th Annual International Symposium on Computer Architecture, 2022, pp. 102-115.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e469"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    204,
+    592,
+    1250,
+    696
+   ],
+   "reading_order": 4,
+   "text": "R. E. Matick and S. E. Schuster, \"Logic-based edram: Origins and rationale for use,\" IBM Journal of Research and Development, vol. 49, no. 1, pp. 145-165, 2005.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e470"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    204,
+    707,
+    1250,
+    811
+   ],
+   "reading_order": 5,
+   "text": "F. Mazzone et al., \"Efficient ranking, order statistics, and sorting under {CKKS},\" in 34th USENIX Security Symposium (USENIX Security 25), 2025, pp. 8541-8558.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e471"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    204,
+    823,
+    1250,
+    926
+   ],
+   "reading_order": 6,
+   "text": "G. Miel, \"Constant geometry fast fourier transforms on array processors,\" IEEE transactions on computers, vol. 42, no. 3, pp. 371-375, 2002.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e472"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    204,
+    937,
+    1250,
+    1041
+   ],
+   "reading_order": 7,
+   "text": "C. V. Mouchet et al., \"Lattigo: A multiparty homomorphic encryption library in go,\" in Proceedings of the 8th Workshop on Encrypted Computing and Applied Homomorphic Cryptography, 2020, pp. 64-70.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e473"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    204,
+    1053,
+    1250,
+    1194
+   ],
+   "reading_order": 8,
+   "text": "Y. Nam et al., \"Rhychee-fl: Robust and efficient hyperdimensional federated learning with homomorphic encryption,\" in 2025 Design, Automation & Test in Europe Conference (DATE). IEEE, 2025, pp. 1-7.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e474"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    204,
+    1206,
+    1250,
+    1309
+   ],
+   "reading_order": 9,
+   "text": "NVIDIA. GDRCopy: A low-latency gpu memory copy library based on NVIDIA GPUDirect RDMA technology. [Online]. Available: https://github.com/NVIDIA/gdrcopy",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e475"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    204,
+    1321,
+    1250,
+    1462
+   ],
+   "reading_order": 10,
+   "text": "Open NAND Flash Interface (ONFI) Workgroup, \"Open nand flash interface specification,\" Open NAND Flash Interface (ONFI), Tech. Rep., Feb. 2024. [Online]. Available: https://onfi.org/files/ONFI 5 2 Rev1.0.pdf",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e476"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    204,
+    1473,
+    1250,
+    1577
+   ],
+   "reading_order": 11,
+   "text": "J. Park et al., \"Improving performance and lifetime of nand storage systems using relaxed program sequence,\" in Proceedings of the 53rd Annual Design Automation Conference, 2016, pp. 1-6.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e477"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    204,
+    1588,
+    1250,
+    1729
+   ],
+   "reading_order": 12,
+   "text": "Y. Park et al., \"Fhendi: A near-dram accelerator for compiler-generated fully homomorphic encryption applications,\" in 2025 IEEE International Symposium on High Performance Computer Architecture (HPCA). IEEE, 2025, pp. 1127-1142.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e478"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    204,
+    1741,
+    1250,
+    1844
+   ],
+   "reading_order": 13,
+   "text": "M. C. Pease, \"An adaptation of the fast fourier transform for parallel processing,\" Journal of the ACM (JACM), vol. 15, no. 2, pp. 252-264, 1968.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e479"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    204,
+    1856,
+    1250,
+    1922
+   ],
+   "reading_order": 14,
+   "text": "P. Regulation, \"General data protection regulation,\" Intouch, vol. 25, pp. 1-5, 2018.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e480"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    204,
+    1934,
+    1250,
+    2000
+   ],
+   "reading_order": 15,
+   "text": "R. M. Russell, \"The cray-1 computer system,\" Communications of the ACM, vol. 21, no. 1, pp. 63-72, 1978.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e481"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    204,
+    2012,
+    1250,
+    2153
+   ],
+   "reading_order": 16,
+   "text": "N. Samardzic et al., \"Craterlake: a hardware accelerator for efficient unbounded computation on encrypted data,\" in Proceedings of the 49th Annual International Symposium on Computer Architecture, 2022, pp. 173-187.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e482"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    204,
+    2165,
+    1250,
+    2231
+   ],
+   "reading_order": 17,
+   "text": "Samsung Electronics, \"PM1743 Enterprise SSD,\" https://semiconductor. samsung.com/ssd/enterprise-ssd/pm1743/, n.d., accessed: 2026-06-16.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e483"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    204,
+    2242,
+    1250,
+    2308
+   ],
+   "reading_order": 18,
+   "text": "H. Semiconductor et al., \"Open nand flash interface specification,\" Technical Report ONFI, 2006.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e484"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    204,
+    2320,
+    1250,
+    2424
+   ],
+   "reading_order": 19,
+   "text": "A. Shafaei et al., \"Fincacti: Architectural analysis and modeling of caches with deeply-scaled finfet devices,\" in 2014 IEEE Computer Society Annual Symposium on VLSI. IEEE, 2014, pp. 290-295.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e485"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    204,
+    2435,
+    1250,
+    2539
+   ],
+   "reading_order": 20,
+   "text": "Y. Sun et al., \"Tensorfhe+: Fully homomorphic encryption acceleration based on linear algebra,\" IEEE Transactions on Computers, vol. 75, no. 2, pp. 612-627, 2026.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e486"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    204,
+    2550,
+    1250,
+    2691
+   ],
+   "reading_order": 21,
+   "text": "A. Tavakkol et al., \"{MQSim}: A framework for enabling realistic studies of modern {Multi-Queue}{SSD} devices,\" in 16th USENIX Conference on File and Storage Technologies (FAST 18), 2018, pp. 4966.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e487"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    204,
+    2703,
+    1250,
+    2807
+   ],
+   "reading_order": 22,
+   "text": "TechPowerUp. (2025) Samsung 990 pro 4 tb ssd specifications. Accessed: 2025-08-19. [Online]. Available: https://www.techpowerup. com/ssd-specs/samsung-990-pro-4-tb.d863",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e488"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    204,
+    2818,
+    1250,
+    2922
+   ],
+   "reading_order": 23,
+   "text": "M. Torabzadehkashi et al., \"Computational storage: an efficient and scalable platform for big data and hpc applications,\" Journal of Big Data, vol. 6, no. 1, p. 100, 2019.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e489"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    204,
+    2933,
+    1250,
+    3000
+   ],
+   "reading_order": 24,
+   "text": "H. Wang et al., \"Ares: High performance near-storage accelerator for fhe-based private set intersection.\"",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e490"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    204,
+    3011,
+    1250,
+    3115
+   ],
+   "reading_order": 25,
+   "text": "X. Wang et al., \"Pathe: A privacy-preserving database pattern search platform with homomorphic encryption,\" in IEEE/ACM International Conference on Computer-Aided Design, 2025.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e491"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    246,
+    2346,
+    387
+   ],
+   "reading_order": 26,
+   "text": "Y. Wang et al., \"Ndsearch: Accelerating graph-traversal-based approximate nearest neighbor search through near data processing,\" in 2024 ACM/IEEE 51st Annual International Symposium on Computer Architecture (ISCA). IEEE, 2024, pp. 368-381.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e492"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    459,
+    2346,
+    599
+   ],
+   "reading_order": 27,
+   "text": "--, \"Beacongnn: Large-scale gnn acceleration with out-of-order streaming in-storage computing,\" in 2024 IEEE International Symposium on High-Performance Computer Architecture (HPCA). IEEE, 2024, pp. 330-344.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e493"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    670,
+    2346,
+    811
+   ],
+   "reading_order": 28,
+   "text": "Y. Yang et al., \"Poseidon-ndp: Practical fully homomorphic encryption accelerator based on near data processing architecture,\" IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems, vol. 42, no. 12, pp. 4749-4762, 2023.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e494"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    883,
+    2346,
+    1023
+   ],
+   "reading_order": 29,
+   "text": "--, \"Hydra: Scale-out fhe accelerator architecture for secure deep learning on fpga,\" in 2025 IEEE International Symposium on High Performance Computer Architecture (HPCA). IEEE, 2025, pp. 11741186.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e495"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    1094,
+    2346,
+    1161
+   ],
+   "reading_order": 30,
+   "text": "J. Zhang et al., \"Secure transformer inference made non-interactive,\" Cryptology ePrint Archive, 2024.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e496"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    1231,
+    2346,
+    1335
+   ],
+   "reading_order": 31,
+   "text": "M. Zhou et al., \"Ufc: A unified accelerator for fully homomorphic encryption,\" in 2024 57th IEEE/ACM International Symposium on Microarchitecture (MICRO). IEEE, 2024, pp. 352-365.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e497"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1642,
+    1526,
+    2346,
+    1817
+   ],
+   "reading_order": 32,
+   "text": "Xuan Wang received her B.S. degree from the University of California at San Diego, La Jolla, CA, in 2023. She has been pursuing the Ph.D. degree in Computer Science and Engineering at the University of California at San Diego, La Jolla, CA, since 2023. Her research interests include hardware-software codesign, computer architecture, fully homomorphic encryption, and privacy-preserving computing.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e498"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1642,
+    1957,
+    2346,
+    2285
+   ],
+   "reading_order": 33,
+   "text": "Tianqi Zhang received the B.S. degree from the University of Electronic Science and Technology of China, Sichuan, China. He is currently pursuing the Ph.D. degree in computer science and engineering with the University of California at San Diego, La Jolla, CA, USA, since 2023. His research interests include algorithm and hardware co-design, neuromorphic computing, and domain-specific accelerators.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e499"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1642,
+    2380,
+    2346,
+    2746
+   ],
+   "reading_order": 34,
+   "text": "Gabrielle De Micheli is a Staff Cryptography Research Scientist at LG Electronics, North America, conducting research focusing on fully homomorphic encryption and more generally post-quantum cryptography. She also has an affiliated research appointment as Visiting Scholar at UC San Diego in the Department of Electrical and Computer Engineering. She completed her PhD at INRIA, France, in 2021, and was a postdoctoral scholar at UC San Diego from 2021-2024.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e500"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1642,
+    2841,
+    2346,
+    3170
+   ],
+   "reading_order": 35,
+   "text": "Yujin received the BS degree in electrical and computer engineering from Seoul National University in 2020. She is currently working toward the PhD degree in computer science and engineering with the University of California, San Diego. Her research focuses on system security and data privacy. Especially, she works on privacy-preserving machine learning (PPML) with applications of cryptographic technologies like fully homomorphic encryption.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e501"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    546,
+    246,
+    1250,
+    537
+   ],
+   "reading_order": 1,
+   "text": "Keming Fan received the B.E. degree from ShanghaiTech University, Shanghai, China. She is currently pursuing the Ph.D. degree in electrical and computer engineering with the University of California at San Diego, La Jolla, CA, USA, in 2022. Her research interests include hardware-software codesign, mixed-signal circuit design, and in-memory computing.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e502"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    546,
+    676,
+    1250,
+    1080
+   ],
+   "reading_order": 2,
+   "text": "Augusto Vega is a Senior Research Scientist in AI hardware and computer architecture. His work centers on the co-design of machine learning systems, accelerators, and scalable computing platforms, with an emphasis on performance, efficiency, and deployment at scale. His research interests include AI infrastructure, workload-driven architecture design, system optimization, and emerging technologies for next-generation intelligent computing systems. He holds a Ph.D. degree from Polytechnic University of Catalonia (UPC), Spain.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e503"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    546,
+    1137,
+    1250,
+    1428
+   ],
+   "reading_order": 3,
+   "text": "Minxuan Zhou (Member, IEEE) received his Ph.D. degree from University of California San Diego, CA, USA, in 2023. He is an Assistant Professor of Computing at Illinois Institute of Technology, Chicago, IL, USA. His research interests include computer architecture, software-hardware co-design, machine learning acceleration, and privacy-preserving computing.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e504"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    546,
+    1568,
+    1250,
+    1971
+   ],
+   "reading_order": 4,
+   "text": "Tajana Rosing (Fellow, IEEE) received her Ph.D. degree from Stanford University, Stanford, CA, USA, in 2001. She is a Professor, a Holder of the Fratamico Endowed Chair, and the Director of System Energy Efficiency Laboratory, University of California at San Diego, La Jolla, CA, USA. She is leading a number of projects, including efforts funded by DARPA/SRC JUMP 2.0 PRISM program with focus on design of accelerators for analysis of big data, DARPA and NSF funded projects on hyperdimensional computing, and SRC funded project",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e505"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1980,
+    1250,
+    2046
+   ],
+   "reading_order": 5,
+   "text": "on IoT system reliability and maintainability. Her current research interests include energy-efficient computing, cyber-physical, and distributed systems.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e506"
+  }
+ ],
+ "preannotation": {
+  "tool": "docling (layout + text layer) + pix2tex (LaTeX)",
+  "version": "2.145.0",
+  "pix2tex_version": "0.1.4",
+  "date": "2026-11-16T03:07:52+00:00",
+  "options": {
+   "do_ocr": false,
+   "do_table_structure": false,
+   "do_formula_enrichment": false
+  },
+  "dpi": 300,
+  "pages_total": 14,
+  "pages_kept": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14
+  ],
+  "max_pages": 0,
+  "dropped_labels": {
+   "picture": 23,
+   "table": 4
+  },
+  "suspect_equations": [],
+  "status": "needs_human_correction"
+ },
+ "anotasi": {
+  "role": "A2",
+  "rev": 21,
+  "status": "selesai",
+  "pages_done": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14
+  ],
+  "updated": "2026-11-25T00:54:44+07:00"
+  }
+}

@@ -1,0 +1,2335 @@
+{
+ "arxiv_id": "2611.00292",
+ "metadata": {
+  "title": "TADA: Technology Aware DNN Accelerator Performance and Energy Estimator",
+  "category": "cs.AR",
+  "queried_category": "cs",
+  "date": "2026-10-30T19:17:40+00:00",
+  "link": "https://arxiv.org/abs/2611.00292"
+ },
+ "split": "test",
+ "pages": [
+  {
+   "page_num": 1,
+   "image": "2611.00292_page_1.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 2,
+   "image": "2611.00292_page_2.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 3,
+   "image": "2611.00292_page_3.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 4,
+   "image": "2611.00292_page_4.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 5,
+   "image": "2611.00292_page_5.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 6,
+   "image": "2611.00292_page_6.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 7,
+   "image": "2611.00292_page_7.png",
+   "width": 2550,
+   "height": 3300
+  }
+ ],
+ "entities": [
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    282,
+    351,
+    2266,
+    498
+   ],
+   "reading_order": 1,
+   "text": "TADA: Technology Aware DNN Accelerator Performance and Energy Estimator",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e1"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    312,
+    539,
+    703,
+    739
+   ],
+   "reading_order": 2,
+   "text": "Tanvi Sharma∗ Purdue University West Lafayette, USA sharm418@purdue.edu",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e2"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    839,
+    539,
+    1202,
+    739
+   ],
+   "reading_order": 3,
+   "text": "Surya Selvam∗ Purdue University West Lafayette, USA selvams@purdue.edu",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e3"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1322,
+    548,
+    1743,
+    739
+   ],
+   "reading_order": 4,
+   "text": "Anand Raghunathan Purdue University West Lafayette, USA araghu@purdue.edu",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e4"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1866,
+    548,
+    2227,
+    739
+   ],
+   "reading_order": 5,
+   "text": "Kaushik Roy Purdue University West Lafayette, USA kaushik@purdue.edu",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e5"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    224,
+    785,
+    398,
+    823
+   ],
+   "reading_order": 6,
+   "text": "Abstract",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e6"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    224,
+    846,
+    1232,
+    1335
+   ],
+   "reading_order": 7,
+   "text": "Deep neural network (DNN) accelerators for edge inference must meet tight energy, latency, and area (EDP) constraints, and their optimal hardware architecture and dataflow configuration is typically identified through design space exploration (DSE). However, on-chip memory technology including cell type, bank organization, and process node, is rarely treated as a first-class citizen in DSE. For example, increasing memory capacity can reduce memory accesses through greater data reuse, but at the cost of higher area and access energy, thereby limiting the compute units budget. Consequently, memory technology can fundamentally shift the optimal accelerator architecture for a given area and EDP budget.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e7"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    222,
+    1348,
+    1231,
+    2294
+   ],
+   "reading_order": 8,
+   "text": "Incorporating memory technology into existing Machine Learning (ML)-based DSE methods requires repeating simulation, data generation, and model training from scratch for each technology. We present TADA, a memory technology-aware DNN accelerator performance and energy estimator that predicts system latency and energy for a given workload, hardware configuration, and memory technology. TADA is trained on a synthetic technology dataset designed to generalize across memory technologies. The dataset captures nearly exhaustive current and diverse future technology trends while enforcing physics-based guardrails to preserve realistic area-energy trade-offs. During training, each memory technology is represented by a technology signature, a vector of read energy, write energy, and storage capacity characterized across a range of areas, which is provided as input alongside the workload and hardware configuration. Across 21 unseen technology curves spanning SRAM, STTRAM, ReRAM, PCM, FeFET, eDRAM, and CTT, TADA predicts system energy and latency with 1.5-4.4% and 0.7-1.2% mean absolute percentage error, respectively. In three pairwise case studies, it matches the simulator-selected memory technology at 98.7-100% of area budgets, with a mean EDP loss of at most 0.21%, while achieving over 10 4 × higher evaluation throughput.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e8"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    224,
+    2347,
+    513,
+    2385
+   ],
+   "reading_order": 9,
+   "text": "CCS Concepts",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e9"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    224,
+    2407,
+    1229,
+    2533
+   ],
+   "reading_order": 10,
+   "text": "· Hardware → Emerging technologies; Semiconductor memory; · Computer systems organization→Neural networks; · Computing methodologies→Machine learning.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e10"
+  },
+  {
+   "type": "text_block",
+   "subtype": "footnote",
+   "bbox": [
+    223,
+    2571,
+    1226,
+    2637
+   ],
+   "reading_order": 11,
+   "text": "∗ Tanvi Sharma is currently with NVIDIA and Surya Selvam is with Waymo. This work was carried out during their PhD program at Purdue University.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e11"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    223,
+    2756,
+    1230,
+    2814
+   ],
+   "reading_order": 12,
+   "text": "This work is licensed under a Creative Commons Attribution-NonCommercialNoDerivatives 4.0 International License.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e12"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    224,
+    2825,
+    532,
+    2851
+   ],
+   "reading_order": 13,
+   "text": "ASPDAC '27, Tokyo, Japan",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e13"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    222,
+    2862,
+    778,
+    2887
+   ],
+   "reading_order": 14,
+   "text": "© 2027 Copyright held by the owner/author(s).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e14"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    223,
+    2895,
+    675,
+    2920
+   ],
+   "reading_order": 15,
+   "text": "ACM ISBN 979-8-4007-2923-2/2027/01",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e15"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    224,
+    2928,
+    696,
+    2954
+   ],
+   "reading_order": 16,
+   "text": "https://doi.org/10.1145/3840404.3848163",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e16"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1325,
+    785,
+    1529,
+    823
+   ],
+   "reading_order": 17,
+   "text": "Keywords",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e17"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1325,
+    846,
+    2326,
+    924
+   ],
+   "reading_order": 18,
+   "text": "memory technology, hardware design space exploration, machine learning model, data-driven approach, transformers",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e18"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1324,
+    965,
+    1686,
+    992
+   ],
+   "reading_order": 19,
+   "text": "ACM Reference Format:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e19"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1321,
+    1005,
+    2331,
+    1200
+   ],
+   "reading_order": 20,
+   "text": "Tanvi Sharma, Surya Selvam, Anand Raghunathan, and Kaushik Roy. 2027. TADA: Technology Aware DNN Accelerator Performance and Energy Estimator. In 32nd Asia and South Pacific Design Automation Conference (ASPDAC '27), January 25-28, 2027, Tokyo, Japan. ACM, New York, NY, USA, 7 pages. https://doi.org/10.1145/3840404.3848163",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e20"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1325,
+    1274,
+    1656,
+    1312
+   ],
+   "reading_order": 21,
+   "text": "1 Introduction",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e21"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1325,
+    2088,
+    2333,
+    2348
+   ],
+   "reading_order": 22,
+   "text": "Figure 1: Best EDP for each technology after jointly optimizing compute array size and buffer capacity at each area budget for a transformer-based prefill workload. Bars are normalized to the best technology at each budget; the dashed line shows that the budget-best EDP decreases as area increases.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e22"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1324,
+    2375,
+    2332,
+    2955
+   ],
+   "reading_order": 23,
+   "text": "Deep neural networks (DNNs), particularly transformers, are increasingly deployed on edge platforms with limited resources for tasks ranging from perception in real time to language modeling. Unlike datacenter inference, edge inference must run under tight energy, latency, and area budgets, which has driven the design of specialized DNN accelerators. Designing such an accelerator is broadly a joint design problem across three axes: the compute archi- tecture (the type and size of the PE array), the scratchpad memory (its capacity, bandwidth, and underlying memory technology), and the dataflow mapping of a workload onto the hardware (tile size and order of spatial and temporal execution). The compute architecture and the mapping have been studied extensively in the design space exploration (DSE) literature, but the choice of memory technology",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e23"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    224,
+    366,
+    1231,
+    490
+   ],
+   "reading_order": 1,
+   "text": "for the scratchpad buffers has received comparatively little atten- tion, despite its strong influence on total energy, performance, and area.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e24"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    224,
+    503,
+    1231,
+    992
+   ],
+   "reading_order": 2,
+   "text": "The memory-macro implementation, including its bit cell, bank organization, and process node, determines buffer access energy, latency, and capacity per unit area. Dense memories such as eDRAM, STTRAM, and ReRAM reduce area but generally incur higher access energy or latency[1, 17, 18]. Within SRAM, a read-decoupled 8T cell trades larger cell area for improved read stability, thereby supporting low-voltage design compared to conventional differentialread 6T SRAM [2]. Moreover, the read-write asymmetry and other trade-offs are usually implementation-dependent, making memory technology a key design variable for optimizing EDP under an area budget.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e25"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    223,
+    1005,
+    1231,
+    1814
+   ],
+   "reading_order": 3,
+   "text": "A memory technology, however, is not a single design point or a categorical choice with a fixed ranking. Each technology provides an area-dependent set of memory macros whose capacity, access time and per-access read and write energies vary together. Fig. 1 demonstrates that selecting a macro also changes the area available for the PE array, and hence, technology, buffer capacity, and compute-array size must be explored jointly. As a result, eDRAM has the lowest EDP at 1mm 2 , PCM at 5mm 2 , and SRAM at 16mm 2 area budgets, respectively. Strict area budget picks high density memory despite lower energy efficiency to maintain sufficient reuse and performance with maximum possible compute array size. At relaxed area budgets, large compute array and memory capacity that holds the working set can fit within area budget for multiple technologies, reducing the EDP difference between SRAM, STTMRAM and PCM. Thus, no memory technology is universally best for DNN accelerator design - its benefit depends jointly on the area budget, the required EDP limit, hardware architecture and the workload configuration.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e26"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    224,
+    1827,
+    1231,
+    2316
+   ],
+   "reading_order": 4,
+   "text": "DSE frameworks based on machine learning accelerate the DNN accelerator search space containing O(10 12 -10 17 ) configurations [9, 20] by learning performance and energy from hardware and mapping configurations [7, 10, 11, 19, 20]. Yet, state of the art DSE efforts fix the memory technology used to generate their training data, so supporting a new technology requires new simulation and retraining. A transferable estimator must therefore solve two problems: representing the continuous area-energy-capacity behavior of a technology rather than one operating point, and covering the technology space without access to every proprietary memory model or simulating every technology of interest.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e27"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    224,
+    2329,
+    1232,
+    2910
+   ],
+   "reading_order": 5,
+   "text": "To tackle the above challenges, we present TADA, a technology- aware DNN accelerator performance and energy estimator. For rep- resentation, we describe each technology by a technology signature, a vector of its read energy, write energy, and storage capacity char- acterized across a range of areas, and provide it to the predictor as input alongside the workload and hardware configuration. There- fore, our predictor model operates over a continuous technology space and can be generalized to unseen technologies. For covering the proprietary technology space, we generate a synthetic dataset by sampling around a small set of characterized reference tech- nologies and progressively sampling beyond the boundary of the real technology range. We apply physical guardrails to keep ev- ery sample plausible, and filtering to keep the set compact while",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e28"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1324,
+    366,
+    2332,
+    764
+   ],
+   "reading_order": 6,
+   "text": "maintaining diversity. We then use architectural simulator that in- cludes dataflow mapping search to generate training dataset using this synthetic corpus. A regression model is trained on the simu- lator generated dataset to predict total system latency and energy. Although the methodology applies to any accelerator based on com- pute arrays with a scratchpad memory hierarchy, we instantiate and evaluate it on digital compute-in-memory (DCIM) designs that show potential for adoption in highly energy-efficient edge DNN inference.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e29"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1366,
+    777,
+    2125,
+    809
+   ],
+   "reading_order": 7,
+   "text": "The key contributions of this work are as follows:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e30"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    1370,
+    867,
+    2332,
+    1128
+   ],
+   "reading_order": 8,
+   "text": "Technology-aware DNN accelerator estimator: We propose TADA, a generalizable ML estimator that rapidly evaluates DNN accelerator configurations across heterogeneous memory technologies under varying area budgets, running over 10 4 × faster than a parallelized architectural analytical simulator.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e31"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    1370,
+    1141,
+    2332,
+    1448
+   ],
+   "reading_order": 9,
+   "text": "Synthetic technology dataset: We develop a data generation and curation pipeline that produces physically plausible technology signatures capturing realistic tradeoffs between area density and access energy, enabling a single model to generalize to unseen technologies without simulating each technology separately and without access to proprietary device data.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e32"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    1370,
+    1461,
+    2330,
+    1767
+   ],
+   "reading_order": 10,
+   "text": "Experimental validation:We evaluate TADAon 21 unseen technology curves spanning SRAM, STTRAM, ReRAM, PCM, FeFET, eDRAM, and CTT, achieving 1.5-4.4% energy and 0.7-1.2% latency MAPE (𝑅2 ≥ 0.998). Across three pairwise case studies, TADA matches the simulator's technology or bank-organization choice at 98.7-100% of area budgets with mean EDP loss of at most 0.21%.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e33"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1325,
+    1857,
+    2046,
+    1895
+   ],
+   "reading_order": 11,
+   "text": "2 Background and RelatedWorks",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e34"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1323,
+    1918,
+    2333,
+    2544
+   ],
+   "reading_order": 12,
+   "text": "Modern DNNs increasingly rely on transformer architectures, whose blocks combine attention with a feed-forward network (MLP). Linear projections first form the Query (Q), Key (K), and Value (V) matrices. Attention then computes the attention scores through 𝑄𝐾𝑇 , applies Softmax to obtain normalized weights, and multiplies these weights by V. The projection, attention, and MLP operations are dominated by batched general matrix multiplications (GEMMs), whereas Softmax, GELU, and Layer Normalization primarily involve vector operations and reductions. In autoregressive inference, prefill processes multiple input tokens simultaneously, exposing substantial matrix-matrix parallelism and typically operating in a compute-bound regime. In contrast, token-by-token decode repeatedly accesses model weights and the key-value (KV) cache, making it often limited by memory bandwidth and data movement [23].",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e35"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1324,
+    2558,
+    2332,
+    2955
+   ],
+   "reading_order": 13,
+   "text": "These workloads are commonly executed on spatial accelerators, where arrays of processing elements (PEs) for matrix and vector operations communicate through a global buffer or on-chip interconnect. Tensor Processing Units (TPUs), for example, implement matrix multiplication using systolic arrays [8], while Eyeriss employs an array of processing elements with a row-stationary dataflow [3]. Later accelerators introduced more flexible distribution and reduction networks to support multiple dataflows and improve adaptability across workloads [12, 13].",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e36"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    224,
+    1191,
+    2327,
+    1268
+   ],
+   "reading_order": 1,
+   "text": "Figure 2: Area-dependent signatures for 21 evaluation curves, combining CACTI, NVSim/NVMExplorer, and independently characterized inputs [4, 16, 18].",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e37"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    224,
+    1362,
+    1271,
+    1897
+   ],
+   "reading_order": 2,
+   "text": "Compute-in-memory (CIM) architectures instead performmultiplyaccumulate operations within or near the memory array, reducing the movement of data between storage and compute units. Analog and digital CIM occupy vary in terms of numerical accuracy, energy efficiency, and dataflow flexibility. Digital CIM (DCIM) uses digital arithmetic and reduction structures to preserve exact integer computation [6, 21]. A DCIM macro integrates digital multiplyaccumulate and reduction logic within an SRAM array, thereby reducing data movement while retaining deterministic integer arithmetic. In this work, we use a DCIM macro as the MatMul unit; however, the proposed methodology generalizes to other PE-arraybased accelerators, where PE denotes a processing element.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e38"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    224,
+    2031,
+    1121,
+    2123
+   ],
+   "reading_order": 3,
+   "text": "2.1 Memory Technology and Design Space Exploration",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e39"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    223,
+    2147,
+    1231,
+    2955
+   ],
+   "reading_order": 4,
+   "text": "DNN accelerators use a memory hierarchy in which an on-chip global buffer captures reuse and reduces expensive off-chip DRAM traffic [3, 12]. The selected memory technology determines buffer capacity, silicon area, access time and the energy of each read and write. Technology here could refer to memory cell type, array organization, inter-bank network, process node or any optimization that modifies the memory macro characteristics. Fig. 2 illustrates 21 different memory technology curves such as SRAM, STT-MRAM, ReRAM, PCM, and FeFET with 2048-bit width. As area increases, capacity and per-access energy change together. Note that the non- volatile memory options are not uniformly better or worse, because their density and read–write asymmetry depend on the cell and array organization [18]. Because DNNs reuse buffered data heavily, memory choice strongly shapes system-level energy and area under a fixed budget. As an example, the system-level choices for a sample transformer-based prefill workload are shown in Fig. 1 across area budgets. This co-dependence and widespread characteristics of memory-macro motivates for an ultra-fast estimator that predicts",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e40"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1325,
+    1362,
+    2326,
+    1440
+   ],
+   "reading_order": 5,
+   "text": "accelerator performance and energy across technologies without re-simulating and retraining for each candidate.fi",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e41"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1323,
+    1453,
+    2332,
+    2170
+   ],
+   "reading_order": 6,
+   "text": "Designing an efficient DNN accelerator requires a joint search over compute, memory, and mapping choices. ML-based frameworks increasingly automate this search. One such framework, PRIME, learns a conservative offline objective for accelerator optimization [11], while VAESA learns a continuous, reconstructible latent hardware space [7]. ArchGym couples search algorithms such as Bayesian optimization and ML algorithms to architecture simulators for DSE [10]. AIRCHITECT predicts an optimal accelerator architecture configuration and mapping as a classification problem and v2 trains an encoder-decoder transformer with unified ordinal representations [19, 20]. NAPEL learns high-level performance and energy models for near-memory architectures and evaluates transfer to unseen applications [22]. Together, these methods search or predict across workloads, constraints, mappings, and hardware configurations, but do not consider an unseen buffer technology with an area-energy-capacity curve.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e42"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1323,
+    2184,
+    2332,
+    2810
+   ],
+   "reading_order": 7,
+   "text": "Note, however, memory-aware accelerator exploration itself is not new. The closest precedent for proposed TADA framework is the work by Li et al., who co-explore SRAM, eDRAM, MRAM, and vertical RRAM as on-chip storage for mobile DNN accelerators [14]. For analog CIM, He et al. jointly explore macro/analog-digital-converter configurations and SRAM, PCM, ReRAM, ferroelectric, and spintronic memory families under iso-area budgets [5]. NVMExplorer compares characterized embedded non-volatile memories across device, array, system, and application levels [18], while MemExplorer parameterizes heterogeneous memory and NPU choices for prefill and decode [23]. However, TADA estimator can rapidly evaluate a new or existing memory technology for transformer-based workloads without any new technology-specific system simulations or re-training.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e43"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    224,
+    362,
+    736,
+    399
+   ],
+   "reading_order": 1,
+   "text": "3 Our Approach: TADA",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e44"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    223,
+    423,
+    1232,
+    958
+   ],
+   "reading_order": 2,
+   "text": "TADA is a technology-aware DNN accelerator performance and energy predictor. It addresses the two challenges identified in the introduction: representing memory technology as a continuous design variable and obtaining sufficient technology diversity to predict for technologies unseen during training. TADA represents a memory technology by its macro-level characteristics alongside the workload and accelerator configurations, and learns a shared predictor from a technology-diverse training dataset generated using the synthetic corpus. Fig. 3 gives an overview of our approach, including synthetic technology data generation, training a regression model using the dataset generated from an architectural simulator, and using TADA estimator for hardware configuration search.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e45"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    224,
+    1002,
+    773,
+    1040
+   ],
+   "reading_order": 3,
+   "text": "3.1 ProblemFormulation",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e46"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    224,
+    1064,
+    1232,
+    1188
+   ],
+   "reading_order": 4,
+   "text": "For a workload descriptor 𝑤, a non-memory accelerator configuration ℎ, and a memory-technology signature 𝜏, TADA learns a function",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e47"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    580,
+    1204,
+    895,
+    1248
+   ],
+   "reading_order": 5,
+   "text": null,
+   "latex": "f_{\\theta}(w,h,\\tau)=(\\hat{E},\\hat{L}),",
+   "eq_number": "(1)",
+   "page_num": 4,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e48"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    223,
+    1266,
+    1232,
+    1627
+   ],
+   "reading_order": 6,
+   "text": "where ˆ 𝐸 and ˆ𝐿 are the predicted total system energy and latency, respectively. Unlike conventional accelerator predictors, 𝜏 is not fixed: the same function must model how different memory characteristics change the system-level outcome for a given workload and accelerator configuration. Because 𝜏 represents physical macro characteristics rather than a categorical technology identifier, the learned function can be applied to technology profiles that are absent from the labeled training set.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e49"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    224,
+    1648,
+    900,
+    1686
+   ],
+   "reading_order": 7,
+   "text": "3.2 Synthetic Technology Space",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e50"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    224,
+    1709,
+    1232,
+    2107
+   ],
+   "reading_order": 8,
+   "text": "Each reference technology is represented by three curves that describe read energy, write energy, and storage capacity as functions of memory area. We generate complete technology profiles rather than independent operating points because changing the macro area jointly changes its capacity and access-energy characteristics. Candidate profiles are constructed by varying both the magnitude and area-scaling behavior observed in the reference curves, thereby expanding the technology space while retaining realistic area-dependent trends.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e51"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    223,
+    2120,
+    1232,
+    2609
+   ],
+   "reading_order": 9,
+   "text": "We stratify this space according to the strength of the available evidence. The characterized region covers trends observed directly in reference technologies, the documented region extends coverage to trends supported by published device classes, and the extrapolated region provides limited coverage beyond those ranges. Sampling becomes progressively sparser as the supporting evidence weakens. We retain profiles only when capacity and access energy follow physically plausible area scaling and the profile does not unrealistically dominate all reference technologies. Diversity selection then removes near-duplicate profiles so that the training set spans distinct area-energy-capacity trade-offs.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e52"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    224,
+    2666,
+    776,
+    2704
+   ],
+   "reading_order": 10,
+   "text": "3.3 Technology Signature",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e53"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    224,
+    2727,
+    1182,
+    2760
+   ],
+   "reading_order": 11,
+   "text": "For a memory technology 𝑡 , we define its technology profile as",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e54"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    376,
+    2793,
+    1082,
+    2853
+   ],
+   "reading_order": 12,
+   "text": null,
+   "latex": "\\mathcal{P}_{t}=\\left\\{(A_{t,i},E_{r,t}(A_{t,i}),E_{w,t}(A_{t,i}),C_{t}(A_{t,i}))\\right\\}_{i=1}^{K_{t}},",
+   "eq_number": "(2)",
+   "page_num": 4,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e55"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    223,
+    2877,
+    1225,
+    2955
+   ],
+   "reading_order": 13,
+   "text": "where 𝐴𝑡,𝑖is the area of the 𝑖th candidate macro, 𝐸𝑟,𝑡and 𝐸𝑤,𝑡are its read and write energies, and 𝐶𝑡is its storage capacity. Each",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e56"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1325,
+    366,
+    2133,
+    398
+   ],
+   "reading_order": 14,
+   "text": "operating point in this profile produces the signature",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e57"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1545,
+    421,
+    2110,
+    468
+   ],
+   "reading_order": 15,
+   "text": null,
+   "latex": "\\tau_{t,i}=\\left(E_{r,t}(A_{t,i}),E_{w,t}(A_{t,i}),C_{t}(A_{t,i})\\right).",
+   "eq_number": "(3)",
+   "page_num": 4,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e58"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1324,
+    493,
+    2326,
+    617
+   ],
+   "reading_order": 16,
+   "text": "The macro area 𝐴𝑡,𝑖 determines whether the candidate satisfies the accelerator area budget, while 𝜏𝑡,𝑖 is provided to the predictor with the workload and accelerator configuration.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e59"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1325,
+    630,
+    2332,
+    845
+   ],
+   "reading_order": 17,
+   "text": "This representation captures how access energy and storage capacity change together as memory area increases. Unlike a categorical technology label, it allows the same predictor to compare macros from different technologies and evaluate a newly characterized profile without technology-specific retraining.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e60"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1325,
+    897,
+    2326,
+    989
+   ],
+   "reading_order": 18,
+   "text": "3.4 Technology-Aware Performance Estimation and Search",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e61"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1325,
+    1013,
+    2332,
+    1182
+   ],
+   "reading_order": 19,
+   "text": "For each workload, accelerator configuration, and candidate memory macro, a reference system-level evaluation provides the corresponding total energy and latency. These evaluations form the labeled dataset",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e62"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1606,
+    1202,
+    2054,
+    1262
+   ],
+   "reading_order": 20,
+   "text": null,
+   "latex": "\\mathcal{D}=\\left\\{\\left(w_{j},h_{j},\\tau_{j},E_{j},L_{j}\\right)\\right\\}_{j=1}^{N}.",
+   "eq_number": "(4)",
+   "page_num": 4,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e63"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1324,
+    1281,
+    2327,
+    1359
+   ],
+   "reading_order": 21,
+   "text": "TADA trains one shared predictor across all technology profiles by solving",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e64"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1497,
+    1390,
+    2152,
+    1497
+   ],
+   "reading_order": 22,
+   "text": null,
+   "latex": "\\theta^{*}=\\arg\\min_{\\theta}\\sum_{j=1}^{N}\\mathcal{L}\\left(f_{\\theta}(w_{j},h_{j},\\tau_{j}),(E_{j},L_{j})\\right),",
+   "eq_number": "(5)",
+   "page_num": 4,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e65"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1323,
+    1522,
+    2326,
+    1693
+   ],
+   "reading_order": 23,
+   "text": "where L denotes the regression loss. Sharing the predictor across technologies enables it to learn howmemory-access characteristics interact with the workload and accelerator configuration instead of learning a separate model for each technology.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e66"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1366,
+    1706,
+    2130,
+    1739
+   ],
+   "reading_order": 24,
+   "text": "For a total-area budget 𝐵, the feasible design set is",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e67"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1563,
+    1760,
+    2094,
+    1810
+   ],
+   "reading_order": 25,
+   "text": null,
+   "latex": "\\mathcal{F}_{B}=\\left\\{(h,t,i)\\mid A_{h}(h)+A_{t,i}\\leq B\\right\\},",
+   "eq_number": "(6)",
+   "page_num": 4,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e68"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1323,
+    1831,
+    2332,
+    1957
+   ],
+   "reading_order": 26,
+   "text": "where 𝐴ℎ (ℎ) is the area of the non-memory accelerator components. TADA ranks the feasible candidates using their predicted energydelay product and selects",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e69"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1460,
+    1978,
+    2192,
+    2054
+   ],
+   "reading_order": 27,
+   "text": null,
+   "latex": "(h^{*},t^{*},i^{*})=\\arg\\min_{(h,t,i)\\in\\mathcal{F}_{B}}\\hat{E}(w,h,\\tau_{t,i})\\hat{L}(w,h,\\tau_{t,i}).",
+   "eq_number": "(7)",
+   "page_num": 4,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e70"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1324,
+    2072,
+    2337,
+    2196
+   ],
+   "reading_order": 28,
+   "text": "Thus, a single trained estimator jointly supports memory-technology and accelerator-configuration selection under different area budgets.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e71"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1325,
+    2248,
+    1617,
+    2286
+   ],
+   "reading_order": 29,
+   "text": "4 Evaluation",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e72"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1325,
+    2314,
+    1836,
+    2351
+   ],
+   "reading_order": 30,
+   "text": "4.1 Experimental Setup",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e73"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1323,
+    2375,
+    2326,
+    2636
+   ],
+   "reading_order": 31,
+   "text": "We evaluate TADA on nine prefill transformer GEMM workloads with embedding dimensions of 768 and 1024, 12 and 16 attention heads, and sequence lengths from 128 to 2048. The hardware space comprises six DCIM array sizes from 16 × 16 to 512 × 512 and ten buffer-capacity operating points per technology curve, with total accelerator area up to approximately 20mm 2 .",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e74"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1325,
+    2649,
+    2332,
+    2955
+   ],
+   "reading_order": 32,
+   "text": "The training corpus contains 240 synthetic technology curves and 129,600 workload–hardware–technology configurations. We la- bel each configuration with the ZigZag analytical simulator [6, 15]; the resulting sweep comprises 1,555,200 simulations with no fail- ures. We split the corpus by technology curve, assigning 90% of curves to training and reserving the remaining 10% for synthetic holdout evaluation. This split prevents configurations of a held-out",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e75"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    224,
+    1687,
+    1231,
+    1857
+   ],
+   "reading_order": 1,
+   "text": "technology from appearing in training. The labeled configurations span several orders of magnitude in energy and latency, as summa- rized in the third panel of Fig. 3. On the synthetic holdout, TADA achieves 3.8% energy MAPE and 3.1% latency MAPE.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e76"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    224,
+    1334,
+    2330,
+    1593
+   ],
+   "reading_order": 2,
+   "text": "Figure 3: Overview of TADA. (1) Synthetic technology dataset is created by using real technology for baseline sampling, then perturbed and filtered by physics-aware constraints to form a diverse synthetic corpus; the inset shows representative read-energy, write-energy, and capacity profiles. (2) Each technology signature is combined with a workload and DCIM-array configuration, labeled by ZigZag, and used to train the TADA surrogate. (3) At evaluation, the frozen surrogate estimates energy and latency for unseen technology-workload-hardware candidates and supports iterative area-constrained search; the inset summarizes the energy and latency distribution of the simulator-labeled training corpus.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e77"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    223,
+    1870,
+    1231,
+    2496
+   ],
+   "reading_order": 3,
+   "text": "We evaluate transfer on 21 real or independently characterized technology curves that are absent from training. The test set includes CACTI-characterized SRAM6T and SRAM8T at 22 and 32 nm, and NVSim-characterized STTRAM and ReRAM at 2 × 2, 4 × 4, and 8 × 8 bank organizations [4, 16]. For SRAM8T, we use a 0.3 V supply assumption enabled by the decoupled read path, yielding approximately 0.375× the SRAM6T read energy at 22 nm with 50% sparsity, at the cost of a larger cell (185F 2 versus 140F 2 ). The remaining classes are PCM, FeFET, eDRAM, additional STTRAM and ReRAM cell variants, and a charge-trap-transistor (CTT) memory; the PCM, FeFET, and variant designs were characterized independently of our flow with cell parameters that differ from every reference curve. All test configurations have independent simulator labels, totaling 123,660 simulations with no failures.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e78"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    224,
+    2542,
+    1029,
+    2580
+   ],
+   "reading_order": 4,
+   "text": "4.2 Accuracy on Unseen Technologies",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e79"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    223,
+    2603,
+    1231,
+    2955
+   ],
+   "reading_order": 5,
+   "text": "Table 1 shows that TADA predicts total energy within 1.5-4.4% MAPE and total latency within 0.7-1.2% MAPE for every in-scope technology class. The corresponding 𝑅2 values are at least 0.9980 for energy and 0.9998 for latency. CTT is excluded entirely from the reference set and exhibits read-write asymmetry unlike most reference technologies, yet TADA attains 2.5% energy MAPE and 1.0% latency MAPE. PCM and FeFET, characterized independently of our flow, are predicted with 4.4% and 1.8% energy MAPE, respectively.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e80"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1324,
+    1687,
+    2333,
+    1809
+   ],
+   "reading_order": 6,
+   "text": "Table 1: TADA accuracy on unseen memory technologies. MAPE is computed in linear space and 𝑅2 in log space, consistent with the model target.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e81"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1325,
+    2451,
+    2212,
+    2488
+   ],
+   "reading_order": 7,
+   "text": "4.3 Memory Technology DSE using TADA",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e98"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1323,
+    2512,
+    2332,
+    2955
+   ],
+   "reading_order": 8,
+   "text": "Although TADA is a predictor, a useful downstream test is whether its estimates preserve EDP-based technology and hardware selec- tions. For each workload and area budget, we compare the configu- ration selected from TADA’s predictions with the simulator-optimal configuration in Fig. 4-6. The graphs show how the optimal array size and buffer capacity changes as area budget increases along with the choice of memory technology depicted by the background color. We also report the EDP gap between the simulator-evaluated system energy and latency relative to the hardware configuration that TADA selected. Exact agreement is intentionally stringent",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e99"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    223,
+    1667,
+    1225,
+    1837
+   ],
+   "reading_order": 1,
+   "text": "when several configurations have nearly identical EDP, making TADA estimation nearly optimal but ultra-fast. We report three pairwise case studies—STTRAM versus ReRAM, SRAM8T versus ReRAM, and ReRAM bank-4 versus bank-16.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e100"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    224,
+    822,
+    1226,
+    945
+   ],
+   "reading_order": 2,
+   "text": "Figure 4: Best-EDP configuration versus area budget for STTRAM/ReRAM: (a) simulator, (b) TADA, and (c) EDP loss of TADA's selection.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e101"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    224,
+    1469,
+    1228,
+    1591
+   ],
+   "reading_order": 3,
+   "text": "Figure 5: Best-EDP configuration versus area budget for SRAM8T versus ReRAM: (a) simulator, (b) TADA, and (c) EDP loss of TADA's selection.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e102"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    223,
+    1884,
+    1232,
+    2602
+   ],
+   "reading_order": 4,
+   "text": "4.3.1 STTRAM versus ReRAM. For a transformer with multi-head attention and sequence length 512, hidden dimension 768, and 12 heads, TADA matches the selected technology at 98.7% of budgets and the full array-buffer configuration at 85.7% of budgets (Fig. 4). The mean EDP loss is 0.03%, and the maximum is 1.5%. Fig. 2 shows STT occupies lower area than RRAM but consumes higher read and write energy. Owing to its high area density, STT is preferred at lower area budget with 128 × 128 array size and a buffer capacity of 20Mb. As area budget expands, first the buffer capacity increases to improve data reuse and hence reduce EDP. Then, memory technology shifts to RRAM because it can support similar hardware configuration with lower read/write energy. Again, as area budget expands to 5𝑚𝑚2 , STT becomes the preferred technology because it can provide sufficient memory capacity while expanding the array size to 256 × 256. The other case studies also follow similar reasoning.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e103"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    223,
+    2649,
+    1231,
+    2955
+   ],
+   "reading_order": 5,
+   "text": "4.3.2 SRAM8T versus ReRAM. Choosing between a volatile SRAM buffer and a denser non-volatile alternative is a canonical technology decision. For SRAM8T versus ReRAM (Fig. 5), the simulatoroptimal technology alternates five times across the budget sweep as each technology reaches its next array or capacity tier first. TADA reproduces every alternation, matching the selected technology at 100% of budgets with a mean EDP loss of 0.21%.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e104"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1324,
+    818,
+    2333,
+    938
+   ],
+   "reading_order": 6,
+   "text": "Figure 6: Best-EDP configuration versus area budget for ReRAM bank-4 versus bank-16 organizations: (a) simulator, (b) TADA, and (c) EDP loss of TADA's selection.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e105"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1324,
+    950,
+    2330,
+    1036
+   ],
+   "reading_order": 7,
+   "text": "Table 2: Direct same-host runtime over 148 matched evaluations; entries are arithmetic means.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "entity_id": "m1",
+   "annotation_source": "manual",
+   "annotator_id": "A2"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1324,
+    1708,
+    2327,
+    1785
+   ],
+   "reading_order": 8,
+   "text": "Figure 7: Mean absolute SHAP attributions for total energy (a) and total latency (b).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e116"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1325,
+    1810,
+    2332,
+    2208
+   ],
+   "reading_order": 9,
+   "text": "4.3.3 ReRAMBanking-Organization Selection. Technology selection also extends within a technology class: the bank organization changes read energy, write energy, and area density, and the optimal organization is budget-dependent. For ReRAM at bank-4 versus bank-16 (Fig. 6), the simulator-optimal choice alternates fifteen times across the sweep. TADA matches the selected organization at every budget and the exact array-buffer configuration at 97.5% of budgets; the mean EDP loss is 0.18%, with a single transition budget reaching 7%.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e117"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1325,
+    2268,
+    2090,
+    2306
+   ],
+   "reading_order": 10,
+   "text": "4.4 Runtime and Predictor Analysis",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e118"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1324,
+    2329,
+    2332,
+    2590
+   ],
+   "reading_order": 11,
+   "text": "Table 2 reports independent same-host measurements on an Apple M4 and on an AMD EPYC 9334 server container; TADA and ZigZag are restricted to one CPU thread in both environments. The measured speedups of TADA over ZigZag are 5.51 × 10 4 on the M4 and 4.50 × 10 4 on the EPYC as shown in Table 2, the values being arithmetic means over 100 equivalent repetitions.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e119"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1325,
+    2603,
+    2330,
+    2955
+   ],
+   "reading_order": 12,
+   "text": "SHAP (SHapley Additive exPlanations) attributions in Fig. 7 show that sequence length and write energy are the leading features for total-energy prediction, followed by hidden dimension, array size, and capacity. Latency is dominated by array size and workload shape, with capacity contributing through data reuse. The graphs show an inverse relationship of energy and latency with array size, indicating that larger arrays generally lead to reduced energy/cycles per operation. Additionally, when capacity falls below a certain",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e120"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    224,
+    366,
+    1225,
+    535
+   ],
+   "reading_order": 1,
+   "text": "threshold, total energy increases as capacity decreases because of low data reuse. Capacity has a stronger impact on latency than on energy because larger capacities reduce data re-loading, improving execution efficiency.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e121"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    224,
+    603,
+    528,
+    641
+   ],
+   "reading_order": 2,
+   "text": "5 Conclusion",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e122"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    223,
+    665,
+    1232,
+    1519
+   ],
+   "reading_order": 3,
+   "text": "This work presents TADA, a technology-aware performance and energy estimator that makes on-chip memory technology an explicit, continuous variable in DNN accelerator design space exploration. By representing each technology as a signature of its read-write energy and area density characteristics and training on an almost exhaustive synthetic dataset, a single model predicts system-level energy and latency within 1.5-4.4% and 0.7-1.2% MAPE across 21 unseen technology curves spanning SRAM, STTRAM, ReRAM, PCM, FeFET, eDRAM, and CTT. Across three pairwise case studies, TADA matches the simulator's technology or bank-organization choice at 98.7-100% of area budgets with mean EDP loss of at most 0.21%, while providing over 10 4 × higher configuration-evaluation throughput. The work also yields two reusable artifacts: a synthetic technology dataset for future ML-based DSE methods and a lightweight estimator for rapidly screening the system-level impact of emerging memory technologies. Future work will focus on expanding technology signature, architecture configurations and using workload-level EDP targets to derive the memory-macro characteristics.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e123"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    224,
+    1587,
+    607,
+    1625
+   ],
+   "reading_order": 4,
+   "text": "Acknowledgments",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e124"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    223,
+    1648,
+    1229,
+    1909
+   ],
+   "reading_order": 5,
+   "text": "This work was supported in part by the Center for the Co-Design of Cognitive Systems (CoCoSys), one of the seven centers in JUMP 2.0, a Semiconductor Research Corporation (SRC) program sponsored by DARPA. The authors would also like to sincerely acknowledge Prof. Sumeet Kumar Gupta for his generous help and insightful discussions.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e125"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    224,
+    1977,
+    451,
+    2015
+   ],
+   "reading_order": 6,
+   "text": "References",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e126"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    238,
+    2032,
+    1230,
+    2157
+   ],
+   "reading_order": 7,
+   "text": "Indranil Chakraborty, Mustafa Ali, Aayush Ankit, Shubham Jain, Sourjya Roy, Shrihari Sridharan, Amogh Agrawal, Anand Raghunathan, and Kaushik Roy. 2020. Resistive crossbars as approximate hardware building blocks for machine learning: Opportunities and challenges. Proc. IEEE 108, 12 (2020), 2276-2310.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e127"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    238,
+    2165,
+    1228,
+    2323
+   ],
+   "reading_order": 8,
+   "text": "Leland Chang, David M Fried, Jack Hergenrother, Jeffrey W Sleight, Robert H Dennard, Robert K Montoye, Lidija Sekaric, Sharee J McNab, Anna W Topol, Charlotte D Adams, et al. 2005. Stable SRAM cell design for the 32 nm node and beyond. In Digest of Technical Papers. 2005 Symposium on VLSI Technology, 2005. IEEE, 128-129.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e128"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    238,
+    2331,
+    1225,
+    2422
+   ],
+   "reading_order": 9,
+   "text": "Yu-Hsin Chen, Joel Emer, and Vivienne Sze. 2016. Eyeriss: A spatial architecture for energy-efficient dataflow for convolutional neural networks. ACM SIGARCH computer architecture news 44, 3 (2016), 367-379.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e129"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    238,
+    2430,
+    1230,
+    2555
+   ],
+   "reading_order": 10,
+   "text": "Xiangyu Dong, Cong Xu, Yuan Xie, and Norman P Jouppi. 2012. NVSim: A circuitlevel performance, energy, and area model for emerging nonvolatile memory. IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems 31, 7 (2012), 994-1007.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e130"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    238,
+    2563,
+    1230,
+    2721
+   ],
+   "reading_order": 11,
+   "text": "Kang He, Indranil Chakraborty, Cheng Wang, and Kaushik Roy. 2022. Design Space and Memory Technology Co-Exploration for In-Memory Computing Based Machine Learning Accelerators. In Proceedings of the 41st IEEE/ACM International Conference onComputer-AidedDesign. ACM, 1-9. https://doi.org/10.1145/3508352. 3549453",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e131"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    238,
+    2729,
+    1225,
+    2821
+   ],
+   "reading_order": 12,
+   "text": "Pouya Houshmand, Jiacong Sun, and Marian Verhelst. 2023. Benchmarking and modeling of analog and digital SRAM in-memory computing architectures. arXiv preprint arXiv:2305.18335 (2023).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e132"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    238,
+    2829,
+    1225,
+    2954
+   ],
+   "reading_order": 13,
+   "text": "Qijing Huang, Charles Hong, John Wawrzynek, Mahesh Subedar, and Yakun Sophia Shao. 2022. Learning a continuous and reconstructible latent space for hardware accelerator design. In 2022 IEEE International Symposium on Performance Analysis of Systems and Software (ISPASS). IEEE, 277-287.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e133"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1338,
+    371,
+    2331,
+    496
+   ],
+   "reading_order": 14,
+   "text": "Norman P. Jouppi, Cliff Young, Nishant Patil, David Patterson, et al. 2017. InDatacenter Performance Analysis of a Tensor Processing Unit. In 2017 ACM/IEEE 44th Annual International Symposium on Computer Architecture (ISCA). 1-12. https://doi.org/10.1145/3079856.3080246",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e134"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1338,
+    504,
+    2331,
+    629
+   ],
+   "reading_order": 15,
+   "text": "Sheng-Chun Kao, Michael Pellauer, Angshuman Parashar, and Tushar Krishna. 2022. DiGamma: Domain-aware genetic algorithm for HW-mapping co-optimization for DNN accelerators. In 2022 Design, Automation & Test in Europe Conference & Exhibition (DATE). IEEE, 232-237.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e135"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1325,
+    637,
+    2329,
+    795
+   ],
+   "reading_order": 16,
+   "text": "Srivatsan Krishnan, Amir Yazdanbakhsh, Shvetank Prakash, Jason Jabbour, Ikechukwu Uchendu, Susobhan Ghosh, Behzad Boroujerdian, Daniel Richins, Devashree Tripathy, Aleksandra Faust, et al. 2023. ArchGym: An open-source gymnasium for machine learning assisted architecture design. In Proceedings of the 50th Annual International Symposium on Computer Architecture. 1-16.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e136"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1325,
+    803,
+    2331,
+    895
+   ],
+   "reading_order": 17,
+   "text": "Aviral Kumar, Amir Yazdanbakhsh, Milad Hashemi, Kevin Swersky, and Sergey Levine. 2022. Data-driven offline optimization for architecting hardware accelerators. In International Conference on Learning Representations.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e137"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1325,
+    903,
+    2329,
+    1028
+   ],
+   "reading_order": 18,
+   "text": "Hyoukjun Kwon, Liangzhen Lai, Michael Pellauer, Tushar Krishna, Yu-Hsin Chen, and Vikas Chandra. 2021. Heterogeneous dataflow accelerators for multi-DNN workloads. In 2021 IEEE International Symposium on High-Performance Computer Architecture (HPCA). IEEE, 71-83.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e138"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1325,
+    1035,
+    2331,
+    1127
+   ],
+   "reading_order": 19,
+   "text": "Hyoukjun Kwon, Ananda Samajdar, and Tushar Krishna. 2018. MAERI: Enabling flexible dataflow mapping over DNN accelerators via reconfigurable interconnects. ACM Sigplan Notices 53, 2 (2018), 461-475.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e139"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1325,
+    1135,
+    2330,
+    1260
+   ],
+   "reading_order": 20,
+   "text": "Haitong Li, Mudit Bhargava, Paul N. Whatmough, and H.-S. Philip Wong. 2019. On-Chip Memory Technology Design Space Explorations for Mobile Deep Neural Network Accelerators. In Proceedings of the 56th Annual Design Automation Conference 2019. ACM, 1-6. https://doi.org/10.1145/3316781.3317874",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e140"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1325,
+    1268,
+    2330,
+    1393
+   ],
+   "reading_order": 21,
+   "text": "Linyan Mei, Pouya Houshmand, Vikram Jain, Sebastian Giraldo, and Marian Verhelst. 2021. ZigZag: Enlarging Joint Architecture-Mapping Design Space Exploration for DNN Accelerators. IEEE Trans. Comput. 70, 8 (2021), 1160-1174. https://doi.org/10.1109/TC.2021.3059962",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e141"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1325,
+    1401,
+    2330,
+    1492
+   ],
+   "reading_order": 22,
+   "text": "Naveen Muralimanohar, Rajeev Balasubramonian, and Norman P Jouppi. 2009. CACTI 6.0: A tool to model large caches. Technical Report HPL-2009-85. HP Laboratories.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e142"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1325,
+    1500,
+    2326,
+    1592
+   ],
+   "reading_order": 23,
+   "text": "Duy-Thanh Nguyen, Abhiroop Bhattacharjee, Abhishek Moitra, and Priyadarshini Panda. 2023. MCAIMem: a Mixed SRAM and eDRAM Cell for Area and Energy-efficient on-chip AI Memory. arXiv preprint arXiv:2312.03559 (2023).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e143"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1325,
+    1600,
+    2331,
+    1758
+   ],
+   "reading_order": 24,
+   "text": "Lillian Pentecost, Alexander Hankin, Marco Donato, Mark Hempstead, GuYeon Wei, and David Brooks. 2022. NVMExplorer: A framework for crossstack comparisons of embedded non-volatile memories. In 2022 IEEE International Symposium on High-Performance Computer Architecture (HPCA). 938-956. https://doi.org/10.1109/HPCA53966.2022.00073",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e144"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1325,
+    1766,
+    2329,
+    1858
+   ],
+   "reading_order": 25,
+   "text": "Ananda Samajdar, Jan Moritz Joseph, and Tushar Krishna. 2023. AIRCHITECT: Automating Hardware Architecture and Mapping Optimization. In 2023 Design, Automation & Test in Europe Conference & Exhibition (DATE). IEEE, 1-6.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e145"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1325,
+    1866,
+    2326,
+    1991
+   ],
+   "reading_order": 26,
+   "text": "Jamin Seo, Akshat Ramachandran, Yu-Chuan Chuang, Anirudh Itagi, and Tushar Krishna. 2025. AIRCHITECT v2: Learning the Hardware Accelerator Design Space Through Unified Representations. In 2025 Design, Automation & Test in Europe Conference (DATE). IEEE, 1-7.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e146"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1325,
+    1998,
+    2329,
+    2123
+   ],
+   "reading_order": 27,
+   "text": "Tanvi Sharma, Mustafa Ali, Indranil Chakraborty, and Kaushik Roy. 2025. What, When, Where to Compute-in-Memory for Efficient Matrix Multiplication during Machine Learning Inference. IEEE Transactions on Emerging Topics in Computing 13, 3 (2025), 1215-1229. https://doi.org/10.1109/TETC.2025.3574508",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e147"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1325,
+    2131,
+    2330,
+    2289
+   ],
+   "reading_order": 28,
+   "text": "Gagandeep Singh, Juan Gómez-Luna, Giovanni Mariani, Geraldo F. Oliveira, Stefano Corda, Sander Stuijk, Onur Mutlu, and Henk Corporaal. 2019. NAPEL: Near-Memory Computing Application Performance Prediction via Ensemble Learning. In Proceedings of the 56th Annual Design Automation Conference 2019. ACM, 1-6. https://doi.org/10.1145/3316781.3317867",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e148"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1325,
+    2297,
+    2330,
+    2456
+   ],
+   "reading_order": 29,
+   "text": "Haoran Wu, Zeyu Cao, Yao Lai, Binglei Lou, Jiayi Nie, Can Xiao, Timi Adeniran, Przemyslaw Forys, Kauser Johar, Catriona Wright, Junyi Liu, Kai Shi, Nicholas D. Lane, Rika Antonova, Jianyi Cheng, Timothy Jones, Aaron Zhao, and Robert Mullins. 2026. MemExplorer: Navigating the Heterogeneous Memory Design Space for Agentic Inference NPUs. arXiv preprint arXiv:2604.16007 (2026).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e149"
+  }
+ ],
+ "preannotation": {
+  "tool": "docling (layout + text layer) + pix2tex (LaTeX)",
+  "version": "2.145.0",
+  "pix2tex_version": "0.1.4",
+  "date": "2026-11-16T01:51:31+00:00",
+  "options": {
+   "do_ocr": false,
+   "do_table_structure": false,
+   "do_formula_enrichment": false
+  },
+  "dpi": 300,
+  "pages_total": 7,
+  "pages_kept": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "max_pages": 0,
+  "dropped_labels": {
+   "picture": 8,
+   "table": 2
+  },
+  "suspect_equations": [
+   "e48"
+  ],
+  "status": "needs_human_correction"
+ },
+ "anotasi": {
+  "role": "A2",
+  "rev": 9,
+  "status": "selesai",
+  "pages_done": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "updated": "2026-11-25T00:56:09+07:00"
+  }
+}

@@ -1,0 +1,1463 @@
+{
+ "arxiv_id": "2611.00286",
+ "metadata": {
+  "title": "Quantization of Large Models with Weight Outliers and Sparsity",
+  "category": "cs.LG",
+  "queried_category": "cs",
+  "date": "2026-10-30T19:09:01+00:00",
+  "link": "https://arxiv.org/abs/2611.00286"
+ },
+ "split": "test",
+ "pages": [
+  {
+   "page_num": 1,
+   "image": "2611.00286_page_1.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 2,
+   "image": "2611.00286_page_2.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 3,
+   "image": "2611.00286_page_3.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 4,
+   "image": "2611.00286_page_4.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 5,
+   "image": "2611.00286_page_5.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 6,
+   "image": "2611.00286_page_6.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 7,
+   "image": "2611.00286_page_7.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 8,
+   "image": "2611.00286_page_8.png",
+   "width": 2550,
+   "height": 3300
+  }
+ ],
+ "entities": [
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    751,
+    422,
+    1799,
+    569
+   ],
+   "reading_order": 1,
+   "text": "Quantization of Large Models with Weight Outliers and Sparsity",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e1"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    758,
+    726,
+    1780,
+    818
+   ],
+   "reading_order": 2,
+   "text": "Leonidas Tsigkounakis⋆ Abraham Jaeger Mountain⋆ Yilang Zhang⋆† Georgios B. Giannakis⋆",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e2"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    673,
+    862,
+    1877,
+    954
+   ],
+   "reading_order": 3,
+   "text": "⋆Department of ECE, University of Minnesota, Minneapolis, MN 55455 †ML Research, Morgan Stanley, New York, NY 10019",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e3"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1182,
+    1083,
+    1368,
+    1127
+   ],
+   "reading_order": 4,
+   "text": "Abstract",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e4"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    599,
+    1192,
+    1957,
+    1773
+   ],
+   "reading_order": 5,
+   "text": "Post-training quantization (PTQ) reduces the memory burden of large model deployment by casting the high precision trained weights to fewer bits. While this promotes memory-efficient inference, it also incurs quantization error that impairs model performance. To compensate for quantization error, the present contribution decomposes the original trained weights into a quantized matrix, a low-rank component, and a sparse matrix that accounts for outlier rows in the weights. Due to analytical intractability and the discrete structure of the decomposition, a simulated annealing search is employed to explore candidate decompositions while avoiding poor local minima. Numerical tests demonstrate the effectiveness of this approach across a broad suite of large language models, including Llama 3.2 1B, Llama 3.2 3B, Llama 3.1 8B, and Qwen2.5 7B, evaluated on natural language generation benchmarks using 4-bit NF4 and FP4 quantizers. The novel method can markedly outperform direct quantization while incurring minimal memory overhead.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e5"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    450,
+    1877,
+    795,
+    1921
+   ],
+   "reading_order": 6,
+   "text": "1 Introduction",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e6"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    447,
+    1983,
+    2107,
+    2382
+   ],
+   "reading_order": 7,
+   "text": "Large language models (LLMs) [1, 2] have demonstrated remarkable effectiveness across a wide range of tasks, including natural language understanding [3], code generation [4], and reasoning [5]. Underpinning these capabilities are models with billions of parameters, typically represented in 16-bit floating-point formats (e.g. FP16, BF16). Although training such models requires substantial computational and energy resources, this process is typically performed once. In contrast, the subsequent LLM deployment requires sustained memory and bandwidth throughout the model's lifetime. As models scale, memory-efficient deployment has become an increasingly important challenge, particularly in resource-constrained and latency-sensitive environments such as edge devices and the cloud.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e7"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    449,
+    2415,
+    2100,
+    2633
+   ],
+   "reading_order": 8,
+   "text": "To address this, several model compression techniques have been advocated. For example; pruning [6] reduces the parameter count by removing weights; knowledge distillation [7] transfers knowledge to a smaller student model; and quantization [8, 9] maps model parameters to lower-precision numerical formats. Among these approaches, low-bit quantization is particularly attractive because it can markedly curtail memory footprint and bandwidth requirements.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e8"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    449,
+    2665,
+    2101,
+    2974
+   ],
+   "reading_order": 9,
+   "text": "Post-training quantization (PTQ) is a popular paradigm because it applies quantization to a model after training, as opposed to alternative paradigms that incorporate quantization during pretraining [10] or fine-tuning [11]. Conventional PTQ typically leverages a calibration dataset to determine the quantization parameters [12, 9], whereas zero-shot PTQ directly quantizes model parameters without additional data. This distinction establishes zero-shot PTQ as remarkably attractive in scenarios where representative calibration data is unavailable. However, a central challenge in PTQ is coping with the associated quantization error, especially when compressing to 4 bits or less. For LLMs, the",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e9"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    450,
+    1128,
+    2100,
+    1209
+   ],
+   "reading_order": 1,
+   "text": "performance impairment can be exacerbated because errors propagate in the transformer layers and across output tokens in long-sequence inference [8, 13].",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e10"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    450,
+    870,
+    2101,
+    998
+   ],
+   "reading_order": 2,
+   "text": "Figure 1: From left to right: squared ℓ2 row norms of the quantization error (NF4, block size 64) for the pretrained query, down, and output projection matrices of Llama 3.1 8B, plotted against layer depth. The quantization error exhibits structured high-energy outlier rows across several layers.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e11"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    449,
+    1242,
+    2107,
+    1732
+   ],
+   "reading_order": 3,
+   "text": "A major source of quantization error is the presence of high-magnitude outliers in LLM weight distributions, which can exhibit structured patterns [8, 13]. Directly quantizing such outliers is challenging because they enlarge the quantization range and thereby reduce quantization fidelity for the majority of weights, especially in low-bit regimes. As a result, outliers can contribute disproportionately to quantization error and lead to downstream performance degradation. Prior work has proposed several strategies to mitigate this issue. For instance, Gpt3.int8() [8] and SPQR [13] isolate high-magnitude activation or weight outliers and retain them in higher precision. SmoothQuant [14] transfers activation outliers to weights using per-channel scaling, while AWQ [15] performs saliency-aware weight quantization. QuaRot [16] instead applies rotation matrices to redistribute activation magnitude. Many of these approaches, however, rely on calibration data and can thus be less suitable in fully calibration-free/zero-shot deployment settings.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e12"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    449,
+    1764,
+    2107,
+    2300
+   ],
+   "reading_order": 4,
+   "text": "Rather than directly quantizing pretrained weights, we adopt a calibration-free mixed-precision decomposition framework that factorizes high-precision pretrained weights into three complementary components: a quantized backbone, a high-precision sparse component, and a high-precision lowrank factor. This decomposition is motivated by the observation that, once the high-energy outliers are isolated, the remaining reconstruction error often admits an efficient low-rank approximation capturing the dominant singular directions. Together, the sparse and low-rank components improve reconstruction fidelity while incurring minimal memory overhead and inference latency. Since a global search for an optimal decomposition scales exponentially with weight matrix dimensions, the present contribution leverages a simulated annealing algorithm to explore candidate decompositions while avoiding poor local minima. Experiments on zero-shot natural language generation tasks demonstrate the effectiveness of the proposed approach across a wide range of popular large language models quantized to 4-bit NF4 and FP4 formats.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e13"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    450,
+    2411,
+    812,
+    2456
+   ],
+   "reading_order": 5,
+   "text": "2 Preliminaries",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e14"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    450,
+    2528,
+    2105,
+    2895
+   ],
+   "reading_order": 6,
+   "text": "Consider a general weight matrix W ∈ Rm×n from a pretrained model stored in 16-bit floating-point precision. To reduce the memory footprint during deployment, a quantizer qb : Rm×n → Cm×n b maps entries of W onto a finite b-bit codebook Cb ⊂ R and stores the resulting low-precision representation Q := qb(W) in memory. The stored values are converted back to a higher-precision compute format on the fly through a dequantizer db : Cm×n b →Rm×n . The overall quantize-then-dequantize operator is denoted by ˆ qb := db ◦qb, which is not an identity mapping owing to quantization error. Accordingly, the quantization error is E := W- db(Q), whose magnitude depends on both the quantizer design and the distribution of the weight entries.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e15"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    449,
+    2928,
+    2100,
+    3009
+   ],
+   "reading_order": 7,
+   "text": "A representative example is normal float (NF) quantization [17] that constructs a codebook with a standard Gaussian prior for the weight entries. Letting Φ−1 denote the quantile function of the",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e16"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    450,
+    313,
+    1909,
+    350
+   ],
+   "reading_order": 1,
+   "text": "standard Gaussian distribution N(0, 1), the normalized b-bit NF codebook is defined by",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e17"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    629,
+    379,
+    1916,
+    499
+   ],
+   "reading_order": 2,
+   "text": null,
+   "latex": "\\mathcal{C}_{b}=\\left\\{\\frac{z_{k}}{\\max_{1\\le j\\le 2^{b}}|z_{j}|}\\right\\}_{k=1}^{2^{b}},\\quad z_{k}=\\frac{1}{2}\\Phi^{-1}\\left(\\frac{k}{2^{b}+1}\\right)+\\frac{1}{2}\\Phi^{-1}\\left(\\frac{k+1}{2^{b}+1}\\right).",
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e18"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    450,
+    530,
+    2101,
+    612
+   ],
+   "reading_order": 3,
+   "text": "Given a scaling factor s = maxi,j |wij| > 0, the reconstruction is obtained via a nearest-neighbor solution in the normalized domain followed by rescaling",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e19"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    950,
+    636,
+    1600,
+    702
+   ],
+   "reading_order": 4,
+   "text": null,
+   "latex": "[\\hat{q}_{b}(\\mathbf{W})]_{ij}=s\\cdot\\arg\\min_{z\\in\\mathcal{C}_{b}}\\left|s^{-1}w_{ij}-z\\right|.",
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e20"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    449,
+    737,
+    2101,
+    1092
+   ],
+   "reading_order": 5,
+   "text": "That is, the high-precision weights are first normalized to [-1, 1], quantized to the nearest codebook level, and then mapped back to the original range by scaling with the largest absolute entry of the original weights. In low-bit regimes such as 4-bit quantization, NF4 (i.e. the 4-bit instance of NF quantization) has become a popular choice as it can yield lower quantization error than integer or floating-point alternatives. In practice, the weight matrix can be partitioned into B non-overlapping blocks of equal size with scaling factor sB assigned block-wise. While this fine-grained approach can account for variation in weight magnitude, quantization remains sensitive to large-magnitude outliers, which can degrade the quantization fidelity around the majority of small weights.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e21"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    449,
+    1125,
+    2107,
+    1660
+   ],
+   "reading_order": 6,
+   "text": "Pretrained LLM weights, specifically, are observed to exhibit both entry-wise and row-wise outliers, i.e., entire rows with significantly larger entries. This outlier pattern propagates to the quantization error as well, even if quantization is performed block-wise. Figure 1 displays the row-wise energy ∥Ei,:∥22 of the quantization error for the Llama 3.1 8B pretrained weights against layer depth. Direct NF4 weight quantization was applied with a block size of 64 elements. The figure corroborates that outliers concentrate in a small subset of rows, particularly in the multi-layer perceptrons (MLP) of the transformer blocks. Orthogonally, the quantization error can be effectively captured by a low-rank approximation. Although E is typically high-rank, it is observed that the leading singular values can be significantly larger than the remaining spectrum [18]. Prior work [19] has also explored low-rank structure in the quantization error, albeit in a LoRA fine-tuning setting. In contrast, this work investigates outlier-aware zero-shot PTQ, where calibration or fine-tuning data may be unavailable. This motivates a co-design of outlier modeling and low-rank approximation for quantization error.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e22"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    450,
+    1691,
+    2100,
+    2019
+   ],
+   "reading_order": 7,
+   "text": "Notation. Calligraphic uppercase letters denote sets. Bold uppercase letters denote matrices, while bold lowercase characters, vectors. For some matrix Z ∈ Rm×n , Zi,: denotes its i-th row, ∥Z∥F denotes the Frobenius norm, and ∥Z∥2,0 counts the number of nonzero rows. The symbol ◦ denotes function composition, and SVDr(Z) := UrΣrV⊤ r denotes the rank-r truncated SVD approximation of Z. The symbol I(·) is the indicator function, while Hκ : Rm×n ↦→ Rm×n denotes the hard thresholding function Hκ(Z) that preserves the κ ∈ {0, . . . ,m} highest energy rows of Z, while setting the rest to 0⊤n .",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e23"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    450,
+    2086,
+    1663,
+    2130
+   ],
+   "reading_order": 8,
+   "text": "3 Outlier-aware zero-shot PTQ via simulated annealing",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e24"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    449,
+    2188,
+    2101,
+    2364
+   ],
+   "reading_order": 9,
+   "text": "To cope with the quantization error under row outlier patterns, this paper advocates decomposing the trained weights into a quantized matrix Q ∈ Cm×n b , a row-sparse matrix S ∈ Rm×n , and a low-rank matrix L ∈ Rm×n with rank r ≪ min(m, n). This mixed-precision decomposition of W can be captured via the discrete optimization problem",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e25"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    935,
+    2388,
+    1613,
+    2589
+   ],
+   "reading_order": 10,
+   "text": null,
+   "latex": "\\begin{aligned}\\min_{\\mathbf{Q}\\in\\mathcal{C}_{b}^{m\\times n}}\\ \\min_{\\mathbf{S},\\mathbf{L}}\\ &\\|\\mathbf{W}-\\mathbf{S}-d_{b}(\\mathbf{Q})-\\mathbf{L}\\|_{\\mathrm{F}}^{2}\\\\ \\text{s.t.}\\ &\\operatorname{rank}(\\mathbf{L})\\le r\\\\ &\\|\\mathbf{S}\\|_{2,0}\\le\\kappa\\end{aligned}",
+   "eq_number": "(1)",
+   "page_num": 3,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e26"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    449,
+    2612,
+    2101,
+    2895
+   ],
+   "reading_order": 11,
+   "text": "where ∥S∥2,0 = ∑mi=1 I{∥Si,:∥2 > 0}, and κ ≪m. Although the cost function in (1) is analytically tractable, the caveat is that the search space induced by Q has cardinality 2bmn . This renders an exhaustive combinatorial search for Q computationally intractable with S and L given. An alternative is to adopt block coordinate descent solvers cycling between each component. However, such methods are prone to poor local minima in this highly non-convex and discrete search space, and lack a principled mechanism for global exploration.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e27"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    449,
+    2927,
+    2107,
+    3009
+   ],
+   "reading_order": 12,
+   "text": "To address this limitation, this paper adopts a meta-heuristic simulated annealing algorithm, which performs a search over candidate decompositions using temperature-controlled random perturbations.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e28"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    449,
+    314,
+    2100,
+    405
+   ],
+   "reading_order": 1,
+   "text": "The temperature follows a pre-defined schedule that decreases over time, thus encouraging exploration of the quantized matrix set Cm×n b to expose non-local but potentially superior Q candidates.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e29"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    450,
+    428,
+    2100,
+    584
+   ],
+   "reading_order": 2,
+   "text": "Specifically, the quantized backbone Q is initialized as the direct quantization Q(0) = qb(W), and the row-sparse component is initialized as S(0) = 0m×n. Given a decreasing temperature schedule {θk}K-1 k=0 (e.g. linear, geometric, cosine), the simulated annealing search generates proposals",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e30"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    912,
+    603,
+    1636,
+    857
+   ],
+   "reading_order": 3,
+   "text": null,
+   "latex": "\\begin{aligned}\\boldsymbol{\\Pi}_{k+1}&\\sim f(\\boldsymbol{\\Pi}_{k+1};\\ \\theta_{k})\\\\ \\check{\\mathbf{L}}^{(k+1)}&=\\mathrm{SVD}_{r}\\left(\\mathbf{W}-d_{b}(\\mathbf{Q}^{(k)})+\\boldsymbol{\\Pi}_{k+1}\\right),\\\\ \\check{\\mathbf{Q}}^{(k+1)}&=q_{b}\\left(\\mathbf{W}-\\check{\\mathbf{L}}^{(k+1)}-\\mathbf{S}^{(k)}\\right),\\\\ \\check{\\mathbf{S}}^{(k+1)}&=H_{\\kappa}\\left(\\mathbf{W}-d_{b}(\\check{\\mathbf{Q}}^{(k+1)})-\\check{\\mathbf{L}}^{(k+1)}\\right)\\end{aligned}",
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e31"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    450,
+    883,
+    2102,
+    1126
+   ],
+   "reading_order": 4,
+   "text": "for k = 0, . . . ,K - 1. Πk+1 ∈ Rm×n is sampled from a pre-specified prior f(Πk+1; θk), which can be a Gaussian distribution with standard deviation scaled by θk, for instance. This perturbation in the low-rank component encourages exploration of Q in regions where the error is approximately low rank while avoiding being trapped around the current iterate Q(k) . The cost of the current proposal is ˇ ck+1 = ∥W- ˇS(k+1) - db( ˇQ(k+1) ) - ˇL(k+1) ∥2F, and the next iterate is taken as",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e32"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    741,
+    1147,
+    1721,
+    1322
+   ],
+   "reading_order": 5,
+   "text": null,
+   "latex": "\\begin{aligned}\\left(\\mathbf{L}^{(k+1)},\\ \\mathbf{Q}^{(k+1)},\\ \\mathbf{S}^{(k+1)}\\right)&=\\\\ &=\\begin{cases}\\left(\\check{\\mathbf{L}}^{(k+1)},\\ \\check{\\mathbf{Q}}^{(k+1)},\\ \\check{\\mathbf{S}}^{(k+1)}\\right) & \\text{w.p. } P_{\\mathrm{accept}},\\\\ \\left(\\mathbf{L}^{(k)},\\ \\mathbf{Q}^{(k)},\\ \\mathbf{S}^{(k)}\\right) & \\text{w.p. } 1-P_{\\mathrm{accept}}\\end{cases}\\end{aligned}",
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e33"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    449,
+    1354,
+    2100,
+    1534
+   ],
+   "reading_order": 6,
+   "text": "where the acceptance probability is Paccept = min{e-(ˇ ck+1-ck)/θk , 1}. Note that a better proposal is always accepted, but a nominally worse proposal can be accepted with probability Paccept, enabling the trajectory to escape sub-optimal local minima. The algorithm outlining this procedure can be found in section A of the Appendix.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e34"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    449,
+    1563,
+    2107,
+    2100
+   ],
+   "reading_order": 7,
+   "text": "At the final iteration K, the algorithm outputs a quantized matrix Qf := Q(K) , together with high-precision row-sparse and low-rank components Sf := S(K) and Lf := L(K) , corresponding to the final accepted iterate. To reduce the additional memory and compute cost of storing the high-precision components densely, the row sparsity of Sf is exploited and the low-rank component is factorized with truncated rank-r SVD. In particular, writing SVDr(Lf ) = UrΣrV⊤ r , the low-rank component is stored through the factors L1 := UrΣr ∈ Rm×r and L2 := Vr ∈ Rn×r where Lf = L1L⊤2 . The row-sparse component is stored only through its nonzero rows and their indices. Letting K ⊆ {1, . . . ,m} denote the index set of kept rows, with |K| = κ, this reduces the storage of Sf frommn to κn high-precision entries along with the negligible κ row indices. Therefore, for an input x ∈ Rn , the per-matrix inference becomes xW⊤ ≈ xQ⊤f +xS⊤f + (xL2)L⊤1 , where the term xS⊤f can be evaluated only on the rows indexed by K.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e35"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    450,
+    2166,
+    867,
+    2211
+   ],
+   "reading_order": 8,
+   "text": "4 Numerical Tests",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e36"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    449,
+    2268,
+    2107,
+    2759
+   ],
+   "reading_order": 9,
+   "text": "This section assesses the proposed zero-shot PTQ method on Llama 3.2 1B, Llama 3.2 3B, Llama 3.1 8B, and Qwen 2.5 7B models, which are evaluated with the LM Evaluation Harness API [20] on GSM8K [21], MBPP [22], and WikiText-2 [23] datasets. Direct quantization, LoFTQ initialization [19], and the proposed method are compared under both NF4 [17] and FP4 quantization. All experiments use a rank r = 32 for L, and K = 300 annealing iterations. To control the row sparsity, a percentage-wise row budget ρ is defined a-priori, where κ = ⌊ρm⌋. Both ρ = 0% (i.e. S = 0m×n) and ρ = 1% are evaluated. The decomposition is applied to all transformer attention and MLP projections (i.e. q_proj, k_proj, v_proj, o_proj, up_proj, down_proj, and gate_proj). Projections of the same type share a common geometrically decreasing annealing temperature schedule, obtained from a Bayesian optimization pre-processing step (cf. [24]). A single NVIDIA A100 40GB GPU is employed for all tests.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e37"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    449,
+    2791,
+    2107,
+    3009
+   ],
+   "reading_order": 10,
+   "text": "The results are summarized in Table 1, comparing direct zero-shot quantization, the LoFTQ initializa- tion, annealing without row sparsity (ρ = 0%), and the proposed row-sparse annealing method with ρ = 1%. Although LoFTQ [19] was originally proposed for LoRA-aware quantization, we include it as a baseline under the same zero-shot PTQ evaluation protocol. Across NF4 and FP4 quantization, the proposed row-sparse plus annealing method achieves the best or near-best performance in most",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e38"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    450,
+    1664,
+    2101,
+    1972
+   ],
+   "reading_order": 1,
+   "text": "settings, and the gains are especially consistent on WikiText-2, where it obtains the lowest perplexity for every model and quantization format except for the NF4 Llama 3.2 3B case. This suggests that explicitly modeling row-structured outliers can better preserve language-modeling performance under low-bit quantization. In GSM8K, it improves over direct quantization in all cases and typically outperforms both the LoFTQ initialization and annealing without row sparsity, indicating that the sparse correction is beneficial for preserving mathematical reasoning performance under low-bit quantization.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e39"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    449,
+    330,
+    2105,
+    502
+   ],
+   "reading_order": 2,
+   "text": "Table 1: Performance comparison on NLG benchmarks using select Llama 3 models and Qwen 2.5 7B. Word perplexity is reported on WikiText-2 (WT-2), while GSM8K and MBPP report exact-match accuracy and pass@1 code-generation accuracy, respectively. Higher is better for GSM8K and MBPP, while lower is better for WT-2.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e40"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    449,
+    2005,
+    2105,
+    2358
+   ],
+   "reading_order": 3,
+   "text": "For code generation with MBPP, our methods achieve the best pass@1 score for NF4 quantization across all four models. With FP4, however, plain quantization is slightly better on Qwen 2.5 7B, and annealing without row sparsity performs better on Llama 3.2 3B and Llama 3.2 1B. This could suggest that the benefits of the low-rank and row-sparse corrections can overlap, and the design choice of explicit outlier modeling depends on the model, task, and structure of the quantization error. Overall, the results support that annealing-based decompositions improve over alternative approaches, and adding row-sparse outlier absorption can boost gains with minimal storage overhead (cf. Appendix B), particularly for perplexity and GSM8K accuracy.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e189"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    450,
+    2434,
+    1123,
+    2478
+   ],
+   "reading_order": 4,
+   "text": "5 Conclusion and future work",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e190"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    449,
+    2537,
+    2107,
+    2891
+   ],
+   "reading_order": 5,
+   "text": "This paper introduced a calibration-free post-training quantization method that decomposes pretrained LLMweights into quantized, low-rank, and row-sparse components. By explicitly modeling rowstructured outliers in the weights, the proposed decomposition improves zero-shot performance over direct quantization and low-rank alternatives across several models and quantization formats. These results suggest that mixed-precision decompositions can be beneficial for low-bit PTQ, particularly when calibration data or fine-tuning data is unavailable. Future work will investigate using the low-rank factors as an initialization for LoRA fine-tuning, exploring whether zero-shot performance correlates with downstream adaptation capacity.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e191"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    450,
+    307,
+    681,
+    352
+   ],
+   "reading_order": 1,
+   "text": "References",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e192"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    471,
+    386,
+    2100,
+    513
+   ],
+   "reading_order": 2,
+   "text": "Albert Q. Jiang, Alexandre Sablayrolles, Arthur Mensch, Chris Bamford, Devendra Singh Chaplot, Diego de las Casas, Florian Bressand, Gianna Lengyel, Guillaume Lample, Lucile Saulnier, et al., \"Mistral 7B,\" arXiv:2310.06825, 2023.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e193"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    471,
+    551,
+    2105,
+    678
+   ],
+   "reading_order": 3,
+   "text": "Aaron Grattafiori, Abhimanyu Dubey, Abhinav Jauhri, Abhinav Pandey, Abhishek Kadian, Ahmad Al-Dahle, Aiesha Letman, Akhil Mathur, Alan Schelten, Alex Vaughan, et al., \"The Llama 3 herd of models,\" arXiv:2407.21783, 2024.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e194"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    471,
+    717,
+    2105,
+    889
+   ],
+   "reading_order": 4,
+   "text": "Alex Wang, Yada Pruksachatkun, Nikita Nangia, Amanpreet Singh, Julian Michael, Felix Hill, Omer Levy, and Samuel Bowman, \"SuperGLUE: A stickier benchmark for general-purpose language understanding systems,\" in Proc. Neural Information Processing Systems (NeurIPS), 2019.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e195"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    471,
+    927,
+    2100,
+    1054
+   ],
+   "reading_order": 5,
+   "text": "Mark Chen, Jerry Tworek, Heewoo Jun, Qiming Yuan, Henrique Ponde de Oliveira Pinto, Jared Kaplan, Harri Edwards, Yuri Burda, Nicholas Joseph, Greg Brockman, et al., \"Evaluating Large Language Models Trained on Code,\" arXiv:2107.03374, 2021.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e196"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    471,
+    1093,
+    2100,
+    1174
+   ],
+   "reading_order": 6,
+   "text": "Yonatan Bisk, Rowan Zellers, Ronan Le Bras, Jianfeng Gao, and Yejin Choi, \"PIQA: Reasoning about Physical Commonsense in Natural Language,\" Proc. AAAI Conf. Artif. Intel., 2020.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e197"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    471,
+    1213,
+    2107,
+    1339
+   ],
+   "reading_order": 7,
+   "text": "Saleh Ashkboos, Maximilian L. Croci, Marcelo Gennari do Nascimento, Torsten Hoefler, and James Hensman, \"SliceGPT: Compress large language models by deleting rows and columns,\" in Proc. Int. Conf. on Learning Representations (ICLR), 2024.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e198"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    471,
+    1378,
+    2107,
+    1550
+   ],
+   "reading_order": 8,
+   "text": "Luyang Fang, Xiaowei Yu, Jiazhang Cai, Yongkai Chen, Shushan Wu, Zhengliang Liu, Zhenyuan Yang, Haoran Lu, Xilin Gong, Yufang Liu, et al., \"Knowledge distillation and dataset distillation of large language models: Emerging trends, challenges, and future directions,\" Artificial Intelligence Review, 2025.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e199"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    471,
+    1589,
+    2101,
+    1715
+   ],
+   "reading_order": 9,
+   "text": "Tim Dettmers, Mike Lewis, Younes Belkada, and Luke Zettlemoyer, \"Gpt3.int8(): 8-bit matrix multiplication for transformers at scale,\" in Proc. Neural Information Processing Systems (NeurIPS), 2022.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e200"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    471,
+    1754,
+    2107,
+    1880
+   ],
+   "reading_order": 10,
+   "text": "Elias Frantar, Saleh Ashkboos, Torsten Hoefler, and Dan Alistarh, \"GPTQ: Accurate Quantization for Generative Pre-trained Transformers,\" in Proc. Int. Conf. on Learning Representations (ICLR), 2023.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e201"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    450,
+    1919,
+    2107,
+    2091
+   ],
+   "reading_order": 11,
+   "text": "Zechun Liu, Barlas Oguz, Changsheng Zhao, Ernie Chang, Pierre Stock, Yashar Mehdad, Yangyang Shi, Raghuraman Krishnamoorthi, and Vikas Chandra, \"LLM-QAT: Data-free quantization aware training for large language models,\" in Proc. Conf. Assoc. Comput. Linguist. Meet. (ACL), 2024.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e202"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    450,
+    2130,
+    2101,
+    2256
+   ],
+   "reading_order": 12,
+   "text": "Quan Wei, Chung-Yiu Yau, Hoi To Wai, Yang Zhao, Dongyeop Kang, Youngsuk Park, and Mingyi Hong, \"RoSTE: An efficient quantization-aware supervised fine-tuning approach for large language models,\" in Proc. Int. Conf. on Machine Learning (ICML), 2025.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e203"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    450,
+    2295,
+    2107,
+    2422
+   ],
+   "reading_order": 13,
+   "text": "Elias Frantar and Dan Alistarh, \"Optimal brain compression: A framework for accurate posttraining quantization and pruning,\" in Proc. Neural Information Processing Systems (NeurIPS), 2022.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e204"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    450,
+    2461,
+    2100,
+    2633
+   ],
+   "reading_order": 14,
+   "text": "Tim Dettmers, Ruslan A. Svirschevski, Vage Egiazarian, Denis Kuznedelev, Elias Frantar, Saleh Ashkboos, Alexander Borzunov, Torsten Hoefler, and Dan Alistarh, \"SpQR: A sparse-quantized representation for near-lossless LLMweight compression,\" in Proc. Int. Conf. on Learning Representations (ICLR), 2024.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e205"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    450,
+    2671,
+    2105,
+    2798
+   ],
+   "reading_order": 15,
+   "text": "Guangxuan Xiao, Ji Lin, Mickael Seznec, Hao Wu, Julien Demouth, and Song Han, \"SmoothQuant: Accurate and efficient post-training quantization for large language models,\" in Proc. Int. Conf. on Machine Learning (ICML), 2023.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e206"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    450,
+    2837,
+    2105,
+    3009
+   ],
+   "reading_order": 16,
+   "text": "Ji Lin, Jiaming Tang, Haotian Tang, Shang Yang, Wei-Ming Chen, Wei-Chen Wang, Guangxuan Xiao, Xingyu Dang, Chuang Gan, and Song Han, \"AWQ: Activation-aware weight quantization for on-device LLM compression and acceleration,\" in Proc. Conf. on Machine Learn. and Syst., 2024.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e207"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    450,
+    314,
+    2105,
+    441
+   ],
+   "reading_order": 1,
+   "text": "Saleh Ashkboos, Amirkeivan Mohtashami, Maximilian L. Croci, Bo Li, Pashmina Cameron, Martin Jaggi, Dan Alistarh, Torsten Hoefler, and James Hensman, \"QuaRot: Outlier-free 4-bit inference in rotated llms,\" in Proc. Neural Information Processing Systems (NeurIPS), 2024.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e208"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    450,
+    484,
+    2107,
+    565
+   ],
+   "reading_order": 2,
+   "text": "Tim Dettmers, Artidoro Pagnoni, Ari Holtzman, and Luke Zettlemoyer, \"QLoRA: Efficient finetuning of quantized llms,\" in Proc. Neural Information Processing Systems (NeurIPS), 2023.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e209"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    450,
+    608,
+    2107,
+    735
+   ],
+   "reading_order": 3,
+   "text": "Rajarshi Saha, Naomi Sagan, Varun Srivastava, Andrea Goldsmith, and Mert Pilanci, \"CALDERA: Compressing large language models using low rank and low precision decomposition,\" in Proc. Neural Information Processing Systems (NeurIPS), 2024.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e210"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    450,
+    778,
+    2107,
+    904
+   ],
+   "reading_order": 4,
+   "text": "Yixiao Li, Yifan Yu, Chen Liang, Nikos Karampatziakis, Pengcheng He, Weizhu Chen, and Tuo Zhao, \"LoftQ: LoRA-fine-tuning-aware quantization for large language models,\" in Proc. Int. Conf. on Learning Representations (ICLR), 2024.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e211"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    450,
+    947,
+    2105,
+    1165
+   ],
+   "reading_order": 5,
+   "text": "Leo Gao, Jonathan Tow, Baber Abbasi, Stella Biderman, Sid Black, Anthony DiPofi, Charles Foster, Laurence Golding, Jeffrey Hsu, Alain Le Noac'h, Haonan Li, Kyle McDonell, Niklas Muennighoff, Chris Ociepa, Jason Phang, Laria Reynolds, Hailey Schoelkopf, Aviya Skowron, Lintang Sutawika, Eric Tang, Anish Thite, Ben Wang, Kevin Wang, and Andy Zou, \"The language model evaluation harness,\" 2024.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e212"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    450,
+    1208,
+    2105,
+    1334
+   ],
+   "reading_order": 6,
+   "text": "Karl Cobbe, Vineet Kosaraju, Mohammad Bavarian, Mark Chen, Heewoo Jun, Lukasz Kaiser, Matthias Plappert, Jerry Tworek, Jacob Hilton, Reiichiro Nakano, Christopher Hesse, and John Schulman, \"Training Verifiers to Solve Math Word Problems,\" arXiv:2110.14168, 2021.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e213"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    450,
+    1377,
+    2100,
+    1504
+   ],
+   "reading_order": 7,
+   "text": "Jacob Austin, Augustus Odena, Maxwell Nye, Maarten Bosma, Henryk Michalewski, David Dohan, Ellen Jiang, Carrie Cai, Michael Terry, Quoc Le, and Charles Sutton, \"Program Synthesis with Large Language Models,\" arXiv:2108.07732, 2021.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e214"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    450,
+    1547,
+    2100,
+    1628
+   ],
+   "reading_order": 8,
+   "text": "Stephen Merity, Caiming Xiong, James Bradbury, and Richard Socher, \"Pointer sentinel mixture models,\" in ICLR, 2017.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e215"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    450,
+    1670,
+    1805,
+    1707
+   ],
+   "reading_order": 9,
+   "text": "Roman Garnett, Bayesian Optimization, Cambridge University Press, 2023.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e216"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    450,
+    307,
+    1016,
+    352
+   ],
+   "reading_order": 1,
+   "text": "A Algorithm pseudocode",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e217"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    449,
+    411,
+    2107,
+    769
+   ],
+   "reading_order": 2,
+   "text": "This Appendix section provides the pseudocode of the present contribution in Algorithm 1. The algorithm inputs are the pretrained high-precision weights W, the number of annealing steps K, the rank r of the low-rank component L, the sparsity-controlling parameter κ for the row-sparse S, and the temperature schedule θk := θ0(θK-1/θ0)k/(K-1) . While the temperatures are geometrically decreasing, alternative schedules such as cosine or linear can be readily employed. Another design choice concerns the perturbation distribution, which in this work is defined as a zero-mean Gaussian with standard deviation proportional to the temperature. We leave alternative schedule and perturbation design choices for future research.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e218"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    449,
+    831,
+    2053,
+    868
+   ],
+   "reading_order": 3,
+   "text": "Algorithm 1 Simulated annealing solver for quantized, low-rank, and row-sparse decomposition",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e219"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    450,
+    1887,
+    1105,
+    1931
+   ],
+   "reading_order": 4,
+   "text": "B Memory overhead analysis",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e220"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    449,
+    1990,
+    2100,
+    2253
+   ],
+   "reading_order": 5,
+   "text": "The memory overhead is measured in bits per parameter, and is calculated for all seven attention and MLP projection types in every layer. The low-rank components L1 and L2 are stored in FP32 and employ a rank r = 32. The non-zero rows of each row-sparse matrix S and their indices are stored in FP16 and FP32 respectively. For both the NF4 and FP4 quantization schemes, one FP32 scaling factor is used per block of 64 weights without double quantization. The remaining parameters are stored in FP16. Table 2 provides a summary of the results.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e221"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    449,
+    2334,
+    2101,
+    2415
+   ],
+   "reading_order": 6,
+   "text": "Table 2: Memory storage comparison across quantization schemes in bits per parameter. Values apply to both NF4 and FP4 quantization schemes.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e222"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    449,
+    2796,
+    2101,
+    2924
+   ],
+   "reading_order": 7,
+   "text": "At a rank of r = 32, our method with ρ = 1% incurs an additional 0.12-0.14 bits per parameter relative to the ρ = 0% or the alternating optimization cases. These estimates include quantization scales and row indices.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e246"
+  }
+ ],
+ "preannotation": {
+  "tool": "docling (layout + text layer) + pix2tex (LaTeX)",
+  "version": "2.145.0",
+  "pix2tex_version": "0.1.4",
+  "date": "2026-11-16T02:03:22+00:00",
+  "options": {
+   "do_ocr": false,
+   "do_table_structure": false,
+   "do_formula_enrichment": false
+  },
+  "dpi": 300,
+  "pages_total": 8,
+  "pages_kept": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "max_pages": 0,
+  "dropped_labels": {
+   "picture": 1,
+   "table": 2,
+   "code": 1
+  },
+  "suspect_equations": [
+   "e31",
+   "e33"
+  ],
+  "status": "needs_human_correction"
+ },
+ "anotasi": {
+  "role": "A2",
+  "rev": 8,
+  "status": "selesai",
+  "pages_done": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "updated": "2026-11-25T00:56:48+07:00"
+  }
+}

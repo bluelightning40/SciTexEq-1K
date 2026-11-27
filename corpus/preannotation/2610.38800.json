@@ -1,0 +1,1910 @@
+{
+ "arxiv_id": "2610.38800",
+ "metadata": {
+  "title": "When Relevant Code Is Wrong: Runtime-Aware Context for AI Coding Agents",
+  "category": "cs.SE",
+  "queried_category": "cs",
+  "date": "2026-10-28T20:05:15Z",
+  "link": "https://arxiv.org/abs/2610.38800"
+ },
+ "split": "train",
+ "pages": [
+  {
+   "page_num": 1,
+   "image": "2610.38800_page_1.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 2,
+   "image": "2610.38800_page_2.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 3,
+   "image": "2610.38800_page_3.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 4,
+   "image": "2610.38800_page_4.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 5,
+   "image": "2610.38800_page_5.png",
+   "width": 2550,
+   "height": 3300
+  }
+ ],
+ "entities": [
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    283,
+    232,
+    2263,
+    433
+   ],
+   "reading_order": 1,
+   "text": "When Relevant Code Is Wrong: Runtime-Aware Context for AI Coding Agents",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e1"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    594,
+    514,
+    1138,
+    655
+   ],
+   "reading_order": 2,
+   "text": "Wesley K. G. Assunção North Carolina State University Raleigh, NC, USA",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e2"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1528,
+    514,
+    1956,
+    655
+   ],
+   "reading_order": 3,
+   "text": "Ramesh Periyathambi eBay Inc. San Francisco, CA, USA",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e3"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    203,
+    817,
+    1256,
+    1972
+   ],
+   "reading_order": 4,
+   "text": "Abstract-AI coding agents increasingly rely on retrieved code and development history to guide software changes. However, highly relevant artifacts may describe implementations that are inactive or incompatible with the target deployment. Neither semantic similarity nor recency establishes whether retrieved information remains applicable under feature flags, architectural migrations, and deployment-specific configurations. We challenge relevance-oriented retrieval by introducing operational context validity, a task-, deployment-, and time-dependent criterion for determining whether software evidence can legitimately guide implementation decisions. We instantiate this new retrieval principle in CASE, an agent-agnostic framework that connects repository artifacts with runtime configurations and architectural evolution, classifies evidence as valid, invalid, or unknown, and generates context packages distinguishing actionable guidance from historical rationale and unresolved constraints. We investigate its feasibility through a reproducible preliminary evaluation involving six development tasks, 15 artifacts, and three deployments. Conventional retrieval exposes 16 incompatible artifact occurrences as actionable, whereas CASE excludes them while retaining all applicable artifacts under the prototype's reference rules. Recency filtering reduces valid recall to 0.43, while removing feature-flag evidence from CASE reduces it to 0.13. Although these results demonstrate feasibility rather than improvements in coding-agent correctness, they reveal limitations of relevance-based retrieval and motivate a new research direction: enabling coding agents to reason not only about which information is relevant, but also whether it remains operationally valid.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e4"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1979,
+    1255,
+    2096
+   ],
+   "reading_order": 5,
+   "text": "Index Terms-AI coding agents, software evolution, feature flags, runtime configuration, retrieval-augmented generation, software architecture.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e5"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    565,
+    2149,
+    889,
+    2184
+   ],
+   "reading_order": 6,
+   "text": "I. INTRODUCTION",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e6"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2211,
+    1257,
+    2744
+   ],
+   "reading_order": 7,
+   "text": "AI coding agents are increasingly capable of performing complex software engineering tasks [1]. They can explore repositories, retrieve relevant historical pull requests (PRs), and propose changes across multiple files [2]. Existing research has demonstrated the importance of repository-level context for solving development tasks [3], motivating techniques that retrieve relevant code, documentation, and software dependencies [4], [5]. However, these approaches predominantly focus on identifying information that seems relevant to a task, often overlooking a fundamental question: Is the retrieved information operationally valid for the task at hand?",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e7"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2759,
+    1257,
+    2994
+   ],
+   "reading_order": 8,
+   "text": "This distinction becomes particularly important in large, continuously evolving software systems, where multiple imple- mentations, architectural versions, and runtime configurations coexist [6]–[8]. Our research is motivated by software evolution challenges encountered in collaboration with a large online",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e8"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    816,
+    2351,
+    1549
+   ],
+   "reading_order": 9,
+   "text": "marketplace. In their systems, repositories and development artifacts often capture multiple stages of a system’s evolution rather than a single, authoritative view of how it currently operates. Different implementations may coexist, services may have been replaced, and feature flags or deployment-specific configurations may determine which execution paths are active [9], [10]. Hence, source code, PRs, and documentation may seem relevant to a development task even though they describe implementations that are no longer applicable to the target environment. In this context, existing retrieval approaches can identify artifacts related to a task but do not necessarily establish whether their architectural assumptions, dependencies, and runtime conditions remain valid. Consequently, coding agents may propose technically plausible changes that are incompatible with the system’s actual operational state.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e9"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1563,
+    2353,
+    2197
+   ],
+   "reading_order": 10,
+   "text": "The underlying problem is that relevant information is not necessarily applicable information. Recent research has demonstrated that retrieved repository context can be temporally stale and induce obsolete API usage [10], that irrelevant or misleading retrieved information can harm code generation [11], and that repository-specific agent knowledge can become outdated as software evolves [12]. Evolution-aware approaches, such as Chronos, further demonstrate the value of retrieving historical development decisions [2]. However, these contributions do not directly address deployment-conditioned prescriptive validity: determining whether retrieved evidence can legitimately guide implementation decisions under a particular runtime configuration and deployment state.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e10"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1298,
+    2210,
+    2353,
+    2894
+   ],
+   "reading_order": 11,
+   "text": "We argue that this limitation calls for a shift from relevancebased retrieval toward operationally valid context selection. We introduce operational context validity, which characterizes whether a retrieved software artifact can legitimately guide an implementation decision for a particular deployment and point in time. Building on this idea, we propose CASE, a context-aware framework for existing coding agents. Rather than simply retrieving additional information, CASE connects software artifacts with runtime configurations, feature flags, and architectural history to distinguish applicable implementations from incompatible or uncertain evidence. It then generates task-specific context packages that identify which artifacts can guide implementation, which require further verification, and which should be retained only as explanatory history.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e11"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2908,
+    2346,
+    2994
+   ],
+   "reading_order": 12,
+   "text": "Our central hypothesis is that explicitly distinguishing relevance from operational validity can reduce implementation",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e12"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    218,
+    1257,
+    752
+   ],
+   "reading_order": 1,
+   "text": "decisions that conflict with the target system’s architecture and runtime configuration. We investigate this forward-looking idea through three contributions: (1) a formulation of operational context validity as a deployment- and time-dependent property of retrieved software evidence; (2) a lightweight, validity- aware context selection mechanism that can be integrated with existing coding agents; and (3) an initial proof-of-concept pilot evaluation demonstrating the feasibility of deployment-aware context selection. These contributions establish a foundation for investigating whether operationally valid context can improve the reliability of AI-assisted software evolution.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e13"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    383,
+    821,
+    1073,
+    856
+   ],
+   "reading_order": 2,
+   "text": "II. OPERATIONAL CONTEXT VALIDITY",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e14"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    901,
+    1255,
+    1137
+   ],
+   "reading_order": 3,
+   "text": "Let q denote a maintenance task, t the target system snapshot, and d a deployment context (e.g., geographic region with different regulations, enabled flags, service versions, and rollout cohort). Let a be a candidate artifact (e.g., code, test, PR, architectural decision, or incident report).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e15"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1154,
+    1255,
+    1589
+   ],
+   "reading_order": 4,
+   "text": "Conventional retrieval primarily estimates topical relevance R(a, q), the relevance of an artifact a to a task q. This relevance can be estimated through lexical matching (e.g., BM25 [13]), semantic similarity [4], or graph-based relationships among repository artifacts [5]. A high relevance score indicates that an artifact is closely related to the requested functionality and may provide useful implementation information. However, relevance alone does not establish whether the artifact reflects the system's current operational state.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e16"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1605,
+    1250,
+    1691
+   ],
+   "reading_order": 5,
+   "text": "In this work, we define an artifact's prescriptive applicability V to deployment d at time t:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e17"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    365,
+    1734,
+    1253,
+    1903
+   ],
+   "reading_order": 6,
+   "text": null,
+   "latex": "V(a\\mid d,t)=\\left\\{\\frac{\\mathrm{va}|{\\mathrm{id}},}{\\mathrm{inva}|{\\mathrm{id}},}\\quad\\begin{array}{c}{{E_{t}\\mid=\\pi_{a}(d),}}\\\\ {{E_{t}\\footnotesize\\dag=-\\pi_{a}(d),}}\\\\ {{\\mathrm{unknown},\\quad\\mathrm{otherwise.}}}\\end{array}\\right.",
+   "eq_number": "(1)",
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e18"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    203,
+    1954,
+    1257,
+    2539
+   ],
+   "reading_order": 7,
+   "text": "where πa expresses the preconditions under which the implementation represented by a applies, and Et is timestamped evidence from deployment manifests, flag configurations, service routing, and migration records. A definitive label requires sufficiently authoritative, non-conflicting evidence; missing or contradictory information yields unknown. Applicability is thus not inferred merely from a lack of runtime traces, which may reflect sampling or observability gaps. Applicability labels characterize whether an artifact can guide implementation decisions, not whether its historical content is factually correct. An operationally invalid artifact may therefore remain useful as explanatory evidence.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e19"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    203,
+    2555,
+    1252,
+    2891
+   ],
+   "reading_order": 8,
+   "text": "V is deliberately separate from R. A migration PR might have high R but V = invalid for implementing the current path. It can still be included as historical rationale, explicitly labeled as such. Conversely, a less textually similar artifact can be the applicable implementation. This distinction prevents a binary \"old means irrelevant\" rule: artifact roles (prescriptive versus explanatory) are part of the retrieval decision.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e20"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2907,
+    1250,
+    2997
+   ],
+   "reading_order": 9,
+   "text": "Evidence and scope are distinct from age. To derive πa, a lightweight prototype can use explicit source-code",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e21"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    218,
+    2353,
+    653
+   ],
+   "reading_order": 10,
+   "text": "guards, service deployment mappings, rollout rules, and migra- tion/retirement records. A commit date is only a clue: a long- lived implementation may remain active, and a new commit can target a disabled flag. Sources also have different authority. For example, a versioned flag assignment can establish that a path is enabled for a specified cohort, whereas absence from sampled production logs alone cannot establish that it is disabled. Each applicability assertion should therefore identify its source, timestamp, scope, and any unresolved conflict.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e22"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    669,
+    2347,
+    1004
+   ],
+   "reading_order": 11,
+   "text": "A useful counterexample is a regional rollback: the same old REST endpoint may be invalid for deployment d1 yet valid for d2 at the same time t. Therefore, neither globally deleting outdated-looking artifacts nor asking an LLM to prefer newer files implements operational validity. The intended inference is contextual, and the system must allow legitimate disagreement between deployments.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e23"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1298,
+    1020,
+    2353,
+    1406
+   ],
+   "reading_order": 12,
+   "text": "Core hypothesis. Holding model, candidate pool, and context-token budget constant, evidence packages that distinguish valid, invalid, and unknown artifacts will reduce deployment-incompatible implementation decisions compared with similarity-only retrieval. Gains should concentrate in systems with architectural migrations or configuration-dependent execution; little or no gain is expected for stable, singleconfiguration components.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e24"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1398,
+    1473,
+    2249,
+    1509
+   ],
+   "reading_order": 13,
+   "text": "III. A MINIMAL CASE CONTEXT FRAMEWORK",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e25"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1554,
+    2353,
+    1789
+   ],
+   "reading_order": 14,
+   "text": "The longer-term vision of CASE involves context reconstruction, runtime-aware historical retrieval, and task-specific context packages. In this preliminary work, our goal is to test the central idea with a preliminary evaluation. Figure 1 presents an overview of our framework, described in what follows.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e26"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1805,
+    2351,
+    2191
+   ],
+   "reading_order": 15,
+   "text": "Step 1: Reconstruct context. Start with a top-k repository/PR retrieval pool and create a small, versioned context graph for the requested service. Its nodes represent artifacts, implementations, flags, deployments, and services; its edges include guards, deployed-in, calls, and supersedes. Links may come from configuration exports, service inventories, PR metadata, and a limited set of developer-verified mappings. The graph is a mechanism for collecting validity evidence.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e27"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2206,
+    2353,
+    2642
+   ],
+   "reading_order": 16,
+   "text": "Step 2: Evaluate applicability. For each candidate artifact, evaluate V (a | d, t) with explicit provenance. A retired REST path is excluded from prescriptive recommendations if the target service has been superseded; a flag-guarded implementation is only considered applicable when its activation conditions are supported. Unknowns remain visible and may trigger a question or additional retrieval. Because flags can be conditional on user cohorts and live rollouts, a global \"on/off\" assumption is insufficient.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e28"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2658,
+    2351,
+    2994
+   ],
+   "reading_order": 17,
+   "text": "Step 3: Package evidence for an agent. Construct PB(q, d, t) under a token budget B, deployment d at time t. Each actionable claim contains an artifact pointer, applicability scope, evidence timestamp, and status. The package prioritizes currently applicable patterns, retains obsolete decisions only as labeled explanatory history, and states important unresolved constraints and relevant tests. An existing agent receives the",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e29"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1058,
+    792,
+    1492,
+    834
+   ],
+   "reading_order": 1,
+   "text": "Task q | deployment d | time t",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e30"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1109,
+    1257,
+    1194
+   ],
+   "reading_order": 2,
+   "text": "package through its normal context interface; no model fine- tuning or autonomous production modification is assumed.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e31"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    204,
+    905,
+    2346,
+    1009
+   ],
+   "reading_order": 3,
+   "text": "Fig. 1. Overview of CASE. The framework reconstructs software context from heterogeneous artifacts, assesses their operational validity for a target deployment and system state, and generates a task-specific context package for an AI coding agent. Applicable implementations are distinguished from obsolete historical evidence and unresolved configuration constraints.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e32"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    444,
+    1257,
+    1010,
+    1293
+   ],
+   "reading_order": 4,
+   "text": "IV. PRELIMINARY EVALUATION",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e33"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1335,
+    1251,
+    1570
+   ],
+   "reading_order": 5,
+   "text": "We conducted a preliminary evaluation to investigate whether operational validity can improve the selection of software context and distinguish applicable implementation evidence from outdated or deployment-incompatible artifacts. We address three research questions (RQs):",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e34"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    246,
+    1596,
+    1250,
+    1683
+   ],
+   "reading_order": 6,
+   "text": "RQ1: To what extent does topical relevance diverge from operational validity?",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e35"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    246,
+    1695,
+    1250,
+    1782
+   ],
+   "reading_order": 7,
+   "text": "RQ2: Can validity-aware context selection reduce the inclusion of operationally incompatible artifacts?",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e36"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    246,
+    1795,
+    1250,
+    1882
+   ],
+   "reading_order": 8,
+   "text": "RQ3: How do runtime configurations and architectural history influence context selection?",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e37"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    203,
+    1908,
+    1257,
+    2692
+   ],
+   "reading_order": 9,
+   "text": "Prototype and Experimental Setup. We implemented a proof of concept for CASE using an illustrative merchant-trust application developed in Java with Spring Boot. Although illustrative, this example mirrors a real case faced by a large online marketplace. The prototype, including its source code, deployment configurations, evaluation tasks, and reproducible experimental results, is publicly available in our replication package [14]. The application exposes a merchant trust score through two alternative implementations: a legacy REST endpoint and a newer GraphQL architecture supporting pluggable signals. The applicability of each implementation depends on deployment-specific feature flags and architectural evolution. For example, the U.S. deployment migrated to GraphQL, whereas the European deployment subsequently rolled back to REST. The Asia-Pacific deployment contains a partially enabled GraphQL configuration with unresolved cohort information.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e38"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2709,
+    1255,
+    2994
+   ],
+   "reading_order": 10,
+   "text": "The evaluation comprises 15 artifacts, including source code, tests, historical pull requests, and architectural documentation, across three deployments and six development tasks. The tasks cover architectural migrations (two), feature-flag and regional variations (two), and stable components (two). Each task specifies a target deployment and time, and only artifacts",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e39"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1689,
+    2346,
+    1774
+   ],
+   "reading_order": 11,
+   "text": "available at that time are considered. A BM25 retriever [13] produces the top-eight candidate artifacts for each task.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e40"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1303,
+    1114,
+    2343,
+    1255
+   ],
+   "reading_order": 12,
+   "text": "TABLE I RESULTS OF THE SYNTHETIC PILOT. PRECISION (P) AND RECALL (R) ARE TASK-LEVEL MEANS; INCOMPATIBLE (INC.) AND UNKNOWN (UNK.) ARE TOTAL ACTIONABLE ARTIFACT OCCURRENCES.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e41"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1531,
+    1311,
+    1655,
+    1337
+   ],
+   "reading_order": 13,
+   "text": "Condition",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e42"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1835,
+    1311,
+    2115,
+    1337
+   ],
+   "reading_order": 14,
+   "text": "P R Inc. Unk.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e43"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1531,
+    1367,
+    1707,
+    1392
+   ],
+   "reading_order": 15,
+   "text": "Semantic Only",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e44"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1818,
+    1367,
+    2016,
+    1392
+   ],
+   "reading_order": 16,
+   "text": "0.50 1.00 16",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e45"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2078,
+    1367,
+    2092,
+    1392
+   ],
+   "reading_order": 17,
+   "text": "5",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e46"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1531,
+    1400,
+    1731,
+    1425
+   ],
+   "reading_order": 18,
+   "text": "Recency Filtered",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e47"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1818,
+    1400,
+    2009,
+    1425
+   ],
+   "reading_order": 19,
+   "text": "0.43 0.43 6",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e48"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2078,
+    1400,
+    2092,
+    1425
+   ],
+   "reading_order": 20,
+   "text": "5",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e49"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1531,
+    1433,
+    2016,
+    1458
+   ],
+   "reading_order": 21,
+   "text": "Semantic + Raw Cfg. 0.50 1.00 16",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e50"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2078,
+    1433,
+    2092,
+    1458
+   ],
+   "reading_order": 22,
+   "text": "5",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e51"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1531,
+    1465,
+    1608,
+    1491
+   ],
+   "reading_order": 23,
+   "text": "CASE",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e52"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1818,
+    1465,
+    2009,
+    1491
+   ],
+   "reading_order": 24,
+   "text": "1.00 1.00 0",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e53"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2078,
+    1465,
+    2092,
+    1491
+   ],
+   "reading_order": 25,
+   "text": "0",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e54"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1531,
+    1499,
+    1732,
+    1524
+   ],
+   "reading_order": 26,
+   "text": "CASE w/o Flags",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e55"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1818,
+    1499,
+    2009,
+    1524
+   ],
+   "reading_order": 27,
+   "text": "0.33 0.13 0",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e56"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2078,
+    1499,
+    2092,
+    1524
+   ],
+   "reading_order": 28,
+   "text": "0",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e57"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1531,
+    1533,
+    2009,
+    1558
+   ],
+   "reading_order": 29,
+   "text": "CASE w/o Lineage 1.00 1.00 0",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e58"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2078,
+    1533,
+    2092,
+    1558
+   ],
+   "reading_order": 30,
+   "text": "0",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e59"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1293,
+    1793,
+    2353,
+    2328
+   ],
+   "reading_order": 31,
+   "text": "We compare four conditions: (1) Semantic Only, which retrieves artifacts based on topical relevance; (2) Recency Filtered, which applies a 180-day recency window; (3) Semantic + Raw Configuration, which supplements retrieved artifacts with deployment configuration without assessing applicability; and (4) CASE Validity Package, which classifies artifacts as valid, invalid, or unknown using timestamped configuration and architectural evidence. All conditions start from the same candidate pool and use a common budget of approximately 1,500 tokens. We additionally evaluate two ablations that remove feature-flag evidence or architectural lineage information.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e60"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1298,
+    2348,
+    2351,
+    2832
+   ],
+   "reading_order": 32,
+   "text": "We measure valid precision, the proportion of actionable artifacts that are applicable to the target deployment; valid recall, the proportion of applicable artifacts in the candidate pool retained as actionable; and the numbers of incompatible and unknown artifacts presented as actionable. For conventional retrieval, all retrieved artifacts are considered actionable. For CASE, only artifacts classified under ACT ON are actionable, while uncertain and incompatible artifacts are retained under VERIFY and EXPLAIN, respectively. Precision and recall are averaged across tasks.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e61"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2851,
+    2334,
+    2888
+   ],
+   "reading_order": 33,
+   "text": "Results. Table I summarizes the deterministic replay results.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e62"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1298,
+    2908,
+    2353,
+    2994
+   ],
+   "reading_order": 34,
+   "text": "RQ1: Relevance does not guarantee operational validity. Although semantic retrieval identifies all applicable artifacts",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e63"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    203,
+    218,
+    1257,
+    653
+   ],
+   "reading_order": 1,
+   "text": "within the candidate pools (recall of 1.00), only half of the artifacts it presents as actionable are applicable on average (precision of 0.50). Across six tasks, it exposes 16 incompatible and five uncertain artifact occurrences. Recency filtering re- duces incompatible occurrences to six but also decreases recall to 0.43. Notably, after the European deployment rolled back to REST, the four artifacts retained by recency filtering for that task were all incompatible. These observations illustrate why neither relevance nor recency alone establishes applicability.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e64"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    666,
+    1257,
+    1151
+   ],
+   "reading_order": 2,
+   "text": "RQ2: Explicit validity assessment changes actionable context. CASE achieves precision and recall of 1.00 in the synthetic replay, with no incompatible or uncertain artifacts presented as actionable. In contrast, supplementing semantic retrieval with raw configuration data produces the same artifact-selection metrics as semantic retrieval alone. This difference reflects CASE's explicit classification and separation of retrieved evidence, rather than the availability of additional configuration information. Whether a coding agent could independently infer applicability from raw configuration remains an open question.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e65"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    201,
+    1165,
+    1257,
+    1700
+   ],
+   "reading_order": 3,
+   "text": "RQ3: Runtime evidence determines context applicability. Removing feature-flag evidence reduces CASE's recall from 1.00 to 0.13, as previously actionable artifacts become uncertain. Removing architectural lineage evidence produces no change in this fixture because feature-flag information already determines the applicable paths. We additionally replayed identical development requests against different deployments while holding the repository snapshot constant. CASE correctly changes its actionable context from the GraphQL implementation in us-prod to the REST implementation in eu-prod, demonstrating deployment-dependent context selection.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e66"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    203,
+    1713,
+    1257,
+    2298
+   ],
+   "reading_order": 4,
+   "text": "Limitations. Our pilot is a feasibility evaluation rather than an independent assessment of effectiveness. Artifact relationships and applicability conditions are manually curated, and the reference labels follow the same rules implemented by CASE's evaluator. Consequently, its perfect precision and recall are expected under the fixture's assumptions and should not be interpreted as evidence of generalization. Furthermore, the evaluation measures context selection, not the correctness of coding-agent decisions or generated patches. Larger studies with independently established ground truth and real development tasks are necessary to determine whether validity-aware packages improve downstream agent performance.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e67"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    360,
+    2344,
+    1094,
+    2380
+   ],
+   "reading_order": 5,
+   "text": "V. NEW IDEAS AND EMERGING RESULTS",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e68"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2410,
+    1257,
+    2894
+   ],
+   "reading_order": 6,
+   "text": "CASE introduces a new perspective on repository-aware retrieval: beyond identifying relevant artifacts, coding agents must know whether those artifacts can legitimately guide implementation decisions. The preliminary evaluation reveals two important implications. First, identical tasks can require different implementation evidence across deployments, challenging retrieval approaches that assume a single repository state. Second, feature-flag evidence substantially influences applicability decisions, whereas architectural-lineage information provides no additional benefit in the current synthetic fixture.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e69"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2908,
+    1252,
+    2994
+   ],
+   "reading_order": 7,
+   "text": "These emerging results motivate treating operational validity as an explicit, evidence-backed property of retrieved context",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e70"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1299,
+    218,
+    2353,
+    453
+   ],
+   "reading_order": 8,
+   "text": "rather than an implicit consequence of relevance or recency. The resulting research direction is to investigate whether validity-aware context selection can improve coding-agent decisions while accounting for incomplete evidence, evolving configurations, and the cost of context reconstruction.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e71"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1637,
+    501,
+    2011,
+    536
+   ],
+   "reading_order": 9,
+   "text": "VI. RELATED WORK",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e72"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    567,
+    2353,
+    1300
+   ],
+   "reading_order": 10,
+   "text": "Retrieval-augmented code generation (CodeRAG) improves access to repository-specific information, but its effectiveness depends on which artifacts are selected: similar-code retrieval can introduce irrelevant or misleading context [4], [15]. Structural approaches such as DraCo, RepoGraph, and RepoHyper use dataflow or repository graphs to recover cross-file relationships and improve retrieval [5], [16], [17]. More recently, Chronos has connected historical pull requests to help agents reason about software evolution and reuse engineering experience [2]. Behavioral studies of coding agents likewise motivate examining how agents use context rather than relying on resolution rates alone [18]. These approaches motivate richer contextual representations; CASE addresses a complementary decision: whether a retrieved artifact should be used as prescriptive evidence for a particular system state.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e73"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1315,
+    2353,
+    1749
+   ],
+   "reading_order": 11,
+   "text": "Weng et al. show that stale cross-file snippets can induce obsolete API usage [10]. However, operational validity is not equivalent to recency. Feature toggles can activate different paths for different deployments or user cohorts [7], and studies of their lifecycle show that toggles may persist or be removed as systems evolve [19]. Research also connects feature toggles and configuration options within a common software-configuration model [20]. CASE builds on these insights by separating topical relevance from deployment- and time-conditioned applicability.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e74"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1637,
+    1796,
+    2009,
+    1832
+   ],
+   "reading_order": 12,
+   "text": "VII. FUTURE PLANS",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e75"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1298,
+    1862,
+    2353,
+    2595
+   ],
+   "reading_order": 13,
+   "text": "We plan to extend CASE with provenance-preserving integration of configuration, runtime, and architectural evidence, and evaluate it using independently annotated development tasks. Controlled experiments will compare CASE with conventional retrieval, recency filtering, and simpler configuration-aware alternatives under equivalent context budgets. We will assess both context-selection quality and downstream outcomes, including implementation planning, patch correctness, and deployment compatibility. We will also investigate cases requiring architectural-lineage reasoning, incomplete or conflicting configuration evidence, and the trade-offs among context accuracy, abstention, retrieval cost, and scalability. Ultimately, we aim to establish whether explicitly reasoning about the operational validity of software evidence can make AI coding agents more reliable in evolving, configurable software systems.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e76"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1647,
+    2643,
+    1998,
+    2678
+   ],
+   "reading_order": 14,
+   "text": "VIII. CONCLUSION",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e77"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2708,
+    2353,
+    2994
+   ],
+   "reading_order": 15,
+   "text": "This work introduces operational context validity as a fundamental requirement for AI coding agents: retrieved software evidence must not only be relevant to a devel- opment task but also applicable to its target deployment and system state. CASE operationalizes this principle by connecting repository artifacts with runtime configurations and",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e78"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    218,
+    1257,
+    553
+   ],
+   "reading_order": 1,
+   "text": "architectural evolution, distinguishing actionable evidence from incompatible historical information and unresolved constraints. Our preliminary evaluation demonstrates the feasibility of this approach: in a synthetic merchant-trust scenario, CASE excluded 16 incompatible artifact occurrences that conventional retrieval exposed while retaining all applicable artifacts under the prototype’s reference rules.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e79"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    546,
+    587,
+    910,
+    623
+   ],
+   "reading_order": 2,
+   "text": "DATA AVAILABILITY",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e80"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    246,
+    649,
+    1257,
+    684
+   ],
+   "reading_order": 3,
+   "text": "A replication package for our pilot is publicly available [14].",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e81"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    611,
+    719,
+    843,
+    754
+   ],
+   "reading_order": 4,
+   "text": "REFERENCES",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e82"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    221,
+    783,
+    1254,
+    924
+   ],
+   "reading_order": 5,
+   "text": "J. Yang, C. Jimenez, A. Wettig, K. Lieret, S. Yao, K. Narasimhan, and O. Press, \"Swe-agent: Agent-computer interfaces enable automated software engineering,\" Advances in Neural Information Processing Systems, vol. 37, pp. 50528-50652, 2024.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e83"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    221,
+    933,
+    1256,
+    1036
+   ],
+   "reading_order": 6,
+   "text": "X. Yin, Y. Zhang, Z. Peng, C. Ni, Z. Cui, and X. Xin, \"Chronos enables code agents to reason over software evolution,\" 2026. [Online]. Available: https://arxiv.org/abs/2610.11578",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e84"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    221,
+    1045,
+    1256,
+    1223
+   ],
+   "reading_order": 7,
+   "text": "C. E. Jimenez, J. Yang, A. Wettig, S. Yao, K. Pei, O. Press, and K. Narasimhan, \"SWE-bench: Can language models resolve real-world GitHub issues?\" in International Conference on Learning Representations (ICLR), 2024. [Online]. Available: https://openreview. net/forum?id=VTF8yNQM66",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e85"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    221,
+    1231,
+    1255,
+    1409
+   ],
+   "reading_order": 8,
+   "text": "W. Gu, J. Chen, Y. Wang, T. Jiang, X. Li, M. Liu, X. Liu, Y. Ma, and Z. Zheng, \"What to retrieve for effective retrieval-augmented code generation? an empirical study and beyond,\" in International Conference on Software Engineering (ICSE), 2026. [Online]. Available: https://arxiv.org/abs/2503.20589",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e86"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    221,
+    1418,
+    1255,
+    1596
+   ],
+   "reading_order": 9,
+   "text": "S. Ouyang, W. Yu, K. Ma, Z. Xiao, Z. Zhang, M. Jia, J. Han, H. Zhang, and D. Yu, \"RepoGraph: Enhancing AI software engineering with repository-level code graph,\" in International Conference on Learning Representations (ICLR), 2025. [Online]. Available: https://arxiv.org/abs/2410.14684",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e87"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    221,
+    1605,
+    1250,
+    1708
+   ],
+   "reading_order": 10,
+   "text": "A. Lercher, J. Glock, C. Macho, and M. Pinzger, \"Microservice api evolution in practice: A study on strategies and challenges,\" Journal of Systems and Software, vol. 215, p. 112110, 2024.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e88"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    221,
+    1717,
+    1254,
+    1858
+   ],
+   "reading_order": 11,
+   "text": "M. T. Rahman, L.-P. Querel, P. C. Rigby, and B. Adams, \"Feature toggles: Practitioner practices and a case study,\" in Proceedings of the 13th International Conference on Mining Software Repositories. ACM, 2016, pp. 201-211.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e89"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    221,
+    1867,
+    1250,
+    1970
+   ],
+   "reading_order": 12,
+   "text": "H. M. Ayas, P. Leitner, and R. Hebig, \"An empirical study of the systemic and technical migration towards microservices,\" Empirical Software Engineering, vol. 28, no. 4, p. 85, 2023.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e90"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1317,
+    224,
+    2350,
+    327
+   ],
+   "reading_order": 13,
+   "text": "S. Ducasse and D. Pollet, \"Software architecture reconstruction: A process-oriented taxonomy,\" IEEE Transactions on Software Engineering, vol. 35, no. 4, pp. 573-591, 2009.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e91"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    336,
+    2350,
+    439
+   ],
+   "reading_order": 14,
+   "text": "H. Weng, Q. Yang, H. Fu, H. Pan, and X. Lv, \"When retrieval hurts code completion: A diagnostic study of stale repository context,\" 2026, arXiv:2605.14478. [Online]. Available: https://arxiv.org/abs/2605.14478",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e92"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    448,
+    2351,
+    663
+   ],
+   "reading_order": 15,
+   "text": "D. Wu, W. U. Ahmad, D. Zhang, M. K. Ramanathan, and X. Ma, \"Repoformer: Selective retrieval for repository-level code completion,\" in Proceedings of the 41st International Conference on Machine Learning, ser. Proceedings of Machine Learning Research, vol. 235. PMLR, 2024, pp. 53270-53290. [Online]. Available: https://proceedings.mlr.press/v235/wu24a.html",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e93"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    672,
+    2352,
+    813
+   ],
+   "reading_order": 16,
+   "text": "C. Duan, G. Shi, Z. Mao, G. Zhang, H. Liang, Y. Piao, Y. Wu, Z. Yao, K. Huang, W. Huang, L. Sun, S. Yan, and W. Zhang, \"Repo2Skill-Evo: Repository skills go stale in silence,\" 2026. [Online]. Available: https://arxiv.org/abs/2608.21964",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e94"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    822,
+    2351,
+    925
+   ],
+   "reading_order": 17,
+   "text": "S. Robertson and H. Zaragoza, \"The probabilistic relevance framework: Bm25 and beyond,\" Foundations and trends® in information retrieval, vol. 4, no. 1-2, pp. 1-174, 2009.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e95"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    934,
+    2352,
+    1112
+   ],
+   "reading_order": 18,
+   "text": "W. K. G. Assunção and R. Periyathambi, \"CASE Merchant Trust: A prototype for runtime-aware software context validation,\" GitHub repository, 2026, prototype, synthetic evaluation dataset, experimental scripts, and results. [Online]. Available: https://github.com/ rameshperiyathambi/case-merchant-trust",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e96"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    1120,
+    2346,
+    1224
+   ],
+   "reading_order": 19,
+   "text": "N. L. Hai, D. M. Nguyen, and N. D. Q. Bui, \"On the impacts of contexts on repository-level code generation,\" in Findings of the Association for Computational Linguistics: NAACL, 2025, pp. 1496-1524.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e97"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    1225,
+    2351,
+    1403
+   ],
+   "reading_order": 20,
+   "text": "W. Cheng, Y. Wu, and W. Hu, \"Dataflow-guided retrieval augmentation for repository-level code completion,\" in Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers). Association for Computational Linguistics, 2024, pp. 79577977. [Online]. Available: https://aclanthology.org/2024.acl-long.431/",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e98"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    1412,
+    2352,
+    1590
+   ],
+   "reading_order": 21,
+   "text": "H. N. Phan, H. N. Phan, T. N. Nguyen, and N. D. Q. Bui, \"RepoHyper: Search-expand-refine on semantic graphs for repository-level code completion,\" in Proceedings of the Second IEEE/ACM International Conference on AI Foundation Models and Software Engineering (FORGE), 2025.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e99"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    1599,
+    2352,
+    1702
+   ],
+   "reading_order": 22,
+   "text": "T. Mehtiyev and W. Assunção, \"Beyond resolution rates: Behavioral drivers of coding agent success and failure,\" 2026, arXiv:2604.02547. [Online]. Available: https://arxiv.org/abs/2604.02547",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e100"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    1711,
+    2350,
+    1814
+   ],
+   "reading_order": 23,
+   "text": "J. Hoyos, R. Abdalkareem, S. Mujahid, E. Shihab, and A. E. Bedoya, \"On the removal of feature toggles,\" Empirical Software Engineering, vol. 26, no. 1, p. 15, 2021.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e101"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    1823,
+    2352,
+    1964
+   ],
+   "reading_order": 24,
+   "text": "R. Mahdavi-Hezaveh, S. Fatima, and L. Williams, \"Paving a path for a combined family of feature toggle and configuration option research,\" ACM Transactions on Software Engineering and Methodology, vol. 33, no. 7, 2024.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e102"
+  }
+ ],
+ "preannotation": {
+  "tool": "docling (layout + text layer) + pix2tex (LaTeX)",
+  "version": "2.145.0",
+  "pix2tex_version": "0.1.4",
+  "date": "2026-11-16T01:43:01+00:00",
+  "options": {
+   "do_ocr": false,
+   "do_table_structure": false,
+   "do_formula_enrichment": false
+  },
+  "dpi": 300,
+  "pages_total": 5,
+  "pages_kept": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "max_pages": 0,
+  "dropped_labels": {
+   "picture": 1,
+   "table": 1
+  },
+  "suspect_equations": [
+   "e18"
+  ],
+  "status": "needs_human_correction"
+ }
+}

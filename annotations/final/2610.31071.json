@@ -1,0 +1,3577 @@
+{
+ "arxiv_id": "2610.31071",
+ "metadata": {
+  "title": "Conditional Mean Flows for Frequency-Domain Scattered Wavefield Generation",
+  "category": "physics.geo-ph",
+  "queried_category": "physics",
+  "date": "2026-10-22T10:49:29Z",
+  "link": "https://arxiv.org/abs/2610.31071"
+ },
+ "split": "test",
+ "pages": [
+  {
+   "page_num": 1,
+   "image": "2610.31071_page_1.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 2,
+   "image": "2610.31071_page_2.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 3,
+   "image": "2610.31071_page_3.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 4,
+   "image": "2610.31071_page_4.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 5,
+   "image": "2610.31071_page_5.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 6,
+   "image": "2610.31071_page_6.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 7,
+   "image": "2610.31071_page_7.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 8,
+   "image": "2610.31071_page_8.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 9,
+   "image": "2610.31071_page_9.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 10,
+   "image": "2610.31071_page_10.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 11,
+   "image": "2610.31071_page_11.png",
+   "width": 2550,
+   "height": 3300
+  }
+ ],
+ "entities": [
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    223,
+    254,
+    2327,
+    435
+   ],
+   "reading_order": 1,
+   "text": "Conditional Mean Flows for Frequency-Domain Scattered Wavefield Generation",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e1"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1000,
+    486,
+    1550,
+    526
+   ],
+   "reading_order": 2,
+   "text": "Lipeng Lai and Shaohuan Zu",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e2"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    691,
+    1250,
+    1762
+   ],
+   "reading_order": 3,
+   "text": "Abstract-Frequency-domain wavefield modeling underpins seismic imaging and inversion, where repeated Helmholtz solutions become costly as velocity models, source locations, and frequencies vary. Neural operators learn mappings between physical fields, and their accuracy can decline outside the training distribution. Diffusion models learn wavefield distributions and generally require repeated sampling evaluations to produce accurate fields. A conditional mean flows model is introduced for complex scattered-wavefield generation. The analytical background wavefield serves as a condition alongside the velocity model, supplying spatially organized information about the source location and frequency. Learning the scattered wavefield avoids the point-source singularity in the target and supports generalization across these physical conditions. The model estimates the average transport velocity over a finite interval connecting Gaussian noise to the scattered field. This representation captures the accumulated displacement and permits both full-interval onestep generation and interval-partitioned sampling. Trained on OpenFWI, the model is evaluated on in-distribution and outof-distribution velocity structures, frequency generalization, and inference efficiency. In most evaluated settings, one-step mean flows sampling achieves lower wavefield error than multi-step diffusion. Because each sampling step requires another network evaluation, accurate one-step generation also reduces inference time. These results indicate that mean flows can provide accurate and efficient frequency-domain scattered-wavefield generation.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e3"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1796,
+    1250,
+    1871
+   ],
+   "reading_order": 4,
+   "text": "Index Terms-Frequency-domain modeling, Helmholtz equation, mean flows, neural operators, scattered wavefields.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e4"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    565,
+    1975,
+    889,
+    2011
+   ],
+   "reading_order": 5,
+   "text": "I. INTRODUCTION",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e5"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2050,
+    1250,
+    2836
+   ],
+   "reading_order": 6,
+   "text": "F REQUENCY-DOMAIN acoustic modeling is a central component of seismic imaging, reverse-time migration, and full-waveform inversion, all of which require wavefields to be evaluated repeatedly as the velocity model, source position, or frequency changes [1], [2]. By representing the steadystate response at an individual frequency, the frequencydomain formulation is particularly useful for multifrequency and multiscale inversion workflows. Its accuracy is nevertheless critical: in heterogeneous media, small phase errors can accumulate into distorted interference patterns and bias the resulting imaging or inversion. At each frequency, the forward problem reduces to a large, sparse, and indefinite Helmholtz system. Finite-difference, finite-element, and pseudo-spectral schemes provide accurate reference solutions, but their runtime and memory demands grow with model extent, frequency, dimensionality, and the number of sources or right-hand sides",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e6"
+  },
+  {
+   "type": "text_block",
+   "subtype": "footnote",
+   "bbox": [
+    204,
+    2899,
+    1250,
+    3003
+   ],
+   "reading_order": 7,
+   "text": "Lipeng Lai and Shaohuan Zu are with the Key Laboratory of Earth Exploration and Information Technology of Ministry of Education and the College of Geophysics, Chengdu University of Technology, Chengdu, China.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e7"
+  },
+  {
+   "type": "text_block",
+   "subtype": "footnote",
+   "bbox": [
+    204,
+    3012,
+    1250,
+    3115
+   ],
+   "reading_order": 8,
+   "text": "Shaohuan Zu is also with the State Key Laboratory of Oil and Gas Reservoir Geology and Exploitation, Chengdu University of Technology, Chengdu, China.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e8"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    690,
+    2346,
+    1074
+   ],
+   "reading_order": 9,
+   "text": "[3], [4], [5], [6]. The burden is especially severe for highresolution three-dimensional models and for workflows that involve many shots and repeated model updates. Although the cost is manageable for an isolated simulation, it becomes a bottleneck in inversion loops, uncertainty studies, and parameter sweeps. The practical challenge is therefore to retain the phase-sensitive accuracy of numerical solvers while making repeated wavefield evaluations substantially cheaper.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e9"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1088,
+    2346,
+    2419
+   ],
+   "reading_order": 10,
+   "text": "Physics-informed neural networks (PINNs) and neural operators have opened two complementary routes toward this goal. PINNs encode the governing equation and boundary conditions in a residual loss, reducing the need for paired labels and providing a mesh-independent coordinate representation [7], [8]. In seismic modeling, PINNs have been applied to Helmholtz wavefield simulation, time-domain acoustic wave-equation simulation, frequency continuation, solving the frequency-domain acoustic and machine-learned Green'sfunction solutions [9], [10], [11], [12], [13]. Their limitation is that solving a new medium or source configuration still requires a costly optimization process, while oscillatory wavefields make spectral bias, residual weighting, and highfrequency convergence difficult to control. Neural operators instead represent mappings between discretized physical fields. In a Fourier neural operator, the integral kernel is parameterized in the Fourier domain, allowing learned spectral interactions to couple distant spatial locations in a field-tofield transformation [14]. These methods have been applied to wavefield forward and inverse problems, elastic waveequation simulation and scattered-wavefield prediction, [15], [16], [17], [18], [19], [20], [21]. These models are typically used as deterministic regressors: their accuracy depends on the coverage of the training-data distribution, fine-scale and high-frequency information may be lost during prediction, and generalization to new geological structures, frequencies, or source locations remains difficult.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e10"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2433,
+    2346,
+    3116
+   ],
+   "reading_order": 11,
+   "text": "Generative models offer a probabilistic alternative to de- terministic surrogates. Diffusion models first became widely used for high-fidelity image generation by learning the data distribution through a gradual noise-corruption process and reversing that process during sampling [22]. In geophysics, diffusion models have been applied to seismic-data interpola- tion, seismic-noise attenuation, resolution enhancement, full- waveform-inversion regularization, and velocity-model gen- eration [23], [24], [25], [26], [27]. For problems governed by partial differential equations (PDEs), this probabilistic formulation is especially useful because it can represent com- plex solution distributions and condition field reconstruction on physical constraints or partial observations [28], [29]. More recently, Cheng et al. [30] developed a physics-guided",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e11"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    241,
+    1250,
+    725
+   ],
+   "reading_order": 1,
+   "text": "generative neural operator for Helmholtz wavefield solutions by incorporating Helmholtz-residual information into condi- tional diffusion sampling. Diffusion models learn to reverse a sequence of noise levels, so each sample is progressively denoised through multiple Markov transitions and typically requires a network evaluation at each transition [22], [31]. This repeated sampling increases inference cost, while aggressively reducing the number of steps can degrade wavefield fidelity. These limitations motivate transport formulations with a more direct connection between the noise and data distributions.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e12"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    814,
+    1250,
+    1846
+   ],
+   "reading_order": 2,
+   "text": "Flow Matching addresses this limitation through deterministic transport. It learns a velocity field for an ordinary differential equation (ODE) connecting a Gaussian prior to the data distribution [32], [33]. Recent flow-matched neural operators extend this idea to learning continuous-time PDE dynamics [34]. Because inference follows this continuous trajectory rather than a long denoising chain, the trajectory can be integrated with larger time steps; the required number of evaluations is determined by the numerical accuracy of the ODE integration and the curvature of the learned marginal trajectory. Thus, Flow Matching can reduce sampling cost, but a coarse solver still introduces integration error. The mean flows model addresses this limitation by learning the displacement accumulated over a finite interval. It parameterizes the interval-average velocity as a function of the current state and the requested interval [35]. The same parameterization can be evaluated over a sequence of intervals for a controllable rollout, while the full prior-to-data interval gives a one-step operating point. The mean flows identity provides the training relation between average and instantaneous velocities and makes the interval-average field tractable to learn [35], [36].",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e13"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1935,
+    1250,
+    3116
+   ],
+   "reading_order": 3,
+   "text": "To reduce the cost of repeated wavefield simulations and generative sampling, a conditional mean flows framework is introduced for complex frequency-domain scattered-wavefield generation [35], [36]. The central challenge is to obtain a sufficiently accurate wavefield update without evaluating a generative transport or denoising field at every intermediate step. The mean flows model addresses this challenge by learning the average transport velocity over a finite interval from Gaussian noise to the target field. The interval-average velocity represents the displacement accumulated along the transport path, supporting a full-interval update and partitioned rollouts when additional refinement is required. The condition combines the velocity model with the real and imaginary components of an analytical background wavefield, providing source and frequency information, while the scatteredwavefield target removes the point-source singularity [20]. On the OpenFWI benchmark [37], the normalized scattered field is connected to Gaussian noise through a conditional linear path. The resulting framework is evaluated on in-distribution and out-of-distribution geological structures, frequency extrapolation, and inference efficiency. The results show that one-step mean flows sampling generally produces more accurate wavefields than multi-step diffusion in the evaluated in-distribution settings and at training frequencies.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e14"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1711,
+    241,
+    1935,
+    277
+   ],
+   "reading_order": 4,
+   "text": "II. METHOD",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e15"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1300,
+    307,
+    1771,
+    343
+   ],
+   "reading_order": 5,
+   "text": "A. The Helmholtz Equation",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e16"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    373,
+    2346,
+    857
+   ],
+   "reading_order": 6,
+   "text": "Frequency-domain acoustic wave propagation is considered in a two-dimensional heterogeneous medium. Let U(x, z, ω) denote the complex-valued total wavefield at spatial coordinates (x, z) and angular frequency ω, and let v(x, z) denote the spatially varying physical velocity model. The angular frequency is related to the frequency f in Hz by ω = 2πf. To separate the source response from the velocity-induced scattering, the total wavefield is decomposed into a background component U0 and a scattered component δU [9]. The scattered wavefield then satisfies",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e17"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1437,
+    876,
+    2185,
+    1006
+   ],
+   "reading_order": 7,
+   "text": null,
+   "latex": "\\begin{cases}\\frac{\\omega^{2}}{v^{2}}\\delta U+\\nabla^{2}\\delta U+\\omega^{2}\\left(\\frac{1}{v^{2}}-\\frac{1}{v_{0}^{2}}\\right)U_{0}=0,\\\\ \\delta U=U-U_{0},\\end{cases}",
+   "eq_number": "(1)",
+   "page_num": 2,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e18"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1034,
+    2346,
+    1320
+   ],
+   "reading_order": 8,
+   "text": "where v0 is a reference velocity used to construct the background wavefield, U0 is the corresponding solution in the reference medium, and ∇2 is the spatial Laplacian. This formulation removes the point-source singularity from the learning target and places the velocity dependence in the scattering term.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e19"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1333,
+    2346,
+    1470
+   ],
+   "reading_order": 9,
+   "text": "For a constant reference velocity v0, the background wavefield can be computed analytically from the two-dimensional Green's function:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e20"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1366,
+    1492,
+    2246,
+    1593
+   ],
+   "reading_order": 10,
+   "text": null,
+   "latex": "U_{0}(x,z)=\\frac{\\mathrm{i}}{4}H_{0}^{(2)}\\left(\\frac{\\omega}{v_{0}}\\sqrt{(x-x_{s})^{2}+(z-z_{s})^{2}}\\right),",
+   "eq_number": "(2)",
+   "page_num": 2,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e21"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1625,
+    2346,
+    1973
+   ],
+   "reading_order": 11,
+   "text": "where H(2) 0 denotes the zeroth-order Hankel function of the second kind and (xs, zs) is the source location. The analytical background field contains the source-position and frequency information in a spatially organized form. Accordingly, the velocity model and the real and imaginary parts of U0 are used as the input condition, and the real and imaginary parts of δU are predicted.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e22"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1988,
+    2346,
+    2373
+   ],
+   "reading_order": 12,
+   "text": "In this study, the velocity model and the real and imaginary components of the analytical background wavefield are used as inputs to predict the corresponding scattered wavefield. This formulation avoids the point-source singularity in the learning target and provides explicit prior information about the source location and frequency, which can improve generalization across source configurations and frequencies [9], [38]. The conditional operator is therefore written as",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e23"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1489,
+    2410,
+    2157,
+    2456
+   ],
+   "reading_order": 13,
+   "text": null,
+   "latex": "\\left(\\mathrm{Re}\\,U_{0},\\mathrm{Im}\\,U_{0},v\\right)\\longmapsto\\left(\\mathrm{Re}\\,\\delta U,\\mathrm{Im}\\,\\delta U\\right),",
+   "eq_number": "(3)",
+   "page_num": 2,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e24"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2496,
+    2346,
+    2633
+   ],
+   "reading_order": 14,
+   "text": "where Re(·) and Im(·) denote the real and imaginary parts, respectively. This representation maps physical input fields to frequency-domain scattered responses.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e25"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1300,
+    2716,
+    1829,
+    2752
+   ],
+   "reading_order": 15,
+   "text": "B. Generative Diffusion Model",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e26"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2782,
+    2346,
+    3120
+   ],
+   "reading_order": 16,
+   "text": "Diffusion models define a probabilistic generative process by gradually perturbing data toward a Gaussian prior and learning a reverse process for sample generation [22]. The scattered-wavefield representation provides a target for con- ditional generative modeling. Let x0 denote the normalized two-channel scattered wavefield, and define the conditioning field as C = (Re U0, Im U0, v). The model, with trainable",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e27"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    240,
+    1250,
+    526
+   ],
+   "reading_order": 1,
+   "text": "parameters θ, approximates the conditional distribution of x0 given C. The forward process maps each conditional wavefield to a common Gaussian prior, while the reverse process uses C to transform a Gaussian sample into a scattered wavefield associated with the specified velocity model, source position, and frequency.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e28"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    540,
+    1250,
+    924
+   ],
+   "reading_order": 2,
+   "text": "In the forward process, Gaussian noise is added through a discrete schedule indexed by n = 1, . . . , T, where T is the total number of noise levels. The clean scattered wavefield is denoted by x0, and xn denotes its noisy state at step n. Let βn ∈ (0, 1) be the variance increment at step n, define αn = 1-βn, and let ¯αn = ∏nj=1 αj be the cumulative signalretention factor. With I denoting the identity matrix in the field space, one transition of the fixed forward Markov chain is",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e29"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    375,
+    958,
+    1076,
+    1005
+   ],
+   "reading_order": 3,
+   "text": null,
+   "latex": "q(\\mathbf{x}_{n}\\mid\\mathbf{x}_{n-1})=\\mathcal{N}\\left(\\mathbf{x}_{n};\\sqrt{\\alpha_{n}}\\mathbf{x}_{n-1},\\beta_{n}\\mathbf{I}\\right).",
+   "eq_number": "(4)",
+   "page_num": 3,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e30"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1041,
+    1250,
+    1228
+   ],
+   "reading_order": 4,
+   "text": "Here, q(xn | xn-1) is the prescribed forward transition, so the next state depends only on the current state and the noiseschedule parameters. Repeated application of these transitions gives the marginal distribution at any noise level:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e31"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    365,
+    1259,
+    1086,
+    1313
+   ],
+   "reading_order": 5,
+   "text": null,
+   "latex": "q({\\bf x}_{n}\\mid{\\bf x}_{0})=\\mathcal{N}\\left({\\bf x}_{n};\\sqrt{\\overline{{{\\alpha}}}_{n}}{\\bf x}_{0},(1-\\overline{{{\\alpha}}}_{n}){\\bf I}\\right).",
+   "eq_number": "(5)",
+   "page_num": 3,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e32"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1345,
+    1250,
+    1531
+   ],
+   "reading_order": 6,
+   "text": "The coefficient ¯αn controls the retained contribution of the clean field, whereas 1 - ¯αn gives the accumulated noise variance. Equivalently, a noisy field can be sampled using the reparameterization",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e33"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    353,
+    1562,
+    1056,
+    1612
+   ],
+   "reading_order": 7,
+   "text": null,
+   "latex": "\\mathbf{x}_{n}=\\sqrt{\\bar{\\alpha}_{n}}\\mathbf{x}_{0}+\\sqrt{1-\\bar{\\alpha}_{n}}\\,\\boldsymbol{\\epsilon},\\ \\boldsymbol{\\epsilon}\\sim\\mathcal{N}(\\mathbf{0},\\mathbf{I}),",
+   "eq_number": "(6)",
+   "page_num": 3,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e34"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1648,
+    1250,
+    1885
+   ],
+   "reading_order": 8,
+   "text": "where ϵ is a standard Gaussian field with the same dimensions as x0. When ¯αT is sufficiently small, xT approaches the isotropic Gaussian prior N(0, I). A training instance therefore consists of a paired field and condition (x0,C), a sampled noise level n, and the corresponding noise realization ϵ.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e35"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1899,
+    1250,
+    2084
+   ],
+   "reading_order": 9,
+   "text": "The reverse process estimates a clean wavefield from the current noisy state and the physical condition. In the implementation, the network directly predicts ̂x0,θ(xn, n | C). A Gaussian reverse transition can then be written as",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e36"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    254,
+    2113,
+    1152,
+    2168
+   ],
+   "reading_order": 10,
+   "text": null,
+   "latex": "p_{\\theta}(\\mathbf{x}_{n-1}\\mid\\mathbf{x}_{n},\\mathbf{C})=\\mathcal{N}\\left(\\mathbf{x}_{n-1};\\boldsymbol{\\mu}_{\\theta}(\\mathbf{x}_{n},n\\mid\\mathbf{C}),\\sigma_{n}^{2}\\mathbf{I}\\right),",
+   "eq_number": "(7)",
+   "page_num": 3,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e37"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2194,
+    1250,
+    2337
+   ],
+   "reading_order": 11,
+   "text": "where pθ is the learned reverse kernel, µθ is its mean, and σ2n I is its covariance. With ¯α0 = 1, the posterior mean associated with the clean-field prediction is",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e38"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    352,
+    2363,
+    1099,
+    2568
+   ],
+   "reading_order": 12,
+   "text": null,
+   "latex": "\\begin{aligned}\\boldsymbol{\\mu}_{\\theta}(\\mathbf{x}_{n},n\\mid\\mathbf{C})&=\\frac{\\sqrt{\\bar{\\alpha}_{n-1}}\\,\\beta_{n}}{1-\\bar{\\alpha}_{n}}\\widehat{\\mathbf{x}}_{0,\\theta}(\\mathbf{x}_{n},n\\mid\\mathbf{C})\\\\ &\\quad+\\frac{\\sqrt{\\alpha_{n}}(1-\\bar{\\alpha}_{n-1})}{1-\\bar{\\alpha}_{n}}\\mathbf{x}_{n}.\\end{aligned}",
+   "eq_number": "(8)",
+   "page_num": 3,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e39"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2595,
+    1250,
+    2680
+   ],
+   "reading_order": 13,
+   "text": "The same forward schedule determines the coefficients in this reverse mean. The direct clean-field prediction is trained with",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e40"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    339,
+    2708,
+    1138,
+    2780
+   ],
+   "reading_order": 14,
+   "text": null,
+   "latex": "\\mathcal{L}_{\\mathrm{diff}}=\\mathbb{E}_{\\mathbf{x}_{0},\\mathbf{C},n,\\epsilon}\\left[||{\\hat{\\mathbf{x}}}_{0,\\theta}(\\mathbf{x}_{n},n\\mid\\mathbf{C})-\\mathbf{x}_{0}||_{2}^{2}\\right].",
+   "eq_number": "(9)",
+   "page_num": 3,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e41"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2810,
+    1250,
+    3124
+   ],
+   "reading_order": 15,
+   "text": "The objective Ldiff is a denoising regression: it trains the network to recover the clean scattered wavefield x0 from the noisy state xn while using the condition C. Here and below, E denotes the expectation with respect to the random variables listed in its subscript. For a field vector q with N scalar entries, ∥q∥2 = \u0010PN i=1 q2 i \u00111/2 denotes the discrete Euclidean",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e42"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    988,
+    2346,
+    1174
+   ],
+   "reading_order": 16,
+   "text": "norm. At inference, the process starts from xT ∼N(0, I). For the deterministic denoising diffusion implicit model (DDIM) sampler used in the experiments, let n′ be the next lower selected noise level and define",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e43"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1300,
+    230,
+    2223,
+    268
+   ],
+   "reading_order": 17,
+   "text": "Algorithm 1 Diffusion Training and DDIM Sampling",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e44"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1536,
+    1211,
+    2107,
+    1313
+   ],
+   "reading_order": 18,
+   "text": null,
+   "latex": "\\widehat{\\boldsymbol{\\epsilon}}_{n}=\\frac{\\mathbf{x}_{n}-\\sqrt{\\bar{\\alpha}_{n}}\\,\\widehat{\\mathbf{x}}_{0,\\theta}(\\mathbf{x}_{n},n\\mid\\mathbf{C})}{\\sqrt{1-\\bar{\\alpha}_{n}}},",
+   "eq_number": "(10)",
+   "page_num": 3,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e45"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1360,
+    1866,
+    1396
+   ],
+   "reading_order": 19,
+   "text": "and update the state according to",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e46"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1387,
+    1446,
+    2145,
+    1496
+   ],
+   "reading_order": 20,
+   "text": null,
+   "latex": "{\\bf x}_{n^{\\prime}}=\\sqrt{\\bar{\\alpha}_{n^{\\prime}}}\\,\\widehat{{\\bf x}}_{0,\\theta}({\\bf x}_{n},n\\mid{\\bf C})+\\sqrt{1-\\bar{\\alpha}_{n^{\\prime}}}\\,\\widehat{\\epsilon}_{n}.",
+   "eq_number": "(11)",
+   "page_num": 3,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e47"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1553,
+    2346,
+    1788
+   ],
+   "reading_order": 21,
+   "text": "The final state is taken as the generated clean-field estimate. Because each selected noise level requires a new network evaluation, multi-step DDIM sampling incurs a cost that grows with the number of sampling steps [31]. Algorithm 1 summarizes training and DDIM sampling.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e48"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1300,
+    1902,
+    1617,
+    1937
+   ],
+   "reading_order": 22,
+   "text": "C. Flow Matching",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e49"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1980,
+    2346,
+    2514
+   ],
+   "reading_order": 23,
+   "text": "Diffusion models can be formulated as stochastic differential equations (SDEs), whose reverse dynamics progressively remove noise along potentially complex denoising trajectories. Accurately resolving these dynamics can require many sampling steps. Flow Matching learns a velocity field that defines an ordinary differential equation (ODE) transporting a Gaussian prior to the data distribution. By allowing simple conditional paths, such as linear interpolation between noise and data, this formulation can simplify the transport dynamics and permit larger integration steps, reducing the number of network evaluations required for sampling [32].",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e50"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2531,
+    2346,
+    2966
+   ],
+   "reading_order": 24,
+   "text": "Given the conditioning field C defined above, let ϵ ∼ N(0, I) be a Gaussian field and let x0 denote the normalized two-channel clean scattered wavefield drawn from the conditional data distribution. Here, x0 corresponds to the clean field in the discrete diffusion formulation, while z0 = ϵ denotes the noise endpoint of the continuous transport path. A time variable t ∈ [0, 1] indexes the transport process, where t = 0 represents the Gaussian noise state and t = 1 represents the clean scattered wavefield.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e51"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1341,
+    2984,
+    2193,
+    3020
+   ],
+   "reading_order": 25,
+   "text": "The conditional linear transport path is defined as",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e52"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1646,
+    3074,
+    1997,
+    3120
+   ],
+   "reading_order": 26,
+   "text": null,
+   "latex": "\\mathbf{z}_{t}=(1-t)\\boldsymbol{\\epsilon}+t\\mathbf{x}_{0},",
+   "eq_number": "(12)",
+   "page_num": 3,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e53"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    204,
+    230,
+    1101,
+    268
+   ],
+   "reading_order": 1,
+   "text": "Algorithm 2 Flow Matching Training and Sampling",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e54"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    901,
+    1250,
+    1037
+   ],
+   "reading_order": 2,
+   "text": "which connects the Gaussian field at t = 0 to the clean scattered wavefield at t = 1. For fixed endpoints, differentiating with respect to t gives",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e55"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    551,
+    1073,
+    899,
+    1164
+   ],
+   "reading_order": 3,
+   "text": null,
+   "latex": "\\mathbf{v}_{t}^{\\mathrm{c}}=\\frac{\\mathrm{d}\\mathbf{z}_{t}}{\\mathrm{d}t}=\\mathbf{x}_{0}-\\boldsymbol{\\epsilon}.",
+   "eq_number": "(13)",
+   "page_num": 4,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e56"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1201,
+    1250,
+    1386
+   ],
+   "reading_order": 4,
+   "text": "This endpoint difference supplies a constant velocity target for each sampled pair. A neural velocity field vθ, with trainable parameters θ, predicts the transport velocity from the intermediate field, time, and physical condition C. It is trained using",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e57"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    298,
+    1423,
+    1084,
+    1480
+   ],
+   "reading_order": 5,
+   "text": null,
+   "latex": "\\mathcal{L}_{\\mathrm{FM}}=\\mathbb{E}_{\\mathbf{x}_{0},\\mathbf{C},\\boldsymbol{\\epsilon},t}\\left\\|\\mathbf{v}_{\\theta}(\\mathbf{z}_{t},t\\mid\\mathbf{C})-(\\mathbf{x}_{0}-\\boldsymbol{\\epsilon})\\right\\|_{2}^{2}.",
+   "eq_number": "(14)",
+   "page_num": 4,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e58"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1526,
+    1250,
+    1762
+   ],
+   "reading_order": 6,
+   "text": "Here, t is sampled uniformly from [0, 1], and the Gaussian field is sampled independently of the training wavefield. The target is available directly from the sampled endpoints, so training requires no trajectory integration. The learned field approximates the instantaneous transport velocity v(z, t | C).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e59"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1779,
+    1250,
+    2163
+   ],
+   "reading_order": 7,
+   "text": "During inference, sampling starts from a Gaussian field and follows the learned velocity field from t = 0 to t = 1, with the physical condition C held fixed. At each Euler step, the current field is updated by the predicted velocity multiplied by the step size. The final field gives the generated scattered wavefield. Each step requires a new network evaluation, so finer time discretization increases sampling cost. Algorithm 2 summarizes training and Euler sampling.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e60"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    204,
+    2262,
+    476,
+    2298
+   ],
+   "reading_order": 8,
+   "text": "D. Mean Flows",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e61"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2334,
+    1250,
+    3116
+   ],
+   "reading_order": 9,
+   "text": "Flow Matching learns an instantaneous velocity field along a continuous probability path and generates samples by integrating the corresponding ODE. Because finite displacements must be accumulated through numerical integration, a coarse time discretization can introduce integration error. The mean flows model instead parameterizes the average velocity over a finite interval, as illustrated in Fig. 1. Multiplying this average by the interval length gives the displacement from the Gaussian-noise endpoint ϵ toward the clean scattered-wavefield endpoint x0. The instantaneous velocity describes local motion at one time, while the interval-average velocity describes the net transport between two times. Geng et al. [35] derive an identity between these velocities, which provides a training relation for the interval-average field. This parameterization supports either a full-interval update or a sequence of shorter updates when a finer numerical approximation is needed.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e62"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1300,
+    881,
+    2346,
+    1171
+   ],
+   "reading_order": 10,
+   "text": "Fig. 1. Schematic of instantaneous and interval-average transport velocities. The Gaussian state z0 = ϵ at t = 0 is transported to the clean two-channel scattered wavefield x0 at t = 1. Blue and black dashed arrows denote local instantaneous velocity v and finite-interval average velocity u, respectively, with zt - zr = (t - r)u over [r, t]. Orange curves show marginal ODE trajectories, gray dashed lines show conditional linear paths, and green dots mark intermediate states; the endpoint images show the real and imaginary channels.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e63"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1258,
+    2346,
+    1394
+   ],
+   "reading_order": 11,
+   "text": "Consider an interval [r, t] with 0 ≤ r ≤ t ≤ 1, where r and t are the start and end times, respectively. For r < t, the interval-average velocity is",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e64"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1458,
+    1419,
+    2215,
+    1528
+   ],
+   "reading_order": 12,
+   "text": null,
+   "latex": "\\mathbf{u}(\\mathbf{z}_{r},r,t\\mid\\mathbf{C})={\\frac{1}{t-r}}\\int_{r}^{t}\\mathbf{v}(\\mathbf{z}_{\\tau},\\tau\\mid\\mathbf{C})\\,\\mathrm{d}\\tau.",
+   "eq_number": "(15)",
+   "page_num": 4,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e65"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1549,
+    2346,
+    1685
+   ],
+   "reading_order": 13,
+   "text": "For r = t, the interval-average velocity is defined by continuity as u(zr, r, r | C) = v(zr, r | C). The endpoint displacement over [r, t] is therefore",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e66"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1450,
+    1711,
+    2215,
+    1820
+   ],
+   "reading_order": 14,
+   "text": null,
+   "latex": "(t-r)\\mathbf{u}(\\mathbf{z}_{r},r,t\\mid\\mathbf{C})=\\int_{r}^{t}\\mathbf{v}(\\mathbf{z}_{\\tau},\\tau\\mid\\mathbf{C})\\,\\mathrm{d}\\tau.",
+   "eq_number": "(16)",
+   "page_num": 4,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e67"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1842,
+    2346,
+    1927
+   ],
+   "reading_order": 15,
+   "text": "Differentiating this relation with respect to the lower endpoint r while holding t and C fixed gives the mean flows identity",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e68"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1474,
+    1960,
+    2205,
+    2109
+   ],
+   "reading_order": 16,
+   "text": null,
+   "latex": "\\begin{array}{c}{{\\mathbf{v}(\\mathbf{z}_{r},r\\mid\\mathbf{C})=\\mathbf{u}(\\mathbf{z}_{r},r,t\\mid\\mathbf{C})}}\\\\ {{-\\left(t-r\\right)\\frac{\\mathrm{d}}{\\mathrm{d}r}\\mathbf{u}(\\mathbf{z}_{r},r,t\\mid\\mathbf{C}),}}\\end{array}",
+   "eq_number": "(17)",
+   "page_num": 4,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e69"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2130,
+    2346,
+    2366
+   ],
+   "reading_order": 17,
+   "text": "where dzr/dr = v(zr, r | C). This form directly relates the instantaneous velocity at the start of the interval to the intervalaverage velocity and its total derivative. The derivative follows the transport path, so it includes both the change in zr and the explicit dependence on r. The chain rule gives",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e70"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1656,
+    2393,
+    2006,
+    2486
+   ],
+   "reading_order": 18,
+   "text": null,
+   "latex": "\\frac{\\mathrm{d}\\mathbf{u}}{\\mathrm{d}r}=\\partial_{\\mathbf{z}}\\mathbf{u}\\,\\mathbf{v}+\\partial_{r}\\mathbf{u}.",
+   "eq_number": "(18)",
+   "page_num": 4,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e71"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2505,
+    2346,
+    2840
+   ],
+   "reading_order": 19,
+   "text": "The state derivative in Equation (18) is a Jacobian-vector product (JVP), but it depends on the instantaneous velocity v, which is not directly predicted by the main interval-average head. An auxiliary head aθ(zr, r | C) estimates this velocity while sharing the conditional backbone with uθ. Using the tangent (aθ, 1, 0), which advances the state in the direction aθ and increases r at unit rate while holding t fixed, gives",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e72"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1630,
+    2874,
+    2012,
+    2915
+   ],
+   "reading_order": 20,
+   "text": null,
+   "latex": "\\mathbf{J}_{\\theta}=\\partial_{\\mathbf{z}}\\mathbf{u}_{\\theta}\\,\\mathbf{a}_{\\theta}+\\partial_{r}\\mathbf{u}_{\\theta}.",
+   "eq_number": "(19)",
+   "page_num": 4,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e73"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2955,
+    2346,
+    3041
+   ],
+   "reading_order": 21,
+   "text": "Substituting this JVP for the total derivative yields the compound instantaneous-velocity prediction",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e74"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1586,
+    3074,
+    2056,
+    3120
+   ],
+   "reading_order": 22,
+   "text": null,
+   "latex": "\\mathbf{V}_{\\theta}=\\mathbf{u}_{\\theta}-(t-r)\\,\\mathrm{sg}\\,(\\mathbf{J}_{\\theta})\\,.",
+   "eq_number": "(20)",
+   "page_num": 4,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e75"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    204,
+    230,
+    1053,
+    268
+   ],
+   "reading_order": 1,
+   "text": "Algorithm 3 Mean Flows Training and Sampling",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e76"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1022,
+    1250,
+    1358
+   ],
+   "reading_order": 2,
+   "text": "Here Vθ combines the interval-average prediction with the finite-interval correction and therefore approximates v(zr, r | C). The stop-gradient operator sg(·) blocks gradients through the JVP correction during optimization but leaves the correction in the forward value. The compound and auxiliary predictions are trained toward the conditional path velocity with the objective",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e77"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    341,
+    1390,
+    1109,
+    1556
+   ],
+   "reading_order": 3,
+   "text": null,
+   "latex": "\\begin{aligned}\\mathcal{L}_{\\mathrm{MF}}&=\\mathbb{E}_{\\mathbf{x}_{0},\\mathbf{C},\\boldsymbol{\\epsilon},r,t}\\Big[w\\left(\\mathbf{V}_{\\theta}-\\mathbf{v}_{r}^{\\mathrm{c}}\\right)\\left\\|\\mathbf{V}_{\\theta}-\\mathbf{v}_{r}^{\\mathrm{c}}\\right\\|_{2}^{2}\\\\ &\\quad+\\lambda_{\\mathrm{aux}}w\\left(\\mathbf{a}_{\\theta}-\\mathbf{v}_{r}^{\\mathrm{c}}\\right)\\left\\|\\mathbf{a}_{\\theta}-\\mathbf{v}_{r}^{\\mathrm{c}}\\right\\|_{2}^{2}\\Big].\\end{aligned}",
+   "eq_number": "(21)",
+   "page_num": 5,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e78"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1589,
+    1250,
+    1978
+   ],
+   "reading_order": 4,
+   "text": "The first term in LMF supervises Vθ, and the second trains aθ for the JVP. The adaptive weight w(e) = sg[(∥e∥22 + ϵw)-pw ] is detached and applied per sample, with pw > 0 and ϵw > 0. The target vc r = x0 - ϵ is fixed by the sampled wavefield and Gaussian field. During inference, only the main head is needed because it supplies the interval-average velocity for the transport update. A K-step mean flows rollout over 0 = t0 < t1 < · · · tk · · · < tK = 1 is",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e79"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    266,
+    2016,
+    1074,
+    2062
+   ],
+   "reading_order": 5,
+   "text": null,
+   "latex": "{\\bf z}_{t_{k+1}}={\\bf z}_{t_{k}}+(t_{k+1}-t_{k}){\\bf u}_{\\theta}({\\bf z}_{t_{k}},t_{k},t_{k+1}\\mid{\\bf C}).",
+   "eq_number": "(22)",
+   "page_num": 5,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e80"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2106,
+    1250,
+    2342
+   ],
+   "reading_order": 6,
+   "text": "The rollout length K is selected according to the desired balance between accuracy and inference cost. The full-interval update is the special case K = 1: setting r = 0, t = 1, and z0 = ϵ maps a Gaussian sample directly to the normalized scattered wavefield by",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e81"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    511,
+    2383,
+    939,
+    2429
+   ],
+   "reading_order": 7,
+   "text": null,
+   "latex": "\\widehat{\\mathbf{x}}_{0}=\\boldsymbol{\\epsilon}+\\mathbf{u}_{\\theta}(\\boldsymbol{\\epsilon},0,1\\mid\\mathbf{C}),",
+   "eq_number": "(23)",
+   "page_num": 5,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e82"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2474,
+    1250,
+    2809
+   ],
+   "reading_order": 8,
+   "text": "which requires one evaluation of the conditional network and avoids numerical ODE integration in the one-step update. Larger values of K apply the same learned interval-average field over shorter intervals and provide additional transport refinement. Algorithm 3 summarizes training and sampling. Sampling runs from the Gaussian prior at t = 0 to the clean wavefield at t = 1, following the endpoint convention in Fig. 1.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e83"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    607,
+    2891,
+    847,
+    2926
+   ],
+   "reading_order": 9,
+   "text": "III. RESULTS",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e84"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    204,
+    2961,
+    584,
+    2997
+   ],
+   "reading_order": 10,
+   "text": "A. Evaluation Metrics",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e85"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    3028,
+    1250,
+    3122
+   ],
+   "reading_order": 11,
+   "text": "The relative L2 error (Rel L2) is used as the primary evaluation metric. For a predicted wavefield c δU and the",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e86"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    240,
+    2224,
+    277
+   ],
+   "reading_order": 12,
+   "text": "corresponding reference wavefield δU, it is defined as",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e87"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1615,
+    300,
+    2028,
+    440
+   ],
+   "reading_order": 13,
+   "text": null,
+   "latex": "\\mathrm{Rel}L_{2}=\\frac{\\left\\|\\widehat{\\delta U}-\\delta U\\right\\|_{2}}{\\left\\|\\delta U\\right\\|_{2}},",
+   "eq_number": "(24)",
+   "page_num": 5,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e88"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    468,
+    2346,
+    654
+   ],
+   "reading_order": 14,
+   "text": "where ∥·∥2 is the discrete Euclidean norm defined above. Rel L2 is dimensionless and measures the prediction error relative to the reference magnitude, with smaller values indicating more accurate predictions.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e89"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    668,
+    2346,
+    754
+   ],
+   "reading_order": 15,
+   "text": "To quantify inference efficiency, the speed-up ratio is defined as",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e90"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1702,
+    743,
+    1942,
+    839
+   ],
+   "reading_order": 16,
+   "text": null,
+   "latex": "S\\ =\\,\\frac{T_{\\mathrm{ref}}}{T_{\\mathrm{method}}},",
+   "eq_number": "(25)",
+   "page_num": 5,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e91"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    864,
+    2346,
+    1050
+   ],
+   "reading_order": 17,
+   "text": "where Tref and Tmethod denote the runtimes of the reference numerical simulation and the evaluated generative model, respectively. A value of S > 1 indicates acceleration relative to the reference.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e92"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1300,
+    1125,
+    1827,
+    1161
+   ],
+   "reading_order": 18,
+   "text": "B. Experimental Configuration",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e93"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1188,
+    2346,
+    2270
+   ],
+   "reading_order": 19,
+   "text": "The dataset for frequency-domain acoustic wave propagation is constructed from the CurveVel-A and FlatFault-A families of OpenFWI, using the four subsets CurveVel-A-1, CurveVel-A-2, FlatFault-A-1, and FlatFault-A-2 [37]. Each subset contains 500 original velocity models, of which 480 are assigned to training and 20 to validation before augmentation. Each original model is paired with one Gaussian-smoothed variant, with the smoothing standard deviation sampled uniformly between 1 and 2 grid cells. Original models and their smoothed variants remain in the same split, giving 3,840 training models and 160 validation models. Each model is discretized on a 70 × 70 grid with 0.01 km spacing and paired with all integer frequencies from 3 to 16 Hz and four fixed source locations at grid indices (z, x) = (2, 21), (2, 31), (2, 41), and (2, 51). An analytical Green's function for a constant background velocity of 1.5 km/s supplies the real and imaginary background-wavefield channels. For every modelfrequency-source combination, the scattered-field Helmholtz equation is solved with a nine-point isotropic finite-difference stencil [39], a 12-cell absorbing boundary layer, and a sparse direct solver. The resulting two-channel scattered fields yield 215,040 training samples and 8,960 validation samples.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e94"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2284,
+    2346,
+    3116
+   ],
+   "reading_order": 20,
+   "text": "The diffusion and mean flows models share the same conditional U-Net backbone. The network takes two state channels together with three conditioning channels-the real and imaginary background fields and the velocity model-and produces a two-channel scattered-wavefield prediction. The base width is 29, the channel multipliers are (1, 2, 4, 8, 16), and each resolution level contains two residual blocks. Attention uses four heads at downsampling factors of 4, 8, and 16. The diffusion model uses a 1,000-step cosine noise schedule and directly predicts x0, followed by deterministic DDIM sampling with η = 0. The mean flows model uses the same spatial backbone, augmented with two time inputs and an auxiliary instantaneous-velocity head. Its improved training formulation adopts a linear transport path and logitnormal endpoint sampling with (µLN, σLN) = (-0.4, 1.0). Unequal endpoints are used for 50% of samples, including the full interval (r, t) = (0, 1) for 15% of all samples;",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e95"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    204,
+    654,
+    1250,
+    795
+   ],
+   "reading_order": 1,
+   "text": "Fig. 2. Validation histories of FNO, diffusion, and mean flows over 200,000 training steps. Panel (a) shows standardized-target MSE on a logarithmic axis; panel (b) shows mean per-sample relative L2 error in the original wavefield scale on a linear axis.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e96"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    891,
+    1250,
+    1376
+   ],
+   "reading_order": 2,
+   "text": "the remaining samples use r = t. Adaptive weighting uses (pw, ϵw) = (1.0, 0.01), with unit auxiliary-velocity loss weight and a time-input scale of 1000. A deterministic Fourier neural operator (FNO) [14] provides a direct-regression baseline. It has four Fourier layers of width 128, retains 24 modes along each spatial dimension, uses rank-22 spectral factors, and includes coordinate channels and eight-cell padding. FNO has approximately 52.3 million parameters, compared with approximately 51.6 million for each generative model, and produces a prediction in one network evaluation.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e97"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1392,
+    1250,
+    2822
+   ],
+   "reading_order": 3,
+   "text": "All three models are trained for 200,000 optimization steps with an initial learning rate of 10-4 . Diffusion and mean flows use batch size 16 and AdamW weight decay 5×10-5 ; FNO uses batch size 8 and weight decay 10-4 . All methods use (β1, β2) = (0.9, 0.999), cosine learning-rate annealing to 10-6 , and an exponential moving average with decay 0.999 for evaluation. Fig. 2 compares validation mean squared error (MSE) in the standardized target space on a logarithmic axis with relative L2 error on a linear axis. These metrics weight sample amplitudes differently and therefore need not exhibit identical convergence profiles. In particular, FNO has a spectral bias toward low-frequency components: early in training, it can reproduce the dominant low-frequency content of the scattered wavefield relatively well, which may yield a comparatively small MSE. As training proceeds, however, its limited recovery of high-frequency and fine-scale components restricts further improvement, allowing diffusion and mean flows to overtake it. The relative L2 error is normalized by the L2 norm of the reference field for each sample, so it measures proportional whole-field error and is less sensitive to differences in absolute amplitude across samples; its convergence can therefore differ from that of the amplitude-weighted MSE. At 200,000 steps, the normalized MSE and relative L2 error are 0.00969 and 0.02883 for mean flows, 0.01590 and 0.07928 for diffusion, and 0.02435 and 0.13713 for FNO. The spatial and frequency accuracy comparisons below use 1, 2, 4, and 8 sampling steps for the generative models; FNO is evaluated only as a single-pass predictor. Diffusion and mean flows use the same initial noise for each paired comparison.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e98"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    204,
+    2913,
+    593,
+    2948
+   ],
+   "reading_order": 4,
+   "text": "C. In-Distribution Test",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e99"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2981,
+    1250,
+    3116
+   ],
+   "reading_order": 5,
+   "text": "The in-distribution evaluation tests wavefield generation on held-out velocity models from the same geological families as the training data. CurveVel-A and FlatFault-A cases are",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e100"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1075,
+    2346,
+    1410
+   ],
+   "reading_order": 6,
+   "text": "evaluated at 12 and 14 Hz, respectively. CurveVel-A has smoothly varying, curved interfaces and gradual lateral ve- locity changes, whereas FlatFault-A combines approximately horizontal layers with fault-induced discontinuities and sharper local velocity contrasts. These cases assess prediction accuracy on both smoothly varying and faulted structures represented in the training distribution.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e101"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1300,
+    753,
+    2346,
+    968
+   ],
+   "reading_order": 7,
+   "text": "Fig. 3. In-distribution scattered-wavefield generation on CurveVel-A at 12 Hz. Panels (a)-(e) show the real background field, reference scattered field, onestep diffusion prediction, one-step mean flows prediction, and velocity model, respectively. Panel (f) reports complex-field relative L2 errors at 1, 2, 4, and 8 sampling steps. Panels (g) and (h) show the real-component reference-minusprediction fields for diffusion and mean flows.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e102"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1426,
+    2346,
+    2209
+   ],
+   "reading_order": 8,
+   "text": "Figs. 3 and 5 compare the predicted scattered wavefields and their residuals. Panel (a) shows the real analytical background field, panel (b) the Helmholtz reference solution, panels (c) and (d) the one-step diffusion and mean flows predictions, panel (e) the velocity model, panel (f) the relative L2 error versus sampling steps, and panels (g) and (h) the referenceminus-prediction fields. The residual color range is one-tenth of the prediction color range, making local discrepancies more visible. One-step mean flows gives relative L2 errors of 0.0122 for CurveVel-A and 0.0133 for FlatFault-A, compared with 0.0453 and 0.0501 for one-step diffusion. These mean flows errors also remain below the corresponding eight-step diffusion errors of 0.0269 and 0.0365. The displayed real-component residuals are consistent with these complex-field metrics, with weaker coherent phase and amplitude discrepancies for mean flows.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e103"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2226,
+    2346,
+    2759
+   ],
+   "reading_order": 9,
+   "text": "Figs. 4 and 6 show the residuals at 1, 2, 4, and 8 sampling steps, with diffusion in the upper rows and mean flows in the lower rows. Additional diffusion updates reduce the dominant error structures, although coherent residuals remain at eight steps. For mean flows, partitioning the transport interval improves on the one-step prediction, with the lowest errors in these two cases occurring at four steps. The small increase from four to eight steps shows that a longer rollout does not guarantee a more accurate prediction. The main advantage in these examples is that a single mean flows update already gives lower error than every tested diffusion rollout.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e104"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1300,
+    2859,
+    1765,
+    2895
+   ],
+   "reading_order": 10,
+   "text": "D. Out-of-Distribution Test",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e105"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2931,
+    2346,
+    3116
+   ],
+   "reading_order": 11,
+   "text": "The out-of-distribution evaluation examines transfer to ge- ological structures absent from the training families. The Marmousi and Overthrust models are evaluated at 16 Hz, which lies within the training-frequency range so that the test",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e106"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    204,
+    775,
+    1250,
+    879
+   ],
+   "reading_order": 1,
+   "text": "Fig. 4. Sampling-step residual comparison on CurveVel-A at 12 Hz for the same model and source as Fig. 3. The upper row shows diffusion and the lower row shows mean flows at 1, 2, 4, and 8 steps from left to right.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e107"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    204,
+    1458,
+    1250,
+    1674
+   ],
+   "reading_order": 2,
+   "text": "Fig. 5. In-distribution scattered-wavefield generation on FlatFault-A at 14 Hz. Panels (a)-(e) show the real background field, reference scattered field, onestep diffusion prediction, one-step mean flows prediction, and velocity model, respectively. Panel (f) reports complex-field relative L2 errors at 1, 2, 4, and 8 sampling steps. Panels (g) and (h) show the real-component reference-minusprediction fields for diffusion and mean flows.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e108"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    204,
+    2276,
+    1250,
+    2379
+   ],
+   "reading_order": 3,
+   "text": "Fig. 6. Sampling-step residual comparison on FlatFault-A at 14 Hz for the same model and source as Fig. 5. The upper row shows diffusion and the lower row shows mean flows at 1, 2, 4, and 8 steps from left to right.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e109"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2482,
+    1250,
+    2817
+   ],
+   "reading_order": 4,
+   "text": "isolates geological transfer. Marmousi contains strongly undulating and laterally varying reflectors with localized velocity anomalies, producing complex interference and diffraction patterns. Overthrust contains thrust-related interfaces, steeply dipping structures, and strong velocity contrasts. Their spatial organization differs from the CurveVel-A and FlatFault-A structures used for training.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e110"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2832,
+    1250,
+    3116
+   ],
+   "reading_order": 5,
+   "text": "Figs. 7 and 9 use the same panel organization as the in- distribution comparisons, including one-step predictions in panels (c) and (d), sampling-step error curves in panel (f), and reference-minus-prediction fields in panels (g) and (h). On Marmousi, the one-step relative L2 errors are 0.1168 for mean flows and 0.1698 for diffusion; on Overthrust, they",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e111"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1300,
+    753,
+    2346,
+    968
+   ],
+   "reading_order": 6,
+   "text": "Fig. 7. Out-of-distribution scattered-wavefield generation on Marmousi at 16 Hz. Panels (a)-(e) show the real background field, reference scattered field, one-step diffusion prediction, one-step mean flows prediction, and velocity model, respectively. Panel (f) reports complex-field relative L2 errors at 1, 2, 4, and 8 sampling steps. Panels (g) and (h) show the real-component referenceminus-prediction fields for diffusion and mean flows.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e112"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1300,
+    1573,
+    2346,
+    1676
+   ],
+   "reading_order": 7,
+   "text": "Fig. 8. Sampling-step residual comparison on Marmousi at 16 Hz for the same model and source as Fig. 7. The upper row shows diffusion and the lower row shows mean flows at 1, 2, 4, and 8 steps from left to right.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e113"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1782,
+    2346,
+    2016
+   ],
+   "reading_order": 8,
+   "text": "are 0.1021 and 0.1656, respectively. Mean flows also gives weaker residual structures in the displayed real-component fields. Both methods have larger errors than in the selected in-distribution examples, indicating that transfer to unfamiliar geology remains more difficult even at a training frequency.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e114"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2033,
+    2346,
+    2516
+   ],
+   "reading_order": 9,
+   "text": "The residual sequences in Figs. 8 and 10 show the effect of 1, 2, 4, and 8 sampling steps. Additional steps improve both methods in these cases, but one-step mean flows remains more accurate than eight-step diffusion: 0.1168 versus 0.1485 on Marmousi and 0.1021 versus 0.1353 on Overthrust. Eight-step mean flows further reduces the errors to 0.0980 and 0.0960, respectively. The smaller improvement on Overthrust suggests that most of its mean flows accuracy is already obtained from the full-interval update, while Marmousi benefits more from interval partitioning.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e115"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1300,
+    2612,
+    1855,
+    2648
+   ],
+   "reading_order": 10,
+   "text": "E. Frequency Extrapolation Test",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e116"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2682,
+    2346,
+    3116
+   ],
+   "reading_order": 11,
+   "text": "Figs. 11 and 12 compare frequency-dependent accuracy on a held-out CurveVel-A model and the unseen Overthrust model, respectively. Each figure covers 8–17 Hz, with 8–12 Hz arranged from left to right in the upper row and 13–17 Hz in the lower row. Because training includes every integer frequency from 3 to 16 Hz, the 8–16 Hz panels evaluate frequencies represented during training, while 17 Hz evaluates extrapolation. Diffusion and mean flows are compared at 1, 2, 4, and 8 sampling steps; FNO is shown only by a green",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e117"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    204,
+    753,
+    1250,
+    968
+   ],
+   "reading_order": 1,
+   "text": "Fig. 9. Out-of-distribution scattered-wavefield generation on Overthrust at 16 Hz. Panels (a)-(e) show the real background field, reference scattered field, one-step diffusion prediction, one-step mean flows prediction, and velocity model, respectively. Panel (f) reports complex-field relative L2 errors at 1, 2, 4, and 8 sampling steps. Panels (g) and (h) show the real-component referenceminus-prediction fields for diffusion and mean flows.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e118"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    204,
+    1573,
+    1250,
+    1676
+   ],
+   "reading_order": 2,
+   "text": "Fig. 10. Sampling-step residual comparison on Overthrust at 16 Hz for the same model and source as Fig. 9. The upper row shows diffusion and the lower row shows mean flows at 1, 2, 4, and 8 steps from left to right.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e119"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1782,
+    1250,
+    2266
+   ],
+   "reading_order": 3,
+   "text": "point at one network evaluation. Mean flows has lower onestep error than FNO and every tested diffusion rollout at each displayed frequency for both selected models. At 17 Hz, the one-step errors for mean flows, diffusion, and FNO are 0.1028, 0.1557, and 0.7342 on CurveVel-A, and 0.1492, 0.2629, and 0.6853 on Overthrust. The increase relative to the neighboring 16 Hz results nevertheless shows a loss of accuracy beyond the training range. Additional diffusion steps do not remove this increase and can raise the error, while mean flows retains a smaller error with modest changes across rollout lengths.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e120"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2282,
+    1250,
+    3015
+   ],
+   "reading_order": 4,
+   "text": "Figs. 13 and 14 examine the spatial predictions at 17 and 18 Hz on Marmousi, combining an unseen geological model with frequencies outside the training range. Both use the same source and panel arrangement as the 16 Hz Marmousi comparison. At 17 Hz, one-step mean flows gives a relative L2 error of 0.1740, compared with 0.2359 for diffusion; at 18 Hz, the errors rise to 0.2870 and 0.3875, respectively. The wavefields retain their main oscillatory structure, but the residual panels show increasing local phase and amplitude discrepancies as the frequency moves farther beyond 16 Hz. At 17 Hz, eight-step mean flows reduces the error to 0.1554, whereas at 18 Hz its best tested error is 0.2831 at two steps. Diffusion likewise reaches its lowest 18 Hz error at two steps, approximately 0.3770, before becoming less accurate at longer rollouts.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e121"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    3031,
+    1250,
+    3116
+   ],
+   "reading_order": 5,
+   "text": "Frequency extrapolation changes both the background- wavefield condition and the scattered-field target. Increasing",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e122"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2387,
+    2346,
+    2872
+   ],
+   "reading_order": 6,
+   "text": "frequency alters the wavelength and phase pattern of U0, the frequency-dependent forcing in Equation (1), and the interference pattern of δU. The resulting conditional mapping is therefore less well constrained outside the training band. The selected examples show that mean flows retains an accuracy advantage over diffusion under these shifts, while the growing errors at 17 and 18 Hz identify a limit of the present training range. Extending that range, or introducing frequency-aware physical constraints, is a natural next step for improving extrapolation.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e123"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1300,
+    655,
+    2346,
+    833
+   ],
+   "reading_order": 7,
+   "text": "Fig. 11. Frequency-dependent sampling accuracy on CurveVel-A. The upper row shows 8-12 Hz and the lower row 13-17 Hz, ordered from left to right. Frequencies 8-16 Hz are represented in training. Blue and orange curves show relative L2 errors for diffusion and mean flows at 1, 2, 4, and 8 steps; the green point at one step shows the single-pass FNO prediction.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e124"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1300,
+    1316,
+    2346,
+    1494
+   ],
+   "reading_order": 8,
+   "text": "Fig. 12. Frequency-dependent sampling accuracy on Overthrust. The upper row shows 8-12 Hz and the lower row 13-17 Hz, ordered from left to right. Frequencies 8-16 Hz are represented in training. Blue and orange curves show relative L2 errors for diffusion and mean flows at 1, 2, 4, and 8 steps; the green point at one step shows the single-pass FNO prediction.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e125"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1300,
+    2076,
+    2346,
+    2291
+   ],
+   "reading_order": 9,
+   "text": "Fig. 13. Frequency extrapolation on the unseen Marmousi model at 17 Hz. Panels (a)-(e) show the real background field, reference scattered field, onestep diffusion prediction, one-step mean flows prediction, and velocity model, respectively. Panel (f) reports relative L2 errors at 1, 2, 4, and 8 steps; panels (g) and (h) show the one-step real-component reference-minus-prediction fields.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e126"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1300,
+    2963,
+    1734,
+    2998
+   ],
+   "reading_order": 10,
+   "text": "F. Efficiency Comparison",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e127"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    3031,
+    2346,
+    3116
+   ],
+   "reading_order": 11,
+   "text": "The timing experiments use an Intel Core i9-14900KF CPU and an NVIDIA GeForce RTX 5070 GPU with 12 GB of",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e128"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1077,
+    1250,
+    1362
+   ],
+   "reading_order": 1,
+   "text": "memory. Each configuration uses three warm-up runs followed by ten timed runs, and reported times are medians of the timed runs. The multifrequency benchmark uses ten validation velocity models. The numerical baselines solve frequencies either sequentially with one thread or concurrently with up to 16 worker threads.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e129"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    204,
+    754,
+    1250,
+    969
+   ],
+   "reading_order": 2,
+   "text": "Fig. 14. Frequency extrapolation on the unseen Marmousi model at 18 Hz. Panels (a)-(e) show the real background field, reference scattered field, onestep diffusion prediction, one-step mean flows prediction, and velocity model, respectively. Panel (f) reports relative L2 errors at 1, 2, 4, and 8 steps; panels (g) and (h) show the one-step real-component reference-minus-prediction fields.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e130"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1382,
+    1250,
+    2214
+   ],
+   "reading_order": 3,
+   "text": "Fig. 15(a) shows that FNO, diffusion, and mean flows have single-pass inference times of the same order, while the costs of diffusion and mean flows increase approximately in proportion to the number of sampling steps. For a batch of ten velocity models at 12 Hz, FNO takes 11.4 ms for its direct prediction, compared with 10.5 ms for one-step diffusion and 10.7 ms for one-step mean flows. These similar single-pass costs are consistent with their comparable parameter budgets: approximately 52.3 million parameters for FNO and 51.6 million for each generative model. Diffusion and mean flows also share the same spatial backbone, giving similar costs at a fixed step count. Across 1, 2, 4, and 8 steps, their runtimes grow to 85.0 ms for both methods at eight steps, as each additional step requires another network evaluation. Where one mean flows update provides sufficient accuracy, it therefore avoids the repeated evaluations required by longer sampling rollouts.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e131"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2234,
+    1250,
+    3116
+   ],
+   "reading_order": 4,
+   "text": "Fig. 15(b) compares runtimes as the number of requested frequencies increases from one at 3 Hz to all 16 integer frequencies over 3–18 Hz. For the complete set, mean flows takes 0.0160 s per velocity model, compared with 0.5498 s for sequential single-thread numerical simulation and 0.1965 s for frequency-parallel numerical simulation. These measurements correspond to speed-ups of 34.3× and 12.3×, respectively, under Equation (25). In the parallel numerical baseline, the number of active worker threads increases with the number of requested frequencies, with one worker per frequency and up to 16 workers for the complete set. This parallelism reduces the numerical runtime by approximately 2.8× relative to sequential execution, although each frequency still requires separate operator assembly, factorization, and solution. Mean flows stacks the frequency-specific background wavefields and velocity conditions along the batch dimension, processing all requested frequencies in a single network call per velocity model. This batching shares inference overhead across fre-",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e132"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    971,
+    2346,
+    1057
+   ],
+   "reading_order": 5,
+   "text": "quencies, allowing runtime to grow more slowly than the frequency count.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e133"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1300,
+    657,
+    2346,
+    872
+   ],
+   "reading_order": 6,
+   "text": "Fig. 15. Sampling and multifrequency inference efficiency. Panel (a) shows GPU runtimes for ten velocity models at 12 Hz. Panel (b) compares onestep mean flows with sequential single-thread and 16-thread frequency-parallel CPU simulation over 3-18 Hz. Mean flows batches the requested frequencies in one GPU call. The left axis shows seconds per model; the right axis shows numerical runtime divided by mean flows runtime.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e134"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1675,
+    1125,
+    1971,
+    1161
+   ],
+   "reading_order": 7,
+   "text": "IV. DISCUSSION",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e135"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1188,
+    2346,
+    2718
+   ],
+   "reading_order": 8,
+   "text": "More sampling steps do not necessarily reduce wavefield error because endpoint accuracy depends on both the sampling approximation and the accuracy of the learned dynamics. For diffusion, finer time discretization can reduce the numerical integration error of the learned reverse process, as illustrated by diffusion ODE solvers such as DPM-Solver [40], but it does not remove errors in the denoiser itself. A further source of error arises from the states encountered during sampling. Ning et al. [41] show that training on noisy reference samples and sampling from previously generated states introduces a distribution mismatch that allows prediction errors to accumulate; their experiments demonstrate that shorter sampling chains can outperform longer ones. In the present wavefield setting, repeated updates can similarly propagate phase and amplitude errors, especially at unseen frequencies where the conditional mapping is less well constrained. For mean flows, the fullinterval update predicts the accumulated displacement directly, whereas interval partitioning evaluates successive average velocities at generated intermediate states. Errors in these states and in the interval-specific velocity estimates can offset the benefit of using shorter intervals. This balance is consistent with the lowest mean flows errors occurring at four steps in the CurveVel-A and FlatFault-A comparisons and at two steps for Marmousi at 18 Hz, followed by increases at longer rollouts. The improvements on Marmousi and Overthrust at 16 Hz show the other outcome: additional updates can still refine the prediction when the learned intermediate transport is sufficiently accurate. Sampling length therefore controls how the learned dynamics are followed, rather than guaranteeing a monotonic reduction in error relative to the Helmholtz solution.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e136"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2732,
+    2346,
+    3116
+   ],
+   "reading_order": 9,
+   "text": "Diffusion and Flow Matching models can generate high- quality samples, but many practical tasks require outputs to satisfy constraints beyond resembling the learned data distribution. Existing approaches broadly follow two strategies. The first retrains a generative model to accept the task-specific condition, as in classifier-free guidance [42]; the second mod- ifies the sampling process to incorporate additional guidance or data-consistency constraints at each step, as in diffusion",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e137"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    241,
+    1250,
+    676
+   ],
+   "reading_order": 1,
+   "text": "posterior sampling, physics-informed diffusion, and physics- guided seismic diffusion [28], [30], [43]. The former requires additional training, whereas the latter may rely on assumptions about the forward model or on a particular guidance strategy. D-Flow introduces a third strategy for flow-based generation: it freezes a pretrained generator and optimizes its initial noise by differentiating a task-specific loss through the flow [44]. The pretrained model then acts as a data-distribution prior, while the differentiable loss expresses the constraint to be satisfied.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e138"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    689,
+    1250,
+    1671
+   ],
+   "reading_order": 2,
+   "text": "A limitation of the study is its fixed-grid representation: both the conditional input and scattered wavefield are represented on a 70×70 grid, restricting direct transfer across resolutions. A change in grid spacing alters the number of samples per wavelength and the sampled geometry of subsurface interfaces, so the learned transport cannot be assumed to retain its accuracy on a different discretization. FunDiff addresses variable discretizations by encoding sampled physical fields into a common latent representation and reconstructing continuous functions at requested spatial coordinates; its training also exposes the encoder to inputs at different sampling densities [45]. For scattered-wavefield generation, a corresponding function-space representation could encode the velocity model and analytical background field together with their physical coordinates, learn mean flows transport in a grid-independent latent space, and evaluate the real and imaginary scattered fields at the desired output coordinates. This could allow the same conditional transport to be queried on different grids while retaining the source and frequency information carried by the background field.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e139"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    568,
+    1723,
+    886,
+    1759
+   ],
+   "reading_order": 3,
+   "text": "V. CONCLUSIONS",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e140"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1785,
+    1250,
+    2667
+   ],
+   "reading_order": 4,
+   "text": "This study develops a conditional mean flows model for frequency-domain acoustic scattered-wavefield generation. The model conditions the transport on the velocity model and the analytical background wavefield, and learns the normalized scattered field through a finite-interval transport path. Trained on OpenFWI over the 3-16 Hz frequency band, the model generalizes to the evaluated out-of-distribution velocity structures and extrapolates to frequencies beyond the training band. In the selected comparisons, one-step mean flows sampling achieves lower relative L2 errors than eight-step diffusion sampling while incurring substantially lower inference cost. In the efficiency experiments, batched generation of 16 frequencies from 3-18 Hz achieves 34.3× and 12.3× speedups over sequential single-thread and 16-thread frequency-parallel CPU numerical simulations, respectively. Together, these results highlight the potential of mean flows for accurate and efficient repeated wavefield simulation in seismic imaging and inversion.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e141"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    546,
+    2720,
+    908,
+    2755
+   ],
+   "reading_order": 5,
+   "text": "ACKNOWLEDGMENT",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e142"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2782,
+    1250,
+    2917
+   ],
+   "reading_order": 6,
+   "text": "This research was partly supported by the CNPC Innovation Fund (2024DQ02-0139) and High-performance Computing Platform of Chengdu University of Technology.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e143"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    444,
+    2969,
+    1010,
+    3005
+   ],
+   "reading_order": 7,
+   "text": "DATA AND CODE AVAILABILITY",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e144"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    3031,
+    1250,
+    3116
+   ],
+   "reading_order": 8,
+   "text": "The code and data used in this study are publicly available at https://github.com/Lipeng-Lai/MeanFlow4Helmholtz.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e145"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1707,
+    241,
+    1939,
+    277
+   ],
+   "reading_order": 9,
+   "text": "REFERENCES",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e146"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1317,
+    325,
+    2346,
+    391
+   ],
+   "reading_order": 10,
+   "text": "A. Tarantola, \"Inversion of seismic reflection data in the acoustic approximation,\" Geophysics, vol. 49, no. 8, pp. 1259-1266, 1984.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e147"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1317,
+    401,
+    2346,
+    505
+   ],
+   "reading_order": 11,
+   "text": "J. Virieux and S. Operto, \"An overview of full-waveform inversion in exploration geophysics,\" Geophysics, vol. 74, no. 6, pp. WCC1-WCC26, 2009.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e148"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1317,
+    515,
+    2346,
+    618
+   ],
+   "reading_order": 12,
+   "text": "K. J. Marfurt, \"Accuracy of finite-difference and finite-element modeling of the scalar and elastic wave equations,\" Geophysics, vol. 49, no. 5, pp. 533-549, 1984.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e149"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1317,
+    629,
+    2346,
+    732
+   ],
+   "reading_order": 13,
+   "text": "J. Virieux, \"P-SV wave propagation in heterogeneous media: Velocitystress finite-difference method,\" Geophysics, vol. 51, no. 4, pp. 889-901, 1986.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e150"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1317,
+    742,
+    2346,
+    808
+   ],
+   "reading_order": 14,
+   "text": "D. D. Kosloff and E. Baysal, \"Forward modeling by a Fourier method,\" Geophysics, vol. 47, no. 10, pp. 1402-1412, 1982.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e151"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1317,
+    818,
+    2346,
+    922
+   ],
+   "reading_order": 15,
+   "text": "D. Komatitsch and J. Tromp, \"Introduction to the spectral element method for three-dimensional seismic wave propagation,\" Geophysical Journal International, vol. 139, no. 3, pp. 806-822, 1999.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e152"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1317,
+    932,
+    2346,
+    1073
+   ],
+   "reading_order": 16,
+   "text": "M. Raissi, P. Perdikaris, and G. E. Karniadakis, \"Physics-informed neural networks: A deep learning framework for solving forward and inverse problems involving nonlinear partial differential equations,\" Journal of Computational Physics, vol. 378, pp. 686-707, 2019.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e153"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1317,
+    1083,
+    2346,
+    1186
+   ],
+   "reading_order": 17,
+   "text": "G. E. Karniadakis, I. G. Kevrekidis, L. Lu, P. Perdikaris, S. Wang, and L. Yang, \"Physics-informed machine learning,\" Nature Reviews Physics, vol. 3, no. 6, pp. 422-440, 2021.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e154"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1317,
+    1197,
+    2346,
+    1300
+   ],
+   "reading_order": 18,
+   "text": "T. Alkhalifah, C. Song, U. B. Waheed, and Q. Hao, \"Wavefield solutions from machine learned functions constrained by the Helmholtz equation,\" Artificial Intelligence in Geosciences, vol. 2, pp. 11-19, 2021.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e155"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    1310,
+    2346,
+    1451
+   ],
+   "reading_order": 19,
+   "text": "X. Huang and T. Alkhalifah, \"PINNup: Robust neural network wavefield solutions using frequency upscaling and neuron splitting,\" Journal of Geophysical Research: Solid Earth, vol. 127, no. 6, p. e2021JB023703, 2022.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e156"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    1461,
+    2346,
+    1602
+   ],
+   "reading_order": 20,
+   "text": "J. Zou, C. Liu, Y. Wang, C. Song, U. B. Waheed, and P. Zhao, \"Accelerating the convergence of physics-informed neural networks for seismic wave simulation,\" Geophysics, vol. 90, no. 2, pp. T23-T32, 2025.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e157"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    1612,
+    2346,
+    1753
+   ],
+   "reading_order": 21,
+   "text": "C. Song, T. Alkhalifah, and U. B. Waheed, \"Solving the frequencydomain acoustic VTI wave equation using physics-informed neural networks,\" Geophysical Journal International, vol. 225, no. 2, pp. 846859, 2021.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e158"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    1763,
+    2346,
+    1904
+   ],
+   "reading_order": 22,
+   "text": "T. Alkhalifah, C. Song, and U. b. Waheed, \"Machine learned green's functions that approximately satisfy the wave equation,\" in SEG Technical Program Expanded Abstracts 2020. Society of Exploration Geophysicists, 2020, pp. 2638-2642.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e159"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    1914,
+    2346,
+    2055
+   ],
+   "reading_order": 23,
+   "text": "Z. Li, N. Kovachki, K. Azizzadenesheli, B. Liu, K. Bhattacharya, A. Stuart, and A. Anandkumar, \"Fourier neural operator for parametric partial differential equations,\" in International Conference on Learning Representations, 2021.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e160"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    2065,
+    2346,
+    2168
+   ],
+   "reading_order": 24,
+   "text": "Y. Yang, A. F. Gao, J. C. Castellanos, Z. E. Ross, K. Azizzadenesheli, and R. W. Clayton, \"Seismic wave propagation and inversion with neural operators,\" The Seismic Record, vol. 1, no. 3, pp. 126-134, 2021.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e161"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    2179,
+    2346,
+    2319
+   ],
+   "reading_order": 25,
+   "text": "B. Li, H. Wang, S. Feng, X. Yang, and Y. Lin, \"Solving seismic wave equations on variable velocity models with Fourier neural operator,\" IEEE Transactions on Geoscience and Remote Sensing, vol. 61, pp. 118, 2023.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e162"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    2330,
+    2346,
+    2470
+   ],
+   "reading_order": 26,
+   "text": "Y. Wang, H. Zhang, C. Lai, and X. Hu, \"Transfer learning Fourier neural operator for solving parametric frequency-domain wave equations,\" IEEE Transactions on Geoscience and Remote Sensing, vol. 62, pp. 1-11, 2024.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e163"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    2481,
+    2346,
+    2584
+   ],
+   "reading_order": 27,
+   "text": "T. Zhang, D. Trad, and K. Innanen, \"Learning to solve the elastic wave equation with Fourier neural operators,\" Geophysics, vol. 88, no. 3, pp. T101-T119, 2023.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e164"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    2594,
+    2346,
+    2698
+   ],
+   "reading_order": 28,
+   "text": "C. Zou, K. Azizzadenesheli, Z. E. Ross, and R. W. Clayton, \"Deep neural Helmholtz operators for 3-D elastic wave propagation and inversion,\" Geophysical Journal International, vol. 239, no. 3, pp. 1469-1484, 2024.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e165"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    2708,
+    2346,
+    2811
+   ],
+   "reading_order": 29,
+   "text": "X. Huang and T. Alkhalifah, \"Learned frequency-domain scattered wavefield solutions using neural operators,\" Geophysical Journal International, vol. 241, no. 3, pp. 1467-1478, 2025.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e166"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    2822,
+    2346,
+    2925
+   ],
+   "reading_order": 30,
+   "text": "X. Huang, F. Wang, and T. Alkhalifah, \"Physics-informed waveform inversion using pretrained wavefield neural operators,\" IEEE Transactions on Geoscience and Remote Sensing, vol. 63, pp. 1-14, 2025.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e167"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    2935,
+    2346,
+    3038
+   ],
+   "reading_order": 31,
+   "text": "J. Ho, A. Jain, and P. Abbeel, \"Denoising diffusion probabilistic models,\" in Advances in Neural Information Processing Systems, vol. 33, 2020, pp. 6840-6851.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e168"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    3049,
+    2346,
+    3115
+   ],
+   "reading_order": 32,
+   "text": "Q. Liu and J. Ma, \"Generative interpolation via a diffusion probabilistic model,\" Geophysics, vol. 89, no. 1, pp. V65-V85, 2024.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e169"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    204,
+    247,
+    1250,
+    350
+   ],
+   "reading_order": 1,
+   "text": "J. Peng, Y. Li, Y. Liu, M. Wang, Z. Liao, and X. Wang, \"Fast diffusion model for seismic data noise attenuation,\" Geophysics, vol. 90, no. 4, pp. V357-V372, 2025.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e170"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    204,
+    359,
+    1250,
+    462
+   ],
+   "reading_order": 2,
+   "text": "H.-R. Zhang, Y. Liu, Y.-H. Sun, and G. Chen, \"SeisResoDiff: Seismic resolution enhancement based on a diffusion model,\" Petroleum Science, vol. 21, no. 5, pp. 3166-3188, 2024.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e171"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    204,
+    471,
+    1250,
+    537
+   ],
+   "reading_order": 3,
+   "text": "C. Li and Y. Chen, \"Learned diffusion model regularization for full waveform inversion,\" Geophysical Prospecting, vol. 74, no. 4, 2026.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e172"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    204,
+    546,
+    1250,
+    686
+   ],
+   "reading_order": 4,
+   "text": "Y. Feng, H. Wang, Y. Chen, L. Zhang, J. Kang, Y. Wu, Y. J. Kim, and Y. Lin, \"WaveDiffusion: Joint latent diffusion for physically consistent seismic and velocity generation,\" arXiv preprint arXiv:2410.09002, 2024.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e173"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    204,
+    695,
+    1250,
+    798
+   ],
+   "reading_order": 5,
+   "text": "D. Shu, Z. Li, and A. B. Farimani, \"A physics-informed diffusion model for high-fidelity flow field reconstruction,\" Journal of Computational Physics, vol. 478, p. 111972, 2023.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e174"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    204,
+    807,
+    1250,
+    910
+   ],
+   "reading_order": 6,
+   "text": "J. Huang, G. Yang, Z. Wang, and J. J. Park, \"DiffusionPDE: Generative PDE-solving under partial observation,\" in Advances in Neural Information Processing Systems, vol. 37, 2024, pp. 130291-130323.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e175"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    204,
+    919,
+    1250,
+    1023
+   ],
+   "reading_order": 7,
+   "text": "S. Cheng, M. H. Taufik, and T. Alkhalifah, \"Seismic wavefield solutions via physics-guided generative neural operator,\" Geophysics, vol. 91, no. 5, pp. F13-F26, 2026.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e176"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    204,
+    1031,
+    1250,
+    1097
+   ],
+   "reading_order": 8,
+   "text": "J. Song, C. Meng, and S. Ermon, \"Denoising diffusion implicit models,\" in International Conference on Learning Representations, 2021.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e177"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    204,
+    1106,
+    1250,
+    1209
+   ],
+   "reading_order": 9,
+   "text": "Y. Lipman, R. T. Q. Chen, H. Ben-Hamu, M. Nickel, and M. Le, \"Flow matching for generative modeling,\" in International Conference on Learning Representations, 2023.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e178"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    204,
+    1218,
+    1250,
+    1321
+   ],
+   "reading_order": 10,
+   "text": "M. S. Albergo, N. M. Boffi, and E. Vanden-Eijnden, \"Stochastic interpolants: A unifying framework for flows and diffusions,\" arXiv preprint arXiv:2303.08797, 2023.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e179"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    204,
+    1330,
+    1250,
+    1434
+   ],
+   "reading_order": 11,
+   "text": "X. Hou, X. Huang, and P. Perdikaris, \"CFO: Learning continuoustime PDE dynamics via flow-matched neural operators,\" in International Conference on Learning Representations, 2026.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e180"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    204,
+    1442,
+    1250,
+    1508
+   ],
+   "reading_order": 12,
+   "text": "Z. Geng, M. Deng, X. Bai, J. Z. Kolter, and K. He, \"Mean flows for one-step generative modeling,\" arXiv preprint arXiv:2505.13447, 2025.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e181"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    204,
+    1517,
+    1250,
+    1620
+   ],
+   "reading_order": 13,
+   "text": "Z. Geng, Y. Lu, Z. Wu, E. Shechtman, J. Z. Kolter, and K. He, \"Improved mean flows: On the challenges of fastforward generative models,\" arXiv preprint arXiv:2512.02012, 2026.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e182"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    204,
+    1629,
+    1250,
+    1770
+   ],
+   "reading_order": 14,
+   "text": "C. Deng, S. Feng, H. Wang, X. Zhang, P. Jin, Y. Feng et al., \"OpenFWI: Large-scale multi-structural benchmark datasets for full waveform inversion,\" in Advances in Neural Information Processing Systems, vol. 35, 2022, pp. 6007-6020.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e183"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    204,
+    1779,
+    1250,
+    1882
+   ],
+   "reading_order": 15,
+   "text": "X. Huang and T. Alkhalifah, \"Learned frequency-domain scattered wavefield solutions using neural operator,\" in 85th EAGE Annual Conference and Exhibition, vol. 2024, 2024, pp. 1-5.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e184"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    204,
+    1891,
+    1250,
+    1994
+   ],
+   "reading_order": 16,
+   "text": "C.-H. Jo, C. Shin, and J.-H. Suh, \"An optimal 9-point, finite-difference, frequency-space, 2-D scalar wave extrapolator,\" Geophysics, vol. 61, no. 2, pp. 529-537, 1996.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e185"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    204,
+    2003,
+    1250,
+    2143
+   ],
+   "reading_order": 17,
+   "text": "C. Lu, Y. Zhou, F. Bao, J. Chen, C. Li, and J. Zhu, \"DPM-Solver: A fast ODE solver for diffusion probabilistic model sampling in around 10 steps,\" in Advances in Neural Information Processing Systems, vol. 35, 2022, pp. 5775-5787.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e186"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    204,
+    2152,
+    1250,
+    2330
+   ],
+   "reading_order": 18,
+   "text": "M. Ning, E. Sangineto, A. Porrello, S. Calderara, and R. Cucchiara, \"Input perturbation reduces exposure bias in diffusion models,\" in Proceedings of the 40th International Conference on Machine Learning, ser. Proceedings of Machine Learning Research, vol. 202. PMLR, 2023, pp. 26245-26265.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e187"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    204,
+    2338,
+    1250,
+    2405
+   ],
+   "reading_order": 19,
+   "text": "J. Ho and T. Salimans, \"Classifier-free diffusion guidance,\" arXiv preprint arXiv:2207.12598, 2022.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e188"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    204,
+    2414,
+    1250,
+    2517
+   ],
+   "reading_order": 20,
+   "text": "H. Chung, J. Kim, M. Mueller, M. T. McCann, M. L. Klasky, and J. C. Ye, \"Diffusion posterior sampling for general noisy inverse problems,\" in International Conference on Learning Representations, 2023.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e189"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    204,
+    2526,
+    1250,
+    2629
+   ],
+   "reading_order": 21,
+   "text": "H. Ben-Hamu, O. Puny, I. Gat, B. Karrer, U. Singer, and Y. Lipman, \"D-flow: Differentiating through flows for controlled generation,\" in International Conference on Machine Learning, 2024.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e190"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    204,
+    2638,
+    1250,
+    2741
+   ],
+   "reading_order": 22,
+   "text": "S. Wang, Z. Dou, S. Shan, T.-R. Liu, and L. Lu, \"FunDiff: Diffusion models over function spaces for physics-informed generative modeling,\" Nature Communications, vol. 17, p. 5749, 2026.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e191"
+  }
+ ],
+ "preannotation": {
+  "tool": "docling (layout + text layer) + pix2tex (LaTeX)",
+  "version": "2.145.0",
+  "pix2tex_version": "0.1.4",
+  "date": "2026-11-16T02:44:02+00:00",
+  "options": {
+   "do_ocr": false,
+   "do_table_structure": false,
+   "do_formula_enrichment": false
+  },
+  "dpi": 300,
+  "pages_total": 11,
+  "pages_kept": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "max_pages": 0,
+  "dropped_labels": {
+   "table": 3,
+   "picture": 15
+  },
+  "suspect_equations": [
+   "e18",
+   "e66"
+  ],
+  "status": "adjudicated_gold"
+ },
+ "anotasi": {
+  "status": "gold",
+  "finalized": "2026-11-25T20:58:05+0700",
+  "sumber": {
+   "A1": 40,
+   "A2": 17
+  },
+  "agreement": {
+   "pairs": 191,
+   "agree": 169,
+   "conflict_pairs": 22,
+   "only_a1": 15,
+   "only_a2": 0
+  },
+  "pilihan": {
+   "A1": 0,
+   "A2": 22,
+   "A1=A2": 169,
+   "dibuang": 15
+  },
+  "page_order": {}
+ }
+}

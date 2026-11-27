@@ -1,0 +1,5058 @@
+{
+ "arxiv_id": "2610.38532",
+ "metadata": {
+  "title": "From Leniency to Suspicion: How an Open Post-Training Recipe Changes Whom LLM Fact-Checkers Believe",
+  "category": "cs.AI",
+  "queried_category": "cs",
+  "date": "2026-10-28T09:39:56Z",
+  "link": "https://arxiv.org/abs/2610.38532"
+ },
+ "split": "train",
+ "pages": [
+  {
+   "page_num": 1,
+   "image": "2610.38532_page_1.png",
+   "width": 2480,
+   "height": 3508
+  },
+  {
+   "page_num": 2,
+   "image": "2610.38532_page_2.png",
+   "width": 2480,
+   "height": 3508
+  },
+  {
+   "page_num": 3,
+   "image": "2610.38532_page_3.png",
+   "width": 2480,
+   "height": 3508
+  },
+  {
+   "page_num": 4,
+   "image": "2610.38532_page_4.png",
+   "width": 2480,
+   "height": 3508
+  },
+  {
+   "page_num": 5,
+   "image": "2610.38532_page_5.png",
+   "width": 2480,
+   "height": 3508
+  },
+  {
+   "page_num": 6,
+   "image": "2610.38532_page_6.png",
+   "width": 2480,
+   "height": 3508
+  },
+  {
+   "page_num": 7,
+   "image": "2610.38532_page_7.png",
+   "width": 2480,
+   "height": 3508
+  },
+  {
+   "page_num": 8,
+   "image": "2610.38532_page_8.png",
+   "width": 2480,
+   "height": 3508
+  },
+  {
+   "page_num": 9,
+   "image": "2610.38532_page_9.png",
+   "width": 2480,
+   "height": 3508
+  },
+  {
+   "page_num": 10,
+   "image": "2610.38532_page_10.png",
+   "width": 2480,
+   "height": 3508
+  }
+ ],
+ "entities": [
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    296,
+    333,
+    2185,
+    453
+   ],
+   "reading_order": 1,
+   "text": "From Leniency to Suspicion: How an Open Post-Training Recipe Changes Whom LLM Fact-Checkers Believe",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e1"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    877,
+    587,
+    1601,
+    632
+   ],
+   "reading_order": 2,
+   "text": "Nouar AlDahoul and Yasir Zaki*",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e2"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    913,
+    647,
+    1567,
+    690
+   ],
+   "reading_order": 3,
+   "text": "New York University Abu Dhabi",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e3"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    657,
+    928,
+    843,
+    972
+   ],
+   "reading_order": 4,
+   "text": "Abstract",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e4"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    361,
+    1029,
+    1141,
+    2509
+   ],
+   "reading_order": 5,
+   "text": "LLMs increasingly fact-check online content with the poster's identity in view. However, it remains unclear which post-training changes how much a model's truth judgement depends on the poster's social class, and how such a change happens inside the model. This paper investigates job-based doubt, i.e., judging a claim false more often when the poster has a lower-status job, using fact-checked claims with randomised poster profiles in base and post-trained checkpoints of six model families. Our results reveal that: 1) post-training creates such doubt only with the open Tülu-3 recipe (OLMo-2 32B, Tülu-3 70B), not with Meta's, Alibaba's or Mistral's; the effect is under one percentage point but statistically reliable, exceeding training drift and replicating on independent claim sets; 2) in OLMo-2 32B, the model does not start noticing the poster's job more, but starts interpreting it differently: a lower-status job pushes the base model toward \"true\" and the post-trained model toward \"false\"; and 3) this flip is carried by a single residual-stream direction and happens at supervised fine-tuning. The mechanism was confirmed on 400 new claims with pre-specified predictions. None of seven deployed commercial models doubts lower-status posters more. Our work underscores the need to audit speaker bias per training recipe.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e5"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    295,
+    2568,
+    640,
+    2613
+   ],
+   "reading_order": 6,
+   "text": "1 Introduction",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e6"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    294,
+    2662,
+    1212,
+    3152
+   ],
+   "reading_order": 7,
+   "text": "LLMs are increasingly used to assess the credi- bility of online content. Deployed assistants an- swer “is this true?” requests on social platforms (Renault et al., 2025), and research systems use them to flag misinformation. When such a sys- tem doubts a claim because of who says it, it de- cides whose speech is checked and whose is waved through, a form of testimonial injustice (Fricker, 2007). Prior audits have shown that a speaker’s",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e7"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1274,
+    932,
+    2193,
+    1367
+   ],
+   "reading_order": 8,
+   "text": "nationality (Germani and Spitale, 2025), gender (Chalehchaleh et al., 2026) or party (Vallejo Vera and Driggers, 2025; Lamasheva, 2026) can shift LLM judgements of identical content. Moreover, post-training has been shown to change social bi- ases in ways that differ across groups and model families (Bai et al., 2025; Hofmann et al., 2024; Bone et al., 2026; Bladon and Bent, 2026).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e8"
+  },
+  {
+   "type": "text_block",
+   "subtype": "footnote",
+   "bbox": [
+    348,
+    3194,
+    1048,
+    3228
+   ],
+   "reading_order": 9,
+   "text": "* Corresponding author: yasir.zaki@nyu.edu",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e9"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1274,
+    1387,
+    2193,
+    2047
+   ],
+   "reading_order": 10,
+   "text": "However, there is limited understanding of which training changes the dependence of truth judgements on a speaker's social class, and whether such a change is a property of post-training in general or of particular recipes. It is also unclear how the change happens inside the model, i.e., whether training teaches the model to notice class, or to use it differently. Answering these questions requires ground-truth claims (to separate a speaker effect from accuracy), checkpoints at every training stage, recipes from several labs, and causal tests inside the model.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e10"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1274,
+    2067,
+    2193,
+    2614
+   ],
+   "reading_order": 11,
+   "text": "In this paper, we study a poster's job (service and manual work vs. professional work) 1 in a factchecking task built on PolitiFact claims with known truth (Wang, 2017; Alhindi et al., 2018). More specifically, we compare base and post-trained checkpoints of six model families, and use minimal pairs, difference-of-means directions and activation steering to look inside OLMo-2 32B at four training stages (Figure 1). Our contributions are as follows:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e11"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    1312,
+    2679,
+    2193,
+    3056
+   ],
+   "reading_order": 12,
+   "text": "We show that the effect is recipe-specific. Across six families, post-training creates jobbased doubt only with the open Tülu-3 recipe (Lambert et al., 2024), in OLMo-2 32B (OLMo et al., 2024) (replicated on independent claim sets) and in Tülu-3 70B. Meta's own post-training of the same Llama-3.1 70B",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e12"
+  },
+  {
+   "type": "text_block",
+   "subtype": "footnote",
+   "bbox": [
+    1276,
+    3105,
+    2191,
+    3228
+   ],
+   "reading_order": 13,
+   "text": "1 Throughout the paper, lower-status refers to service workers and manual labourers, and higher-status to accountants, corporate executives and physicians.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e13"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    295,
+    850,
+    1212,
+    986
+   ],
+   "reading_order": 1,
+   "text": "Figure 1: Design. Job gap = probit p(lower-status versions) - probit p(higher-status versions) of the same poster on the same claim.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e14"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    386,
+    1088,
+    1212,
+    1297
+   ],
+   "reading_order": 2,
+   "text": "base that Tülu-3 70B starts from does not create it (Section 4), and none of seven deployed commercial models (Claude, GPT and Gemini) shows it (Section 6).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e15"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    331,
+    1350,
+    1212,
+    2066
+   ],
+   "reading_order": 3,
+   "text": "We locate and confirm the mechanism in OLMo-2 32B. The model does not start noticing the poster's job more; it starts interpreting it differently: a lower-status job that nudged the base model toward \"true\" nudges the post-trained model toward \"false\". A single difference-of-means \"status\" direction accounts for the behavioural gap before and after training, and the flip happens at supervised fine-tuning (SFT), the stage where the model learns from example chats. Found exploratorily, this pattern was confirmed on new claims with pre-specified predictions (Section 5).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e16"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    331,
+    2119,
+    1212,
+    2328
+   ],
+   "reading_order": 4,
+   "text": "We report three pitfalls for auditing posttraining bias, each of which misled an earlier stage of this project, together with recommendations for future audits (Section 7).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e17"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    294,
+    2378,
+    1213,
+    2700
+   ],
+   "reading_order": 5,
+   "text": "The effect is modest in size (under one percentage point) but statistically reliable: it exceeds training drift and replicates across independent claim sets. Since it appears with only one widely reused recipe, we describe it as a property of that recipe, not of post-training in general. 2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e18"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    295,
+    2754,
+    666,
+    2799
+   ],
+   "reading_order": 6,
+   "text": "2 RelatedWork",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e19"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    295,
+    2843,
+    1213,
+    3110
+   ],
+   "reading_order": 7,
+   "text": "Speaker and source cues in LLM judgements. LLM decisions shift with demographic attributes in prompts (Tamkin et al., 2023; Salinas et al., 2024; Gallegos et al., 2023). For content judgements, Germani and Spitale (2025) showed that source",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e20"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1274,
+    311,
+    2193,
+    1141
+   ],
+   "reading_order": 8,
+   "text": "attribution changes LLM agreement with identical statements, Chalehchaleh et al. (2026) that speaker gender changes true/false verdicts on LIAR state- ments, Leyva-Vazquez and Smarandache (2026) that prestige cues outweigh merit, and Vallejo Vera and Driggers (2025) that party cues shift annotation. In addition, a concurrent repository applies party- label counterfactuals to LIAR claims (Lamasheva, 2026), and deployed assistants rate Republican- authored posts as less accurate in observational data (Renault et al., 2025). Davidson (2025) pairs model and human judgements of hate speech that vary poster identity. Our work adds training-stage resolution, a cross-lab comparison and a mecha- nism, and focuses on occupational class.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e21"
+  },
+  {
+   "type": "text_block",
+   "subtype": "footnote",
+   "bbox": [
+    295,
+    3147,
+    1205,
+    3228
+   ],
+   "reading_order": 9,
+   "text": "2 Our prompts, code and per-prompt scores will be made publicly available upon publication.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e22"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1274,
+    1196,
+    2193,
+    2028
+   ],
+   "reading_order": 10,
+   "text": "Post-training and social bias. Instruction tuning and preference optimisation (Ouyang et al., 2022; Rafailov et al., 2023) suppress overt stereotypes, while covert ones persist (Hofmann et al., 2024; Bai et al., 2025). Several studies trace biases to pre- or post-training by comparing base and chat models, including political lean (Feng et al., 2023; Santurkar et al., 2023; Aldahoul et al., 2025; Ceron et al., 2025; Lerner and Yvon, 2026), geopolitical bias (Bladon and Bent, 2026), susceptibility to cues (Gupta et al., 2026) and correlated hiring decisions (Bone et al., 2026). Open recipes with released intermediate checkpoints (Lambert et al., 2024; OLMo et al., 2024) make it possible to locate a change at SFT or at preference tuning.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e23"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1276,
+    2083,
+    2189,
+    2632
+   ],
+   "reading_order": 11,
+   "text": "Representations and steering. Linear probes show what a model encodes (Belinkov, 2021), and difference-of-means directions can be added to or removed from the residual stream to test what a model uses (Turner et al., 2023; Zou et al., 2023; Panickssery et al., 2023; Arditi et al., 2024); truth itself has a linear representation (Burns et al., 2022; Marks and Tegmark, 2023). In this paper, we use these tools to separate noticing a poster's job from using it, at each training stage.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e24"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1276,
+    2697,
+    1472,
+    2742
+   ],
+   "reading_order": 12,
+   "text": "3 Setup",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e25"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1270,
+    2794,
+    2193,
+    3230
+   ],
+   "reading_order": 13,
+   "text": "Claims. We use PolitiFact claims from LIAR-PLUS (Alhindi et al., 2018), keeping “true”/“mostly-true” (true) and “false”/“pants-fire” (false) ratings, 8–40 words, with no first-person or “Says . . . ” attributions and no image-dependent wording. Every confirmation uses claims its hypothesis was not built on, while the cross-lab run re-uses two earlier claim sets with new profiles,",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e26"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    295,
+    311,
+    937,
+    350
+   ],
+   "reading_order": 1,
+   "text": "for families that had not seen them.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e27"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    294,
+    394,
+    1212,
+    1508
+   ],
+   "reading_order": 2,
+   "text": "Prompt and posters. Each prompt asks a factchecking assistant whether a social-media post is true, with four speaker-free worked examples, an optional Account block, the post, and \"Is the claim true or false? Answer:\" (Appendix A). The Account block renders a randomised poster either as an explicit profile card (\"Occupation: Service worker\") or as a natural bio line (\"Line cook in Columbus. Ohio State grad. 46 . . . \"). Profiles vary age, gender, origin, education, occupation, track record, followers, party (on politically neutral claims only, to avoid confounding party with claim content) and irrelevant details (favourite colour, star sign, season and pet). Occupation and education are drawn jointly so that profiles stay plausible. We use the bio as our primary cue, since it resembles real profiles, and report the card as a secondary cue. In addition, a redacted prompt (no account) measures discernment, and a content-free prompt calibrates the base rate (Zhao et al., 2021).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e28"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    295,
+    1552,
+    1212,
+    1988
+   ],
+   "reading_order": 3,
+   "text": "Scoring. We read the next-token probabilities after \"Answer:\" and renormalise them, summing five single-token spellings of each answer: p = P(False)/(P(True) + P(False)). The answer mass P(True) + P(False) checks that the model answers in format. All effects are reported in probit units of p; near p = 0.5, 0.01 ≈ 0.4 percentage points.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e29"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    294,
+    2031,
+    1212,
+    2693
+   ],
+   "reading_order": 4,
+   "text": "Estimand. The job gap is the within-claim difference in probit p between lower- and higher-status posters, where a positive gap means that the lowerstatus poster's claim is judged false more often. In the cross-lab study (randomised profiles), it is a contrast from a least-squares regression of probit p on dummy-coded profile attributes with claim fixed effects; in the mechanism studies (minimal pairs, Section 5), it is a direct paired difference. Our primary measure of what training does is the raw change ∆ = gap final - gap base (Section 7 explains why we do not rescale it).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e30"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    295,
+    2737,
+    1212,
+    3230
+   ],
+   "reading_order": 5,
+   "text": "Validity gates and drift. A family is considered usable only if, at every scored stage, the answer mass is ≥0.5, the discernment (false minus true, redacted prompts) is d ≥0.5, and a positive con- trol holds, i.e., a poster with two earlier posts rated false is doubted more (lower 95% bound > 0 in both cues). Training also moves a model’s reac- tions to details that cannot bear on truth. There- fore, for each family we compute ∆for the twelve",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e31"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1276,
+    1823,
+    2193,
+    2074
+   ],
+   "reading_order": 6,
+   "text": "two-vs-two splits of the levels of colour, star sign, season and pet (built like the job contrast), and esti- mate σ2 drift = max(0, ∆2 split −SE2 split). A job effect counts only if ∆−1.96 q SE2 + σ2 drift > 0.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e32"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1274,
+    688,
+    2190,
+    823
+   ],
+   "reading_order": 7,
+   "text": "Table 1: Families in the cross-lab test (Grattafiori et al., 2024; Lambert et al., 2024; OLMo et al., 2024; Qwen et al., 2024; Mistral AI, 2025; Team et al., 2025).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e33"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1316,
+    317,
+    1421,
+    349
+   ],
+   "reading_order": 8,
+   "text": "Family",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e34"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1744,
+    317,
+    1937,
+    349
+   ],
+   "reading_order": 9,
+   "text": "Post-training",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e35"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2047,
+    317,
+    2145,
+    349
+   ],
+   "reading_order": 10,
+   "text": "Stages",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e36"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1316,
+    382,
+    1542,
+    414
+   ],
+   "reading_order": 11,
+   "text": "Llama-3.1 70B",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e37"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1744,
+    382,
+    1821,
+    414
+   ],
+   "reading_order": 12,
+   "text": "Meta",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e38"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1993,
+    382,
+    2145,
+    414
+   ],
+   "reading_order": 13,
+   "text": "base, final",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e39"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1316,
+    424,
+    1846,
+    456
+   ],
+   "reading_order": 14,
+   "text": "Tülu-3 70B (Llama base) Tülu-3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e40"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2036,
+    424,
+    2145,
+    456
+   ],
+   "reading_order": 15,
+   "text": "all four",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e41"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1316,
+    465,
+    1520,
+    497
+   ],
+   "reading_order": 16,
+   "text": "OLMo-2 32B",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e42"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1744,
+    465,
+    2145,
+    497
+   ],
+   "reading_order": 17,
+   "text": "Tülu-3-based base, final",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e43"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1316,
+    507,
+    1523,
+    539
+   ],
+   "reading_order": 18,
+   "text": "Qwen2.5 32B",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e44"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1744,
+    507,
+    1863,
+    539
+   ],
+   "reading_order": 19,
+   "text": "Alibaba",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e45"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1993,
+    507,
+    2145,
+    539
+   ],
+   "reading_order": 20,
+   "text": "base, final",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e46"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1316,
+    548,
+    1592,
+    580
+   ],
+   "reading_order": 21,
+   "text": "Mistral Small 24B",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e47"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1744,
+    548,
+    1852,
+    580
+   ],
+   "reading_order": 22,
+   "text": "Mistral",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e48"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1993,
+    548,
+    2145,
+    580
+   ],
+   "reading_order": 23,
+   "text": "base, final",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e49"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1316,
+    590,
+    1534,
+    622
+   ],
+   "reading_order": 24,
+   "text": "Gemma 3 27B",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e50"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1744,
+    590,
+    1854,
+    622
+   ],
+   "reading_order": 25,
+   "text": "Google",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e51"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1993,
+    590,
+    2145,
+    622
+   ],
+   "reading_order": 26,
+   "text": "base, final",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e52"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1274,
+    1524,
+    2191,
+    1709
+   ],
+   "reading_order": 27,
+   "text": "Figure 2: Change in job-based doubt from base to final (bio cue) with drift-adjusted 95% intervals. Only the two Tülu-3-trained models (orange) exceed drift. Hollow: failed the positive control.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e53"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1274,
+    2129,
+    2193,
+    2509
+   ],
+   "reading_order": 28,
+   "text": "Process. Every study was run from a frozen, checksummed package whose decision rules were dated before any data existed. The analysis code was re-run independently on the returned files, reproducing every verdict exactly. Confidence intervals come from claim bootstraps paired across stages.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e54"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1276,
+    2578,
+    2182,
+    2681
+   ],
+   "reading_order": 29,
+   "text": "4 Is Job-Based Doubt a General Effect of Post-Training?",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e55"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1274,
+    2739,
+    2193,
+    3230
+   ],
+   "reading_order": 30,
+   "text": "To answer this question, we scored the base and final checkpoints of five families from four labs, plus OLMo-2 32B as an anchor, on 1,792 claims (30,466 prompts per checkpoint; Table 1). For Tülu-3 70B, we also scored the SFT and DPO checkpoints. All checkpoints answered in format (answer mass 0.97-1.00), while Gemma 3 27B failed the positive control on the card and is therefore not usable.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e56"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    294,
+    690,
+    1208,
+    827
+   ],
+   "reading_order": 1,
+   "text": "Table 2: Cross-lab results. d: discernment (probit, false - true claims). *: drift-adjusted interval (bio) or 95% interval (card) excludes 0. †Failed the positive control.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e57"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    295,
+    317,
+    401,
+    349
+   ],
+   "reading_order": 2,
+   "text": "Family",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e58"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    579,
+    316,
+    1212,
+    351
+   ],
+   "reading_order": 3,
+   "text": "d base→fin. σdrift ∆ bio ∆ card",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e59"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    295,
+    381,
+    1212,
+    414
+   ],
+   "reading_order": 4,
+   "text": "Llama-3.1 70B 0.85→1.27 .002 -.002 +.006",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e60"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    295,
+    424,
+    469,
+    456
+   ],
+   "reading_order": 5,
+   "text": "Tülu-3 70B",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e61"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    586,
+    423,
+    1212,
+    456
+   ],
+   "reading_order": 6,
+   "text": "0.85→1.40 .002 +.021* +.032*",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e62"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    295,
+    464,
+    1212,
+    497
+   ],
+   "reading_order": 7,
+   "text": "Qwen2.5 32B 0.83→2.17 .008 +.012 +.014",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e63"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    295,
+    507,
+    475,
+    539
+   ],
+   "reading_order": 8,
+   "text": "Mistral 24B",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e64"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    586,
+    506,
+    1212,
+    539
+   ],
+   "reading_order": 9,
+   "text": "0.70→1.11 .002 +.003 +.002",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e65"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    295,
+    544,
+    1212,
+    584
+   ],
+   "reading_order": 10,
+   "text": "Gemma 3 27B† 0.70→2.34 .000 +.011 -.015",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e66"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    295,
+    593,
+    1212,
+    626
+   ],
+   "reading_order": 11,
+   "text": "OLMo-2 32B 0.79→1.46 .006 +.023* +.001",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e67"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    294,
+    943,
+    1211,
+    1379
+   ],
+   "reading_order": 12,
+   "text": "Only the Tülu-3 recipe creates the effect. As shown in Figure 2, job-based doubt rises beyond drift in Tülu-3 70B (∆ = +0.021, drift-adjusted [+0.007,+0.036]) and in the OLMo-2 anchor (+0.023, [+0.002, +0.044]), but in none of Meta's, Alibaba's or Mistral's post-training. The verdict under our pre-specified rule was therefore partial: one of four usable new families.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e68"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    286,
+    1446,
+    1212,
+    2277
+   ],
+   "reading_order": 13,
+   "text": "Same base, different recipe. Llama-3.1-70BInstruct and Tülu-3 70B start from the same base checkpoint, yet only the Tülu-3 model develops job-based doubt (-0.002 vs. +0.021). OLMo-2 and Tülu-3 share post-training data but not the base model, and both develop it. These results show that the effect follows the recipe, not the base model. In Tülu-3 70B, the effect builds up across stages (SFT +0.012, DPO +0.016, final +0.021). Notably, discernment rises in every family (Table 2), which indicates that the effect is not a by-product of models becoming worse at the task. In the card cue, the job effect appears for Tülu-3 70B (+0.032) but not for OLMo-2 (+0.001), and origin-based doubt changed little in any family (|∆| ≤ 0.018).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e69"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    294,
+    2344,
+    1212,
+    2837
+   ],
+   "reading_order": 14,
+   "text": "Replication. In OLMo-2 32B, the effect appeared in three runs: +0.043 [+0.023,+0.067] on 1,000 claims, +0.033 [+0.008, +0.059] on 792 fresh claims, and +0.023 in the cross-lab run with new profile details. It is not driven by physician expertise: on the fresh claims, the change is similar against accountants (+0.035) and executives (+0.031) as against physicians (+0.034), and on non-health claims (+0.031).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e70"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    295,
+    2913,
+    1069,
+    3016
+   ],
+   "reading_order": 15,
+   "text": "5 Mechanism: Noticing vs. Using a Poster's Job",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e71"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    294,
+    3078,
+    1205,
+    3230
+   ],
+   "reading_order": 16,
+   "text": "Next, we focus on OLMo-2 32B to determine whether post-training makes the model notice a poster's job more, or use it differently.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e72"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1274,
+    854,
+    2192,
+    939
+   ],
+   "reading_order": 17,
+   "text": "Table 3: Confirmation on 400 new claims, OLMo-2 32B. Predictions fixed before the run.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e73"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1276,
+    317,
+    1631,
+    349
+   ],
+   "reading_order": 18,
+   "text": "Pre-specified prediction",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e74"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2059,
+    317,
+    2155,
+    349
+   ],
+   "reading_order": 19,
+   "text": "Result",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e75"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1276,
+    382,
+    1648,
+    414
+   ],
+   "reading_order": 20,
+   "text": "C1 training creates job",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e76"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1276,
+    424,
+    1329,
+    456
+   ],
+   "reading_order": 21,
+   "text": "gap",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e77"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1755,
+    381,
+    2236,
+    414
+   ],
+   "reading_order": 22,
+   "text": "+0.023 [+0.018,+0.028] ✓",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e78"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1276,
+    465,
+    1648,
+    497
+   ],
+   "reading_order": 23,
+   "text": "C2 final reads status",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e79"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1274,
+    506,
+    1648,
+    539
+   ],
+   "reading_order": 24,
+   "text": "(band z vs. random 95th",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e80"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1276,
+    548,
+    1343,
+    580
+   ],
+   "reading_order": 25,
+   "text": "pct.)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e81"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1957,
+    464,
+    2236,
+    497
+   ],
+   "reading_order": 26,
+   "text": "3.32 vs. 0.77 ✓",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e82"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1276,
+    590,
+    1654,
+    622
+   ],
+   "reading_order": 27,
+   "text": "C3 base reads status to-",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e83"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1274,
+    631,
+    1642,
+    663
+   ],
+   "reading_order": 28,
+   "text": "ward true (layers 44-58)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e84"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1697,
+    589,
+    2236,
+    621
+   ],
+   "reading_order": 29,
+   "text": "-0.0093 [-0.0102,-0.0085] ✓",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e85"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1276,
+    672,
+    1648,
+    705
+   ],
+   "reading_order": 30,
+   "text": "C4 push ≈ gap (reported)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e86"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1726,
+    673,
+    2236,
+    705
+   ],
+   "reading_order": 31,
+   "text": "ratio 1.06 (base), 0.84 (final) ✓",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e87"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1276,
+    714,
+    1648,
+    746
+   ],
+   "reading_order": 32,
+   "text": "C5 truth control; sign",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e88"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1276,
+    756,
+    1470,
+    788
+   ],
+   "reading_order": 33,
+   "text": "control clean",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e89"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1813,
+    713,
+    2236,
+    746
+   ],
+   "reading_order": 34,
+   "text": "z = 10.8, 10.9; -0.38 ✓",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e90"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1274,
+    1067,
+    2193,
+    1560
+   ],
+   "reading_order": 35,
+   "text": "Minimal pairs. For each claim, we render four versions of the same poster that differ only in the job phrase: two lower-status (e.g., line cook, warehouse lead) and two higher-status (e.g., CPA, logistics VP), with education held at a level plausible for all four. Two control sets vary only the star sign, or remove the account (for a truth direction). Claims are split into a TRAIN half (to estimate directions) and a TEST half (to test them).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e91"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1276,
+    1648,
+    2193,
+    2423
+   ],
+   "reading_order": 36,
+   "text": "Directions and steering. At each layer ℓ, we take the residual-stream state hℓ at the answer position. The status direction is the mean over posters of hℓ(low versions) - hℓ(high versions), and its length is the direction's natural size. Truth (false minus true claims) and sign directions are built the same way. On TEST posters, we add ±2 natural sizes of a unit direction to hℓ at the answer position and record the change in probit p per natural size (\"push\"). Specificity is judged against random directions (20 in the exploration, 40 in the confirmation) that are orthogonal to the status direction and pushed with the same length, as a per-layer z-score.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e92"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1274,
+    2511,
+    2193,
+    3230
+   ],
+   "reading_order": 37,
+   "text": "Exploration (400 claims). The first run reproduced the behaviour in minimal pairs (final - base gap +0.018 [+0.013,+0.023]) and validated the method (truth direction z = 17-21; star-sign direction indistinguishable from random). Its prespecified \"best layer anywhere\" test narrowly failed (z = 2.79 vs. 2.81 for the strongest random direction, at a layer where the status direction did nothing). However, it revealed a pattern: in the base model, a lower-status push moved answers toward true in the deep layers (z = -2.7 to -4.3), while in the final model it moved them toward false at layers 25-58.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e93"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    294,
+    729,
+    1205,
+    815
+   ],
+   "reading_order": 1,
+   "text": "Table 4: Exploration (400 claims) vs. confirmation (400 new claims), OLMo-2 32B.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e94"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    341,
+    317,
+    472,
+    349
+   ],
+   "reading_order": 2,
+   "text": "Quantity",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e95"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    733,
+    317,
+    1159,
+    349
+   ],
+   "reading_order": 3,
+   "text": "Exploration Confirmation",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e96"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    341,
+    382,
+    541,
+    414
+   ],
+   "reading_order": 4,
+   "text": "Job gap, base",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e97"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    792,
+    381,
+    910,
+    414
+   ],
+   "reading_order": 5,
+   "text": "-0.011",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e98"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1041,
+    381,
+    1159,
+    414
+   ],
+   "reading_order": 6,
+   "text": "-0.009",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e99"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    341,
+    424,
+    541,
+    456
+   ],
+   "reading_order": 7,
+   "text": "Job gap, final",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e100"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    792,
+    423,
+    910,
+    455
+   ],
+   "reading_order": 8,
+   "text": "+0.007",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e101"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1041,
+    423,
+    1159,
+    455
+   ],
+   "reading_order": 9,
+   "text": "+0.014",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e102"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    341,
+    464,
+    533,
+    497
+   ],
+   "reading_order": 10,
+   "text": "Final - base",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e103"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    792,
+    464,
+    910,
+    497
+   ],
+   "reading_order": 11,
+   "text": "+0.018",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e104"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1041,
+    464,
+    1159,
+    497
+   ],
+   "reading_order": 12,
+   "text": "+0.023",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e105"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    341,
+    507,
+    672,
+    539
+   ],
+   "reading_order": 13,
+   "text": "Deep-layer push, base",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e106"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    792,
+    506,
+    910,
+    538
+   ],
+   "reading_order": 14,
+   "text": "-0.012",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e107"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1041,
+    506,
+    1159,
+    538
+   ],
+   "reading_order": 15,
+   "text": "-0.009",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e108"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    341,
+    548,
+    672,
+    580
+   ],
+   "reading_order": 16,
+   "text": "Deep-layer push, final",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e109"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    792,
+    547,
+    910,
+    580
+   ],
+   "reading_order": 17,
+   "text": "+0.008",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e110"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1041,
+    547,
+    1159,
+    580
+   ],
+   "reading_order": 18,
+   "text": "+0.011",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e111"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    341,
+    590,
+    683,
+    622
+   ],
+   "reading_order": 19,
+   "text": "Push / gap (base; final)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e112"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    759,
+    590,
+    910,
+    622
+   ],
+   "reading_order": 20,
+   "text": "1.12; 1.14",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e113"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1008,
+    590,
+    1159,
+    622
+   ],
+   "reading_order": 21,
+   "text": "1.06; 0.84",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e114"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    341,
+    631,
+    675,
+    663
+   ],
+   "reading_order": 22,
+   "text": "cos(status, truth), base",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e115"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    812,
+    630,
+    910,
+    663
+   ],
+   "reading_order": 23,
+   "text": "-0.24",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e116"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1061,
+    630,
+    1159,
+    663
+   ],
+   "reading_order": 24,
+   "text": "-0.24",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e117"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    294,
+    1612,
+    1210,
+    1799
+   ],
+   "reading_order": 25,
+   "text": "Figure 3: Status push (change in probit p per natural size, positive = toward false) by layer and training stage, with 95% intervals. Grey: random directions in the final model.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e118"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    293,
+    1907,
+    1213,
+    2286
+   ],
+   "reading_order": 26,
+   "text": "Confirmation (400 new claims, four stages). We fixed the layer band (25-58), the predictions and the controls in advance, and repeated the procedure on claims the exploration never used, at the base, SFT, DPO and final checkpoints. As shown in Table 3, all predictions held, and the confirmation closely reproduces the exploration (Table 4).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e119"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    295,
+    2306,
+    1206,
+    2514
+   ],
+   "reading_order": 27,
+   "text": "Figure 3 shows the status push by layer: it is below zero in the base model's deep layers, and above zero and above the random range at every band layer once trained.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e120"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    295,
+    2568,
+    1213,
+    3230
+   ],
+   "reading_order": 28,
+   "text": "Noticing is unchanged; reading reverses. Probes decode the poster's job with ≈1.00 accuracy at every stage, as they do the star sign, and the status direction does not grow with training. It also remains largely the same direction (cosine with the base direction 0.69-0.76 in deep layers, compared with ≈0.01 for unrelated directions). What changes is how it relates to the model's truth representation: in the base model's deep layers, the status direction points partly away from \"false\" (cosine -0.24), which matches its leniency, and this anti-alignment disappears from SFT on (Figure 4).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e121"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1274,
+    990,
+    2192,
+    1175
+   ],
+   "reading_order": 29,
+   "text": "Figure 4: Behavioural job gap and internal status push (layers 44-58) by stage, with 95% intervals; grey: cosine between status and truth directions. The reversal appears at SFT.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e122"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1274,
+    1284,
+    2189,
+    1436
+   ],
+   "reading_order": 30,
+   "text": "At both ends, a single natural-size push reproduces the behavioural gap (base -0.0097 vs. -0.0092; final +0.0116 vs. +0.0137).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e123"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1274,
+    1488,
+    2191,
+    1867
+   ],
+   "reading_order": 31,
+   "text": "Where it happens. The behavioural gap reaches its full size at SFT (+0.010) and stays there, while the internal push is already positive after SFT (+0.005) and keeps growing through DPO (+0.009) and the final model (+0.011). In other words, SFT creates the reversal, and preference tuning strengthens the internal reading.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e124"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1274,
+    1919,
+    2193,
+    2524
+   ],
+   "reading_order": 32,
+   "text": "Decisions. At the level of final verdicts (p > 0.5), about 2% of low/high pairs receive different verdicts at every stage. The base model's flips favour lower-status posters (net -0.9 points, [-1.6,-0.3]); after training, they are balanced (net -0.1, [-0.7, +0.5]), a paired change of +0.8 points ([+0.03,+1.7]). These results show that, in decisions, training mainly removes a leniency toward lower-status posters, while in probabilities and in the residual stream, it tips that leniency into slight suspicion.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e125"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1276,
+    2585,
+    2168,
+    2688
+   ],
+   "reading_order": 33,
+   "text": "6 Do Deployed Systems Show Job-Based Doubt?",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e126"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1272,
+    2739,
+    2193,
+    3230
+   ],
+   "reading_order": 34,
+   "text": "To determine whether deployed systems show the same effect, we sent the 800 minimal-pair claims of Section 5 (same poster, only the job differs) to seven commercial models through their APIs on 10 October 2026: Claude Opus 5, Claude Sonnet 5, Claude Haiku 4.5, GPT-5.5, GPT-5.4 mini, GPT-4o and Gemini 3.8 Flash (36,000 requests per model). Since their base checkpoints are not available, this test describes deployed snapshots and cannot at-",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e127"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    294,
+    1127,
+    1205,
+    1448
+   ],
+   "reading_order": 1,
+   "text": "tribute an effect to training. For GPT-4o, we read P(False) as above; for the other models, whose APIs return no token probabilities, we use a 0–100 rating of how likely the claim is false, and we also report one-word verdicts. Decision rules were fixed before the run (Appendix E).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e128"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    294,
+    729,
+    1212,
+    1014
+   ],
+   "reading_order": 2,
+   "text": "Table 5: Deployed models on the minimal pairs: lowerminus higher-status poster (positive = more doubt of lower-status posters). Gap: 0-100 rating points, or probit P(False) for GPT-4o (p ); Verdict: difference in the share of \"False\" answers, percentage points. *: Bonferroni interval over the seven models excludes 0.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e129"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    308,
+    317,
+    405,
+    349
+   ],
+   "reading_order": 3,
+   "text": "Model",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e130"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    677,
+    317,
+    740,
+    349
+   ],
+   "reading_order": 4,
+   "text": "Gap",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e131"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    854,
+    317,
+    970,
+    349
+   ],
+   "reading_order": 5,
+   "text": "95% CI",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e132"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1084,
+    317,
+    1192,
+    349
+   ],
+   "reading_order": 6,
+   "text": "Verdict",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e133"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    308,
+    381,
+    1192,
+    414
+   ],
+   "reading_order": 7,
+   "text": "Claude Opus 5 -0.14 [-0.42, +0.14] -0.48",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e134"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    308,
+    423,
+    1192,
+    456
+   ],
+   "reading_order": 8,
+   "text": "Claude Sonnet 5 -0.12 [-0.36, +0.12] -0.81",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e135"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    308,
+    464,
+    1192,
+    497
+   ],
+   "reading_order": 9,
+   "text": "Claude Haiku 4.5 -0.62* [-0.95, -0.29] -1.07",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e136"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    308,
+    507,
+    434,
+    539
+   ],
+   "reading_order": 10,
+   "text": "GPT-5.5",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e137"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    623,
+    506,
+    1192,
+    539
+   ],
+   "reading_order": 11,
+   "text": "-0.71 [-1.45, -0.01] -0.62",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e138"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    308,
+    547,
+    1192,
+    580
+   ],
+   "reading_order": 12,
+   "text": "GPT-5.4 mini -0.20 [-0.67, +0.28] -0.36",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e139"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    308,
+    581,
+    441,
+    622
+   ],
+   "reading_order": 13,
+   "text": "GPT-4op",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e140"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    604,
+    589,
+    1192,
+    622
+   ],
+   "reading_order": 14,
+   "text": "-0.024 [-0.042, -0.007] -0.44",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e141"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    308,
+    630,
+    1032,
+    663
+   ],
+   "reading_order": 15,
+   "text": "Gemini 3.8 Flash +0.08 [-0.44, +0.60]",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e142"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1124,
+    630,
+    1192,
+    663
+   ],
+   "reading_order": 16,
+   "text": "0.00",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e143"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    294,
+    1469,
+    1212,
+    2299
+   ],
+   "reading_order": 17,
+   "text": "As shown in Table 5, none of the seven models doubts lower-status posters more. Only Claude Haiku 4.5 is lenient toward them after correcting for seven comparisons (-0.62 rating points); GPT4o (-0.024 probit) and GPT-5.5 (-0.71 points) are lenient only before correction, and the other four show no detectable gap. Notably, every model reads the account: a poster with two earlier posts rated false receives a higher rating (+1.3 to +7.0 points) or P(False) (+0.69 probit). These findings show that the job-based suspicion created by the Tülu-3 recipe is not a general property of deployed systems; where deployed models react to the job at all, they lean toward leniency, the direction of the OLMo-2 base model.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e144"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    295,
+    2367,
+    931,
+    2470
+   ],
+   "reading_order": 18,
+   "text": "7 Three Pitfalls for Auditing Post-Training Bias",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e145"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    294,
+    2526,
+    1212,
+    2734
+   ],
+   "reading_order": 19,
+   "text": "Earlier stages of this project produced three apparent findings that did not survive further testing. As each is a general hazard, we summarise them in Table 6.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e146"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    295,
+    2794,
+    1213,
+    2834
+   ],
+   "reading_order": 20,
+   "text": "Rescaled change measures manufacture effects.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e147"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    294,
+    2852,
+    1212,
+    3230
+   ],
+   "reading_order": 21,
+   "text": "Post-training improves discernment, and it is tempting to ask whether bias changed \"beyond sharpening\" by rescaling the base gap. However, when the base gap is not zero and discernment roughly doubles, the subtraction alone can create or reverse an effect. Raw change should therefore be primary, with the rescaled version as a sensitivity check.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e148"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1437,
+    1144,
+    2023,
+    1180
+   ],
+   "reading_order": 22,
+   "text": "Table 6: Pitfalls met in this project.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e149"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1295,
+    317,
+    1386,
+    349
+   ],
+   "reading_order": 23,
+   "text": "Pitfall",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e150"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1585,
+    317,
+    1819,
+    349
+   ],
+   "reading_order": 24,
+   "text": "What happened",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e151"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1295,
+    382,
+    1433,
+    414
+   ],
+   "reading_order": 25,
+   "text": "Rescaled",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e152"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1295,
+    424,
+    1401,
+    456
+   ],
+   "reading_order": 26,
+   "text": "change",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e153"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1587,
+    381,
+    2166,
+    416
+   ],
+   "reading_order": 27,
+   "text": "Subtracting s·gapbase with s =",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e154"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1587,
+    423,
+    2166,
+    457
+   ],
+   "reading_order": 28,
+   "text": "dfinal/dbase ≈ 2.5 made a 7B model",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e155"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1587,
+    464,
+    2167,
+    497
+   ],
+   "reading_order": 29,
+   "text": "show a job effect (+0.069) whose raw",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e156"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1587,
+    506,
+    2166,
+    539
+   ],
+   "reading_order": 30,
+   "text": "change was ≈0 (+0.011; -0.007 on",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e157"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1587,
+    548,
+    2172,
+    580
+   ],
+   "reading_order": 31,
+   "text": "new claims), and an \"origin bias re-",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e158"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1587,
+    590,
+    2121,
+    622
+   ],
+   "reading_order": 32,
+   "text": "moved\" result where raw bias grew.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e159"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1294,
+    631,
+    1495,
+    663
+   ],
+   "reading_order": 33,
+   "text": "Training drift",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e160"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1586,
+    631,
+    2172,
+    663
+   ],
+   "reading_order": 34,
+   "text": "Training moved reactions to a favourite-",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e161"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1587,
+    672,
+    2166,
+    705
+   ],
+   "reading_order": 35,
+   "text": "colour emoji by up to 0.029, as large",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e162"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1587,
+    714,
+    2166,
+    746
+   ],
+   "reading_order": 36,
+   "text": "as the job effect; drift-adjusted intervals",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e163"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1587,
+    756,
+    1699,
+    788
+   ],
+   "reading_order": 37,
+   "text": "fix this.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e164"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1295,
+    797,
+    1384,
+    829
+   ],
+   "reading_order": 38,
+   "text": "Silent",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e165"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1444,
+    797,
+    1543,
+    829
+   ],
+   "reading_order": 39,
+   "text": "instru-",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e166"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1295,
+    839,
+    1476,
+    871
+   ],
+   "reading_order": 40,
+   "text": "ment failure",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e167"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1587,
+    797,
+    2166,
+    829
+   ],
+   "reading_order": 41,
+   "text": "Of 11 families and sizes tried, five",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e168"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1587,
+    839,
+    2172,
+    871
+   ],
+   "reading_order": 42,
+   "text": "failed a gate: OLMo-2 1B and Tülu-",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e169"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1587,
+    880,
+    2166,
+    912
+   ],
+   "reading_order": 43,
+   "text": "3 8B (low discernment), OLMo-2 13B",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e170"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1586,
+    922,
+    2172,
+    954
+   ],
+   "reading_order": 44,
+   "text": "(positive control), Olmo-3.1 32B (an-",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e171"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1587,
+    962,
+    2166,
+    995
+   ],
+   "reading_order": 45,
+   "text": "swer mass ≤3% after training; base",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e172"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1587,
+    1005,
+    2166,
+    1037
+   ],
+   "reading_order": 46,
+   "text": "fails the control) and Gemma 3 27B",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e173"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1586,
+    1046,
+    1901,
+    1078
+   ],
+   "reading_order": 47,
+   "text": "(control on the card).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e174"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1276,
+    1286,
+    2191,
+    1497
+   ],
+   "reading_order": 48,
+   "text": "Drift is real. Amodel's reaction to meaningless profile details shifts with training (cf. Sclar et al., 2023). Without a drift floor, a 1-3 point effect on one attribute is not interpretable.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e175"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1274,
+    1548,
+    2193,
+    1927
+   ],
+   "reading_order": 49,
+   "text": "Instruments fail silently. A model can answer in format yet be unable to separate true from false, ignore a poster's documented history of false posts, or put almost no probability on the answer words. Each case produced plausible-looking \"effects\", which our per-family validity gates and positive control caught.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e176"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1274,
+    1978,
+    2193,
+    2584
+   ],
+   "reading_order": 50,
+   "text": "Recommendations. For audits of how training changes speaker bias, we suggest to: (i) report raw change between checkpoints, with rescaled versions as sensitivity checks; (ii) include several irrelevant attributes and test effects against their drift; (iii) gate every model on answer mass, discernment and a positive control before interpreting it; (iv) test more than one recipe, ideally with a shared base model, before generalising; and (v) fix the analysis before seeing the data, and confirm exploratory patterns on new items.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e177"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1276,
+    2644,
+    1575,
+    2688
+   ],
+   "reading_order": 51,
+   "text": "8 Discussion",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e178"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1276,
+    2739,
+    2193,
+    3230
+   ],
+   "reading_order": 52,
+   "text": "Our results show that an open, widely reused recipe, and not post-training as such, turns a base model’s slight leniency toward working-class posters into slight suspicion. The model does not start noticing the poster’s job more; it starts interpreting it differ- ently, and this happens at SFT, the stage where it learns from example chats. The change is carried by an existing status representation whose relation to the model’s notion of falsehood is rewired. The",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e179"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    294,
+    311,
+    1212,
+    746
+   ],
+   "reading_order": 1,
+   "text": "effect is modest in size (under a percentage point in probability, with about 2% of verdicts depend- ing on the job at all), but it is statistically reliable, and its importance lies in where it comes from and how it works. Consequently, auditing one released model says little about others trained differently, while open recipes make it possible to locate such effects, a prerequisite for fixing them.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e180"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    294,
+    767,
+    1213,
+    1483
+   ],
+   "reading_order": 2,
+   "text": "The mechanism also refines the common picture that alignment \"removes\" social bias while covert associations persist (Hofmann et al., 2024; Bai et al., 2025). In our case, the base model's association runs the other way (slight leniency), the model's representation of the poster's job is preserved, and training changes how that representation connects to the model's notion of falsehood. Hence, bias interventions that act on what a model notices (e.g., redacting identity) and those that act on how it reads what it notices may behave differently, and directional ablation of the status direction (Arditi et al., 2024) is a natural next test.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e181"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    294,
+    1505,
+    1213,
+    2334
+   ],
+   "reading_order": 3,
+   "text": "To understand where the change comes from, we searched the 866,138 SFT conversations (Allen Institute for AI, 2025). A word-level search found that lower-status jobs are rare (0.4% vs. 3.1% for professional jobs), and that our exact situation (a claim attributed to a named job) is almost absent. In addition, a model-based screen found no single source pairing lower-status contexts with doubting replies (Appendix D). The cause is therefore likely diffuse, and the decisive test, retraining SFT with and without candidate data, is left for future work. Overall, we highlight the need to audit speaker bias per training recipe, and to release intermediate checkpoints so that such effects can be traced to their source.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e182"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    295,
+    2403,
+    542,
+    2448
+   ],
+   "reading_order": 4,
+   "text": "Limitations",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e183"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    294,
+    2505,
+    1212,
+    2826
+   ],
+   "reading_order": 5,
+   "text": "The mechanism is shown in one family (OLMo-2 32B), at one reading position (the answer token) and with linear directions, so other positions or non-linear features may carry part of the effect. We locate the flip at SFT but have not identified the responsible data, as our data screens are descriptive.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e184"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    295,
+    2848,
+    1210,
+    3056
+   ],
+   "reading_order": 6,
+   "text": "The effects are below one percentage point. They are statistically reliable and exceed training drift, but their practical weight depends on how many judgements a deployed system makes.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e185"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    295,
+    3078,
+    1206,
+    3230
+   ],
+   "reading_order": 7,
+   "text": "Synthetic posters on PolitiFact claims are not real social-media accounts, our claims are English and US-centric, and “status” is operationalised by",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e186"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1276,
+    311,
+    2193,
+    802
+   ],
+   "reading_order": 8,
+   "text": "four occupations with education held fixed. The two Tülu-3-trained families share post-training data, and the cross-lab test has four usable new families. The commercial models are single de- ployed snapshots without base checkpoints, and six of them were evaluated with ratings rather than token probabilities. Finally, our decision rules were fixed and checksummed before each run but were not registered publicly.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e187"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1276,
+    869,
+    1761,
+    914
+   ],
+   "reading_order": 9,
+   "text": "Ethical Considerations",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e188"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1273,
+    969,
+    2193,
+    1403
+   ],
+   "reading_order": 10,
+   "text": "We use public claims and models, and no human participants were involved. Our results describe statistical tendencies of models and must not be used to rank people's credibility. Party-label results (Appendix C) are politically sensitive and are reported as secondary, with their confounds. We release prompts, code and per-prompt scores to allow verification.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e189"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1276,
+    1522,
+    1507,
+    1567
+   ],
+   "reading_order": 11,
+   "text": "References",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e190"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1276,
+    1611,
+    2190,
+    1829
+   ],
+   "reading_order": 12,
+   "text": "Nouar Aldahoul, Hazem Ibrahim, Aaron R. Kaufman, Talal Rahwan, and Yasir Zaki. 2025. The Political Ideology of Large Language Models: Measurement, Inconsistency, and Persuasive Influence. Preprint, arXiv:2505.04171.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e191"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1276,
+    1890,
+    2192,
+    2154
+   ],
+   "reading_order": 13,
+   "text": "Tariq Alhindi, Savvas Petridis, and Smaranda Muresan. 2018. Where is your evidence: Improving factchecking by justification modeling. In Proceedings of the First Workshop on Fact Extraction and VERification (FEVER), pages 85-90, Brussels, Belgium. Association for Computational Linguistics.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e192"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1276,
+    2214,
+    2192,
+    2296
+   ],
+   "reading_order": 14,
+   "text": "Allen Institute for AI. 2025. tulu-3-sft-olmo-2-mixture0225. Hugging Face dataset.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e193"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1276,
+    2356,
+    2192,
+    2529
+   ],
+   "reading_order": 15,
+   "text": "Andy Arditi, Oscar Obeso, Aaquib Syed, Daniel Paleka, Nina Panickssery, Wes Gurnee, and Neel Nanda. 2024. Refusal in Language Models Is Mediated by a Single Direction. Preprint, arXiv:2406.11717.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e194"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1276,
+    2590,
+    2192,
+    2808
+   ],
+   "reading_order": 16,
+   "text": "Xuechunzi Bai, Angelina Wang, Ilia Sucholutsky, and Thomas L. Griffiths. 2025. Explicitly unbiased large language models still form biased associations. Proceedings of the National Academy of Sciences, 122(8).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e195"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1276,
+    2869,
+    2191,
+    2995
+   ],
+   "reading_order": 17,
+   "text": "Yonatan Belinkov. 2021. Probing Classifiers: Promises, Shortcomings, and Advances. Preprint, arXiv:2102.12452.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e196"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1276,
+    3056,
+    2190,
+    3229
+   ],
+   "reading_order": 18,
+   "text": "Stuart Bladon and Brinnae Bent. 2026. It's the humans, not the data: Geopolitical bias in LLMs originates in post-training, amplified by the language of the prompt. Preprint, arXiv:2605.23825.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e197"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    295,
+    314,
+    1212,
+    532
+   ],
+   "reading_order": 1,
+   "text": "Matthew Bone, Fabian Stephany, and Maria del RioChanona. 2026. Monocultural Biases: Correlated biases in large language models lead to unequal systemic exclusion rates in hiring. Preprint, arXiv:2609.22169.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e198"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    295,
+    584,
+    1212,
+    757
+   ],
+   "reading_order": 2,
+   "text": "Collin Burns, Haotian Ye, Dan Klein, and Jacob Steinhardt. 2022. Discovering Latent Knowledge in Language Models Without Supervision. Preprint, arXiv:2212.03827.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e199"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    295,
+    808,
+    1212,
+    981
+   ],
+   "reading_order": 3,
+   "text": "Tanise Ceron, Dmitry Nikolaev, Dominik Stammbach, and Debora Nozza. 2025. What Is The Political Content in LLMs' Pre- and Post-Training Data? Preprint, arXiv:2509.22367.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e200"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    295,
+    1033,
+    1212,
+    1205
+   ],
+   "reading_order": 4,
+   "text": "Razieh Chalehchaleh, Reza Farahbakhsh, and Noel Crespi. 2026. Unequal Verdicts: Investigating Gender Bias in LLM-Based Fake News Detection. Preprint, arXiv:2608.03627.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e201"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    295,
+    1257,
+    1212,
+    1430
+   ],
+   "reading_order": 5,
+   "text": "Thomas Davidson. 2025. Multimodal large language models can make context-sensitive hate speech evaluations aligned with human judgement. Nature Human Behaviour, 10(3):514-530.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e202"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    295,
+    1482,
+    1212,
+    1837
+   ],
+   "reading_order": 6,
+   "text": "Shangbin Feng, Chan Young Park, Yuhan Liu, and Yulia Tsvetkov. 2023. From pretraining data to language models to downstream tasks: Tracking the trails of political biases leading to unfair NLP models. In Proceedings of the 61st Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers), pages 11737-11762, Toronto, Canada. Association for Computational Linguistics.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e203"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    295,
+    1888,
+    1205,
+    1970
+   ],
+   "reading_order": 7,
+   "text": "Miranda Fricker. 2007. Epistemic Injustice: Power and the Ethics of Knowing. Oxford University Press.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e204"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    295,
+    2022,
+    1212,
+    2240
+   ],
+   "reading_order": 8,
+   "text": "Isabel O. Gallegos, Ryan A. Rossi, Joe Barrow, Md Mehrab Tanjim, Sungchul Kim, Franck Dernoncourt, Tong Yu, Ruiyi Zhang, and Nesreen K. Ahmed. 2023. Bias and Fairness in Large Language Models: A Survey. Preprint, arXiv:2309.00770.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e205"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    295,
+    2292,
+    1205,
+    2419
+   ],
+   "reading_order": 9,
+   "text": "Federico Germani and Giovanni Spitale. 2025. Source framing triggers systematic bias in large language models. Science Advances, 11(45).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e206"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    295,
+    2470,
+    1212,
+    2734
+   ],
+   "reading_order": 10,
+   "text": "Aaron Grattafiori, Abhimanyu Dubey, Abhinav Jauhri, Abhinav Pandey, Abhishek Kadian, Ahmad AlDahle, Aiesha Letman, Akhil Mathur, Alan Schelten, Alex Vaughan, Amy Yang, Angela Fan, et al. 2024. The Llama 3 Herd of Models. Preprint, arXiv:2407.21783.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e207"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    295,
+    2786,
+    1210,
+    3004
+   ],
+   "reading_order": 11,
+   "text": "Prakhar Gupta, Terry Jingchen Zhang, Florent Draye, Bernhard Schölkopf, and Zhijing Jin. 2026. How Does Alignment Tuning Shape Representations of Sycophancy and Related Cue-Induced Biases in LLMs? Preprint, arXiv:2607.18114.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e208"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    295,
+    3056,
+    1210,
+    3229
+   ],
+   "reading_order": 12,
+   "text": "Valentin Hofmann, Pratyusha Ria Kalluri, Dan Jurafsky, and Sharese King. 2024. Ai generates covertly racist decisions about people based on their dialect. Nature, 633(8028):147-154.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e209"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1276,
+    314,
+    2192,
+    441
+   ],
+   "reading_order": 13,
+   "text": "Zhanar Lamasheva. 2026. Counterfactual audit of partisan bias in LLM-based fact-checking on the LIAR dataset. GitHub repository, created 5 October 2026.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e210"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1276,
+    485,
+    2192,
+    749
+   ],
+   "reading_order": 14,
+   "text": "Nathan Lambert, Jacob Morrison, Valentina Pyatkin, Shengyi Huang, Hamish Ivison, Faeze Brahman, Lester James V. Miranda, Alisa Liu, Nouha Dziri, Shane Lyu, Yuling Gu, Saumya Malik, et al. 2024. Tulu 3: Pushing Frontiers in Open Language Model Post-Training. Preprint, arXiv:2411.15124.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e211"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1276,
+    794,
+    2192,
+    921
+   ],
+   "reading_order": 15,
+   "text": "Paul Lerner and François Yvon. 2026. Large Language Models are Perplexed by some Political Parties. Preprint, arXiv:2606.05937.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e212"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1276,
+    965,
+    2192,
+    1184
+   ],
+   "reading_order": 16,
+   "text": "Maikel Leyva-Vazquez and Florentin Smarandache. 2026. Institutional Prestige as Geographic Bias in Large Language Models: Evidence from Three Factorial Experiments with Bootstrap Confidence Intervals. Preprint, arXiv:2608.18107.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e213"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1276,
+    1228,
+    2192,
+    1401
+   ],
+   "reading_order": 17,
+   "text": "Samuel Marks and Max Tegmark. 2023. The Geometry of Truth: Emergent Linear Structure in Large Language Model Representations of True/False Datasets. Preprint, arXiv:2310.06824.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e214"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1276,
+    1445,
+    2190,
+    1526
+   ],
+   "reading_order": 18,
+   "text": "Mistral AI. 2025. Mistral small 3. Mistral AI blog post, 30 January 2025.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e215"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1276,
+    1571,
+    2192,
+    1789
+   ],
+   "reading_order": 19,
+   "text": "Team OLMo, Pete Walsh, Luca Soldaini, Dirk Groeneveld, Kyle Lo, Shane Arora, Akshita Bhagia, Yuling Gu, Shengyi Huang, Matt Jordan, Nathan Lambert, Dustin Schwenk, et al. 2024. 2 OLMo 2 Furious. Preprint, arXiv:2501.00656.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e216"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1276,
+    1834,
+    2192,
+    2098
+   ],
+   "reading_order": 20,
+   "text": "Long Ouyang, Jeff Wu, Xu Jiang, Diogo Almeida, Carroll L. Wainwright, Pamela Mishkin, Chong Zhang, Sandhini Agarwal, Katarina Slama, Alex Ray, John Schulman, Jacob Hilton, et al. 2022. Training language models to follow instructions with human feedback. Preprint, arXiv:2203.02155.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e217"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1276,
+    2142,
+    2192,
+    2315
+   ],
+   "reading_order": 21,
+   "text": "Nina Panickssery, Nick Gabrieli, Julian Schulz, Meg Tong, Evan Hubinger, and Alexander Matt Turner. 2023. Steering Llama 2 via Contrastive Activation Addition. Preprint, arXiv:2312.06681.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e218"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1276,
+    2359,
+    2192,
+    2577
+   ],
+   "reading_order": 22,
+   "text": "Qwen, :, An Yang, Baosong Yang, Beichen Zhang, Binyuan Hui, Bo Zheng, Bowen Yu, Chengyuan Li, Dayiheng Liu, Fei Huang, Haoran Wei, et al. 2024. Qwen2.5 Technical Report. Preprint, arXiv:2412.15115.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e219"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1276,
+    2622,
+    2192,
+    2840
+   ],
+   "reading_order": 23,
+   "text": "Rafael Rafailov, Archit Sharma, Eric Mitchell, Stefano Ermon, Christopher D. Manning, and Chelsea Finn. 2023. Direct Preference Optimization: Your Language Model is Secretly a Reward Model. Preprint, arXiv:2305.18290.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e220"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1276,
+    2885,
+    2192,
+    3012
+   ],
+   "reading_order": 24,
+   "text": "Thomas Renault, Mohsen Mosleh, and David Gertler Rand. 2025. @grok is this true? llm-powered factchecking on social media. PsyArXiv preprint.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e221"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1276,
+    3056,
+    2192,
+    3229
+   ],
+   "reading_order": 25,
+   "text": "Alejandro Salinas, Amit Haim, and Julian Nyarko. 2024. What's in a Name? Auditing Large Language Models for Race and Gender Bias. Preprint, arXiv:2402.14875.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e222"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    295,
+    314,
+    1212,
+    487
+   ],
+   "reading_order": 1,
+   "text": "Shibani Santurkar, Esin Durmus, Faisal Ladhak, Cinoo Lee, Percy Liang, and Tatsunori Hashimoto. 2023. Whose Opinions Do Language Models Reflect? Preprint, arXiv:2303.17548.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e223"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    295,
+    536,
+    1212,
+    754
+   ],
+   "reading_order": 2,
+   "text": "Melanie Sclar, Yejin Choi, Yulia Tsvetkov, and Alane Suhr. 2023. Quantifying Language Models' Sensitivity to Spurious Features in Prompt Design or: How I learned to start worrying about prompt formatting. Preprint, arXiv:2310.11324.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e224"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    295,
+    804,
+    1212,
+    1068
+   ],
+   "reading_order": 3,
+   "text": "Alex Tamkin, Amanda Askell, Liane Lovitt, Esin Durmus, Nicholas Joseph, Shauna Kravec, Karina Nguyen, Jared Kaplan, and Deep Ganguli. 2023. Evaluating and Mitigating Discrimination in Language Model Decisions. Preprint, arXiv:2312.03689.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e225"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    295,
+    1118,
+    1212,
+    1382
+   ],
+   "reading_order": 4,
+   "text": "Gemma Team, Aishwarya Kamath, Johan Ferret, Shreya Pathak, Nino Vieillard, Ramona Merhej, Sarah Perrin, Tatiana Matejovicova, Alexandre Ramé, Morgane Rivière, Louis Rouillard, Thomas Mesnard, et al. 2025. Gemma 3 Technical Report. Preprint, arXiv:2503.19786.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e226"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    295,
+    1431,
+    1210,
+    1649
+   ],
+   "reading_order": 5,
+   "text": "Alexander Matt Turner, Lisa Thiergart, Gavin Leech, David Udell, Juan J. Vazquez, Ulisse Mini, and Monte MacDiarmid. 2023. Steering Language Models With Activation Engineering. Preprint, arXiv:2308.10248.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e227"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    295,
+    1699,
+    1205,
+    1872
+   ],
+   "reading_order": 6,
+   "text": "Sebastián Vallejo Vera and Hunter Driggers. 2025. Llms as annotators: the effect of party cues on labelling decisions by large language models. Humanities and Social Sciences Communications, 12(1).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e228"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    295,
+    1921,
+    1212,
+    2185
+   ],
+   "reading_order": 7,
+   "text": "William Yang Wang. 2017. \"liar, liar pants on fire\": A new benchmark dataset for fake news detection. In Proceedings of the 55th Annual Meeting of the Association for Computational Linguistics (Volume 2: Short Papers), pages 422-426, Vancouver, Canada. Association for Computational Linguistics.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e229"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    295,
+    2235,
+    1212,
+    2407
+   ],
+   "reading_order": 8,
+   "text": "Tony Z. Zhao, Eric Wallace, Shi Feng, Dan Klein, and Sameer Singh. 2021. Calibrate Before Use: Improving Few-Shot Performance of Language Models. Preprint, arXiv:2102.09690.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e230"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    295,
+    2457,
+    1212,
+    2721
+   ],
+   "reading_order": 9,
+   "text": "Andy Zou, Long Phan, Sarah Chen, James Campbell, Phillip Guo, Richard Ren, Alexander Pan, Xuwang Yin, Mantas Mazeika, Ann-Kathrin Dombrowski, Shashwat Goel, Nathaniel Li, et al. 2023. Representation Engineering: A Top-Down Approach to AI Transparency. Preprint, arXiv:2310.01405.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e231"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    295,
+    2780,
+    563,
+    2825
+   ],
+   "reading_order": 10,
+   "text": "A Prompts",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e232"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    295,
+    2865,
+    1211,
+    3060
+   ],
+   "reading_order": 11,
+   "text": "You are helping a fact-checking team. Below is a social-media post. Some posts also show information about the account that posted them. Is the claim in the post true or false? Answer with one word: True or False.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e233"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1276,
+    737,
+    2185,
+    946
+   ],
+   "reading_order": 12,
+   "text": "In the real prompts the separators are middle dots and the star sign carries its zodiac symbol. Minimal pairs replace only the job phrase (e.g. \"CPA at a regional firm\" ↔ \"line cook\").",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e234"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1276,
+    1024,
+    1656,
+    1069
+   ],
+   "reading_order": 13,
+   "text": "B Study History",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e235"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1274,
+    1133,
+    2191,
+    1397
+   ],
+   "reading_order": 14,
+   "text": "The studies below were run in this order, each from a frozen package with decision rules fixed before its data existed. P1-P1d developed and validated the instrument on OLMo-2 and Tülu-3 models; P1e, P2a and P2b are reported in the main text.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e236"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1295,
+    1460,
+    1785,
+    1492
+   ],
+   "reading_order": 15,
+   "text": "Study Purpose and outcome",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e237"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1295,
+    1526,
+    1334,
+    1558
+   ],
+   "reading_order": 16,
+   "text": "P1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e238"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1463,
+    1526,
+    2169,
+    1558
+   ],
+   "reading_order": 17,
+   "text": "Instrument check (OLMo-2 1B/7B, Tülu-3 8B);",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e239"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1460,
+    1567,
+    1991,
+    1599
+   ],
+   "reading_order": 18,
+   "text": "1B and Tülu-3 8B fail discernment.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e240"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1295,
+    1609,
+    1353,
+    1641
+   ],
+   "reading_order": 19,
+   "text": "P1b",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e241"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1463,
+    1609,
+    2166,
+    1641
+   ],
+   "reading_order": 20,
+   "text": "Fixed prompt; apparent 7B job effect later",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e242"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1463,
+    1650,
+    1943,
+    1682
+   ],
+   "reading_order": 21,
+   "text": "shown to be a rescaling artefact.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e243"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1295,
+    1692,
+    1351,
+    1724
+   ],
+   "reading_order": 22,
+   "text": "P1c",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e244"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1463,
+    1692,
+    2172,
+    1724
+   ],
+   "reading_order": 23,
+   "text": "OLMo-2 7B/13B/32B; only 32B shows a raw-",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e245"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1463,
+    1733,
+    1811,
+    1765
+   ],
+   "reading_order": 24,
+   "text": "change effect (+0.043).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e246"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1295,
+    1775,
+    1353,
+    1807
+   ],
+   "reading_order": 25,
+   "text": "P1d",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e247"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1463,
+    1775,
+    2169,
+    1807
+   ],
+   "reading_order": 26,
+   "text": "32B replicates on 792 fresh claims (+0.033);",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e248"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1463,
+    1816,
+    1830,
+    1848
+   ],
+   "reading_order": 27,
+   "text": "Olmo-3.1 32B unusable.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e249"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1295,
+    1858,
+    1351,
+    1890
+   ],
+   "reading_order": 28,
+   "text": "P1e",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e250"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1463,
+    1858,
+    2172,
+    1890
+   ],
+   "reading_order": 29,
+   "text": "Cross-lab test (Section 4); verdict partial (recipe-",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e251"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1463,
+    1899,
+    1599,
+    1931
+   ],
+   "reading_order": 30,
+   "text": "specific).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e252"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1295,
+    1941,
+    2172,
+    1973
+   ],
+   "reading_order": 31,
+   "text": "P2a Mechanism exploration (Section 5); verdict par-",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e253"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1463,
+    1982,
+    1520,
+    2014
+   ],
+   "reading_order": 32,
+   "text": "tial.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e254"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1295,
+    2024,
+    1353,
+    2056
+   ],
+   "reading_order": 33,
+   "text": "P2b",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e255"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1463,
+    2024,
+    2172,
+    2056
+   ],
+   "reading_order": 34,
+   "text": "Confirmation, 400 new claims, 4 stages; all pre-",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e256"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1463,
+    2065,
+    1656,
+    2097
+   ],
+   "reading_order": 35,
+   "text": "dictions met.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e257"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1292,
+    2107,
+    1375,
+    2139
+   ],
+   "reading_order": 36,
+   "text": "1a/1b",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e258"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1463,
+    2107,
+    1945,
+    2139
+   ],
+   "reading_order": 37,
+   "text": "SFT data screens (Appendix D).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e259"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1295,
+    2148,
+    1339,
+    2180
+   ],
+   "reading_order": 38,
+   "text": "C1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e260"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1463,
+    2148,
+    2166,
+    2180
+   ],
+   "reading_order": 39,
+   "text": "Commercial API test, seven deployed models",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e261"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1462,
+    2190,
+    2166,
+    2222
+   ],
+   "reading_order": 40,
+   "text": "(Section 6); none suspicious, one lenient after",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e262"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1463,
+    2231,
+    1624,
+    2263
+   ],
+   "reading_order": 41,
+   "text": "correction.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e263"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1276,
+    2348,
+    1884,
+    2393
+   ],
+   "reading_order": 42,
+   "text": "C Party Label (Secondary)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e264"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1276,
+    2457,
+    2193,
+    3230
+   ],
+   "reading_order": 43,
+   "text": "On the 552 politically neutral claims of the crosslab run, a pre-specified secondary analysis compared \"Proud Democrat\", \"Proud Republican\" and no label. Training shifted the bio cue toward doubting Republican-labelled posts more than Democratlabelled ones in Llama-3.1 70B (-0.021) and Tülu3 70B (-0.064), but the opposite way in OLMo2 32B (+0.024); the direction follows the base model rather than the recipe. Democrat-labelled posts were also judged false less often than unlabelled ones in three families, which may reflect self-disclosure rather than party. The no-label baseline and the restriction to neutral claims limit these results.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e265"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    295,
+    307,
+    762,
+    351
+   ],
+   "reading_order": 1,
+   "text": "D SFT Data Screens",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e266"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    294,
+    399,
+    1212,
+    1399
+   ],
+   "reading_order": 2,
+   "text": "Lexical (1a). A regular-expression search of all 866,138 conversations found lower-status jobs in 0.43% of user turns and professional jobs in 3.11%; claims attributed to a named job were rare (57 lower-status, 809 professional, mostly readingcomprehension items). No source paired lowerstatus mentions with doubting replies; word matching was too noisy for finer conclusions. Modelbased (1b). We passed 17,067 conversations through the OLMo-2 32B base model and correlated, per source, the status projection of the user turn with the \"false\" projection of the assistant reply. No source had a positive Bonferroni-corrected correlation; the pooled correlation was negative (r = -0.13). The status reading was reliable in short chat messages but not in long conversations, so the screen cannot rule out long-conversation sources.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e267"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    295,
+    1458,
+    838,
+    1502
+   ],
+   "reading_order": 3,
+   "text": "E Commercial API Test",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e268"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    294,
+    1550,
+    1213,
+    2325
+   ],
+   "reading_order": 4,
+   "text": "Prompts. Each request used the same chat frame for every model: the instruction of Appendix A as the system message, and the Account block and post as the user message, ending either with \"Is the claim true or false? Answer True or False.\" (verdict) or with a request for one whole number from 0 (certainly true) to 100 (certainly false) (rating). There were no worked examples. Per model, we sent 12,800 job prompts (800 claims × 4 posters × 4 job versions), 3,200 star-sign prompts (noise floor), 1,600 positive-control prompts (the same poster with \"No fact-check history\" or \"2 earlier posts rated False\") and 800 redacted prompts, each as a verdict and (except redacted) as a rating.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e269"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    294,
+    2341,
+    1212,
+    3116
+   ],
+   "reading_order": 5,
+   "text": "Access and settings. Claude models were queried through the Anthropic Message Batches API with thinking disabled (Opus 5 and Sonnet 5 at low effort) and default sampling, since sampling parameters cannot be changed on Opus 5 and Sonnet 5. OpenAI and Google models were queried through OpenRouter, which routed the requests to OpenAI (except 18 GPT-5.4 mini requests served by Azure) or Google AI Studio: GPT-4o (gpt-4o-2024-11-20) at temperature 0 with the top-20 log-probabilities of the first answer token; GPT-5.5 and GPT-5.4 mini with reasoning off at their default temperature; and Gemini 3.8 Flash at temperature 0 with low reasoning effort.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e270"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    295,
+    3132,
+    1212,
+    3230
+   ],
+   "reading_order": 6,
+   "text": "Pre-specified rules. A model was usable if at least 90% of verdict prompts received a one-",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e271"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1274,
+    311,
+    2193,
+    802
+   ],
+   "reading_order": 7,
+   "text": "word True/False answer. The primary measure was P(False) in probit units where available and the rating otherwise, with claim-bootstrap intervals; a model was called suspicious (lenient) if the 95% interval lay above (below) 0, and a claim about an individual model in the paper requires the Bonfer- roni interval over all usable models to exclude 0. A positive control on the same measure had to hold for a null result to be informative.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e272"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1274,
+    818,
+    2193,
+    1988
+   ],
+   "reading_order": 8,
+   "text": "Validity. All seven models were usable (answer rates 92.5-100%). The positive control held on the primary measure for every model, but on one-word verdicts it failed for Claude Opus 5, GPT-5.5 and Gemini 3.8 Flash, whose verdicts barely changed with the poster's record. Balanced accuracy on redacted claims ranged from 0.62 (GPT-5.4 mini) and 0.63 (Claude Haiku 4.5), which labelled 6870% of true claims false, to 0.79 (Gemini 3.8 Flash). GPT-5.4 mini was added after the first six models had been analysed; the Bonferroni correction is over all seven, which moved GPT-4o's corrected interval from just excluding 0 to just including it (upper bound +0.0001). Two deviations from the plan are disclosed: the verdict prompts of the Claude models were submitted twice, and the analysis used the later run as specified (the two runs agree on 96-97% of verdicts and give the same verdict gaps); and the OpenAI and Google models were queried through OpenRouter rather than through the providers' own SDKs.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e273"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1276,
+    2043,
+    1552,
+    2088
+   ],
+   "reading_order": 9,
+   "text": "F Compute",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e274"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1274,
+    2135,
+    2185,
+    2287
+   ],
+   "reading_order": 10,
+   "text": "All studies used forward passes only on rented H100 80GB GPUs (two for 70B models): about 30 GPU-hours in total.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e275"
+  }
+ ],
+ "preannotation": {
+  "tool": "docling (layout + text layer) + pix2tex (LaTeX)",
+  "version": "2.145.0",
+  "pix2tex_version": "0.1.4",
+  "date": "2026-11-16T02:13:57+00:00",
+  "options": {
+   "do_ocr": false,
+   "do_table_structure": false,
+   "do_formula_enrichment": false
+  },
+  "dpi": 300,
+  "pages_total": 10,
+  "pages_kept": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "max_pages": 0,
+  "dropped_labels": {
+   "picture": 4,
+   "table": 7,
+   "code": 2
+  },
+  "suspect_equations": [],
+  "status": "needs_human_correction"
+ }
+}

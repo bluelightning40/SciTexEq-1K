@@ -1,0 +1,6934 @@
+{
+ "arxiv_id": "2610.38830",
+ "metadata": {
+  "title": "Beyond Region Memory: Local Point Tracking for Vocal Cord Localization in Video Laryngoscopy",
+  "category": "cs.CV",
+  "queried_category": "cs",
+  "date": "2026-10-28T20:22:38Z",
+  "link": "https://arxiv.org/abs/2610.38830"
+ },
+ "split": "test",
+ "pages": [
+  {
+   "page_num": 1,
+   "image": "2610.38830_page_1.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 2,
+   "image": "2610.38830_page_2.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 3,
+   "image": "2610.38830_page_3.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 4,
+   "image": "2610.38830_page_4.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 5,
+   "image": "2610.38830_page_5.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 6,
+   "image": "2610.38830_page_6.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 7,
+   "image": "2610.38830_page_7.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 8,
+   "image": "2610.38830_page_8.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 9,
+   "image": "2610.38830_page_9.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 10,
+   "image": "2610.38830_page_10.png",
+   "width": 2550,
+   "height": 3300
+  }
+ ],
+ "entities": [
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    283,
+    446,
+    2267,
+    574
+   ],
+   "reading_order": 1,
+   "text": "Beyond Region Memory: Local Point Tracking for Vocal Cord Localization in Video Laryngoscopy",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e1"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    400,
+    679,
+    2148,
+    846
+   ],
+   "reading_order": 2,
+   "text": "HuayuWang1 Gyungmin Ko1 Jung Heon Kim1,2 Jia-Xian Jian3 Dae Kon Kim4 Dong Keon Lee5 Hsiang-Wei Huang1 Pau-Choo Chung3 Linda Shapiro1 Richard B. Utarnachitt1,6 Jenq-Neng Hwang1 Nathan J. White1,6",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e2"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    644,
+    878,
+    1906,
+    918
+   ],
+   "reading_order": 3,
+   "text": "1University of Washington 2Ajou University 3National Cheng Kung University",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e3"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    535,
+    936,
+    2002,
+    976
+   ],
+   "reading_order": 4,
+   "text": "4Gangneung Asan Hospital 5Seoul National University Bundang Hospital 6Airlift Northwest",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e4"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    643,
+    1105,
+    829,
+    1150
+   ],
+   "reading_order": 5,
+   "text": "Abstract",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e5"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    244,
+    1212,
+    1228,
+    2543
+   ],
+   "reading_order": 6,
+   "text": "Reliable vocal-cord localization in emergency video laryngoscopy remains visually challenging due to rapid tissue deformation, specular highlights, and instrument occlusions. We propose Local Point Tracking (LPT), a robust framework that combines a single-frame detector, local point propagation, and stateless mask refinement. LPT follows a localize first, snap second pipeline. First, a singleframe semantic detector generates sparse anchors, within which LPT initializes local query points (SAM-supported by default, with a regular grid as fallback). A pointpropagation module tracks these points through detectormissed frames and recovers temporal bounding boxes from their geometry. Second, because point-derived boxes can be loose around the visible boundary, a box-snap step refines the selected box to the target boundary. This decomposition keeps temporal state in local point coordinates rather than a stateful mask or whole-region representation, while the spatial refinement module handles singleframe boundary precision without feeding mask errors back into temporal memory. Extensive evaluations on two distinct datasets demonstrate that our proposed LPT method achieves strong overall performance against existing baselines, with the best mAP50, success AUC, and missing rate on both datasets. Furthermore, ablation studies confirm that point tracking primarily enhances temporal tracking robustness, while box-snap refinement effectively improves boundary tightness.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e6"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    244,
+    2650,
+    564,
+    2695
+   ],
+   "reading_order": 7,
+   "text": "1. Introduction",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e7"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    244,
+    2736,
+    1228,
+    2971
+   ],
+   "reading_order": 8,
+   "text": "Video laryngoscopy is widely used during emergency en- dotracheal intubation to visualize the airway and guide tube placement. Automated assistance during this procedure de- pends strongly on accurate localization of the vocal cords or glottic opening[1]. This localization is an important pre-",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e8"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1322,
+    1113,
+    2306,
+    1547
+   ],
+   "reading_order": 9,
+   "text": "requisite for downstream tasks such as glottal-area analysis, view-quality feedback, and procedure-state recognition[2], and ultimately for real-time navigation assistance and semi- autonomous intubation tools. Yet, this setting is visually difficult: the camera is handheld, the anatomy deforms rapidly, the target may be partially occluded by instruments or secretions, and specular highlights often dominate the image[3]. Reliable localization therefore requires both se- mantic grounding and temporal recovery[4].",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e9"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1322,
+    1576,
+    2306,
+    2408
+   ],
+   "reading_order": 10,
+   "text": "Single-frame detectors provide strong semantic grounding [5]. A fine-tuned single-frame detection model can identify the target in clear frames, but frame-wise detection has no temporal memory and can miss blurred or occluded frames. Video trackers and video segmentation foundation models address the complementary problem by propagating target state over time. Detection-integrated trackers such as ByteTrack [6], BoT-SORT [7], and CL-MC [8], which uses detections to correct the memory of Segment Anything Model 2 (SAM2) [9], further improve robustness, but they often maintain a mask-level or region-level state through the sequence. In emergency laryngoscopy, the target boundary is non-rigid, the surrounding tissue has similar color and texture, and distractors such as glare, tools, and occlusions can occupy a substantial portion of the tracked region. A broad region state can therefore absorb distracting context, especially during visually ambiguous frames.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e10"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1322,
+    2437,
+    2306,
+    2971
+   ],
+   "reading_order": 11,
+   "text": "Our model starts by making the temporal representation more local. Instead of tracking the whole region, it tracks target-supported points initialized from detector anchors. At confident anchors provided by a single-frame detector (e.g., YOLO[10]), SAM2 is used as a single-frame image module to sample query points inside the detected target. A pre-trained point-tracking algorithm (CoTracker[11]) then propagates these points through detector-missed frames. Because points are local correspondences, they can follow deformable motion without requiring a single global region feature to remain clean. LPT recovers a box from the prop-",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e11"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    244,
+    1400,
+    1228,
+    1585
+   ],
+   "reading_order": 1,
+   "text": "agated points with a simple robust point-to-box module that combines a visibility-weighted affine warp and a statisti- cal quantile envelope, and ranks detector and point-tracking candidates with a deterministic candidate-scoring rule.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e12"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    244,
+    1221,
+    2306,
+    1346
+   ],
+   "reading_order": 2,
+   "text": "Figure 1. Motivation of local point tracking. Region-level trackers propagate whole-box or mask features and may drift under deformation, occlusion, specular glare, or similar surrounding tissue. LPT instead tracks target-supported local points, recovers a box from their motion, and applies mask-snap refinement for tighter boundaries.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e13"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    244,
+    1620,
+    1228,
+    2402
+   ],
+   "reading_order": 3,
+   "text": "Robust temporal discovery is not the same as strict spatial tightness. The point-derived box tells us where the vocal cords are, but it may be loose around the visible object extent. We therefore add a stateless refinement stage: the selected box is passed back to SAM2 as a single-frame box prompt, and the resulting mask is converted into a tight bounding box. This yields a localize first, snap second design. By orchestrating these pre-trained models, the detector and point tracker provide temporal localization with reduced drift, while SAM2 is used only for single-frame point initialization and final boundary snapping, not for long-term video memory. This gives a practical alternative to carrying a full region or mask state across difficult frames. With LPT, we study whether a SAM-supported local point state, followed by stateless single-frame refinement, provides a more stable operating point for this clinical localization task.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e14"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    244,
+    2437,
+    1228,
+    2971
+   ],
+   "reading_order": 4,
+   "text": "In summary, rather than introducing a monolithic tracker, LPT provides a modular framework for vocal-cord local- ization. It uses target-supported point trajectories to reduce exposure to whole-region memory errors in highly ambigu- ous surgical scenes. The point-to-box recovery and selec- tor modules are deliberately simple; ablations show that LPT is insensitive to the specific point-sampling and box- recovery geometry, suggesting that the main gains come from point-based temporal gap recovery and the final box snap rather than a finely tuned geometric estimator. We further incorporate a stateless box-snap refinement stage",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e15"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1322,
+    1400,
+    2306,
+    1734
+   ],
+   "reading_order": 5,
+   "text": "that improves boundary tightness without feeding mask er- rors back into a temporal memory loop. Comprehensive evaluations on emergency laryngoscopy videos, including two datasets from different hospitals, empirically validate this design: the point-tracking mechanism effectively drives temporal recovery, while the stateless refinement improves spatial precision.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e16"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1322,
+    1791,
+    1668,
+    1836
+   ],
+   "reading_order": 6,
+   "text": "2. Related Work",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e17"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1322,
+    1876,
+    2306,
+    2810
+   ],
+   "reading_order": 7,
+   "text": "Tracking-by-Detection Paradigms. Visual tracking has long been dominated by the tracking-by-detection paradigm[12-14], which connects frame-wise bounding boxes into continuous trajectories. Modern trackers such as ByteTrack [6] and BoT-SORT [7] have achieved strong robustness in this domain. However, in surgical environments like emergency laryngoscopy, spatial tightness and temporal continuity can be difficult to maintain simultaneously. A fine-tuned single-frame detector provides highly accurate and tight bounding boxes on clear frames, but it frequently fails under motion blur, specular glare, or instrument occlusion. While bounding-box trackers bridge these temporal gaps by associating detections across time, they propagate a holistic region representation that struggles with non-rigid target deformation [15]. Consequently, their tracked boxes often drift or become excessively loose, absorbing surrounding tissue context and failing to maintain the strict spatial precision required for clinical downstream tasks.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e18"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1322,
+    2884,
+    2306,
+    2971
+   ],
+   "reading_order": 8,
+   "text": "Point Tracking and Propagation. To handle non-rigid deformation and fine-grained correspondence, point-based",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e19"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    244,
+    314,
+    1228,
+    898
+   ],
+   "reading_order": 1,
+   "text": "tracking offers a flexible representation[16–19]. Algorithms like CoTracker [11] jointly track a grid of points across videos and can model local physical motion without com- mitting to a single global box or mask state. Building on this, methods like SAM-PT [20] combine sparse point tra- jectories with the Segment Anything Model (SAM)[21]. However, continuously decoding a mask from propagated points can still be sensitive to point drift. LPT instead de- rives bounding boxes directly from point geometry through visibility-weighted affine and quantile estimation, and then uses SAM2 as a stateless, single-frame boundary snap to recover the tightness lost during temporal propagation.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e20"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    244,
+    969,
+    1228,
+    1006
+   ],
+   "reading_order": 2,
+   "text": "Foundation Models and Detector-in-the-Loop Tracking.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e21"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    244,
+    1020,
+    1228,
+    1604
+   ],
+   "reading_order": 3,
+   "text": "The advent of vision foundation models has reshaped video segmentation and tracking. Recent zero-shot trackers like SAMURAI [22] adapt SAM2 for motion-aware tracking, while clinical detector-in-the-loop systems like CL-MC [8] use a fine-tuned detector to intermittently reset SAM2's stateful video memory[23, 24]. These methods are strong baselines, but in visually hostile surgical scenes a propagated mask or region feature can absorb distracting background and drift. LPT uses a different decomposition: local point coordinates carry the temporal state, while the segmentation foundation model is invoked only for singleframe point initialization and stateless spatial refinement.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e22"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    244,
+    1655,
+    460,
+    1700
+   ],
+   "reading_order": 4,
+   "text": "3. Method",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e23"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    244,
+    1741,
+    1228,
+    1976
+   ],
+   "reading_order": 5,
+   "text": "LPT localizes the vocal-cord/glottic region by separating temporal localization from spatial boundary estimation. The pipeline follows a localize first, snap second cascade, integrating a single-frame semantic detector, a pointtracking algorithm, and a foundation segmentation model.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e24"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    244,
+    1990,
+    1228,
+    2574
+   ],
+   "reading_order": 6,
+   "text": "The process begins with the single-frame detector, which supplies high-confidence semantic anchors across the video. At any given anchor frame, SAM2 is used as a single-frame image module to sample target-supported query points within the detected bounding box. Next, CoTracker propagates these local points through subsequent frames. Finally, SAM2 is invoked again as a stateless refiner, snapping the point-derived temporal box to the visible anatomical boundary. By composing these models without introducing a learned gating network, the framework reduces reliance on long-term global region features in complex surgical environments.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e25"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    244,
+    2611,
+    735,
+    2652
+   ],
+   "reading_order": 7,
+   "text": "3.1. Local Point Tracking",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e26"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    244,
+    2685,
+    1228,
+    2971
+   ],
+   "reading_order": 8,
+   "text": "Let It denote the input frame and let D(It) = {dt,k} be the detector outputs. A new tracking segment starts from a confident detector box that is sufficiently different from the previous anchor. Denote the anchor box by b0 and the sampled query points by qi ∈b0, i = 1, . . . , N. In the de- fault implementation, SAM2 provides the sampling support",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e27"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1322,
+    314,
+    2306,
+    503
+   ],
+   "reading_order": 9,
+   "text": "through a single-frame box prompt; if the prompt mask is empty, we sample a regular grid inside b0. CoTracker then propagates the query set and returns point positions pt,i with a binary visibility mask vt,i ∈{0, 1}.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e28"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1322,
+    515,
+    2306,
+    650
+   ],
+   "reading_order": 10,
+   "text": "To convert local correspondences back to a robust bounding box, we estimate a visibility-weighted affine transform from the anchor points to the current points:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e29"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1511,
+    714,
+    2306,
+    800
+   ],
+   "reading_order": 11,
+   "text": null,
+   "latex": "A_{t}^{\\star}=\\arg\\Pi_{A}^{\\downarrow}\\Pi_{\\geq_{i}}^{\\uparrow}\\left.w_{t,i}\\right||A\\bar{q}_{i}-p_{t,i}||_{2}^{2},\\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ (1)\\right\\}",
+   "eq_number": "(1)",
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e30"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1322,
+    911,
+    2306,
+    1347
+   ],
+   "reading_order": 12,
+   "text": "Here ¯ qi is the homogeneous point coordinate, c0 is the anchor-box center, and σ0 is set from the mean distance between the initial query points and the anchor-box center. Warping b0 with A⋆t gives an affine box baff t . If the weighted affine fit is ill-conditioned, we fall back to a RANSAC similarity fit[25]. In parallel, we compute a robust quantile box bqt from the visible points, using the RANSAC inlier subset when the fallback fit is used. The overall track reliability is the visible-point fraction:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e31"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1675,
+    1422,
+    2306,
+    1459
+   ],
+   "reading_order": 13,
+   "text": null,
+   "latex": "\\begin{array}{c l l l l l l l}{{T_{t}\\:\\longrightarrow}}&{{\\frac{\\Omega}{\\Lambda7}\\sum_{\\alpha}^{}{\\cal W}_{t,\\dot{t}}^{}\\quad}}&{{\\quad\\quad}}&{{\\quad\\quad}}&{{\\quad\\quad}}&{{\\quad\\quad\\quad\\quad\\quad\\quad\\quad}}&{{\\quad\\quad\\quad\\quad\\quad\\quad\\quad}}&{{\\quad\\quad\\quad\\quad\\quad\\quad}}&{{\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad}}&{{\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad.}}\\end{array}",
+   "eq_number": "(2)",
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e32"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1322,
+    1553,
+    2306,
+    1639
+   ],
+   "reading_order": 14,
+   "text": "The track-derived candidate box is then dynamically blended based on this reliability:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e33"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1590,
+    1696,
+    2306,
+    1733
+   ],
+   "reading_order": 15,
+   "text": null,
+   "latex": "b_{t}^{\\mathrm{trk}}\\stackrel{\\leftarrow}{=}\\mathcal{r}_{t}b_{t}^{\\mathrm{atf}}+(1-\\mathcal{r}_{t})b_{t}^{\\mathrm{q}}.\\phantom{0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+   "eq_number": "(3)",
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e34"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1322,
+    1791,
+    2306,
+    2026
+   ],
+   "reading_order": 16,
+   "text": "This simple fusion provides a stable default that balances smooth tissue motion captured by the affine warp with the statistical robustness of a point envelope. As shown in the ablation, LPT is not highly sensitive to the exact recovery estimator.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e35"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1322,
+    2073,
+    1860,
+    2114
+   ],
+   "reading_order": 17,
+   "text": "3.2. Selection and Box Snap",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e36"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1322,
+    2150,
+    2306,
+    2534
+   ],
+   "reading_order": 18,
+   "text": "At each frame, we may have detector boxes, the trackderived box, or both. To choose an output without training a learned gate, LPT uses a deterministic, motion-guided selector. The track-derived box defines a motion-prior center µt, and the visible tracked points define a covariance Σt with a box-size-dependent diagonal regularizer. For a detector box dt,k with confidence ct,k and center zt,k, we first compute its agreement with the point-track prior:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e37"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1425,
+    2614,
+    2306,
+    2651
+   ],
+   "reading_order": 19,
+   "text": null,
+   "latex": "g_{t,k}=\\exp\\left|-\\frac{1}{9}(z_{t,k}-\\mu_{t})^{\\top}\\Sigma_{t}^{-1}(z_{t,k}-\\mu_{t})\\right|\\,.",
+   "eq_number": "(4)",
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e38"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1322,
+    2732,
+    2306,
+    2817
+   ],
+   "reading_order": 20,
+   "text": "The default implementation then uses a deterministic softscored argmax:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e39"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1546,
+    2873,
+    2306,
+    2944
+   ],
+   "reading_order": 21,
+   "text": null,
+   "latex": "S_{\\mathrm{det}}(d_{t,k})\\underline{{{}=c_{t,k}\\left(1+\\lambda r_{t}g_{t,k}\\right),}}",
+   "eq_number": "(5)",
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e40"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    244,
+    1924,
+    2306,
+    2140
+   ],
+   "reading_order": 1,
+   "text": "Figure 2. Overview of LPT. The pipeline follows a localize first, snap second cascade. A YOLO anchor initializes target-supported points, CoTracker propagates them, point-to-box recovery and motion-guided scoring select a candidate box, and a stateless SAM2 boxsnap refiner produces the final tight box. Point initialization, propagation, and box recovery are described in Sec. 3.1; candidate scoring and box-snap refinement are described in Sec. 3.2. Blue, orange, and green blocks denote learned models, deterministic modules, and intermediate or output boxes.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e41"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    242,
+    2193,
+    1228,
+    2930
+   ],
+   "reading_order": 2,
+   "text": "where λ and β are fixed constants (all hyper-parameter val- ues, including N, are listed in the supplementary material). Detector confidence and point visibility are not assumed to be calibrated probabilities: the detector score stays an- chored to YOLO confidence with a bonus for agreeing with the tracked-point prior, while the track score is discounted by its visible-point fraction rt. The pre-refinement output ˜bt is the highest-scoring candidate. This selector is there- fore best viewed as a simple confidence-ranking heuristic that combines detector semantics with point-track consis- tency, rather than as a learned probabilistic gate. The se- lected box ˜bt robustly localizes the target, but point-derived geometry can be loose around the visible boundary. There- fore, the pipeline executes a final stateless box snap: SAM2 is prompted with ˜bt on the current frame, and the result-",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e42"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1322,
+    2194,
+    2306,
+    2528
+   ],
+   "reading_order": 3,
+   "text": "ing segmentation mask is converted into its tight enclosing bounding box, which is emitted as the final prediction. If the generated mask is empty or the enclosing box is invalid af- ter image-boundary clipping, the system defaults to ˜bt. This final step delegates strict spatial precision to the foundation model without allowing potential mask errors to corrupt any underlying temporal memory.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e43"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1322,
+    2579,
+    1643,
+    2624
+   ],
+   "reading_order": 4,
+   "text": "4. Experiments",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e44"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1322,
+    2661,
+    1791,
+    2702
+   ],
+   "reading_order": 5,
+   "text": "4.1. Experimental Setup",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e45"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1322,
+    2735,
+    2306,
+    2971
+   ],
+   "reading_order": 6,
+   "text": "Detector and model components. To isolate the effect of temporal localization, all detector-dependent methods use the same single-frame detector. Following CL-MC, we use a YOLOv12-m detector trained on public non-emergency laryngoscopy data, including Laryngoscope8[26] and the",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e46"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    244,
+    1128,
+    1228,
+    2010
+   ],
+   "reading_order": 1,
+   "text": "additional public images used by the prior detector[10]. We test CL-MC with the same YOLO weights used by YOLO- only, tracking-by-detection baselines, and LPT. LPT then composes this detector with SAM2 for stateless point ini- tialization, CoTracker for local point propagation, and SAM2 again for box-snap refinement. Unless otherwise stated, “LPT” denotes the default offline local-tracking method with SAM-mask-supported point initialization and the final box snap; “LPT (w/o box snap)” removes only the last refinement step. “LPT (online)” advances CoTracker in 8-frame steps and emits buffered frames incrementally, without revising earlier outputs. The offline default instead uses the final trajectories of each complete tracking seg- ment. Both use the same re-anchoring rule; the online run- ner flushes pending frames before re-anchoring and at video end, and applies box snap synchronously to each emitted frame. The 8-frame step specifies the output schedule, not the processing throughput.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e47"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    244,
+    308,
+    2306,
+    431
+   ],
+   "reading_order": 2,
+   "text": "Table 1. Main detection results. Harborview follows the CL-MC benchmark protocol; SNUBH reports all 23 sequences. CL-MC is tested with the same YOLO weights used by detector-dependent methods. LPT (online) is the streaming variant described in Sec. 4.1. Bold = best, underline = second.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e48"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    937,
+    475,
+    1199,
+    513
+   ],
+   "reading_order": 3,
+   "text": "HARBORVIEW",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e49"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1732,
+    475,
+    2056,
+    513
+   ],
+   "reading_order": 4,
+   "text": "SNUBH (23 seq.)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e50"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    269,
+    551,
+    406,
+    589
+   ],
+   "reading_order": 5,
+   "text": "Method",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e51"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    680,
+    549,
+    2279,
+    592
+   ],
+   "reading_order": 6,
+   "text": "mAP50 ↑ mAP50:95 ↑ AUC↑ MR↓ mAP50 ↑ mAP50:95 ↑ AUC↑ MR↓",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e52"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    269,
+    628,
+    456,
+    665
+   ],
+   "reading_order": 7,
+   "text": "YOLOv12",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e53"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    719,
+    628,
+    818,
+    665
+   ],
+   "reading_order": 8,
+   "text": "81.65",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e54"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    974,
+    628,
+    1073,
+    665
+   ],
+   "reading_order": 9,
+   "text": "54.68",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e55"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1198,
+    628,
+    1455,
+    665
+   ],
+   "reading_order": 10,
+   "text": "74.84 10.58",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e56"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1545,
+    628,
+    1644,
+    665
+   ],
+   "reading_order": 11,
+   "text": "54.20",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e57"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1799,
+    628,
+    1898,
+    665
+   ],
+   "reading_order": 12,
+   "text": "29.27",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e58"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2024,
+    628,
+    2281,
+    665
+   ],
+   "reading_order": 13,
+   "text": "47.27 41.88",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e59"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    269,
+    673,
+    453,
+    711
+   ],
+   "reading_order": 14,
+   "text": "ByteTrack",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e60"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    719,
+    673,
+    818,
+    711
+   ],
+   "reading_order": 15,
+   "text": "81.16",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e61"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    974,
+    673,
+    1073,
+    711
+   ],
+   "reading_order": 16,
+   "text": "50.52",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e62"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1198,
+    673,
+    1455,
+    711
+   ],
+   "reading_order": 17,
+   "text": "73.10 10.92",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e63"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1545,
+    673,
+    1644,
+    711
+   ],
+   "reading_order": 18,
+   "text": "53.28",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e64"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1799,
+    673,
+    1898,
+    711
+   ],
+   "reading_order": 19,
+   "text": "26.61",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e65"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2024,
+    673,
+    2281,
+    711
+   ],
+   "reading_order": 20,
+   "text": "46.06 42.59",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e66"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    269,
+    718,
+    468,
+    756
+   ],
+   "reading_order": 21,
+   "text": "BoT-SORT",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e67"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    719,
+    718,
+    818,
+    756
+   ],
+   "reading_order": 22,
+   "text": "81.84",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e68"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    974,
+    718,
+    1073,
+    756
+   ],
+   "reading_order": 23,
+   "text": "54.08",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e69"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1198,
+    718,
+    1455,
+    756
+   ],
+   "reading_order": 24,
+   "text": "74.57 10.39",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e70"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1545,
+    718,
+    1644,
+    756
+   ],
+   "reading_order": 25,
+   "text": "54.24",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e71"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1799,
+    718,
+    1898,
+    756
+   ],
+   "reading_order": 26,
+   "text": "28.65",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e72"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2024,
+    718,
+    2281,
+    756
+   ],
+   "reading_order": 27,
+   "text": "46.91 41.85",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e73"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    269,
+    764,
+    408,
+    801
+   ],
+   "reading_order": 28,
+   "text": "CL-MC",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e74"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    719,
+    764,
+    818,
+    801
+   ],
+   "reading_order": 29,
+   "text": "84.32",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e75"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    974,
+    764,
+    1073,
+    801
+   ],
+   "reading_order": 30,
+   "text": "50.95",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e76"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1198,
+    764,
+    1444,
+    801
+   ],
+   "reading_order": 31,
+   "text": "76.52 6.85",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e77"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1545,
+    764,
+    1644,
+    801
+   ],
+   "reading_order": 32,
+   "text": "56.50",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e78"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1799,
+    764,
+    1898,
+    801
+   ],
+   "reading_order": 33,
+   "text": "32.67",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e79"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2024,
+    764,
+    2281,
+    801
+   ],
+   "reading_order": 34,
+   "text": "55.53 35.25",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e80"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    269,
+    809,
+    430,
+    847
+   ],
+   "reading_order": 35,
+   "text": "SAM-PT",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e81"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    719,
+    809,
+    818,
+    847
+   ],
+   "reading_order": 36,
+   "text": "68.82",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e82"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    974,
+    809,
+    1073,
+    847
+   ],
+   "reading_order": 37,
+   "text": "48.80",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e83"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1198,
+    809,
+    1455,
+    847
+   ],
+   "reading_order": 38,
+   "text": "67.27 23.35",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e84"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1545,
+    809,
+    1644,
+    847
+   ],
+   "reading_order": 39,
+   "text": "40.07",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e85"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1799,
+    809,
+    1898,
+    847
+   ],
+   "reading_order": 40,
+   "text": "29.43",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e86"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2024,
+    809,
+    2281,
+    847
+   ],
+   "reading_order": 41,
+   "text": "41.96 54.62",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e87"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    269,
+    854,
+    472,
+    892
+   ],
+   "reading_order": 42,
+   "text": "SAMURAI",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e88"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    719,
+    854,
+    818,
+    892
+   ],
+   "reading_order": 43,
+   "text": "75.37",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e89"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    974,
+    854,
+    1073,
+    892
+   ],
+   "reading_order": 44,
+   "text": "52.73",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e90"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1198,
+    854,
+    1455,
+    892
+   ],
+   "reading_order": 45,
+   "text": "70.89 20.25",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e91"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1545,
+    854,
+    1644,
+    892
+   ],
+   "reading_order": 46,
+   "text": "58.21",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e92"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1799,
+    852,
+    1898,
+    892
+   ],
+   "reading_order": 47,
+   "text": "44.37",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e93"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2024,
+    854,
+    2281,
+    892
+   ],
+   "reading_order": 48,
+   "text": "59.07 37.20",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e94"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    269,
+    929,
+    630,
+    969
+   ],
+   "reading_order": 49,
+   "text": "LPT (w/o box snap)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e95"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    719,
+    931,
+    818,
+    969
+   ],
+   "reading_order": 50,
+   "text": "88.32",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e96"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    974,
+    931,
+    1073,
+    969
+   ],
+   "reading_order": 51,
+   "text": "57.04",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e97"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1198,
+    931,
+    1444,
+    969
+   ],
+   "reading_order": 52,
+   "text": "78.48 6.36",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e98"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1545,
+    931,
+    1644,
+    969
+   ],
+   "reading_order": 53,
+   "text": "59.96",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e99"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1799,
+    931,
+    1898,
+    969
+   ],
+   "reading_order": 54,
+   "text": "30.31",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e100"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2024,
+    931,
+    2281,
+    969
+   ],
+   "reading_order": 55,
+   "text": "54.91 34.13",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e101"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    269,
+    975,
+    517,
+    1014
+   ],
+   "reading_order": 56,
+   "text": "LPT (default)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e102"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    719,
+    975,
+    818,
+    1014
+   ],
+   "reading_order": 57,
+   "text": "89.06",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e103"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    974,
+    975,
+    1073,
+    1014
+   ],
+   "reading_order": 58,
+   "text": "67.87",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e104"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1198,
+    975,
+    1444,
+    1014
+   ],
+   "reading_order": 59,
+   "text": "84.06 5.57",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e105"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1545,
+    975,
+    1644,
+    1014
+   ],
+   "reading_order": 60,
+   "text": "61.02",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e106"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1799,
+    976,
+    1898,
+    1014
+   ],
+   "reading_order": 61,
+   "text": "42.52",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e107"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2024,
+    975,
+    2281,
+    1014
+   ],
+   "reading_order": 62,
+   "text": "61.61 33.12",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e108"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    269,
+    1020,
+    505,
+    1060
+   ],
+   "reading_order": 63,
+   "text": "LPT (online)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e109"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    719,
+    1022,
+    818,
+    1060
+   ],
+   "reading_order": 64,
+   "text": "87.65",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e110"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    974,
+    1022,
+    1073,
+    1060
+   ],
+   "reading_order": 65,
+   "text": "67.74",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e111"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1198,
+    1022,
+    1444,
+    1060
+   ],
+   "reading_order": 66,
+   "text": "83.41 6.45",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e112"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1545,
+    1022,
+    1644,
+    1060
+   ],
+   "reading_order": 67,
+   "text": "60.02",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e113"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1799,
+    1022,
+    1898,
+    1060
+   ],
+   "reading_order": 68,
+   "text": "42.66",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e114"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2024,
+    1022,
+    2281,
+    1060
+   ],
+   "reading_order": 69,
+   "text": "59.88 34.66",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e115"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    244,
+    2187,
+    1228,
+    2971
+   ],
+   "reading_order": 70,
+   "text": "Evaluation datasets. We evaluate on two emergency video-laryngoscopy datasets from different clinical centers. Harborview is the benchmark used by CL-MC, containing 24 emergency intubation videos collected during prehospital air medical transport. There are 8,931 frames (297 seconds) with frame-level annotations. The videos contain rapid camera motion, secretions, specular highlights, and instrument occlusion, and are disjoint from the detector training data. We use the same test split and annotation protocol as CL-MC for direct comparison. SNUBH is an independent 23-video emergency-laryngoscopy set annotated at frame level. There are 13,230 frames, 441 seconds in total. Following the annotation style of prior vocal-cord detection work, the visible vocal-cord/glottic region is marked with polygon annotations and converted to axis-aligned bounding boxes for detection evaluation.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e116"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1322,
+    1126,
+    2306,
+    2458
+   ],
+   "reading_order": 71,
+   "text": "Metrics and baselines. We report mAP50, the average precision of confidence-ranked predicted boxes at an IoU threshold of 0.5, and mAP50:95, the average precision averaged over IoU thresholds from 0.50 to 0.95 in steps of 0.05 [27]. Success AUC [28] averages the success rate over 101 IoU thresholds, 0, 0.01, . . . , 1. At each threshold, success is the fraction of ground-truth frames whose IoU exceeds it; missing predictions have IoU zero. Missing Rate (MR) is the fraction of ground-truth frames with no prediction or with IoU below 0.5. Each metric is computed per video and then averaged with equal video weights; longer videos do not receive greater weight in the datasetlevel scores. mAP50 and MR measure target discovery and temporal recovery, while mAP50:95 stresses boundary tightness. We compare against the single-frame YOLO detector, tracking-by-detection baselines ByteTrack and BoTSORT, CL-MC, and foundation-model trackers SAM-PT and SAMURAI. For SAM-PT and SAMURAI, the tracker is initialized from the first high-confidence detector box and then propagated forward. Unlike the detector-in-the-loop methods (CL-MC and LPT), these two trackers are not reanchored to the detector after initialization; we isolate the effect of detector re-anchoring in the ablation of Table 4. The overall comparison is summarized in Table 1, with detector-gap recovery, external deformable-object generalization, and efficiency analyzed separately in Tables 3, 2, and 6.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e117"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1322,
+    2535,
+    2306,
+    2971
+   ],
+   "reading_order": 72,
+   "text": "External deformable-object benchmark. To evaluate whether the proposed localization-and-refinement design generalizes to other deformable surgical targets, we ad- ditionally test on CholecSeg8k[29], a public laparoscopic cholecystectomy semantic-segmentation dataset derived from Cholec80[30]. CholecSeg8k contains soft-tissue and instrument classes with substantial shape variation, includ- ing liver, abdominal wall, gallbladder, fat, grasper, and l- hook. Since the dataset provides semantic masks rather than",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e118"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    244,
+    314,
+    1228,
+    549
+   ],
+   "reading_order": 1,
+   "text": "box annotations, we convert each evaluated class mask to its enclosing box and report class-wise AP50 for six surgical- scene classes. This box-level protocol evaluates localiza- tion only and discards the boundary detail available in the masks.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e119"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    244,
+    591,
+    581,
+    632
+   ],
+   "reading_order": 2,
+   "text": "4.2. Main Results",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e120"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    244,
+    666,
+    1228,
+    1150
+   ],
+   "reading_order": 3,
+   "text": "The main comparison in Table 1 evaluates detector-only, tracking-by-detection, and foundation-model tracking baselines under the same metric set. On the Harborview benchmark, LPT achieves the best performance across all reported metrics in this table, improving over the CL-MC baseline by 4.74 mAP50, 16.92 mAP50:95, and 7.54 AUC points, while reducing MR from 6.85 to 5.57. The largest gain appears on the strict mAP50:95 metric, supporting the role of the stateless box-snap module after temporal localization.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e121"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    244,
+    1164,
+    1228,
+    1797
+   ],
+   "reading_order": 4,
+   "text": "On the independent SNUBH dataset, LPT similarly achieves the best mAP50, AUC, and MR. Among the nonproposed baselines, SAMURAI obtains the highest strict mAP50:95, but its MR is higher (37.20 vs. LPT's 33.12). This indicates that stateful mask propagation can produce tight boxes when it remains locked on the target, yet it is less reliable across detector gaps and ambiguous frames. In contrast, the local point state reduces missing frames, and the subsequent box snap recovers much of the boundary tightness. The online variant remains close to the offline default, suggesting that rolling-window inference preserves the same accuracy trend while enabling streaming deployment.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e122"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    244,
+    1838,
+    1182,
+    1879
+   ],
+   "reading_order": 5,
+   "text": "4.3. External Deformable-Object Generalization",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e123"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    244,
+    1931,
+    1228,
+    2146
+   ],
+   "reading_order": 6,
+   "text": "Table 2. External public-dataset stress test on CholecSeg8k. We report class-wise AP50 in percent for six evaluated classes after converting semantic masks to box targets under a fixed protocol. LPT denotes the default method with SAM2 box-snap refinement. This experiment is not used for tuning. Bold = best.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e124"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    257,
+    2180,
+    312,
+    2202
+   ],
+   "reading_order": 7,
+   "text": "Class",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e125"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    448,
+    2179,
+    1215,
+    2202
+   ],
+   "reading_order": 8,
+   "text": "LPT YOLO-only ByteTrack CL-MC(base) SAM-PT SAMURAI",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e126"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    257,
+    2226,
+    302,
+    2248
+   ],
+   "reading_order": 9,
+   "text": "liver",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e127"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    445,
+    2225,
+    502,
+    2248
+   ],
+   "reading_order": 10,
+   "text": "81.58",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e128"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    561,
+    2226,
+    618,
+    2248
+   ],
+   "reading_order": 11,
+   "text": "70.10",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e129"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    702,
+    2226,
+    759,
+    2248
+   ],
+   "reading_order": 12,
+   "text": "34.79",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e130"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    852,
+    2226,
+    910,
+    2248
+   ],
+   "reading_order": 13,
+   "text": "75.45",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e131"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    996,
+    2226,
+    1054,
+    2248
+   ],
+   "reading_order": 14,
+   "text": "66.88",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e132"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1128,
+    2226,
+    1185,
+    2248
+   ],
+   "reading_order": 15,
+   "text": "77.22",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e133"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    257,
+    2254,
+    502,
+    2276
+   ],
+   "reading_order": 16,
+   "text": "abdominal wall 74.71",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e134"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    561,
+    2254,
+    618,
+    2276
+   ],
+   "reading_order": 17,
+   "text": "68.03",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e135"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    702,
+    2254,
+    759,
+    2276
+   ],
+   "reading_order": 18,
+   "text": "53.96",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e136"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    852,
+    2253,
+    910,
+    2276
+   ],
+   "reading_order": 19,
+   "text": "75.93",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e137"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    996,
+    2254,
+    1054,
+    2276
+   ],
+   "reading_order": 20,
+   "text": "48.39",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e138"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1128,
+    2254,
+    1185,
+    2276
+   ],
+   "reading_order": 21,
+   "text": "69.34",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e139"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    257,
+    2281,
+    332,
+    2303
+   ],
+   "reading_order": 22,
+   "text": "grasper",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e140"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    445,
+    2281,
+    502,
+    2303
+   ],
+   "reading_order": 23,
+   "text": "72.64",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e141"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    561,
+    2281,
+    618,
+    2303
+   ],
+   "reading_order": 24,
+   "text": "52.74",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e142"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    702,
+    2281,
+    759,
+    2303
+   ],
+   "reading_order": 25,
+   "text": "37.16",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e143"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    852,
+    2280,
+    910,
+    2303
+   ],
+   "reading_order": 26,
+   "text": "75.23",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e144"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    996,
+    2281,
+    1054,
+    2303
+   ],
+   "reading_order": 27,
+   "text": "46.53",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e145"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1128,
+    2281,
+    1185,
+    2303
+   ],
+   "reading_order": 28,
+   "text": "43.33",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e146"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    257,
+    2309,
+    371,
+    2331
+   ],
+   "reading_order": 29,
+   "text": "gallbladder",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e147"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    445,
+    2308,
+    502,
+    2331
+   ],
+   "reading_order": 30,
+   "text": "54.97",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e148"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    561,
+    2309,
+    618,
+    2331
+   ],
+   "reading_order": 31,
+   "text": "24.48",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e149"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    702,
+    2309,
+    759,
+    2331
+   ],
+   "reading_order": 32,
+   "text": "14.49",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e150"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    852,
+    2309,
+    910,
+    2331
+   ],
+   "reading_order": 33,
+   "text": "48.59",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e151"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    996,
+    2309,
+    1054,
+    2331
+   ],
+   "reading_order": 34,
+   "text": "46.43",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e152"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1128,
+    2309,
+    1185,
+    2331
+   ],
+   "reading_order": 35,
+   "text": "21.87",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e153"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    257,
+    2337,
+    283,
+    2359
+   ],
+   "reading_order": 36,
+   "text": "fat",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e154"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    445,
+    2337,
+    502,
+    2359
+   ],
+   "reading_order": 37,
+   "text": "48.77",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e155"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    561,
+    2337,
+    618,
+    2359
+   ],
+   "reading_order": 38,
+   "text": "43.15",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e156"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    702,
+    2337,
+    759,
+    2359
+   ],
+   "reading_order": 39,
+   "text": "21.18",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e157"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    852,
+    2336,
+    910,
+    2359
+   ],
+   "reading_order": 40,
+   "text": "49.43",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e158"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    996,
+    2337,
+    1054,
+    2359
+   ],
+   "reading_order": 41,
+   "text": "31.81",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e159"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1128,
+    2337,
+    1185,
+    2359
+   ],
+   "reading_order": 42,
+   "text": "23.47",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e160"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    257,
+    2365,
+    323,
+    2386
+   ],
+   "reading_order": 43,
+   "text": "l-hook",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e161"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    445,
+    2364,
+    502,
+    2386
+   ],
+   "reading_order": 44,
+   "text": "29.20",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e162"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    561,
+    2365,
+    618,
+    2386
+   ],
+   "reading_order": 45,
+   "text": "27.82",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e163"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    702,
+    2365,
+    759,
+    2386
+   ],
+   "reading_order": 46,
+   "text": "16.29",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e164"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    852,
+    2365,
+    910,
+    2386
+   ],
+   "reading_order": 47,
+   "text": "28.54",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e165"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    996,
+    2365,
+    1054,
+    2386
+   ],
+   "reading_order": 48,
+   "text": "12.68",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e166"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1128,
+    2365,
+    1185,
+    2386
+   ],
+   "reading_order": 49,
+   "text": "26.10",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e167"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    257,
+    2411,
+    502,
+    2432
+   ],
+   "reading_order": 50,
+   "text": "Mean (Rigid) 50.92",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e168"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    561,
+    2411,
+    618,
+    2432
+   ],
+   "reading_order": 51,
+   "text": "40.28",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e169"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    702,
+    2411,
+    759,
+    2432
+   ],
+   "reading_order": 52,
+   "text": "26.73",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e170"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    852,
+    2410,
+    910,
+    2433
+   ],
+   "reading_order": 53,
+   "text": "51.89",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e171"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    996,
+    2411,
+    1054,
+    2432
+   ],
+   "reading_order": 54,
+   "text": "29.61",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e172"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1128,
+    2411,
+    1185,
+    2432
+   ],
+   "reading_order": 55,
+   "text": "34.72",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e173"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    257,
+    2437,
+    502,
+    2460
+   ],
+   "reading_order": 56,
+   "text": "Mean (Deform) 65.01",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e174"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    561,
+    2438,
+    618,
+    2460
+   ],
+   "reading_order": 57,
+   "text": "51.44",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e175"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    702,
+    2438,
+    759,
+    2460
+   ],
+   "reading_order": 58,
+   "text": "31.11",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e176"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    852,
+    2438,
+    910,
+    2460
+   ],
+   "reading_order": 59,
+   "text": "62.35",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e177"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    996,
+    2438,
+    1054,
+    2460
+   ],
+   "reading_order": 60,
+   "text": "48.38",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e178"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1128,
+    2438,
+    1185,
+    2460
+   ],
+   "reading_order": 61,
+   "text": "47.98",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e179"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    257,
+    2465,
+    375,
+    2488
+   ],
+   "reading_order": 62,
+   "text": "Mean (All)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e180"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    445,
+    2465,
+    502,
+    2488
+   ],
+   "reading_order": 63,
+   "text": "60.31",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e181"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    561,
+    2466,
+    618,
+    2488
+   ],
+   "reading_order": 64,
+   "text": "47.72",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e182"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    702,
+    2466,
+    759,
+    2488
+   ],
+   "reading_order": 65,
+   "text": "29.65",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e183"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    852,
+    2466,
+    910,
+    2488
+   ],
+   "reading_order": 66,
+   "text": "58.86",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e184"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    996,
+    2466,
+    1054,
+    2488
+   ],
+   "reading_order": 67,
+   "text": "42.12",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e185"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1128,
+    2466,
+    1185,
+    2488
+   ],
+   "reading_order": 68,
+   "text": "43.56",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e186"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    244,
+    2537,
+    1228,
+    2971
+   ],
+   "reading_order": 69,
+   "text": "Table 2 evaluates whether the same localization-and- refinement design transfers outside the vocal-cord domain to surgical-scene objects with different motion and shape properties. The results show an advantage on deformable soft-tissue structures: LPT obtains the best Mean (Deform) AP50, improving over YOLO-only by 13.57 points and over CL-MC by 2.66 points. This pattern is especially visi- ble on liver and gallbladder, where local point trajectories can follow non-rigid shape changes before the stateless box",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e187"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1322,
+    314,
+    2306,
+    599
+   ],
+   "reading_order": 70,
+   "text": "snap tightens the final localization. On rigid instrument classes, CL-MC is slightly stronger on average, but LPT achieves the best all-class mean. Here we group the four soft-tissue classes (liver, abdominal wall, gallbladder, fat) as deformable and the two instrument classes (grasper, l- hook) as rigid.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e188"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1322,
+    619,
+    2306,
+    1153
+   ],
+   "reading_order": 71,
+   "text": "The qualitative example in Figure 3 illustrates the same failure mode targeted by LPT. When the single-frame detector becomes unreliable under specular glare, rapid tissue deformation, or fast camera motion, tracking-by-detection baselines and detector-in-the-loop trackers can propagate the misleading region into their state, leading to drift or dropped predictions. In contrast, because LPT delegates the temporal state to local point correspondences rather than a global mask, it remains centered on the vocal cords through this difficult window and can recover a tight box once the stateless refinement is applied.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e189"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1322,
+    1213,
+    2148,
+    1254
+   ],
+   "reading_order": 72,
+   "text": "4.4. Recovery in Detector-Missed Intervals",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e190"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1322,
+    1317,
+    2306,
+    1533
+   ],
+   "reading_order": 73,
+   "text": "Table 3. Recovery under detector-missed intervals. Gaps are maximal labelled-frame runs where YOLO has IoU<0.5. Recovery is the percentage of gap frames re-localized at IoU≥0.5; Mean IoU is the IoU of LPT (default) averaged over all gap frames in the bucket. Bold = best recovery.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e191"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1336,
+    1566,
+    1411,
+    1588
+   ],
+   "reading_order": 74,
+   "text": "Dataset",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e192"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1484,
+    1566,
+    2286,
+    1588
+   ],
+   "reading_order": 75,
+   "text": "Gap len. #gaps CL-MC LPT (w/o box snap) LPT (default) Mean IoU",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e193"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1484,
+    1610,
+    1521,
+    1631
+   ],
+   "reading_order": 76,
+   "text": "1-3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e194"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1631,
+    1610,
+    1746,
+    1631
+   ],
+   "reading_order": 77,
+   "text": "86 53.1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e195"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1870,
+    1610,
+    1914,
+    1631
+   ],
+   "reading_order": 78,
+   "text": "49.0",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e196"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2065,
+    1609,
+    2109,
+    1631
+   ],
+   "reading_order": 79,
+   "text": "62.9",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e197"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2213,
+    1610,
+    2256,
+    1631
+   ],
+   "reading_order": 80,
+   "text": "59.4",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e198"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1336,
+    1636,
+    1534,
+    1657
+   ],
+   "reading_order": 81,
+   "text": "Harborview 4-10",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e199"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1631,
+    1636,
+    1746,
+    1657
+   ],
+   "reading_order": 82,
+   "text": "32 48.3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e200"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1870,
+    1636,
+    1914,
+    1657
+   ],
+   "reading_order": 83,
+   "text": "46.3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e201"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2065,
+    1635,
+    2109,
+    1657
+   ],
+   "reading_order": 84,
+   "text": "52.2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e202"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2213,
+    1636,
+    2256,
+    1657
+   ],
+   "reading_order": 85,
+   "text": "55.5",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e203"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1484,
+    1661,
+    1531,
+    1683
+   ],
+   "reading_order": 86,
+   "text": ">10",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e204"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1631,
+    1661,
+    1746,
+    1683
+   ],
+   "reading_order": 87,
+   "text": "12 42.6",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e205"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1870,
+    1661,
+    1914,
+    1683
+   ],
+   "reading_order": 88,
+   "text": "46.4",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e206"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2065,
+    1660,
+    2109,
+    1683
+   ],
+   "reading_order": 89,
+   "text": "51.9",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e207"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2213,
+    1661,
+    2256,
+    1683
+   ],
+   "reading_order": 90,
+   "text": "51.9",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e208"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1484,
+    1705,
+    1521,
+    1727
+   ],
+   "reading_order": 91,
+   "text": "1-3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e209"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1618,
+    1705,
+    1746,
+    1727
+   ],
+   "reading_order": 92,
+   "text": "341 42.1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e210"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1870,
+    1705,
+    1914,
+    1727
+   ],
+   "reading_order": 93,
+   "text": "45.7",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e211"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2065,
+    1704,
+    2109,
+    1727
+   ],
+   "reading_order": 94,
+   "text": "53.2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e212"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2213,
+    1705,
+    2256,
+    1727
+   ],
+   "reading_order": 95,
+   "text": "52.1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e213"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1336,
+    1731,
+    1534,
+    1752
+   ],
+   "reading_order": 96,
+   "text": "SNUBH 4-10",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e214"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1618,
+    1731,
+    1746,
+    1752
+   ],
+   "reading_order": 97,
+   "text": "124 30.1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e215"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1870,
+    1731,
+    1914,
+    1752
+   ],
+   "reading_order": 98,
+   "text": "37.7",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e216"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2065,
+    1730,
+    2109,
+    1753
+   ],
+   "reading_order": 99,
+   "text": "46.0",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e217"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2213,
+    1731,
+    2256,
+    1752
+   ],
+   "reading_order": 100,
+   "text": "45.0",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e218"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1484,
+    1756,
+    1531,
+    1778
+   ],
+   "reading_order": 101,
+   "text": ">10",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e219"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1631,
+    1757,
+    1746,
+    1778
+   ],
+   "reading_order": 102,
+   "text": "97 11.0",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e220"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1870,
+    1757,
+    1914,
+    1778
+   ],
+   "reading_order": 103,
+   "text": "15.2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e221"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2065,
+    1756,
+    2109,
+    1778
+   ],
+   "reading_order": 104,
+   "text": "17.7",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e222"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2213,
+    1757,
+    2256,
+    1778
+   ],
+   "reading_order": 105,
+   "text": "24.8",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e223"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1322,
+    1840,
+    2306,
+    2971
+   ],
+   "reading_order": 106,
+   "text": "Table 3 isolates the regime LPT targets: frames where the shared YOLO detector fails. We define a gap as a maximal run of consecutive labelled frames in which YOLO scores IoU<0.5, and stratify gaps by length. For each method we report recovery, the fraction of gap frames it re-localizes to IoU≥0.5. Because gaps are defined by the detector's own failures, the detector recovers none of them by construction; any recovery comes from temporal propagation. Three observations support the role of local point tracking in temporal recovery. First, LPT recovers more detector-missed frames than CL-MC in every length bucket on both datasets (e.g. 62.9 vs. 53.1 on short Harborview gaps, 46.0 vs. 30.1 on medium SNUBH gaps). Second, recovery remains competitive as gaps lengthen: on Harborview LPT stays near 52% recovery from medium to long gaps, while CL-MC falls to 42.6% on long gaps; on SNUBH, both methods degrade, but LPT remains ahead. Third, the stateless box snap not only tightens boxes but also rescues borderline recoveries: comparing LPT (w/o box snap) to LPT (default), snapping a loose point-derived box to the SAM2 mask pushes a number of just-below-threshold frames over IoU 0.5 (e.g. 37.7 → 46.0 on medium SNUBH gaps), consistent with its role in Sec. 3.2.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e224"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    244,
+    1927,
+    2306,
+    2144
+   ],
+   "reading_order": 1,
+   "text": "Figure 3. Qualitative comparison under detector failure. Rows show sampled frames from one sequence (time increases downward; gaps are non-uniform), and columns show each method's predicted box: YOLO (white), BoT-SORT (red), ByteTrack (orange), CL-MC (purple), LPT (cyan), and the ground truth (green). After an initially correct detection, YOLO becomes unreliable under glare, deformation, and rapid motion, causing detection-dependent trackers to drift or drop the target. LPT maintains localization with local point trajectories and then snaps the final box to the visible boundary.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e225"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    244,
+    2193,
+    612,
+    2234
+   ],
+   "reading_order": 2,
+   "text": "4.5. Ablation study",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e226"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    244,
+    2278,
+    1228,
+    2712
+   ],
+   "reading_order": 3,
+   "text": "Table 4 separates the two main effects. Adding SAM2 refinement to YOLO improves strict localization but barely fixes temporal misses (MR 10.58 → 8.13 on Harborview, 41.88→38.68 on SNUBH), whereas local point recovery alone lowers MR to 6.36 and 34.13. Combining both yields the best Harborview mAP50/mAP50:95 and the best SNUBH AUC/MR, supporting the \"localize first, snap second\" decomposition: CoTracker owns temporal recovery, stateless SAM2 owns boundary tightness.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e227"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    244,
+    2736,
+    1228,
+    2971
+   ],
+   "reading_order": 4,
+   "text": "The component-removal rows show which choices are conservative rather than universally dominant. Removing the candidate-scoring rule costs 3.80 Harborview mAP50, so we treat it as a target-discovery safeguard rather than a dominant module. Removing detector re-anchoring is",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e228"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1322,
+    2196,
+    2306,
+    2283
+   ],
+   "reading_order": 5,
+   "text": "harmful on both datasets, raising MR by 1.82 (Harborview) and 1.77 (SNUBH).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e229"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1322,
+    2487,
+    2306,
+    2971
+   ],
+   "reading_order": 6,
+   "text": "Since the box snap re-derives the final box and can hide upstream differences, we also probe the point-to-box geometry with the snap disabled (Table 5). Across the full 2 × 3 grid of point source (SAM mask vs. grid) and recovery (quantile, affine, blend), mAP50 varies within about 0.6 points on either dataset. This parity indicates the main effect comes from using local point trajectories as the temporal state, not from finely tuning the point-to-box estimator; we default to SAM-mask initialization with the visibilityweighted blend.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e230"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    244,
+    307,
+    2306,
+    385
+   ],
+   "reading_order": 1,
+   "text": "Table 4. Module ablation and sanity controls. Rows toggle temporal point tracking (CoTr.), detector re-anchoring, deterministic candidate scoring, and final SAM2 box snap. Bold = best, underline = second.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e231"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    426,
+    430,
+    628,
+    464
+   ],
+   "reading_order": 2,
+   "text": "Components",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e232"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1066,
+    430,
+    1303,
+    464
+   ],
+   "reading_order": 3,
+   "text": "HARBORVIEW",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e233"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1861,
+    430,
+    2004,
+    464
+   ],
+   "reading_order": 4,
+   "text": "SNUBH",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e234"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    267,
+    500,
+    2281,
+    539
+   ],
+   "reading_order": 5,
+   "text": "CoTr. Re-anc. Score Snap mAP50 ↑ mAP50:95 ↑ AUC↑ MR↓ mAP50 ↑ mAP50:95 ↑ AUC↑ MR↓",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e235"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    868,
+    575,
+    958,
+    609
+   ],
+   "reading_order": 6,
+   "text": "81.65",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e236"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1099,
+    575,
+    1189,
+    609
+   ],
+   "reading_order": 7,
+   "text": "54.68",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e237"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1303,
+    575,
+    1536,
+    609
+   ],
+   "reading_order": 8,
+   "text": "74.84 10.58",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e238"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1616,
+    575,
+    1706,
+    609
+   ],
+   "reading_order": 9,
+   "text": "54.20",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e239"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1847,
+    575,
+    1937,
+    609
+   ],
+   "reading_order": 10,
+   "text": "29.27",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e240"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2051,
+    575,
+    2284,
+    609
+   ],
+   "reading_order": 11,
+   "text": "47.27 41.88",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e241"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    729,
+    620,
+    958,
+    654
+   ],
+   "reading_order": 12,
+   "text": "✓ 83.64",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e242"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1099,
+    620,
+    1189,
+    654
+   ],
+   "reading_order": 13,
+   "text": "65.07",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e243"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1303,
+    620,
+    1526,
+    654
+   ],
+   "reading_order": 14,
+   "text": "81.72 8.13",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e244"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1616,
+    620,
+    1706,
+    654
+   ],
+   "reading_order": 15,
+   "text": "56.91",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e245"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1847,
+    620,
+    1937,
+    654
+   ],
+   "reading_order": 16,
+   "text": "41.82",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e246"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2051,
+    620,
+    2284,
+    654
+   ],
+   "reading_order": 17,
+   "text": "55.71 38.68",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e247"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    293,
+    668,
+    636,
+    690
+   ],
+   "reading_order": 18,
+   "text": "✓ ✓ ✓",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e248"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    868,
+    664,
+    958,
+    699
+   ],
+   "reading_order": 19,
+   "text": "88.32",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e249"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1099,
+    664,
+    1189,
+    699
+   ],
+   "reading_order": 20,
+   "text": "57.04",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e250"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1303,
+    664,
+    1526,
+    699
+   ],
+   "reading_order": 21,
+   "text": "78.48 6.36",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e251"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1616,
+    664,
+    1706,
+    699
+   ],
+   "reading_order": 22,
+   "text": "59.96",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e252"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1847,
+    664,
+    1937,
+    699
+   ],
+   "reading_order": 23,
+   "text": "30.31",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e253"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2051,
+    664,
+    2284,
+    699
+   ],
+   "reading_order": 24,
+   "text": "54.91 34.13",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e254"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    293,
+    713,
+    483,
+    735
+   ],
+   "reading_order": 25,
+   "text": "✓ ✓",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e255"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    729,
+    709,
+    958,
+    743
+   ],
+   "reading_order": 26,
+   "text": "✓ 85.26",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e256"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1099,
+    709,
+    1189,
+    743
+   ],
+   "reading_order": 27,
+   "text": "65.87",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e257"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1303,
+    709,
+    1526,
+    743
+   ],
+   "reading_order": 28,
+   "text": "84.00 5.72",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e258"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1616,
+    708,
+    1706,
+    743
+   ],
+   "reading_order": 29,
+   "text": "61.04",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e259"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1847,
+    708,
+    1937,
+    743
+   ],
+   "reading_order": 30,
+   "text": "43.97",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e260"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2051,
+    709,
+    2284,
+    743
+   ],
+   "reading_order": 31,
+   "text": "61.42 33.42",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e261"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    293,
+    757,
+    331,
+    780
+   ],
+   "reading_order": 32,
+   "text": "✓",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e262"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    598,
+    754,
+    958,
+    788
+   ],
+   "reading_order": 33,
+   "text": "✓ ✓ 88.10",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e263"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1099,
+    754,
+    1189,
+    788
+   ],
+   "reading_order": 34,
+   "text": "67.58",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e264"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1303,
+    754,
+    1526,
+    788
+   ],
+   "reading_order": 35,
+   "text": "82.38 7.39",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e265"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1616,
+    754,
+    1706,
+    788
+   ],
+   "reading_order": 36,
+   "text": "60.46",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e266"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1847,
+    754,
+    1937,
+    788
+   ],
+   "reading_order": 37,
+   "text": "42.54",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e267"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2051,
+    754,
+    2284,
+    788
+   ],
+   "reading_order": 38,
+   "text": "60.40 34.89",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e268"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    293,
+    826,
+    958,
+    862
+   ],
+   "reading_order": 39,
+   "text": "✓ ✓ ✓ ✓ 89.06",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e269"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1099,
+    826,
+    1189,
+    862
+   ],
+   "reading_order": 40,
+   "text": "67.87",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e270"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1303,
+    826,
+    1526,
+    862
+   ],
+   "reading_order": 41,
+   "text": "84.06 5.57",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e271"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1616,
+    827,
+    1706,
+    861
+   ],
+   "reading_order": 42,
+   "text": "61.02",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e272"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1847,
+    827,
+    1937,
+    861
+   ],
+   "reading_order": 43,
+   "text": "42.52",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e273"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2051,
+    826,
+    2284,
+    862
+   ],
+   "reading_order": 44,
+   "text": "61.61 33.12",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e274"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    244,
+    920,
+    1228,
+    1182
+   ],
+   "reading_order": 45,
+   "text": "Table 5. Point-sampling and box-recovery choices. All rows use the full pre-snap pipeline, isolating query-point source and pointto-box recovery. The main experiments use SAM-mask-supported query initialization with the visibility-weighted blend; regular-grid sampling is included as an ablation. mAP50 stays within about 0.6 points across variants.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e275"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    309,
+    1218,
+    597,
+    1242
+   ],
+   "reading_order": 46,
+   "text": "Point source Recovery",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e276"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    686,
+    1218,
+    824,
+    1242
+   ],
+   "reading_order": 47,
+   "text": "Harborview",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e277"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    989,
+    1218,
+    1087,
+    1242
+   ],
+   "reading_order": 48,
+   "text": "SNUBH",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e278"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    630,
+    1267,
+    1161,
+    1294
+   ],
+   "reading_order": 49,
+   "text": "mAP50 mAP50:95 mAP50 mAP50:95",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e279"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    309,
+    1318,
+    551,
+    1343
+   ],
+   "reading_order": 50,
+   "text": "SAMmask blend",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e280"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    642,
+    1318,
+    708,
+    1343
+   ],
+   "reading_order": 51,
+   "text": "88.32",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e281"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    784,
+    1318,
+    849,
+    1343
+   ],
+   "reading_order": 52,
+   "text": "57.04",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e282"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    926,
+    1318,
+    991,
+    1343
+   ],
+   "reading_order": 53,
+   "text": "59.96",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e283"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1067,
+    1318,
+    1133,
+    1343
+   ],
+   "reading_order": 54,
+   "text": "30.31",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e284"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    309,
+    1348,
+    580,
+    1373
+   ],
+   "reading_order": 55,
+   "text": "SAMmask quantile",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e285"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    642,
+    1348,
+    708,
+    1373
+   ],
+   "reading_order": 56,
+   "text": "88.08",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e286"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    784,
+    1348,
+    849,
+    1373
+   ],
+   "reading_order": 57,
+   "text": "57.05",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e287"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    926,
+    1348,
+    991,
+    1373
+   ],
+   "reading_order": 58,
+   "text": "60.15",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e288"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1067,
+    1348,
+    1133,
+    1373
+   ],
+   "reading_order": 59,
+   "text": "30.54",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e289"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    309,
+    1378,
+    552,
+    1403
+   ],
+   "reading_order": 60,
+   "text": "SAMmask affine",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e290"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    642,
+    1378,
+    708,
+    1403
+   ],
+   "reading_order": 61,
+   "text": "87.93",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e291"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    784,
+    1378,
+    849,
+    1403
+   ],
+   "reading_order": 62,
+   "text": "56.86",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e292"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    926,
+    1378,
+    991,
+    1403
+   ],
+   "reading_order": 63,
+   "text": "59.68",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e293"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1067,
+    1378,
+    1133,
+    1403
+   ],
+   "reading_order": 64,
+   "text": "30.23",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e294"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    309,
+    1408,
+    356,
+    1433
+   ],
+   "reading_order": 65,
+   "text": "grid",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e295"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    486,
+    1408,
+    551,
+    1433
+   ],
+   "reading_order": 66,
+   "text": "blend",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e296"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    642,
+    1408,
+    708,
+    1433
+   ],
+   "reading_order": 67,
+   "text": "87.71",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e297"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    784,
+    1408,
+    849,
+    1433
+   ],
+   "reading_order": 68,
+   "text": "56.76",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e298"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    926,
+    1408,
+    991,
+    1433
+   ],
+   "reading_order": 69,
+   "text": "59.72",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e299"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1067,
+    1408,
+    1133,
+    1433
+   ],
+   "reading_order": 70,
+   "text": "30.17",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e300"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    309,
+    1438,
+    356,
+    1463
+   ],
+   "reading_order": 71,
+   "text": "grid",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e301"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    486,
+    1438,
+    580,
+    1463
+   ],
+   "reading_order": 72,
+   "text": "quantile",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e302"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    642,
+    1438,
+    708,
+    1463
+   ],
+   "reading_order": 73,
+   "text": "87.97",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e303"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    784,
+    1438,
+    849,
+    1463
+   ],
+   "reading_order": 74,
+   "text": "56.87",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e304"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    926,
+    1438,
+    991,
+    1463
+   ],
+   "reading_order": 75,
+   "text": "59.91",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e305"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1067,
+    1438,
+    1133,
+    1463
+   ],
+   "reading_order": 76,
+   "text": "30.39",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e306"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    309,
+    1468,
+    356,
+    1493
+   ],
+   "reading_order": 77,
+   "text": "grid",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e307"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    486,
+    1468,
+    552,
+    1493
+   ],
+   "reading_order": 78,
+   "text": "affine",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e308"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    642,
+    1468,
+    708,
+    1493
+   ],
+   "reading_order": 79,
+   "text": "87.74",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e309"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    784,
+    1468,
+    849,
+    1493
+   ],
+   "reading_order": 80,
+   "text": "56.78",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e310"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    926,
+    1468,
+    991,
+    1493
+   ],
+   "reading_order": 81,
+   "text": "59.55",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e311"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1067,
+    1468,
+    1133,
+    1493
+   ],
+   "reading_order": 82,
+   "text": "30.12",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e312"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    244,
+    1546,
+    1228,
+    1671
+   ],
+   "reading_order": 83,
+   "text": "Table 6. Runtime/efficiency at 1440×1080 on a single NVIDIA H100 (80GB) GPU, tested end-to-end. Accuracy columns reuse Harborview values from Table 1.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e313"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    260,
+    1706,
+    351,
+    1731
+   ],
+   "reading_order": 84,
+   "text": "Method",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e314"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    532,
+    1705,
+    1204,
+    1733
+   ],
+   "reading_order": 85,
+   "text": "ms/frame ↓ FPS ↑ HVmAP50 ↑ HVmAP50:95 ↑",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e315"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    260,
+    1757,
+    399,
+    1782
+   ],
+   "reading_order": 86,
+   "text": "YOLO only",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e316"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    574,
+    1757,
+    625,
+    1782
+   ],
+   "reading_order": 87,
+   "text": "12.9",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e317"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    711,
+    1757,
+    762,
+    1782
+   ],
+   "reading_order": 88,
+   "text": "77.5",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e318"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    855,
+    1757,
+    921,
+    1782
+   ],
+   "reading_order": 89,
+   "text": "81.65",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e319"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1071,
+    1757,
+    1137,
+    1782
+   ],
+   "reading_order": 90,
+   "text": "54.68",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e320"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    260,
+    1787,
+    353,
+    1812
+   ],
+   "reading_order": 91,
+   "text": "CL-MC",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e321"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    574,
+    1787,
+    625,
+    1812
+   ],
+   "reading_order": 92,
+   "text": "51.5",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e322"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    711,
+    1787,
+    762,
+    1812
+   ],
+   "reading_order": 93,
+   "text": "19.4",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e323"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    855,
+    1787,
+    921,
+    1812
+   ],
+   "reading_order": 94,
+   "text": "84.32",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e324"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1071,
+    1787,
+    1137,
+    1812
+   ],
+   "reading_order": 95,
+   "text": "50.95",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e325"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    260,
+    1816,
+    499,
+    1842
+   ],
+   "reading_order": 96,
+   "text": "LPT (w/o box snap)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e326"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    574,
+    1817,
+    625,
+    1842
+   ],
+   "reading_order": 97,
+   "text": "19.4",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e327"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    711,
+    1817,
+    762,
+    1842
+   ],
+   "reading_order": 98,
+   "text": "51.4",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e328"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    855,
+    1817,
+    921,
+    1842
+   ],
+   "reading_order": 99,
+   "text": "88.32",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e329"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1071,
+    1817,
+    1137,
+    1842
+   ],
+   "reading_order": 100,
+   "text": "57.04",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e330"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    260,
+    1846,
+    424,
+    1872
+   ],
+   "reading_order": 101,
+   "text": "LPT (default)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e331"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    574,
+    1847,
+    625,
+    1872
+   ],
+   "reading_order": 102,
+   "text": "70.0",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e332"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    711,
+    1847,
+    762,
+    1872
+   ],
+   "reading_order": 103,
+   "text": "14.3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e333"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    855,
+    1846,
+    921,
+    1872
+   ],
+   "reading_order": 104,
+   "text": "89.06",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e334"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1071,
+    1846,
+    1137,
+    1872
+   ],
+   "reading_order": 105,
+   "text": "67.87",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e335"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    244,
+    1937,
+    722,
+    1979
+   ],
+   "reading_order": 106,
+   "text": "4.6. Runtime / Efficiency",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e336"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    244,
+    2017,
+    1228,
+    2401
+   ],
+   "reading_order": 107,
+   "text": "The runtime comparison in Table 6 reports end-to-end runtime and FPS. LPT (w/o box snap) keeps the detector, local point propagation, and deterministic selector, but omits the final SAM2 box snap; it runs at 51.4 FPS while retaining strong mAP50 and a low MR in Table 1. LPT (default) adds the stateless box snap and runs at 14.3 FPS, trading speed for much higher mAP50:95, the expected cost of snapping a tight boundary on every emitted frame.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e337"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    244,
+    2457,
+    529,
+    2499
+   ],
+   "reading_order": 108,
+   "text": "4.7. Discussion",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e338"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    244,
+    2537,
+    1228,
+    2971
+   ],
+   "reading_order": 109,
+   "text": "Across the main results, detector-gap analysis, and ablations (Tables 1, 3, and 4), LPT's main advantage comes from changing the temporal representation rather than from adding another stateful tracker. Local point trajectories recover target location under motion blur, occlusion, and deformation, while the stateless mask prompt is most useful after the target has already been localized. The two modules therefore address different failure modes of emergency video laryngoscopy.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e339"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1322,
+    927,
+    2306,
+    1861
+   ],
+   "reading_order": 110,
+   "text": "Limitations. This work focuses on localizing a single clinically dominant target, the vocal-cord/glottic region. Extending the same local-point formulation to multiobject surgical tracking[31], where multiple instruments or anatomical structures may enter, leave, overlap, and require persistent identities, remains an important direction for future work[32]. Recovery during long detector gaps also remains limited (Table 3). In addition, LPT (default) performs a SAM2 box snap on each emitted frame and is therefore slower than LPT (w/o box snap). For many clinicalassistance scenarios, however, a coarse but reliable target location is sufficient for view guidance or downstream state estimation; in such settings the variant without box snap provides a more practical real-time operating point, while LPT (default) is better suited when strict boundary accuracy is required. Finally, we evaluate localization accuracy only; the effect of LPT on clinical outcomes such as intubation success, and its agreement with clinicians [33], remain to be studied.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e340"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1322,
+    1991,
+    1610,
+    2036
+   ],
+   "reading_order": 111,
+   "text": "5. Conclusion",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e341"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1322,
+    2102,
+    2306,
+    2536
+   ],
+   "reading_order": 112,
+   "text": "We presented LPT, a local point-tracking framework for vocal cord localization in emergency video laryngoscopy. Instead of propagating a whole-region memory, LPT tracks SAM-initialized local points between detector anchors and uses SAM2 for stateless point initialization and final box snapping. This separation improves temporal recovery while preserving tight spatial localization, providing a simple alternative to stateful region-memory tracking in visually ambiguous clinical video.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e342"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1322,
+    2571,
+    2306,
+    2970
+   ],
+   "reading_order": 113,
+   "text": "Acknowledgements. This work was funded by the Kren Engineering-based Medicine initiative (0925-0001 and 09250002), University of Washington School of Medicine, Seattle, WA. This work was also partially supported by the National Science and Technology Council (NSTC), Taiwan, under Grant NSTC 114-2634-F-006-002. We thank the National Center for HighPerformance Computing (NCHC), National Institutes of Applied Research (NIAR), Taiwan, for providing computational and storage resources.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e343"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    244,
+    307,
+    475,
+    352
+   ],
+   "reading_order": 1,
+   "text": "References",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e344"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    262,
+    392,
+    1228,
+    652
+   ],
+   "reading_order": 2,
+   "text": "Seung Jae Choi, Dae Kon Kim, Byeong Soo Kim, Minwoo Cho, Joo Jeong, You Hwan Jo, Kyoung Jun Song, Yu Jin Kim, and Sungwan Kim. Mask r-cnn based multiclass segmentation model for endotracheal intubation using video laryngoscope. Digital Health, 9:20552076231211547, 2023. 1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e345"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    262,
+    673,
+    1228,
+    888
+   ],
+   "reading_order": 3,
+   "text": "Gustavo Andrade-Miranda, Konstantinos Chatzipapas, Julián D Arias-Londoño, and Juan I Godino-Llorente. Girafe: Glottal imaging dataset for advanced segmentation, analysis, and facilitative playbacks evaluation. Data in Brief, 59:111376, 2025. 1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e346"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    262,
+    909,
+    1228,
+    1078
+   ],
+   "reading_order": 4,
+   "text": "Hans Morten Lossius, Jo Røislien, and David J Lockey. Patient safety in pre-hospital emergency tracheal intubation: a comprehensive meta-analysis of the intubation success rates of ems providers. Critical care, 16(1):R24, 2012. 1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e347"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    262,
+    1099,
+    1228,
+    1314
+   ],
+   "reading_order": 5,
+   "text": "Dae Kon Kim, Byeong Soo Kim, Yu Jin Kim, Sungwan Kim, Dan Yoon, Dong Keon Lee, Joo Jeong, and You Hwan Jo. Development and validation of an artificial intelligence algorithm for detecting vocal cords in video laryngoscopy. Medicine, 102(51):e36761, 2023. 1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e348"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    262,
+    1334,
+    1228,
+    1503
+   ],
+   "reading_order": 6,
+   "text": "Nicolas Carion, Francisco Massa, Gabriel Synnaeve, Nicolas Usunier, Alexander Kirillov, and Sergey Zagoruyko. End-toend object detection with transformers. In European conference on computer vision, pages 213-229. Springer, 2020. 1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e349"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    262,
+    1524,
+    1228,
+    1739
+   ],
+   "reading_order": 7,
+   "text": "Yifu Zhang, Peize Sun, Yi Jiang, Dongdong Yu, Fucheng Weng, Zehuan Yuan, Ping Luo, Wenyu Liu, and Xinggang Wang. Bytetrack: Multi-object tracking by associating every detection box. In European conference on computer vision, pages 1-21. Springer, 2022. 1, 2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e350"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    262,
+    1760,
+    1228,
+    1883
+   ],
+   "reading_order": 8,
+   "text": "Nir Aharon, Roy Orfaig, and Ben-Zion Bobrovsky. Botsort: Robust associations multi-pedestrian tracking. arXiv preprint arXiv:2206.14651, 2022. 1, 2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e351"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    262,
+    1904,
+    1228,
+    2119
+   ],
+   "reading_order": 9,
+   "text": "Huayu Wang, Bahaa Alattar, Cheng-Yen Yang, Hsiang-Wei Huang, Jung Heon Kim, Linda Shapiro, Nathan White, and Jenq-Neng Hwang. Detector-in-the-loop tracking: Active memory rectification for stable glottic opening localization. arXiv preprint arXiv:2602.19380, 2026. 1, 3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e352"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    262,
+    2140,
+    1228,
+    2400
+   ],
+   "reading_order": 10,
+   "text": "Nikhila Ravi, Valentin Gabeur, Yuan-Ting Hu, Ronghang Hu, Chaitanya Ryali, Tengyu Ma, Haitham Khedr, Roman Rädle, Chloe Rolland, Laura Gustafson, et al. Sam 2: Segment anything in images and videos. In International Conference on Learning Representations, volume 2025, pages 28085-28128, 2025. 1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e353"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    244,
+    2421,
+    1228,
+    2590
+   ],
+   "reading_order": 11,
+   "text": "Yunjie Tian, Qixiang Ye, and David Doermann. Yolov12: Attention-centric real-time object detectors. Advances in neural information processing systems, 38:78433-78457, 2026. 1, 5",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e354"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    244,
+    2611,
+    1228,
+    2872
+   ],
+   "reading_order": 12,
+   "text": "Nikita Karaev, Yuri Makarov, Jianyuan Wang, Natalia Neverova, Andrea Vedaldi, and Christian Rupprecht. Cotracker3: Simpler and better point tracking by pseudolabelling real videos. In Proceedings of the IEEE/CVF International Conference on Computer Vision, pages 6013-6022, 2025. 1, 3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e355"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    244,
+    2893,
+    1228,
+    2970
+   ],
+   "reading_order": 13,
+   "text": "Alex Bewley, Zongyuan Ge, Lionel Ott, Fabio Ramos, and Ben Upcroft. Simple online and realtime tracking. In 2016",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e356"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1405,
+    317,
+    2306,
+    395
+   ],
+   "reading_order": 14,
+   "text": "IEEE international conference on image processing (ICIP), pages 3464-3468. Ieee, 2016. 2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e357"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1322,
+    410,
+    2306,
+    579
+   ],
+   "reading_order": 15,
+   "text": "Nicolai Wojke, Alex Bewley, and Dietrich Paulus. Simple online and realtime tracking with a deep association metric. In 2017 IEEE international conference on image processing (ICIP), pages 3645-3649. IEEE, 2017.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e358"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1322,
+    594,
+    2306,
+    809
+   ],
+   "reading_order": 16,
+   "text": "Jinkun Cao, Jiangmiao Pang, Xinshuo Weng, Rawal Khirodkar, and Kris Kitani. Observation-centric sort: Rethinking sort for robust multi-object tracking. In Proceedings of the IEEE/CVF conference on computer vision and pattern recognition, pages 9686-9696, 2023. 2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e359"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1322,
+    824,
+    2306,
+    993
+   ],
+   "reading_order": 17,
+   "text": "Wei-Chieh Sun, Gyungmin Ko, Heejae Kwon, Hsiang-Wei Huang, and Jenq-Neng Hwang. Understanding identity continuity in thermal video through scene-level consistency. arXiv preprint arXiv:2606.01694, 2026. 2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e360"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1322,
+    1008,
+    2306,
+    1268
+   ],
+   "reading_order": 18,
+   "text": "Carl Doersch, Yi Yang, Mel Vecerik, Dilara Gokay, Ankush Gupta, Yusuf Aytar, Joao Carreira, and Andrew Zisserman. TAPIR: Tracking any point with per-frame initialization and temporal refinement. In Proceedings of the IEEE/CVF International Conference on Computer Vision, pages 1006110072, 2023. 3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e361"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1322,
+    1283,
+    2306,
+    1498
+   ],
+   "reading_order": 19,
+   "text": "Carl Doersch, Pauline Luc, Yi Yang, Dilara Gokay, Skanda Koppula, Ankush Gupta, Joseph Heyward, Ignacio Rocco, Ross Goroshin, João Carreira, and Andrew Zisserman. BootsTAP: Bootstrapped training for tracking-any-point. Asian Conference on Computer Vision, 2024.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e362"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1322,
+    1513,
+    2306,
+    1682
+   ],
+   "reading_order": 20,
+   "text": "AdamWHarley, Zhaoyuan Fang, and Katerina Fragkiadaki. Particle video revisited: Tracking through occlusions using point trajectories. In European Conference on Computer Vision, pages 59-75. Springer, 2022.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e363"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1322,
+    1697,
+    2306,
+    1866
+   ],
+   "reading_order": 21,
+   "text": "Nikita Karaev, Ignacio Rocco, Benjamin Graham, Natalia Neverova, Andrea Vedaldi, and Christian Rupprecht. Cotracker: It is better to track together. In European conference on computer vision, pages 18-35. Springer, 2024. 3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e364"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1322,
+    1881,
+    2306,
+    2050
+   ],
+   "reading_order": 22,
+   "text": "Frano Rajiˇc, Lei Ke, Yu-Wing Tai, Chi-Keung Tang, Martin Danelljan, and Fisher Yu. Segment anything meets point tracking. In Proceedings of the Winter Conference on Applications of Computer Vision, pages 9284-9293, 2025. 3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e365"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1322,
+    2065,
+    2306,
+    2280
+   ],
+   "reading_order": 23,
+   "text": "Alexander Kirillov, Eric Mintun, Nikhila Ravi, Hanzi Mao, Chloe Rolland, Laura Gustafson, Tete Xiao, Spencer Whitehead, Alexander C Berg, Wan-Yen Lo, et al. Segment anything. In Proceedings of the IEEE/CVF international conference on computer vision, pages 4015-4026, 2023. 3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e366"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1322,
+    2295,
+    2306,
+    2464
+   ],
+   "reading_order": 24,
+   "text": "Cheng-Yeng Yang, Hsiang-Wei Huang, Zhongyu Jiang, Wenhao Chai, and Jenq-Neng Hwang. Samurai: Motionaware memory for training-free visual object tracking with sam 2. IEEE Transactions on Image Processing, 2026. 3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e367"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1322,
+    2479,
+    2306,
+    2648
+   ],
+   "reading_order": 25,
+   "text": "Ho Kei Cheng and Alexander G Schwing. Xmem: Longterm video object segmentation with an atkinson-shiffrin memory model. In European conference on computer vision, pages 640-658. Springer, 2022. 3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e368"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1322,
+    2663,
+    2306,
+    2878
+   ],
+   "reading_order": 26,
+   "text": "Ho Kei Cheng, Seoung Wug Oh, Brian Price, Joon-Young Lee, and Alexander Schwing. Putting the object back into video object segmentation. In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, pages 3151-3161, 2024. 3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e369"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1322,
+    2893,
+    2306,
+    2970
+   ],
+   "reading_order": 27,
+   "text": "Martin A Fischler and Robert C Bolles. Random sample consensus: a paradigm for model fitting with applications to",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e370"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    327,
+    317,
+    1228,
+    395
+   ],
+   "reading_order": 1,
+   "text": "image analysis and automated cartography. Communications of the ACM, 24(6):381-395, 1981. 3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e371"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    244,
+    413,
+    1228,
+    582
+   ],
+   "reading_order": 2,
+   "text": "Li Yin, Yang Liu, Mingtao Pei, Jinrang Li, Mukun Wu, and Yuanyuan Jia. Laryngoscope8: Laryngeal image dataset and classification of laryngeal disease based on attention mechanism. Pattern Recognition Letters, 150:207-213, 2021. 4",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e372"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    244,
+    599,
+    1228,
+    814
+   ],
+   "reading_order": 3,
+   "text": "Tsung-Yi Lin, Michael Maire, Serge Belongie, James Hays, Pietro Perona, Deva Ramanan, Piotr Dollár, and C Lawrence Zitnick. Microsoft coco: Common objects in context. In European conference on computer vision, pages 740-755. Springer, 2014. 5",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e373"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    244,
+    832,
+    1228,
+    1001
+   ],
+   "reading_order": 4,
+   "text": "Yi Wu, Jongwoo Lim, and Ming-Hsuan Yang. Online object tracking: A benchmark. In Proceedings of the IEEE conference on computer vision and pattern recognition, pages 2411-2418, 2013. 5",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e374"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    244,
+    1019,
+    1228,
+    1188
+   ],
+   "reading_order": 5,
+   "text": "W-Y Hong, C-L Kao, Y-H Kuo, J-R Wang, W-L Chang, and C-S Shih. Cholecseg8k: a semantic segmentation dataset for laparoscopic cholecystectomy based on cholec80. arXiv preprint arXiv:2012.12453, 2020. 5",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e375"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    244,
+    1206,
+    1228,
+    1420
+   ],
+   "reading_order": 6,
+   "text": "Andru P Twinanda, Sherif Shehata, Didier Mutter, Jacques Marescaux, Michel De Mathelin, and Nicolas Padoy. Endonet: a deep architecture for recognition tasks on laparoscopic videos. IEEE transactions on medical imaging, 36 (1):86-97, 2016. 5",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e376"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    244,
+    1438,
+    1228,
+    1653
+   ],
+   "reading_order": 7,
+   "text": "Chinedu Innocent Nwoye, Didier Mutter, Jacques Marescaux, and Nicolas Padoy. Weakly supervised convolutional lstm approach for tool tracking in laparoscopic videos. International journal of computer assisted radiology and surgery, 14(6):1059-1067, 2019. 8",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e377"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    244,
+    1670,
+    1228,
+    1931
+   ],
+   "reading_order": 8,
+   "text": "Aneeq Zia, Kiran Bhattacharyya, Xi Liu, Ziheng Wang, Satoshi Kondo, Emanuele Colleoni, Beatrice Van Amsterdam, Razeen Hussain, Raabid Hussain, Lena Maier-Hein, et al. Surgical visual domain adaptation: Results from the miccai 2020 surgvisdom challenge. arXiv preprint arXiv:2102.13644, 2021. 8",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e378"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    244,
+    1949,
+    1228,
+    2118
+   ],
+   "reading_order": 9,
+   "text": "Jia-Xian Jian, Ying-YuanChen, and Pau-ChooChung. Equal accuracy, unequal agreement: Auditing clinician-ai agreement fairness in lung nodule ct. In Joint FAIMI, BRIDGE, and EPIMI Workshop at MICCAI 2026, 2026. 8",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e379"
+  }
+ ],
+ "preannotation": {
+  "tool": "docling (layout + text layer) + pix2tex (LaTeX)",
+  "version": "2.145.0",
+  "pix2tex_version": "0.1.4",
+  "date": "2026-11-16T02:37:03+00:00",
+  "options": {
+   "do_ocr": false,
+   "do_table_structure": false,
+   "do_formula_enrichment": false
+  },
+  "dpi": 300,
+  "pages_total": 10,
+  "pages_kept": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "max_pages": 0,
+  "dropped_labels": {
+   "picture": 3,
+   "table": 6
+  },
+  "suspect_equations": [
+   "e30",
+   "e32",
+   "e34",
+   "e40"
+  ],
+  "status": "needs_human_correction"
+ }
+}

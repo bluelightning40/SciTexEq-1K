@@ -1,0 +1,5681 @@
+{
+ "arxiv_id": "2610.38489",
+ "metadata": {
+  "title": "GI-RTL-Fuzz: Grammar-Informed RTL Generation with LLMs for End-to-End Differential Simulator Fuzzing",
+  "category": "cs.AR",
+  "queried_category": "cs",
+  "date": "2026-10-28T09:03:57Z",
+  "link": "https://arxiv.org/abs/2610.38489"
+ },
+ "split": "train",
+ "pages": [
+  {
+   "page_num": 1,
+   "image": "2610.38489_page_1.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 2,
+   "image": "2610.38489_page_2.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 3,
+   "image": "2610.38489_page_3.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 4,
+   "image": "2610.38489_page_4.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 5,
+   "image": "2610.38489_page_5.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 6,
+   "image": "2610.38489_page_6.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 7,
+   "image": "2610.38489_page_7.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 8,
+   "image": "2610.38489_page_8.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 9,
+   "image": "2610.38489_page_9.png",
+   "width": 2550,
+   "height": 3300
+  }
+ ],
+ "entities": [
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    224,
+    351,
+    2327,
+    498
+   ],
+   "reading_order": 1,
+   "text": "GI-RTL-Fuzz: Grammar-Informed RTL Generation with LLMs for End-to-End Differential Simulator Fuzzing",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e1"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    462,
+    557,
+    724,
+    600
+   ],
+   "reading_order": 2,
+   "text": "Ziyue Zheng",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e2"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    294,
+    612,
+    892,
+    798
+   ],
+   "reading_order": 3,
+   "text": "Microelectronics Thrust, The Hong Kong University of Science and Technology (Guangzhou) China",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e3"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    280,
+    812,
+    907,
+    848
+   ],
+   "reading_order": 4,
+   "text": "zzheng989@connect.hkust-gz.edu.cn",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e4"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    224,
+    893,
+    398,
+    931
+   ],
+   "reading_order": 5,
+   "text": "Abstract",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e5"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    224,
+    955,
+    1232,
+    1535
+   ],
+   "reading_order": 6,
+   "text": "Register-Transfer Level (RTL) simulators are fundamental to modern IC design workflows, yet like any complex software, they frequently contain critical bugs that compromise simulation accuracy. To systematically stress-test these tools, we introduce GI-RTLFuzz, a grammar-informed fuzzing framework that leverages Large Language Models (LLMs) to generate high-quality RTL test cases. Our key innovation is guiding the LLM's generation process using Backus-Naur Form (BNF) grammar coverage information, enabling the exploration of complex and rarely-tested language features. By performing differential testing against different RTL simulators, our framework uncovered a significant number of previously unknown inconsistencies in both the linting process and simulation results of major Verilog simulators.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e6"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    224,
+    1591,
+    513,
+    1629
+   ],
+   "reading_order": 7,
+   "text": "CCS Concepts",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e7"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    224,
+    1650,
+    1232,
+    1731
+   ],
+   "reading_order": 8,
+   "text": "· Hardware → Hardware description languages and compilation.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e8"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    224,
+    1787,
+    429,
+    1824
+   ],
+   "reading_order": 9,
+   "text": "Keywords",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e9"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    224,
+    1848,
+    1229,
+    1926
+   ],
+   "reading_order": 10,
+   "text": "RTL, Verilog, Differential Testing, Fuzzing, Large Language Models, Grammar-Guided Generation, EDA",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e10"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    223,
+    1963,
+    585,
+    1991
+   ],
+   "reading_order": 11,
+   "text": "ACM Reference Format:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e11"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    221,
+    2004,
+    1243,
+    2199
+   ],
+   "reading_order": 12,
+   "text": "Ziyue Zheng, Zhi Qu, and Yangdi Lyu. 2026. GI-RTL-Fuzz: Grammar-Informed RTL Generation with LLMs for End-to-End Differential Simulator Fuzzing. In IEEE/ACM International Conference on Computer-Aided Design (ICCAD '26), November 08-12, 2026, San Jose, CA, USA. ACM, New York, NY, USA, 9 pages. https://doi.org/10.1145/3831252.3833963",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e12"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    224,
+    2267,
+    556,
+    2304
+   ],
+   "reading_order": 13,
+   "text": "1 Introduction",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e13"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    223,
+    2328,
+    1231,
+    2497
+   ],
+   "reading_order": 14,
+   "text": "As modern System-on-Chip (SoC) designs grow increasingly complex, Hardware Description Languages (HDLs) like SystemVerilog have introduced sophisticated constructs for modeling, synthesis, and verification. Register-Transfer Level (RTL) simulators form",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e14"
+  },
+  {
+   "type": "text_block",
+   "subtype": "footnote",
+   "bbox": [
+    224,
+    2551,
+    926,
+    2584
+   ],
+   "reading_order": 15,
+   "text": "∗ Ziyue Zheng and Zhi Qu contributed equally to this work.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e15"
+  },
+  {
+   "type": "text_block",
+   "subtype": "footnote",
+   "bbox": [
+    224,
+    2588,
+    1226,
+    2654
+   ],
+   "reading_order": 16,
+   "text": "† This work was supported by the National Natural Science Foundation of China under Grant No. 62402412. Corresponding author: yangdilyu@hkust-gz.edu.cn",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e16"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    223,
+    2895,
+    675,
+    2920
+   ],
+   "reading_order": 17,
+   "text": "ACM ISBN 979-8-4007-2873-0/2026/11",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e17"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1198,
+    548,
+    1354,
+    600
+   ],
+   "reading_order": 18,
+   "text": "Zhi Qu ∗",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e18"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    978,
+    612,
+    1576,
+    798
+   ],
+   "reading_order": 19,
+   "text": "Microelectronics Thrust, The Hong Kong University of Science and Technology (Guangzhou) China",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e19"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    993,
+    812,
+    1561,
+    848
+   ],
+   "reading_order": 20,
+   "text": "zqu901@connect.hkust-gz.edu.cn",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e20"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1834,
+    548,
+    2085,
+    600
+   ],
+   "reading_order": 21,
+   "text": "Yangdi Lyu†",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e21"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1662,
+    612,
+    2260,
+    848
+   ],
+   "reading_order": 22,
+   "text": "Microelectronics Thrust, The Hong Kong University of Science and Technology (Guangzhou) China yangdilyu@hkust-gz.edu.cn",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e22"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1325,
+    898,
+    2332,
+    1250
+   ],
+   "reading_order": 23,
+   "text": "the foundation of the Electronic Design Automation (EDA) ecosystem, implicitly trusted by hardware engineers for everything from functional validation to power analysis. However, as the language standards grow increasingly intricate, \"silent\" simulator bugs - ranging from subtle semantic discrepancies in event scheduling to catastrophic crashes during compilation-pose a significant risk to the entire hardware lifecycle, potentially leading to multimilliondollar silicon respins [11, 16].",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e23"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1325,
+    1263,
+    2332,
+    1387
+   ],
+   "reading_order": 24,
+   "text": "HDL standards define syntax using context-free grammars, commonly written in Backus-Naur Form (BNF). For example, a simplified excerpt for Verilog module headers can be written as:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e24"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1325,
+    1553,
+    2326,
+    1631
+   ],
+   "reading_order": 25,
+   "text": "Here, quoted tokens denote terminals, unquoted symbols denote nonterminals, and 𝜖 denotes the empty string.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e25"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1325,
+    1644,
+    2332,
+    2316
+   ],
+   "reading_order": 26,
+   "text": "Extensive research in the hardware verification community has focused on discovering vulnerabilities in RTL designs using techniques such as fuzzing [8, 10, 13, 24] and concolic testing [19]. However, these methods are primarily designed to verify a Design Under Test (DUT) against a given specification, implicitly assuming the underlying toolchain-including parsers, elaborators, and simulation engines-is bug-free. Recent studies have revealed that even mature, commercially available simulators can exhibit inconsistent behaviors when faced with complex language features or corner-case scheduling scenarios [8, 25]. The goal of this paper is to address this critical gap by generating targeted hardware designs to fuzz the simulators themselves. Identifying these tool-level bugs is exceptionally challenging due to the massive state space of HDL grammars and the lack of a definitive reference for many advanced SystemVerilog features.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e26"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1325,
+    2329,
+    2332,
+    2773
+   ],
+   "reading_order": 27,
+   "text": "When testing EDA toolchains-and RTL simulators in particulartraditional fuzzers encounter a significant \"input generation bottleneck.\" Grammar-based fuzzers like Grammarinator [7] and Gramatron [17] excel at generating syntactically correct inputs based on formal grammars (e.g., BNF), but they often lack the semantic awareness required to generate \"meaningful\" RTL that drives simulators into deep and diverse execution paths. Conversely, mutation-based approaches often struggle to maintain syntactic validity, leading to a high rejection rate by simulator front-ends and limited exploration of deep tool logic [3, 22].",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e27"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1325,
+    2786,
+    2332,
+    2955
+   ],
+   "reading_order": 28,
+   "text": "The emergence of Large Language Models (LLMs) offers a trans- formative paradigm for RTL generation. LLMs trained on vast repositories of hardware code, such as VeriGen [20], have shown a remarkable ability to synthesize complex Verilog modules from",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e28"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    224,
+    366,
+    1231,
+    855
+   ],
+   "reading_order": 1,
+   "text": "natural language prompts. In the context of simulator fuzzing, these models can act as powerful generators of diverse RTL programs that stress different parts of a simulator’s front-end and execution engine. Despite their impressive generative capabilities, LLM-generated code often exhibits syntactic errors, functional inconsistencies, and potential security vulnerabilities [4, 5]. Bridging the gap between the unconstrained creativity of LLMs and the rigid requirements of HDL simulation requires a framework that can provide both structural guidance and semantic feedback, with the explicit goal of exposing simulator bugs rather than verifying a fixed hardware design.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e29"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    223,
+    868,
+    1232,
+    1175
+   ],
+   "reading_order": 2,
+   "text": "To illustrate the severity of these silent bugs, consider a case of illegal operator usage in Verilator. According to the IEEE 1800 standard, reduction NAND (~&) and reduction NOR (~|) are unary operators that can only be applied to a single operand. However, Verilator incorrectly accepts these operators in binary infix positions, treating expressions such as var1 ~& var2 as valid, whereas both Icarus Verilog and ModelSim correctly reject them:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e30"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    223,
+    1498,
+    1232,
+    1713
+   ],
+   "reading_order": 3,
+   "text": "In this scenario, Verilator silently accepts malformed code that violates the language standard, while standards-compliant simulators reject it. Such inconsistencies can lead to designs that appear to work correctly in one simulator but fail silently in others, creating dangerous discrepancies in verification environments.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e31"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    224,
+    1726,
+    1232,
+    2352
+   ],
+   "reading_order": 4,
+   "text": "In this paper, we propose GI-RTL-Fuzz, a grammar-informed RTL generation framework designed specifically for the differential fuzzing of RTL simulators. Our approach leverages the semantic depth of LLMs while enforcing structural constraints through Backus-Naur Form (BNF) grammar guidance. By integrating grammar coverage metrics into the prompting process, GI-RTL-Fuzz systematically directs the LLM to explore rarely-tested \"evil\" language features that are likely to trigger corner-case bugs in simulator implementations. To improve the syntactic validity of LLM-generated code, we implement an automated self-correcting feedback loop that utilizes simulator error logs to iteratively refine the generated code. Additionally, we establish a robust differential testing pipeline that treats multiple RTL simulators as cross-checking oracles to detect subtle semantic inconsistencies.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e32"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    266,
+    2365,
+    1047,
+    2398
+   ],
+   "reading_order": 5,
+   "text": "The main contributions of this work are as follows:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e33"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    291,
+    2419,
+    1225,
+    2636
+   ],
+   "reading_order": 6,
+   "text": "We develop GI-RTL-Fuzz, a novel RTL simulator fuzzing framework that combines the generative power of LLMs with BNF grammar coverage guidance to systematically explore the SystemVerilog feature space from the perspective of simulators.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e34"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    291,
+    2647,
+    1225,
+    2864
+   ],
+   "reading_order": 7,
+   "text": "We introduce an automated self-correcting generation loop that leverages simulator feedback to improve the syntactic validity and semantic richness of LLM-generated RTL test cases, significantly increasing the fraction of inputs that progress deep into simulator execution.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e35"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    291,
+    2875,
+    1225,
+    2955
+   ],
+   "reading_order": 8,
+   "text": "We establish a cycle-accurate differential testing pipeline that treats multiple RTL simulators as fuzzing targets, enabling",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e36"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    1427,
+    366,
+    2326,
+    444
+   ],
+   "reading_order": 9,
+   "text": "the discovery of semantic bugs where simulators exhibit inconsistent behaviors.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e37"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    1391,
+    455,
+    2332,
+    764
+   ],
+   "reading_order": 10,
+   "text": "We demonstrate the effectiveness of our simulator fuzzing framework by identifying 15 previously unreported bugs and inconsistencies in major open-source simulators, including the open-source simulators Verilator [2] and Icarus Verilog [23], as well as the commercial simulator ModelSim, using an agentic bug reporting tool that automatically classifies and files detected discrepancies.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e38"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1325,
+    816,
+    2026,
+    853
+   ],
+   "reading_order": 11,
+   "text": "2 Background and RelatedWork",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e39"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1325,
+    881,
+    2189,
+    919
+   ],
+   "reading_order": 12,
+   "text": "2.1 RTL Verification and Tool Reliability",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e40"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1323,
+    942,
+    2330,
+    1523
+   ],
+   "reading_order": 13,
+   "text": "The reliability of EDA tools is a critical yet under-researched aspect of hardware design. Traditional verification focuses on the DUT, assuming the toolchain is correct. However, bugs in simulators can lead to \"silent\" failures where a design passes simulation but fails in silicon. Recent work on Verilog compiler cross-checking by Zhou et al. [25] and FPGA synthesis tool verification by Herklotz and Wickerson [6] has highlighted the prevalence of bugs in even widely used tools. Differential testing, which compares the outputs of multiple tools on the same input, remains the most effective way to identify these discrepancies without a formal specification of the simulator's behavior. TransFuzz [14] further demonstrated how translation-based fuzzing can reveal \"confused deputy\" attacks and other vulnerabilities in EDA software.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e41"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1325,
+    1574,
+    2123,
+    1612
+   ],
+   "reading_order": 14,
+   "text": "2.2 BNF and Grammar-Based Fuzzing",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e42"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1324,
+    1636,
+    2332,
+    1988
+   ],
+   "reading_order": 15,
+   "text": "Backus-Naur Form (BNF) is a formal notation for describing contextfree grammars, originally introduced by Naur [1] for defining the ALGOL 60 programming language and later refined by Knuth [9]. BNF has become the de facto standard for specifying the syntax of programming and hardware description languages, including Verilog and SystemVerilog. A BNF grammar defines a set of production rules that specify how language constructs can be hierarchically combined.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e43"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1324,
+    2001,
+    2332,
+    2764
+   ],
+   "reading_order": 16,
+   "text": "Grammar-based fuzzing leverages these formal grammars to systematically generate syntactically valid test inputs by traversing production rules [15]. Unlike random mutation-based fuzzing, grammar-based approaches guarantee that all generated inputs conform to the language specification, making them particularly suitable for testing parsers and compilers. Tools like Grammarinator [7] and Gramatron [17] have demonstrated the effectiveness of grammar-based approaches for discovering bugs in software parsers. Hardware fuzzing has evolved from simple random testing to sophisticated coverage-guided techniques. RFUZZ [10] introduced coverage-directed fuzzing for RTL, while DifuzzRTL [8] focused on discovering CPU bugs through differential testing. Recent tools like ChiGen [22] use bottom-up generation with probabilistic grammars and type inference to test EDA tools, outperforming earlier fuzzers like Verismith and VlogHammer. Despite these advances, generating high-quality RTL that is both syntactically valid and semantically interesting remains a challenge.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e44"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1325,
+    2816,
+    2074,
+    2854
+   ],
+   "reading_order": 17,
+   "text": "2.3 LLMs for RTL Code Generation",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e45"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1324,
+    2877,
+    2332,
+    2955
+   ],
+   "reading_order": 18,
+   "text": "The application of LLMs to hardware design has seen rapid growth. Early works like VeriGen [20] and the VerilogEval benchmark [12]",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e46"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    223,
+    366,
+    1232,
+    901
+   ],
+   "reading_order": 1,
+   "text": "demonstrate the feasibility of LLMs for generating functional Verilog code. However, generating syntactically and functionally correct RTL code remains challenging. To address this, recent research focuses on closed-loop feedback and verification-driven generation. For instance, RTLFixer [21] employs RAG and ReAct prompting to automatically fix syntax errors using compiler feedback. Similarly, AutoVeriFix [18] uses a two-stage approach and simulation discrepancies to iteratively correct functional errors in generated Verilog. While these approaches significantly improve the syntactic and functional correctness of generated RTL, their primary objective is to produce spec-compliant code rather than stress-test the underlying toolchain.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e47"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    224,
+    955,
+    883,
+    993
+   ],
+   "reading_order": 2,
+   "text": "3 The GI-RTL-Fuzz Framework",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e48"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    223,
+    1017,
+    1231,
+    1460
+   ],
+   "reading_order": 3,
+   "text": "The primary objective of GI-RTL-Fuzz is to bridge the gap between stochastic grammar-based fuzzing and semantically-aware RTL generation. Traditional fuzzers like Verismith [6] generate RTL by randomly traversing production rules. While this ensures syntactic validity, it often fails to exercise deep semantic logic within simulators because: (1) the traversal is unguided, leading to high coverage of \"easy\" grammar rules and zero coverage of complex ones; and (2) it lacks the architectural intuition required to build meaningful hardware modules, resulting in RTL that is far removed from industrial applications.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e49"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    223,
+    1473,
+    1232,
+    1825
+   ],
+   "reading_order": 4,
+   "text": "GI-RTL-Fuzz addresses these limitations by using LLMs as semanticlly aware generators, guided by a Coverage-Aware Weighting mechanism and a custom ANTLR4-based AST analyzer. The framework operates as a closed-loop system that iteratively increases grammar coverage while simultaneously discovering behavioral discrepancies among simulators. As illustrated in Figure 1, the system consists of four key components working together in an iterative loop:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e50"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    270,
+    1850,
+    1232,
+    1974
+   ],
+   "reading_order": 5,
+   "text": "ANTLR4 Grammar Analyzer parses the SystemVerilog grammar and measures 𝑘-node coverage to select underrepresented grammar targets.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e51"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    270,
+    1987,
+    1232,
+    2202
+   ],
+   "reading_order": 6,
+   "text": "Prompt Constructor and LLM Generation module translates these targets into structured prompts with semantic constraints, invokes LLMs for code generation, and performs iterative self-repair based on linting feedback until a valid RTL module and testbench is produced.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e52"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    270,
+    2215,
+    1232,
+    2430
+   ],
+   "reading_order": 7,
+   "text": "Differential Testing Engine then compiles and simulates the generated RTL across multiple simulators (e.g., Icarus Verilog, Verilator, and Modelsim), detecting both lint inconsistencies and simulation output mismatches at cycle-accurate granularity.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e53"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    270,
+    2443,
+    1232,
+    2704
+   ],
+   "reading_order": 8,
+   "text": "Agentic Bug Reporter classifies and documents discrepancies by grounding findings in the SystemVerilog standard, producing structured bug reports for engineer review. Coverage metrics from the bug reporter are fed back to the Grammar Analyzer to guide subsequent iterations toward unexplored grammar regions.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e54"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    224,
+    2770,
+    918,
+    2808
+   ],
+   "reading_order": 9,
+   "text": "3.1 ANTLR4 Grammar Analyzer",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e55"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    223,
+    2832,
+    1225,
+    2955
+   ],
+   "reading_order": 10,
+   "text": "The first component is responsible for parsing the SystemVerilog grammar, tracking coverage of grammar constructs, and selecting the next generation target. Our methodology employs a custom",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e56"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1324,
+    1033,
+    2332,
+    1248
+   ],
+   "reading_order": 11,
+   "text": "ANTLR4-based analyzer to perform a full recursive traversal of the SystemVerilog Abstract Syntax Tree (AST). Simple keyword counters or regular expression matchers often fail to handle the lex- ical complexity of SystemVerilog; therefore, our analyzer operates directly on the parse tree nodes.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e57"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1401,
+    877,
+    2249,
+    908
+   ],
+   "reading_order": 12,
+   "text": "Figure 1: Overview of the GI-RTL-Fuzz framework.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e58"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1325,
+    1261,
+    2332,
+    1522
+   ],
+   "reading_order": 13,
+   "text": "We model coverage using 𝑘-node contexts, each of which contains 𝑘 connected nodes in the AST. Tracking 𝑘-node contexts provides a richer representation of the RTL structural context and rule derivation history than simple node-based coverage. For example, considering a simplified ANTLR4 grammar for a conditional statement:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e59"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1325,
+    1753,
+    2332,
+    2288
+   ],
+   "reading_order": 14,
+   "text": "A basic node-based coverage metric might only register the presence of an if statement. In contrast, by recording a 𝑘-node context, the analyzer captures the specific structural derivation. It can distinguish between an if branch leading to an assignment (the node sequence cond _ stmt → stmt → assignment) versus an if branch leading to an empty statement (the node sequence cond _ stmt → stmt → ';'). This granularity is essential because simulator bugs frequently reside in the handling of specific branching logic or empty statements during elaboration. Similarly, for assignment contexts, 𝑘-node contexts allow the analyzer to differentiate between a procedural assignment within a block and a continuous assignment at the module level.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e60"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1323,
+    2301,
+    2332,
+    2562
+   ],
+   "reading_order": 15,
+   "text": "The analyzer implements a visitor pattern that recursively explores every node in the parse tree. For each node, it records the 𝑘-node context formed by the node and its ancestors. This structural information is aggregated into a global frequency counter 𝐶(𝑒) for each 𝑘-node context 𝑒 ∈ E. To prioritize rare constructs, we calculate a selection weight:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e61"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1664,
+    2599,
+    1981,
+    2646
+   ],
+   "reading_order": 16,
+   "text": null,
+   "latex": "W(e)=\\left(1+C(e)\\right)^{-1}",
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e62"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1323,
+    2695,
+    2332,
+    2955
+   ],
+   "reading_order": 17,
+   "text": ". Contexts are then clustered by their parent non-terminal 𝑃, and a clustering score 𝑆 (𝑃) = �𝑒 ∈𝐸𝑃 𝑊 (𝑒) measures the collective exploration potential of each parent. Roulette-wheel sampling selects a high-value parent 𝑃target , and the top 𝑞 most under-covered contexts under that parent are extracted as mandatory generation targets, where 𝑞 is the target quota per iteration.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e63"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    549,
+    374,
+    901,
+    407
+   ],
+   "reading_order": 1,
+   "text": "Constructed Prompt",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e64"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    224,
+    1209,
+    1225,
+    1286
+   ],
+   "reading_order": 2,
+   "text": "Figure 2: Composition of the grammar-informed LLM prompt.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e65"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    224,
+    1400,
+    1180,
+    1438
+   ],
+   "reading_order": 3,
+   "text": "3.2 Prompt Constructor and LLMGeneration",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e66"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    223,
+    1462,
+    1232,
+    1723
+   ],
+   "reading_order": 4,
+   "text": "The second component translates the rare grammar targets identified by the analyzer into structured prompts that guide the LLM to generate syntactically diverse and semantically meaningful SystemVerilog code. As illustrated in Figure 2, the prompt is composed of multiple sections that specify the generation task, grammar targets, synthesis constraints, and expected output format.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e67"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    224,
+    1736,
+    1231,
+    1860
+   ],
+   "reading_order": 5,
+   "text": "The prompt construction process consists of three stages: target transformation, structured prompt assembly, and iterative selfrepair.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e68"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    223,
+    1873,
+    1232,
+    2453
+   ],
+   "reading_order": 6,
+   "text": "Target Transformation. Given the top-𝑞 under-covered 𝑘-node contexts selected by the Grammar Analyzer, the Prompt Constructor transforms each node sequence (e.g., A -> B -> C) into a human-readable description by reversing the sequence and joining components with the keyword inside (e.g., \"implement C inside B inside A\"). This transformation provides the LLM with clearer semantic intent about where the construct should appear in the module hierarchy. The mandatory block is then embedded into the prompt under the section header \"Advanced Syntax Challenges,\" which explicitly instructs the LLM to \"trigger corner-case simulator behaviors by nesting specific SystemVerilog constructs\" while ensuring the structures are \"semantically meaningful and logically connected to the module's primary data flow.\"",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e69"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    224,
+    2466,
+    1232,
+    2955
+   ],
+   "reading_order": 7,
+   "text": "Structured Prompt Assembly. As illustrated in Figure 2, the constructed prompt is organized into five sections. The Role section defines the generation task as producing a complete, syntactically correct SystemVerilog module. The Task Description outlines the primary objective and constraints. The Requirements section specifies synthesis requirements to ensure meaningful, non-degenerate RTL, including minimum variable counts, mandatory control signals (clk and rst _ n), diverse input naming conventions, required reset initialization, prohibition of floating signals, enforcement of data propagation where all intermediate variables contribute to outputs, and inclusion of rare SystemVerilog keywords (e.g., IFNONE,",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e70"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1323,
+    363,
+    2094,
+    395
+   ],
+   "reading_order": 8,
+   "text": "Algorithm 1 Grammar-Informed RTL Generation",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e71"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1323,
+    1588,
+    2332,
+    1895
+   ],
+   "reading_order": 9,
+   "text": "FOREVER, PRIMITIVE, SPECIFY) that frequently expose simulator edge cases. The Syntax Pattern section embeds the transformed 𝑘-node grammar targets as mandatory structural requirements for the LLM to exercise specific syntactic derivations. Finally, the Output Format section instructs the LLM to output only valid SystemVerilog code without any additional commentary or markdown formatting.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e72"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1324,
+    1908,
+    2332,
+    2625
+   ],
+   "reading_order": 10,
+   "text": "Iterative Self-Repair Loop. The generation pipeline operates as a closed-loop self-repair mechanism. After the LLM generates SystemVerilog code, the framework invokes a linter (e.g., Verilator in lint-only mode) to validate syntactic and semantic correctness. If errors are detected-such as WIDTH mismatch, MULTIDRIVEN variable conflicts, or syntax errors-the precise diagnostic message is extracted and appended to the current code as a repair prompt. The prompt instructs the LLM to perform a targeted fix while preserving the mandatory 𝑘-node grammar targets that were specified in the original prompt. This preserves the structural intent of the generation while correcting implementation errors. The process repeats until either the linter reports no errors or the maximum retry limit 𝑅 is reached. If the limit is exceeded, the module is discarded, and a new generation cycle begins. This closed-loop repair mechanism ensures a high yield of complex, compilable test cases that exercise the targeted grammar constructs.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e73"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1325,
+    2679,
+    1987,
+    2717
+   ],
+   "reading_order": 11,
+   "text": "3.3 Differential Testing Engine",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e74"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1324,
+    2740,
+    2332,
+    2955
+   ],
+   "reading_order": 12,
+   "text": "The third component compiles and simulates each generated RTL module across multiple simulators and identifies behavioral discrepancies. The differential testing process consists of four stages: testbench generation, parallel simulation, VCD parsing, and trace comparison.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e75"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    223,
+    366,
+    1231,
+    946
+   ],
+   "reading_order": 1,
+   "text": "Testbench Generation and Stimuli Construction. For each generated RTL module, the framework automatically constructs a testbench by parsing the module's port interface. The parser handles both ANSI-style (input/output declared in module header) and non-ANSI-style (ports declared separately) module declarations, extracting signal names, directions (input/output), and bit-widths. The generated testbench includes: (1) clock generation using a forever loop with a fixed period (e.g., #5 clk = ~clk); (2) a reset sequence that drives rst _ n low for a configurable number of cycles; and (3) deterministic input stimuli driven on the falling edge to ensure signal stability at the rising edge. The stimuli are generated using a fixed random seed to ensure reproducibility across simulator runs.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e76"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    223,
+    959,
+    1225,
+    1220
+   ],
+   "reading_order": 2,
+   "text": "Parallel Simulation. The same testbench and RTL module are compiled and simulated under multiple simulators, including Icarus Verilog, Verilator, and ModelSim. Each simulator produces a Value Change Dump (VCD) file containing the full waveform of all signals throughout the simulation. The framework executes simulations in parallel to minimize total wall-clock time.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e77"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    223,
+    1233,
+    1231,
+    1723
+   ],
+   "reading_order": 3,
+   "text": "VCD Parsing and Trace Extraction. The VCD comparison engine parses each simulator's VCD output using a dedicated parser that: (1) identifies all input and output signals of interest based on the parsed port list; (2) locates signal references within the hierarchical VCD scope (handling variations in scope naming such as tb _ module, dut, or flat hierarchies); and (3) extracts signal values at each rising clock edge. For multi-bit signals, the parser reconstructs the full bus value by combining individual bit signals in the correct bit order (high to low). The result is a trace consisting of 𝑁 cycles, where each cycle contains a snapshot of all input and output signal values at that clock edge.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e78"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    223,
+    1736,
+    1229,
+    2362
+   ],
+   "reading_order": 4,
+   "text": "Trace Alignment and Comparison. Before comparing traces from different simulators, the comparison engine applies a trace alignment algorithm that handles minor timing differences. The alignment shifts one trace relative to the other (in the range of ±5 cycles) and selects the shift that minimizes input mismatches, thereby accounting for differences in how simulators handle initial cycles or clock skew. After alignment, the comparison proceeds cycle-by-cycle and signal-by-signal. For each cycle, every output signal is compared across simulators. Unknown values (x or z) are handled specially: if both simulators report the same unknown value, the comparison is considered a match; if one reports a known value (0 or 1) and the other reports unknown, the result is marked as UNKNOWN rather than an error. Any divergence between known binary values (0 vs. 1) constitutes a simulation output mismatch.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e79"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    224,
+    2375,
+    1231,
+    2864
+   ],
+   "reading_order": 5,
+   "text": "Two categories of discrepancy are detected. First, lint inconsistencies: the compile-time diagnostic messages produced by each simulator are compared. A module that compiles cleanly under one simulator but triggers errors or warnings under another may indicate a non-conformant implementation of the language standard. Second, simulation output mismatches: the VCD waveforms are compared at cycle-accurate granularity. The comparison engine normalizes signal representations into a unified binary format, aligns traces on the rising edge of the global clock, and flags any signal whose value diverges across simulators at any simulation cycle.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e80"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1324,
+    357,
+    2326,
+    388
+   ],
+   "reading_order": 6,
+   "text": "Table 1: Example bug report from the Agentic Bug Reporter.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e81"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1350,
+    453,
+    2301,
+    532
+   ],
+   "reading_order": 7,
+   "text": "Bug: SB12 - always _ comb ignores textual statement execution order",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e82"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1350,
+    546,
+    1996,
+    579
+   ],
+   "reading_order": 8,
+   "text": "IEEE Clause: IEEE Std 1800-2017, §9.2.2.2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e83"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1344,
+    592,
+    2303,
+    625
+   ],
+   "reading_order": 9,
+   "text": "\"Statements inside always _ comb shall execute in the order written.\"",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e84"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1348,
+    639,
+    1821,
+    672
+   ],
+   "reading_order": 10,
+   "text": "Affected Simulator: Verilator",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e85"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1350,
+    685,
+    2154,
+    718
+   ],
+   "reading_order": 11,
+   "text": "Conforming Simulators: Icarus Verilog, ModelSim",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e86"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1350,
+    732,
+    2301,
+    811
+   ],
+   "reading_order": 12,
+   "text": "Example: result = a + accum; accum = b;-result should use old accum",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e87"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1350,
+    825,
+    2307,
+    904
+   ],
+   "reading_order": 13,
+   "text": "Severity: Critical - produces incorrect simulation results with- out warning.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e88"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1325,
+    1039,
+    1874,
+    1077
+   ],
+   "reading_order": 14,
+   "text": "3.4 Agentic Bug Reporter",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e89"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1324,
+    1101,
+    2332,
+    1498
+   ],
+   "reading_order": 15,
+   "text": "The fourth component automates the classification and documentation of detected discrepancies, transforming raw differential testing results into actionable bug reports suitable for simulator maintainers. We summarize the IEEE 1800-2017 SystemVerilog standard into a structured knowledge base, which serves as a skill for the Agentic Bug Reporter to reference. This enables the agent to reason about whether a given behavioral divergence stems from an RTL design error or a genuine simulator deviation from the language specification.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e90"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1325,
+    1512,
+    2332,
+    2046
+   ],
+   "reading_order": 16,
+   "text": "The Agentic Bug Reporter receives three categories of inputs from the Differential Testing Engine: (1) the complete compile logs from each simulator under test; (2) the cycle-accurate VCD waveform differences pinpointing the exact cycle and signal at which simulators diverge; and (3) the generated RTL source code that triggered the discrepancy. An aggregator component scans for scenarios where simulators produce mismatched results and combines all relevant files and diagnostic information into a structured prompt that is fed to the agent. By invoking its IEEE 1800 skill, the agent retrieves pertinent clauses of the standard to assess compliance and identify root causes. It subsequently classifies each failure as either a lint inconsistency or a simulation output mismatch.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e91"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1324,
+    2060,
+    2332,
+    2320
+   ],
+   "reading_order": 17,
+   "text": "These structured reports are intended for final review by human engineers, who confirm the findings and may submit them upstream to the simulator project maintainers. The feedback loop closes when coverage metrics from confirmed bugs are used by the Grammar Analyzer to prioritize generation targets that exercise the undertested grammar regions.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e92"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1325,
+    2385,
+    1910,
+    2423
+   ],
+   "reading_order": 18,
+   "text": "4 Experimental Evaluation",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e93"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1325,
+    2451,
+    1836,
+    2488
+   ],
+   "reading_order": 19,
+   "text": "4.1 Experimental Setup",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e94"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1323,
+    2512,
+    2326,
+    2681
+   ],
+   "reading_order": 20,
+   "text": "We evaluated GI-RTL-Fuzz by generating 1000 SystemVerilog test cases using GPT-4-0125, each requiring a minimum of 30 variables to ensure structural complexity. The designs were tested against Icarus Verilog (v13.0), Verilator (v5.046), and ModelSim (v2020.4).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e95"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1323,
+    2695,
+    2332,
+    2955
+   ],
+   "reading_order": 21,
+   "text": "All experiments were conducted on a high-performance comput- ing cluster equipped with Intel Xeon Gold 6348 CPUs and 512GB RAM. This computational setup enabled parallel execution of simu- lator testing across multiple cores, significantly reducing the total wall-clock time required for differential testing of 1000 generated RTL modules against three distinct simulators. Each simulator was",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e96"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    224,
+    1309,
+    1231,
+    1525
+   ],
+   "reading_order": 1,
+   "text": "invoked with strict warning levels enabled to ensure that any diag- nostic messages were properly reported. The agentic bug reporting tool, implemented using KiloCode, automatically records and files detected discrepancies by leveraging an LLM with reference to the IEEE 1800-2017 standard.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e97"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    815,
+    357,
+    1734,
+    388
+   ],
+   "reading_order": 2,
+   "text": "Table 2: Bugs Discovered by GI-RTL-Fuzz in Simulators",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e98"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    254,
+    429,
+    894,
+    456
+   ],
+   "reading_order": 3,
+   "text": "Bug Simulator Category Description",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e99"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1603,
+    429,
+    1737,
+    456
+   ],
+   "reading_order": 4,
+   "text": "Issue No.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e100"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1874,
+    429,
+    2091,
+    456
+   ],
+   "reading_order": 5,
+   "text": "Cross-checked",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e101"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2228,
+    429,
+    2308,
+    456
+   ],
+   "reading_order": 6,
+   "text": "New?",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e102"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    258,
+    478,
+    486,
+    506
+   ],
+   "reading_order": 7,
+   "text": "SB1 Verilator",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e103"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    568,
+    478,
+    1411,
+    506
+   ],
+   "reading_order": 8,
+   "text": "Parser Binary use of unary reduction NAND (~&) accepted",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e104"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1632,
+    476,
+    2280,
+    506
+   ],
+   "reading_order": 9,
+   "text": "#7353 Verilator ≠ 𝐼𝑐𝑎𝑟𝑢𝑠 =𝑀𝑜𝑑𝑒𝑙𝑆𝑖𝑚 ✓",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e105"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    258,
+    527,
+    486,
+    556
+   ],
+   "reading_order": 10,
+   "text": "SB2 Verilator",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e106"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    568,
+    527,
+    1385,
+    556
+   ],
+   "reading_order": 11,
+   "text": "Parser Binary use of unary reduction NOR (~|) accepted",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e107"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1632,
+    526,
+    2280,
+    556
+   ],
+   "reading_order": 12,
+   "text": "#7353 Verilator ≠ Icarus = ModelSim ✓",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e108"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    258,
+    577,
+    486,
+    606
+   ],
+   "reading_order": 13,
+   "text": "SB3 Verilator",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e109"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    568,
+    577,
+    653,
+    606
+   ],
+   "reading_order": 14,
+   "text": "Parser",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e110"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    720,
+    577,
+    1298,
+    606
+   ],
+   "reading_order": 15,
+   "text": "Incorrectly accepts !| without parentheses",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e111"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1632,
+    576,
+    2280,
+    606
+   ],
+   "reading_order": 16,
+   "text": "#7417 Verilator ≠ Icarus = ModelSim ✓",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e112"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    258,
+    627,
+    486,
+    656
+   ],
+   "reading_order": 17,
+   "text": "SB4 Verilator",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e113"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    568,
+    627,
+    653,
+    656
+   ],
+   "reading_order": 18,
+   "text": "Parser",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e114"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    720,
+    626,
+    1298,
+    656
+   ],
+   "reading_order": 19,
+   "text": "Incorrectly accepts !& without parentheses",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e115"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1632,
+    626,
+    2280,
+    656
+   ],
+   "reading_order": 20,
+   "text": "#7417 Verilator ≠ Icarus = ModelSim ✓",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e116"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    258,
+    677,
+    486,
+    705
+   ],
+   "reading_order": 21,
+   "text": "SB5 Verilator",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e117"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    568,
+    677,
+    653,
+    705
+   ],
+   "reading_order": 22,
+   "text": "Parser",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e118"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    720,
+    676,
+    1298,
+    705
+   ],
+   "reading_order": 23,
+   "text": "Incorrectly accepts !^ without parentheses",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e119"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1632,
+    675,
+    2280,
+    705
+   ],
+   "reading_order": 24,
+   "text": "#7417 Verilator ≠ Icarus = ModelSim ✓",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e120"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    258,
+    726,
+    309,
+    755
+   ],
+   "reading_order": 25,
+   "text": "SB6",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e121"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    386,
+    726,
+    468,
+    755
+   ],
+   "reading_order": 26,
+   "text": "Icarus",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e122"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    568,
+    726,
+    1230,
+    755
+   ],
+   "reading_order": 27,
+   "text": "Parser Rejects valid labeled begin-end block",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e123"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1632,
+    726,
+    1708,
+    755
+   ],
+   "reading_order": 28,
+   "text": "#1321",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e124"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1779,
+    725,
+    2280,
+    755
+   ],
+   "reading_order": 29,
+   "text": "Icarus ≠ Verilator = ModelSim ✓",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e125"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    258,
+    775,
+    2280,
+    805
+   ],
+   "reading_order": 30,
+   "text": "SB7 ModelSim Parser Multiple continuous drivers on logic detected only at runtime N/A Icarus = Verilator ≠ModelSim ✓",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e126"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    258,
+    826,
+    486,
+    855
+   ],
+   "reading_order": 31,
+   "text": "SB8 Verilator",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e127"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    568,
+    826,
+    1543,
+    855
+   ],
+   "reading_order": 32,
+   "text": "Parser Bare named block at module scope accepted outside generate",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e128"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1632,
+    825,
+    2280,
+    855
+   ],
+   "reading_order": 33,
+   "text": "#7349 Verilator ≠ Icarus = ModelSim ✓",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e129"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    258,
+    876,
+    309,
+    904
+   ],
+   "reading_order": 34,
+   "text": "SB9",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e130"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    386,
+    876,
+    468,
+    904
+   ],
+   "reading_order": 35,
+   "text": "Icarus",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e131"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    549,
+    875,
+    819,
+    904
+   ],
+   "reading_order": 36,
+   "text": "Semantic always",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e132"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    819,
+    898,
+    836,
+    900
+   ],
+   "reading_order": 37,
+   "text": "_",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e133"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    836,
+    875,
+    1318,
+    904
+   ],
+   "reading_order": 38,
+   "text": "ff variable also written by initial",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e134"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1632,
+    876,
+    1708,
+    904
+   ],
+   "reading_order": 39,
+   "text": "#1317",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e135"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1779,
+    874,
+    2280,
+    904
+   ],
+   "reading_order": 40,
+   "text": "Icarus = Verilator ≠ModelSim ✓",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e136"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    251,
+    925,
+    819,
+    954
+   ],
+   "reading_order": 41,
+   "text": "SB10 Verilator Semantic always",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e137"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    819,
+    948,
+    836,
+    950
+   ],
+   "reading_order": 42,
+   "text": "_",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e138"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    836,
+    925,
+    1318,
+    954
+   ],
+   "reading_order": 43,
+   "text": "ff variable also written by initial",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e139"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1632,
+    925,
+    1708,
+    954
+   ],
+   "reading_order": 44,
+   "text": "#7351",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e140"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1779,
+    924,
+    2280,
+    954
+   ],
+   "reading_order": 45,
+   "text": "Icarus = Verilator ≠ModelSim ✓",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e141"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    251,
+    975,
+    1519,
+    1004
+   ],
+   "reading_order": 46,
+   "text": "SB11 Verilator Semantic Mixed declaration initialization and continuous assignment",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e142"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1632,
+    974,
+    2280,
+    1004
+   ],
+   "reading_order": 47,
+   "text": "#7352 Verilator ≠ Icarus = ModelSim ✓",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e143"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    251,
+    1025,
+    819,
+    1054
+   ],
+   "reading_order": 48,
+   "text": "SB12 Verilator Simulation always",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e144"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    819,
+    1047,
+    836,
+    1049
+   ],
+   "reading_order": 49,
+   "text": "_",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e145"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    836,
+    1025,
+    1329,
+    1054
+   ],
+   "reading_order": 50,
+   "text": "comb ignores textual execution order",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e146"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1632,
+    1024,
+    2280,
+    1054
+   ],
+   "reading_order": 51,
+   "text": "#7350 Verilator ≠ Icarus = ModelSim ✓",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e147"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    251,
+    1075,
+    1378,
+    1103
+   ],
+   "reading_order": 52,
+   "text": "SB13 Verilator Simulation Declaration initialization treated as time-varying",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e148"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1632,
+    1073,
+    2280,
+    1103
+   ],
+   "reading_order": 53,
+   "text": "#7348 Verilator ≠ Icarus = ModelSim ✓",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e149"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    251,
+    1124,
+    1295,
+    1153
+   ],
+   "reading_order": 54,
+   "text": "SB14 ModelSim Simulation No warning on out-of-bounds array access",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e150"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1642,
+    1123,
+    2280,
+    1153
+   ],
+   "reading_order": 55,
+   "text": "N/A Icarus ≠ Verilator ≠ModelSim ✓",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e151"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    251,
+    1174,
+    317,
+    1203
+   ],
+   "reading_order": 56,
+   "text": "SB15",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e152"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    386,
+    1174,
+    468,
+    1203
+   ],
+   "reading_order": 57,
+   "text": "Icarus",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e153"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    538,
+    1174,
+    1295,
+    1203
+   ],
+   "reading_order": 58,
+   "text": "Simulation No warning on out-of-bounds array access",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e154"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1632,
+    1174,
+    1708,
+    1203
+   ],
+   "reading_order": 59,
+   "text": "#1322",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e155"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1778,
+    1173,
+    2280,
+    1203
+   ],
+   "reading_order": 60,
+   "text": "Icarus ≠ Verilator ≠ModelSim ✓",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e156"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    251,
+    1224,
+    1327,
+    1253
+   ],
+   "reading_order": 61,
+   "text": "SB16 Verilator Simulation Incorrect out-of-bounds array write behavior",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e157"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1632,
+    1224,
+    1708,
+    1253
+   ],
+   "reading_order": 62,
+   "text": "#7414",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e158"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1778,
+    1222,
+    2278,
+    1253
+   ],
+   "reading_order": 63,
+   "text": "Icarus ≠ Verilator ≠ModelSim ×",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e159"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    224,
+    1591,
+    1018,
+    1629
+   ],
+   "reading_order": 64,
+   "text": "4.2 Bugs Found in Verilog Simulators",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e160"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    223,
+    1652,
+    1229,
+    2050
+   ],
+   "reading_order": 65,
+   "text": "To evaluate the effectiveness of GI-RTL-Fuzz in uncovering defects in real-world Verilog and SystemVerilog simulators, we applied it to open-source simulators (Icarus Verilog and Verilator) and one commercial simulator (ModelSim). Table 2 summarizes the bugs discovered. In total, GI-RTL-Fuzz uncovered 16 bugs, 15 of which were previously unknown bugs, spanning three categories: parser, semantic analysis violations, and incorrect simulation behavior. All reported bugs violate the SystemVerilog standard, and each was cross-checked against at least two other simulators.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e161"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    223,
+    2101,
+    1231,
+    2453
+   ],
+   "reading_order": 66,
+   "text": "4.2.1 Parser and Front-End Bugs. SB1 and SB2 expose closely related parser defects in Verilator involving misuse of unary reduction operators. IEEE 1800 defines reduction NAND (~&) and reduction NOR (~|) as unary operators. However, Verilator incorrectly accepts them in binary form, e.g., a ~& b or a ~| b. The correct forms must use unary reduction (e.g., ~&a) or explicit binary logic (e.g., ~(a & b)). Icarus Verilog and ModelSim correctly reject these constructs.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e162"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    223,
+    2466,
+    1260,
+    2727
+   ],
+   "reading_order": 67,
+   "text": "SB3, SB4, and SB5 reveal additional parsing inconsistencies in Verilator related to operator precedence. Expressions such as !|a, !&a, and !^a are accepted without parentheses, even though IEEE 1800 requires explicit disambiguation (e.g., !(|a)). Icarus Verilog and ModelSim reject these malformed expressions, indicating that Verilator's precedence handling is overly permissive.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e163"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    223,
+    2740,
+    1229,
+    2955
+   ],
+   "reading_order": 68,
+   "text": "SB6 is a parser compliance issue in Icarus Verilog. It rejects a valid statement-labeled block written as label: begin ... end, while accepting begin: label ... end. IEEE 1800 permits both forms, and both Verilator and ModelSim accept them, indicating incomplete grammar support in Icarus.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e164"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1324,
+    1309,
+    2332,
+    1525
+   ],
+   "reading_order": 69,
+   "text": "SB7 is a ModelSim front-end checking issue. The simulator accepts multiple continuous assignments to a logic variable during compilation, but reports the violation only at runtime. IEEE 1800 (§6.5, §10.5) requires such errors to be detected earlier. Both Verilator and Icarus correctly reject the construct during compilation.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e165"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1325,
+    1538,
+    2326,
+    1753
+   ],
+   "reading_order": 70,
+   "text": "SB8 reveals an elaboration defect in Verilator involving named blocks at module scope. Verilator accepts a bare named block outside of a valid generate construct, violating IEEE 1800 rules governing module items and generate regions (§23, §27). Both Icarus Verilog and ModelSim correctly reject this construct.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e166"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1325,
+    1803,
+    2332,
+    2064
+   ],
+   "reading_order": 71,
+   "text": "4.2.2 Semantic Analysis Bugs. SB9 and SB10 expose the same semantic defect in Icarus Verilog and Verilator, respectively. In both simulators, a variable assigned inside an always _ ff block is also allowed to be written by an initial block. This violates IEEE 1800 §9.2.2.4, which requires that variables driven by always _ ff have a single writer. ModelSim correctly enforces this restriction.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e167"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1324,
+    2077,
+    2327,
+    2338
+   ],
+   "reading_order": 72,
+   "text": "SB11 is a Verilator-specific semantic bug involving conflicting driver models. A logic variable is both declaration-initialized and driven by a continuous assignment. Since declaration initialization is procedural (§6.5) and assign introduces a continuous driver (§10.5), the combination is illegal. Icarus Verilog and ModelSim reject the construct, while Verilator accepts it.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e168"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1325,
+    2388,
+    2326,
+    2513
+   ],
+   "reading_order": 73,
+   "text": "4.2.3 Simulation Bugs. SB12 and SB13 are among the most severe classes of defects identified by GI-RTL-Fuzz, because they produce incorrect simulation results without diagnostic errors.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e169"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1325,
+    2526,
+    2332,
+    2650
+   ],
+   "reading_order": 74,
+   "text": "SB12 demonstrates that Verilator does not preserve textual execution order within an always _ comb block. IEEE 1800 §9.2.2.2 requires sequential execution semantics. In the example:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e170"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1325,
+    2785,
+    2332,
+    2955
+   ],
+   "reading_order": 75,
+   "text": "result must observe the previous value of accum. However, Verilator collapses the block into a dependency graph and computes result = a + b, violating the standard. Icarus Verilog and ModelSim behave correctly.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e171"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    223,
+    357,
+    2325,
+    388
+   ],
+   "reading_order": 1,
+   "text": "Table 3: Detailed Breakdown of Simulation Outcomes for GPT-4 across 𝑘-node Configurations (1000 Units per Configuration).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e172"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    609,
+    466,
+    762,
+    494
+   ],
+   "reading_order": 2,
+   "text": "Generator",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e173"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    878,
+    466,
+    1925,
+    494
+   ],
+   "reading_order": 3,
+   "text": "𝑘-node Success 𝑘=3 Node Coverage Compilation Behavioral",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e174"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    881,
+    507,
+    1122,
+    535
+   ],
+   "reading_order": 4,
+   "text": "Config Units",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e175"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1302,
+    507,
+    1344,
+    535
+   ],
+   "reading_order": 5,
+   "text": "(%)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e176"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1508,
+    507,
+    1941,
+    535
+   ],
+   "reading_order": 6,
+   "text": "Mismatch (#) Mismatch (#)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e177"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    609,
+    568,
+    703,
+    595
+   ],
+   "reading_order": 7,
+   "text": "GPT-4",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e178"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    904,
+    567,
+    958,
+    596
+   ],
+   "reading_order": 8,
+   "text": "𝑘=1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e179"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1058,
+    567,
+    1104,
+    596
+   ],
+   "reading_order": 9,
+   "text": "815",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e180"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1277,
+    567,
+    1368,
+    596
+   ],
+   "reading_order": 10,
+   "text": "43.05%",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e181"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1590,
+    567,
+    1621,
+    596
+   ],
+   "reading_order": 11,
+   "text": "77",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e182"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1827,
+    567,
+    1858,
+    596
+   ],
+   "reading_order": 12,
+   "text": "30",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e183"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    904,
+    608,
+    958,
+    637
+   ],
+   "reading_order": 13,
+   "text": "𝑘=2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e184"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1058,
+    608,
+    1104,
+    637
+   ],
+   "reading_order": 14,
+   "text": "710",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e185"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1277,
+    608,
+    1368,
+    637
+   ],
+   "reading_order": 15,
+   "text": "48.23%",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e186"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1590,
+    608,
+    1621,
+    637
+   ],
+   "reading_order": 16,
+   "text": "75",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e187"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1827,
+    608,
+    1858,
+    637
+   ],
+   "reading_order": 17,
+   "text": "36",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e188"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    904,
+    650,
+    958,
+    679
+   ],
+   "reading_order": 18,
+   "text": "𝑘=3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e189"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1058,
+    650,
+    1104,
+    679
+   ],
+   "reading_order": 19,
+   "text": "806",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e190"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1277,
+    650,
+    1368,
+    679
+   ],
+   "reading_order": 20,
+   "text": "51.92%",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e191"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1590,
+    650,
+    1621,
+    679
+   ],
+   "reading_order": 21,
+   "text": "92",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e192"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1827,
+    650,
+    1858,
+    679
+   ],
+   "reading_order": 22,
+   "text": "41",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e193"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    609,
+    710,
+    960,
+    739
+   ],
+   "reading_order": 23,
+   "text": "GPT-4 Baseline N/A",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e194"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1058,
+    710,
+    1104,
+    739
+   ],
+   "reading_order": 24,
+   "text": "862",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e195"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1277,
+    710,
+    1368,
+    739
+   ],
+   "reading_order": 25,
+   "text": "35.12%",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e196"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1598,
+    710,
+    1614,
+    739
+   ],
+   "reading_order": 26,
+   "text": "0",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e197"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1827,
+    710,
+    1858,
+    739
+   ],
+   "reading_order": 27,
+   "text": "23",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e198"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    609,
+    771,
+    759,
+    799
+   ],
+   "reading_order": 28,
+   "text": "Verismith",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e199"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    903,
+    771,
+    1112,
+    799
+   ],
+   "reading_order": 29,
+   "text": "N/A 1000",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e200"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1277,
+    771,
+    1368,
+    799
+   ],
+   "reading_order": 30,
+   "text": "11.08%",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e201"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1598,
+    771,
+    1614,
+    799
+   ],
+   "reading_order": 31,
+   "text": "0",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e202"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1835,
+    771,
+    1851,
+    799
+   ],
+   "reading_order": 32,
+   "text": "0",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e203"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    224,
+    894,
+    1232,
+    1109
+   ],
+   "reading_order": 33,
+   "text": "SB13 exposes incorrect handling of declaration-time initialization. A declaration such as logic [7:0] snapshot = data _ in; should be evaluated once at time zero (§6.5, §10.5). Verilator instead treats it as time-varying, effectively behaving like a continuous assignment.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e204"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    224,
+    1122,
+    1229,
+    1246
+   ],
+   "reading_order": 34,
+   "text": "SB14 and SB15 reveal missing diagnostics for out-of-bounds array accesses in ModelSim and Icarus, respectively. In both cases, illegal indexing does not trigger warnings.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e205"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    224,
+    1259,
+    1229,
+    1428
+   ],
+   "reading_order": 35,
+   "text": "SB16 exposes a more severe issue in Verilator: incorrect handling of out-of-bounds array writes. Instead of merely lacking diagnostics, the simulator produces incorrect state updates, leading to silent corruption of the simulation state.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e206"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    223,
+    1442,
+    1231,
+    1839
+   ],
+   "reading_order": 36,
+   "text": "Overall, these results demonstrate that GI-RTL-Fuzz is capable of uncovering a broad spectrum of defects in industrial-strength HDL simulators, ranging from front-end parsing issues to deeper semantic checking failures and silent simulation miscomputations. Among these, the simulation bugs are especially concerning because they do not merely reject or misclassify invalid code; instead, they produce plausible but incorrect execution results without warning, potentially leading users to trust flawed simulation outcomes during RTL verification.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e207"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    224,
+    1994,
+    920,
+    2032
+   ],
+   "reading_order": 37,
+   "text": "4.3 Grammar Coverage Analysis",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e208"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    223,
+    2055,
+    1232,
+    2270
+   ],
+   "reading_order": 38,
+   "text": "By explicitly targeting rare BNF transitions, GI-RTL-Fuzz successfully synthesized complex constructs such as nested generate blocks with conditional specify paths, which are traditionally difficult for random fuzzers to produce while maintaining syntactic validity.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e209"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    223,
+    2284,
+    1226,
+    2636
+   ],
+   "reading_order": 39,
+   "text": "We measure grammar coverage as 𝑘-node coverage, as described in Section 3.1. The 𝑘-node context size determines the granularity of grammar coverage: 𝑘=1 tracks individual nodes (331 possible combinations), 𝑘=2 captures parent-child contexts (641 possible combinations), and 𝑘=3 captures grandparent-parent-child contexts (1273 possible combinations). Our ablation study demonstrates that 𝑘=3 provides the best trade-off between coverage granularity and bug discovery effectiveness.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e210"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    223,
+    2649,
+    1232,
+    2955
+   ],
+   "reading_order": 40,
+   "text": "To further benchmark the effectiveness of grammar-informed generation, we compared GI-RTL-Fuzz with Verismith [6], a state- of-the-art grammar-based RTL generator. As shown in Table 3, Verismith produced 1000 compilable units but achieved only 11.08% 𝑘=3 node coverage and discovered zero simulator discrepancies. In contrast, GI-RTL-Fuzz guided GPT-4 to 51.92% 𝑘=3 node cover- age and discovered 41 behavioral mismatches. This stark contrast",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e211"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1325,
+    894,
+    2332,
+    1063
+   ],
+   "reading_order": 41,
+   "text": "demonstrates that our method successfully directs the LLM to sys- tematically explore the vast, under-tested regions of the SystemVer- ilog grammar that are unreachable by conventional grammar-based generation.f",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e212"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1325,
+    1076,
+    2332,
+    1428
+   ],
+   "reading_order": 42,
+   "text": "The key differentiator lies in our coverage-aware weighting mechanism. Unlike Verismith, which relies on random traversal of production rules without semantic guidance, GI-RTL-Fuzz prioritizes underrepresented grammar edges based on their historical coverage frequency. This ensures that the LLM is prompted to generate constructs from grammar regions that are rarely exercised in typical hardware designs, thereby increasing the likelihood of triggering corner-case simulator behaviors.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e213"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1325,
+    1442,
+    2332,
+    1976
+   ],
+   "reading_order": 43,
+   "text": "The baseline GPT-4 (labeled \"N/A\" in subsequent tables) refers to GPT-4 generation without grammar-informed guidance. Without explicit grammar targets, LLMs tend to converge on common patterns after generating a certain amount of code, failing to produce sufficiently diverse RTL designs. As shown in Table 3, this baseline achieved 35.12% 𝑘=3 node coverage with 23 behavioral mismatches, compared to 51.92% 𝑘=3 node coverage with 41 behavioral mismatches for GPT-4 guided by 𝑘=3 grammar targets. The 78% improvement in behavioral mismatch detection (23 vs 41) validates the effectiveness of our coverage-aware weighting mechanism in directing the LLM toward grammar regions that trigger simulator bugs.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e214"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1325,
+    2031,
+    2203,
+    2123
+   ],
+   "reading_order": 44,
+   "text": "4.4 Impact of 𝑘-node Context Size on Bug Discovery",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e215"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1323,
+    2147,
+    2332,
+    2453
+   ],
+   "reading_order": 45,
+   "text": "To understand how different grammar context sizes affect bug discovery, we conducted an ablation study across 𝑘=1, 𝑘=2, and 𝑘=3 configurations. As described in Section 3.1, 𝑘-node context size determines the granularity of grammar coverage. Larger 𝑘node contexts capture more complex grammatical relationships, enabling the discovery of bugs that reside in deeply nested construct interactions.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e216"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1323,
+    2466,
+    2332,
+    2818
+   ],
+   "reading_order": 46,
+   "text": "Table 4 presents the bug detection results across different configurations. The baseline without 𝑘-node guidance detected 7 bugs, while GPT-4 with 𝑘=3 guidance detected 15 bugs. Notably, bugs SB14, SB15, and SB16 were exclusively discovered with 𝑘=3 guidance. These bugs involve out-of-bounds array access handling, which requires complex interaction between module instantiation, procedural blocks, and signal scheduling-precisely the type of deeply nested grammar constructs that 𝑘=3 tracking can expose.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e217"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1325,
+    2832,
+    2327,
+    2955
+   ],
+   "reading_order": 47,
+   "text": "We selected 𝑘=3 as the maximum context size based on the empirical observation that larger values would require tracking over 2500 distinct grammatical relationships, making coverage selection",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e218"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    224,
+    1330,
+    1225,
+    1499
+   ],
+   "reading_order": 1,
+   "text": "less focused and the exploration mechanism less efficient. The bug detection matrix confirms this design choice: 𝑘=3 achieves the highest bug detection rate while maintaining tractable coverage tracking.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e219"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    223,
+    357,
+    1232,
+    480
+   ],
+   "reading_order": 2,
+   "text": "Table 4: Bug Detection Matrix for GPT-4 across 𝑘 -node Configurations. A checkmark (✓) indicates that the corresponding bug was discovered under that configuration.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e220"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    445,
+    522,
+    1004,
+    549
+   ],
+   "reading_order": 3,
+   "text": "Bug ID Baseline 𝑘=1 𝑘=2 𝑘=3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e221"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    445,
+    581,
+    496,
+    610
+   ],
+   "reading_order": 4,
+   "text": "SB1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e222"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    641,
+    588,
+    667,
+    603
+   ],
+   "reading_order": 5,
+   "text": "✓",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e223"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    964,
+    588,
+    989,
+    603
+   ],
+   "reading_order": 6,
+   "text": "✓",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e224"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    445,
+    623,
+    496,
+    652
+   ],
+   "reading_order": 7,
+   "text": "SB2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e225"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    773,
+    630,
+    799,
+    644
+   ],
+   "reading_order": 8,
+   "text": "✓",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e226"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    964,
+    630,
+    989,
+    644
+   ],
+   "reading_order": 9,
+   "text": "✓",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e227"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    445,
+    664,
+    496,
+    693
+   ],
+   "reading_order": 10,
+   "text": "SB3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e228"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    641,
+    671,
+    667,
+    686
+   ],
+   "reading_order": 11,
+   "text": "✓",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e229"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    868,
+    671,
+    989,
+    686
+   ],
+   "reading_order": 12,
+   "text": "✓ ✓",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e230"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    445,
+    706,
+    496,
+    735
+   ],
+   "reading_order": 13,
+   "text": "SB4",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e231"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    641,
+    713,
+    667,
+    727
+   ],
+   "reading_order": 14,
+   "text": "✓",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e232"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    868,
+    713,
+    989,
+    727
+   ],
+   "reading_order": 15,
+   "text": "✓ ✓",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e233"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    445,
+    747,
+    496,
+    776
+   ],
+   "reading_order": 16,
+   "text": "SB5",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e234"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    641,
+    754,
+    667,
+    769
+   ],
+   "reading_order": 17,
+   "text": "✓",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e235"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    868,
+    754,
+    989,
+    769
+   ],
+   "reading_order": 18,
+   "text": "✓ ✓",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e236"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    445,
+    789,
+    496,
+    818
+   ],
+   "reading_order": 19,
+   "text": "SB6",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e237"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    773,
+    796,
+    799,
+    811
+   ],
+   "reading_order": 20,
+   "text": "✓",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e238"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    964,
+    796,
+    989,
+    811
+   ],
+   "reading_order": 21,
+   "text": "✓",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e239"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    445,
+    830,
+    496,
+    859
+   ],
+   "reading_order": 22,
+   "text": "SB7",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e240"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    641,
+    837,
+    667,
+    852
+   ],
+   "reading_order": 23,
+   "text": "✓",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e241"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    773,
+    837,
+    799,
+    852
+   ],
+   "reading_order": 24,
+   "text": "✓",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e242"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    964,
+    837,
+    989,
+    852
+   ],
+   "reading_order": 25,
+   "text": "✓",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e243"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    445,
+    872,
+    496,
+    901
+   ],
+   "reading_order": 26,
+   "text": "SB8",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e244"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    773,
+    879,
+    894,
+    894
+   ],
+   "reading_order": 27,
+   "text": "✓ ✓",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e245"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    445,
+    913,
+    496,
+    942
+   ],
+   "reading_order": 28,
+   "text": "SB9",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e246"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    641,
+    920,
+    667,
+    935
+   ],
+   "reading_order": 29,
+   "text": "✓",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e247"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    773,
+    920,
+    799,
+    935
+   ],
+   "reading_order": 30,
+   "text": "✓",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e248"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    964,
+    920,
+    989,
+    935
+   ],
+   "reading_order": 31,
+   "text": "✓",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e249"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    445,
+    955,
+    512,
+    984
+   ],
+   "reading_order": 32,
+   "text": "SB10",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e250"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    641,
+    962,
+    667,
+    977
+   ],
+   "reading_order": 33,
+   "text": "✓",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e251"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    773,
+    962,
+    799,
+    977
+   ],
+   "reading_order": 34,
+   "text": "✓",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e252"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    964,
+    962,
+    989,
+    977
+   ],
+   "reading_order": 35,
+   "text": "✓",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e253"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    445,
+    996,
+    512,
+    1025
+   ],
+   "reading_order": 36,
+   "text": "SB11",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e254"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    773,
+    1003,
+    989,
+    1018
+   ],
+   "reading_order": 37,
+   "text": "✓ ✓ ✓",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e255"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    445,
+    1038,
+    512,
+    1067
+   ],
+   "reading_order": 38,
+   "text": "SB12",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e256"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    773,
+    1045,
+    799,
+    1060
+   ],
+   "reading_order": 39,
+   "text": "✓",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e257"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    964,
+    1045,
+    989,
+    1060
+   ],
+   "reading_order": 40,
+   "text": "✓",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e258"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    445,
+    1079,
+    512,
+    1108
+   ],
+   "reading_order": 41,
+   "text": "SB13",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e259"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    773,
+    1087,
+    799,
+    1101
+   ],
+   "reading_order": 42,
+   "text": "✓",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e260"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    964,
+    1087,
+    989,
+    1101
+   ],
+   "reading_order": 43,
+   "text": "✓",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e261"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    445,
+    1121,
+    512,
+    1150
+   ],
+   "reading_order": 44,
+   "text": "SB14",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e262"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    964,
+    1128,
+    989,
+    1143
+   ],
+   "reading_order": 45,
+   "text": "✓",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e263"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    445,
+    1162,
+    512,
+    1191
+   ],
+   "reading_order": 46,
+   "text": "SB15",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e264"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    964,
+    1170,
+    989,
+    1184
+   ],
+   "reading_order": 47,
+   "text": "✓",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e265"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    445,
+    1204,
+    512,
+    1233
+   ],
+   "reading_order": 48,
+   "text": "SB16",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e266"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    964,
+    1211,
+    989,
+    1226
+   ],
+   "reading_order": 49,
+   "text": "✓",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e267"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    445,
+    1265,
+    523,
+    1293
+   ],
+   "reading_order": 50,
+   "text": "Total",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e268"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    646,
+    1265,
+    663,
+    1293
+   ],
+   "reading_order": 51,
+   "text": "7",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e269"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    778,
+    1265,
+    795,
+    1293
+   ],
+   "reading_order": 52,
+   "text": "9",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e270"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    873,
+    1265,
+    890,
+    1293
+   ],
+   "reading_order": 53,
+   "text": "5",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e271"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    960,
+    1265,
+    994,
+    1293
+   ],
+   "reading_order": 54,
+   "text": "15",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e272"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    223,
+    1512,
+    1232,
+    1773
+   ],
+   "reading_order": 55,
+   "text": "The data reveals that 𝑘=3 guidance produces the broadest bugdiscovery profile, identifying 15 of the 16 unique bugs represented in the matrix and exceeding all other configurations. Notably, Icarus Verilog accounts for the vast majority of single-simulator compilation failures, often due to its stricter (or sometimes incomplete) implementation of SystemVerilog's more advanced features.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e273"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    224,
+    1830,
+    549,
+    1867
+   ],
+   "reading_order": 56,
+   "text": "4.5 Discussion",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e274"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    223,
+    1891,
+    1232,
+    2563
+   ],
+   "reading_order": 57,
+   "text": "The SystemVerilog standard (IEEE 1800) contains numerous behaviors that can lead to non-deterministic simulation results across different simulators. According to IEEE 1800 §4.8, race conditions arise when the execution of expression evaluation and net update events may be intermingled, resulting in simulator-dependent behavior. The standard explicitly states that such races are permissible and that different simulators may correctly produce different results for the same code. Additionally, IEEE 1800 §6.5 specifies that when a variable is written by multiple procedural statements, \"the last write determines the value,\" yet the actual ordering within a delta cycle is simulator-defined. While these behaviors may faithfully reflect actual hardware semantics, they pose significant challenges for verification engineers who rely on consistent simulator behavior. Critically, many of these constructs produce no warnings, making it difficult to identify potential issues during simulation.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e275"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    224,
+    2576,
+    1225,
+    2791
+   ],
+   "reading_order": 58,
+   "text": "We provide two case studies to illustrate common sources of behavioral mismatches. As shown in Table 3, these mismatches are not necessarily indicative of simulator bugs-they often arise from behaviors permitted by the IEEE 1800 standard, where different simulation semantics are both considered correct.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e276"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    223,
+    2831,
+    1231,
+    2955
+   ],
+   "reading_order": 59,
+   "text": "Case Study 1: Multiple Procedural Assignments. Consider the following code pattern where two procedural blocks assign to the same variable:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e277"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1323,
+    488,
+    2332,
+    932
+   ],
+   "reading_order": 60,
+   "text": "Both assignments target the same variable result within the same clock edge. According to IEEE 1800 §6.5, variables can be written by multiple procedural statements, and \"the last write determines the value.\" However, since both assignments occur simultaneously in a delta cycle, the final value depends entirely on the simulator's scheduling algorithm. Our testing reveals that none of the three simulators (Verilator, Icarus, ModelSim) issue any warning for this construct, despite its inherently non-deterministic behavior. This silence can mislead engineers into believing the simulation is deterministic when it is not.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e278"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1325,
+    991,
+    2332,
+    1116
+   ],
+   "reading_order": 61,
+   "text": "Case Study 2: Scheduling Race Through a Continuous Assignment. Consider the following code where a signal is computed via continuous assignment and used within the same clock edge:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e279"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1325,
+    1464,
+    2332,
+    1680
+   ],
+   "reading_order": 62,
+   "text": "Here, overflow is computed from data through a continuous assignment. However, data is also updated on the same clock edge in a different always block. Whether overflow reflects the old or new value of data depends on the simulator's evaluation order, leading to non-deterministic behavior.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e280"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1325,
+    1693,
+    2332,
+    2000
+   ],
+   "reading_order": 63,
+   "text": "One possible improvement would be for simulators to drive signals to x when such undefined behaviors create ambiguous execution order, helping engineers detect potential race conditions early in the verification process. Additionally, it may be beneficial for the standard to mandate more explicit warnings for race conditions and undefined behaviors, requiring simulators to provide better error reporting to reduce behavioral mismatches during verification.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e281"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1325,
+    2040,
+    1629,
+    2078
+   ],
+   "reading_order": 64,
+   "text": "5 Conclusion",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e282"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1323,
+    2101,
+    2332,
+    2499
+   ],
+   "reading_order": 65,
+   "text": "In this paper, we introduced GI-RTL-Fuzz, a novel grammar informed RTL generation framework designed for differential fuzzing of RTL simulators. By combining the generative power of Large Language Models with BNF grammar coverage guidance, our framework successfully steered the generation process toward complex and rarely-tested language features. Our differential testing pipeline uncovered 15 previously unknown bugs across Icarus Verilog, Verilator, and ModelSim, spanning parser, semantic, and simulation categories.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e283"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1325,
+    2512,
+    2332,
+    2955
+   ],
+   "reading_order": 66,
+   "text": "The results highlight a critical reliability gap in the hardware toolchain: simulators often fail to warn users about violations of the IEEE 1800 standard, leading to silent functional mismatches between simulation and actual silicon. Additionally, we discussed how undefined and simulator-dependent behaviors permitted by the IEEE 1800 standard can result in non-deterministic simulation results across different tools, further complicating verification efforts. By systematically exposing these gaps, GI-RTL-Fuzz demonstrates the importance of grammar-informed fuzzing for improving the robustness of HDL simulation toolchains.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e284"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    224,
+    362,
+    451,
+    399
+   ],
+   "reading_order": 1,
+   "text": "References",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e285"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    238,
+    416,
+    1228,
+    541
+   ],
+   "reading_order": 2,
+   "text": "J.W. Backus, F. L. Bauer, J. Green, C. Katz, J. McCarthy, P. (editor) Naur, A. J. Perlis, H. Rutishauser, K. Samelson, B. Vauquois, J. H. Wegstein, A. van Wijngaarden, and M. Woodger. 1960. Revised Report on the Algorithmical Language ALGOL 60. Commun. ACM 3, 5 (May 1960), 299-314. doi:10.1145/367236.367262",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e286"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    238,
+    549,
+    1230,
+    607
+   ],
+   "reading_order": 3,
+   "text": "CHIPS Alliance under The Linux Foundation. 2024. Verilator: The Fastest Verilog/SystemVerilog Simulator. https://github.com/verilator/verilator.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e287"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    238,
+    615,
+    1230,
+    740
+   ],
+   "reading_order": 4,
+   "text": "Quentin Corradi, John Wickerson, and George A. Constantinides. 2024. Automated Feature Testing of Verilog Parsers using Fuzzing (Registered Report). In Proceedings of the 3rd ACM International Fuzzing Workshop (FUZZING 2024). 70-79. doi:10.1145/3678722.3685536",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e288"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    238,
+    748,
+    1230,
+    873
+   ],
+   "reading_order": 5,
+   "text": "Zhigang Fang, Renzhi Chen, Zhijie Yang, Yang Guo, Huadong Dai, and Lei Wang. 2025. LintLLM: An Open-Source Linting Framework for Verilog via LLM. In Proceedings of the Great Lakes Symposium on VLSI 2025 (GLSVLSI '25). 673-680. doi:10.1145/3716368.3735198",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e289"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    238,
+    881,
+    1225,
+    972
+   ],
+   "reading_order": 6,
+   "text": "Deepak Narayan Gadde, Aman Kumar, Thomas Nalapat, Evgenii Rezunov, and Fabio Cappellini. 2024. All Artificial, Less Intelligence: GenAI through the Lens of Formal Verification. (March 2024). https://arxiv.org/abs/2403.16750",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e290"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    238,
+    980,
+    1227,
+    1105
+   ],
+   "reading_order": 7,
+   "text": "Yann Herklotz and John Wickerson. 2020. Finding and Understanding Bugs in FPGA Synthesis Tools. In Proceedings of the 2020 ACM/SIGDA International Symposium on Field-Programmable Gate Arrays (FPGA '20). 277-287. doi:10.1145/ 3373087.3375310",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e291"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    238,
+    1113,
+    1225,
+    1238
+   ],
+   "reading_order": 8,
+   "text": "Renáta Hodován, Ákos Kiss, and Tibor Gyimóthy. 2018. Grammarinator: a grammar-based open source fuzzer. In Proceedings of the 9th ACM SIGSOFT International Workshop on Automating TEST Case Design, Selection, and Evaluation (ESEC/FSE '18). 45-48. doi:10.1145/3278186.3278193",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e292"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    238,
+    1246,
+    1230,
+    1371
+   ],
+   "reading_order": 9,
+   "text": "Jaewon Hur, Suhwan Song, Dongup Kwon, Eunjin Baek, Jangwoo Kim, and Byoungyoung Lee. 2021. DifuzzRTL: Differential Fuzz Testing to Find CPU Bugs. In Proceedings of the 2021 IEEE Symposium on Security and Privacy (SP). 1-16. doi:10.1109/SP40001.2021.00103",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e293"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    238,
+    1379,
+    1228,
+    1437
+   ],
+   "reading_order": 10,
+   "text": "Donald E. Knuth. 1964. Backus Normal Form vs. Backus Naur Form. Commun. ACM 7, 12 (1964), 735-737. doi:10.1145/355588.365140",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e294"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    224,
+    1445,
+    1230,
+    1570
+   ],
+   "reading_order": 11,
+   "text": "Kevin Laeufer, Jack Koenig, Donggyu Kim, Jonathan Bachrach, and Koushik Sen. 2018. RFUZZ: coverage-directed fuzz testing of RTL on FPGAs. In Proceedings of the International Conference on Computer-Aided Design (ICCAD '18). 1-8. doi:10. 1145/3240765.3240842",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e295"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    224,
+    1578,
+    1228,
+    1703
+   ],
+   "reading_order": 12,
+   "text": "Valentin J.M. Manes, HyungSeok Han, Choongwoo Han, Sang Kil Cha, Manuel Egele, Edward J. Schwartz, and Maverick Woo. 2021. The Art, Science, and Engineering of Fuzzing. IEEE Transactions on Software Engineering 47, 11 (2021), 2312-2331. doi:10.1109/TSE.2019.2946563",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e296"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    224,
+    1711,
+    1230,
+    1836
+   ],
+   "reading_order": 13,
+   "text": "Nathaniel Pinckney, Christopher Batten, Mingjie Liu, Haoxing Ren, and Brucek Khailany. 2025. Revisiting VerilogEval: A Year of Improvements in LargeLanguage Models for Hardware Code Generation. ACM Trans. Des. Autom. Electron. Syst. 30, 6, Article 91 (Oct. 2025), 20 pages. doi:10.1145/3718088",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e297"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    224,
+    1844,
+    1230,
+    1936
+   ],
+   "reading_order": 14,
+   "text": "Hany Ragab, Koen Koning, Herbert Bos, and Cristiano Giuffrida. 2022. BugsBunny: Hopping to RTL Targets with a Directed Hardware-Design Fuzzer. (2022), 1-7.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e298"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    224,
+    1943,
+    1225,
+    2002
+   ],
+   "reading_order": 15,
+   "text": "Kaveh Razavi and Flavien Solt. 2025. Lost in translation: enabling confused deputy attacks on EDA software with TransFuzz. , Article 203 (2025), 18 pages.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e299"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    224,
+    2010,
+    1230,
+    2102
+   ],
+   "reading_order": 16,
+   "text": "Diptikalyan Saha, Raju Kumar, and Raghul Saravanan. 2020. Grammar-based Testing for Hardware Design Languages. arXiv preprint arXiv:2007.07984 (2020). doi:10.48550/arXiv.2007.07984",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e300"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    224,
+    2110,
+    1230,
+    2234
+   ],
+   "reading_order": 17,
+   "text": "Raghul Saravanan and Sai Manoj Pudukotai Dinakarrao. 2024. The Fuzz Odyssey: A Survey on Hardware Fuzzing Frameworks for Hardware Design Verification. In Proceedings of the Great Lakes Symposium on VLSI 2024 (GLSVLSI '24). 192-197. doi:10.1145/3649476.3658697",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e301"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    224,
+    2242,
+    1230,
+    2367
+   ],
+   "reading_order": 18,
+   "text": "Prashast Srivastava and Mathias Payer. 2021. Gramatron: effective grammaraware fuzzing. In Proceedings of the 30th ACM SIGSOFT International Symposium on Software Testing and Analysis (ISSTA '21). 244-256. doi:10.1145/3460319. 3464814",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e302"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    224,
+    2375,
+    1230,
+    2500
+   ],
+   "reading_order": 19,
+   "text": "Yan Tan, Xiangchen Meng, Zijun Jiang, and Yangdi Lyu. 2026. AutoVeriFix: Automatically Correcting Errors and Enhancing Functional Correctness in LLMGenerated Verilog Code. In Proceedings of the 31st Asia and South Pacific Design Automation Conference (ASP-DAC).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e303"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    224,
+    2508,
+    1225,
+    2600
+   ],
+   "reading_order": 20,
+   "text": "Yan Tan, Xiangchen Meng, and Yangdi Lyu. 2025. COTIA: Concolic Testing with Intelligent Agent. In 2025 IEEE/ACM International Conference On Computer Aided Design (ICCAD). doi:10.1109/ICCAD66269.2025.11240634",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e304"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    224,
+    2608,
+    1230,
+    2733
+   ],
+   "reading_order": 21,
+   "text": "ShailjaThakur, BaleeghAhmad, HammondPearce, BenjaminTan, BrendanDolanGavitt, Ramesh Karri, and Siddharth Garg. 2024. VeriGen: A Large Language Model for Verilog Code Generation. ACM Trans. Des. Autom. Electron. Syst. 29, 3 (2024), 46:1-46:31. doi:10.1145/3643681",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e305"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    224,
+    2740,
+    1230,
+    2899
+   ],
+   "reading_order": 22,
+   "text": "Yunda Tsai, Mingjie Liu, and Haoxing Ren. 2024. RTLFixer: Automatically Fixing RTL Syntax Errors with Large Language Model. In Proceedings of the 61st ACM/IEEE Design Automation Conference (San Francisco, CA, USA) (DAC '24). Association for Computing Machinery, New York, NY, USA, Article 53, 6 pages. doi:10.1145/3649329.3657353",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e306"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1325,
+    371,
+    2330,
+    496
+   ],
+   "reading_order": 23,
+   "text": "João Victor AmorimVieira, Luiza deMelo Gomes, Rafael Sumitani, RaissaMaciel, Augusto Mafra, Mirlaine Crepalde, and Fernando Magno Quintão Pereira. 2025. Bottom-Up Generation of Verilog Designs for Testing EDA Tools. arXiv preprint (2025). https://doi.org/10.48550/arXiv.2504.06295 arXiv:2504.06295.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e307"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1325,
+    504,
+    2319,
+    529
+   ],
+   "reading_order": 24,
+   "text": "StephenWilliams. 2006. Icarus verilog. On-line: http://iverilog.icarus.com/ (2006).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e308"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1325,
+    537,
+    2331,
+    629
+   ],
+   "reading_order": 25,
+   "text": "Ziyue Zheng, Zhi Qu, and Yangdi Lyu. 2026. Fine-Grained Code Analysis for Processor Fuzzing. In 2026 Design, Automation Test in Europe Conference Exhibition (DATE).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e309"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1325,
+    637,
+    2331,
+    729
+   ],
+   "reading_order": 26,
+   "text": "Yike Zhou, Yanyan Jiang, and Jian Lu. 2025. Unveiling Cross-checking Opportunities in Verilog Compilers. ACM Trans. Des. Autom. Electron. Syst. 30, 2 (2025), 32:1-32:23. doi:10.1145/3715325",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e310"
+  }
+ ],
+ "preannotation": {
+  "tool": "docling (layout + text layer) + pix2tex (LaTeX)",
+  "version": "2.145.0",
+  "pix2tex_version": "0.1.4",
+  "date": "2026-11-16T02:19:31+00:00",
+  "options": {
+   "do_ocr": false,
+   "do_table_structure": false,
+   "do_formula_enrichment": false
+  },
+  "dpi": 300,
+  "pages_total": 9,
+  "pages_kept": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "max_pages": 0,
+  "dropped_labels": {
+   "picture": 3,
+   "code": 7,
+   "table": 4
+  },
+  "suspect_equations": [],
+  "status": "needs_human_correction"
+ }
+}

@@ -1,0 +1,6312 @@
+{
+ "arxiv_id": "2610.38439",
+ "metadata": {
+  "title": "Predict the Reward, Not the World: World Reward Models for ML Agents",
+  "category": "cs.AI",
+  "queried_category": "cs",
+  "date": "2026-10-28T08:20:06Z",
+  "link": "https://arxiv.org/abs/2610.38439"
+ },
+ "split": "test",
+ "pages": [
+  {
+   "page_num": 1,
+   "image": "2610.38439_page_1.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 2,
+   "image": "2610.38439_page_2.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 3,
+   "image": "2610.38439_page_3.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 4,
+   "image": "2610.38439_page_4.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 5,
+   "image": "2610.38439_page_5.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 6,
+   "image": "2610.38439_page_6.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 7,
+   "image": "2610.38439_page_7.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 8,
+   "image": "2610.38439_page_8.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 9,
+   "image": "2610.38439_page_9.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 10,
+   "image": "2610.38439_page_10.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 11,
+   "image": "2610.38439_page_11.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 12,
+   "image": "2610.38439_page_12.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 13,
+   "image": "2610.38439_page_13.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 14,
+   "image": "2610.38439_page_14.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 15,
+   "image": "2610.38439_page_15.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 16,
+   "image": "2610.38439_page_16.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 17,
+   "image": "2610.38439_page_17.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 18,
+   "image": "2610.38439_page_18.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 19,
+   "image": "2610.38439_page_19.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 20,
+   "image": "2610.38439_page_20.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 21,
+   "image": "2610.38439_page_21.png",
+   "width": 2550,
+   "height": 3300
+  }
+ ],
+ "entities": [
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    756,
+    379,
+    1728,
+    508
+   ],
+   "reading_order": 1,
+   "text": "Predict the Reward, Not the World: World Reward Models for ML Agents",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e1"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    781,
+    668,
+    1701,
+    711
+   ],
+   "reading_order": 2,
+   "text": "Yuxiao Lee * 1 Zherui Yang * 1 Fan Liu 1 Hao Liu 1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e2"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    626,
+    812,
+    811,
+    857
+   ],
+   "reading_order": 3,
+   "text": "Abstract",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e3"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    313,
+    886,
+    1130,
+    2466
+   ],
+   "reading_order": 4,
+   "text": "Search-based machine-learning (ML) agents improve a solution by writing candidate programs, executing them, and keeping the best. Execution gives the search reliable feedback, but a single run can take hours, and most runs end in programs the agent discards. Recent agents try to save these runs by letting a large language model act as a world model that predicts how each program would perform. However, a wrong prediction feeds the search false information. We argue that an agent does not need to predict the outcome of execution, only the decision that execution would support. We propose World Reward Models (WRMs), which learn from real execution results to choose directly which candidate will perform better, without predicting any intermediate outcome. We prove that a selector which predicts execution from the same inputs cannot outperform the best direct selector, that predicted outcomes add an error which can make a likelihood-trained world model prefer the worse program on every instance, and that cross-entropy on executed winners drives a WRM toward the optimum. Our WRM, ForeCritic, adapts a 9B typed decision model to 5k executed program pairs. On 12,438 held-out pairs from 26 ML tasks, it picks the better program 79.4% of the time, while general-purpose LLM judges reach 53-62%, and its probabilities are calibrated. Inside AIDE, ML-Master, and ForeAgent, it cuts mean task time by 4.4-7.5× while keeping their mean scores within 0.01 or raising them.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e4"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    231,
+    2569,
+    551,
+    2614
+   ],
+   "reading_order": 5,
+   "text": "1. Introduction",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e5"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    231,
+    2657,
+    1206,
+    2743
+   ],
+   "reading_order": 6,
+   "text": "Machine-learning (ML) engineering agents treat a task as a search over programs. AIDE (Jiang et al., 2025) and",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e6"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1281,
+    2330,
+    2263,
+    2714
+   ],
+   "reading_order": 7,
+   "text": "ML-Master (Liu et al., 2025), for example, draft candidate solutions, execute each one to measure its validation score, and use the scores to decide what to refine next. Real exe- cution makes this search reliable, because the scores come from the data rather than from the agent’s own opinion. It also makes the search slow. A single run can take hours on MLE-bench tasks (Chan et al., 2025), and most runs end in programs the agent discards (Figure 1a).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e7"
+  },
+  {
+   "type": "text_block",
+   "subtype": "footnote",
+   "bbox": [
+    230,
+    2781,
+    1211,
+    2904
+   ],
+   "reading_order": 8,
+   "text": "* Equal contribution 1 The Hong Kong University of Science and Technology (Guangzhou), Guangzhou, China. Correspondence to: Hao Liu <liuh@ust.hk>.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e8"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1279,
+    1891,
+    2262,
+    2199
+   ],
+   "reading_order": 9,
+   "text": "Figure 1. Three ways to choose which program to keep. (a) Executing every candidate gives real scores but costs hours per program. (b) A world model predicts execution instead; its predictions are right on about 60% of program pairs, and a wrong one misleads the search. (c) AWorld Reward Model learns from real executions to decide directly which program will score higher, and the agent runs only the program it keeps.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e9"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1280,
+    2753,
+    2263,
+    2988
+   ],
+   "reading_order": 10,
+   "text": "A natural way to save these runs is to predict them. Model- based reinforcement learning plans with learned models of the environment (Sutton, 1991; Schrittwieser et al., 2020; Hafner et al., 2023), and recent LLM agents use a language model as a world model that anticipates the result of an",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e10"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    231,
+    294,
+    1213,
+    529
+   ],
+   "reading_order": 1,
+   "text": "action (Hao et al., 2023; Gu et al., 2024; Chae et al., 2025). ForeAgent (Zheng et al., 2026) brings this idea to ML en- gineering. An LLM reads the task, a data report, and two programs, reasons about how each would train, and predicts the winner. Only that program is then executed (Figure 1b).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e11"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    229,
+    568,
+    1213,
+    1052
+   ],
+   "reading_order": 2,
+   "text": "These predictions are weak, and weak predictions do harm. With reasoning enabled, DeepSeek-V3.2 and GPT-5.1 pick the better of two programs 61.5% and 58.8% of the time, and accuracy stops improving beyond 30B parameters within one model family (Zheng et al., 2026). Inside a search, a predicted outcome is treated like a measurement, so an error promotes a worse program, prunes a better one, and stays uncorrected until something is executed. In our experiments, a fast selector that is right on 56% of pairs lowers the final score of all three agents we test (Section 5.5).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e12"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    230,
+    1091,
+    1211,
+    1774
+   ],
+   "reading_order": 3,
+   "text": "This paper starts from a simple observation. To choose which program to keep, an agent does not need to know how a program will run; it needs to know which program will score higher. Only real execution adds information about that question. A world model's prediction is computed from the task and code the agent already has, so it can approach, but never exceed, the best decision these inputs support, and its errors can pull the decision below it. We therefore spend real executions on learning the decision itself. A World Reward Model (WRM) reads the task and the candidate programs and returns the probability that each would win if executed, without predicting any part of the execution. It is trained on the outcomes of real runs, and during search it takes the place of most of them (Figure 1c).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e13"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    229,
+    1813,
+    1213,
+    2297
+   ],
+   "reading_order": 4,
+   "text": "Section 3 makes this argument precise. A selector that first predicts execution and then decides is a garbling of its inputs, so on the same inputs it cannot beat the Bayes-optimal WRM, however long it reasons (Theorem 3.1). Predicting the run also adds an error that grows with its length (Theorem 3.5), and a predictor fit by likelihood to whole execution logs can prefer the worse program on every instance (Proposition 3.6). AWRM is trained on the decision instead, and its accuracy gap is at most the square root of twice its excess cross-entropy on executed winners (Proposition 3.4).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e14"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    229,
+    2336,
+    1213,
+    2970
+   ],
+   "reading_order": 5,
+   "text": "We build ForeCritic, a WRM for ML programs, by adapting an open typed decision model (Palmer, 2026) to 5,000 program pairs labeled by their executed test scores (Section 4). On 12,438 held-out pairs from 26 tasks, ForeCritic picks the better program 79.4% of the time, compared with 54.5% before training and 53-62% for general-purpose LLM judges (Figure 4), and it reaches 71.5% on pairs in which neither program was seen during training. Its probabilities are also calibrated, and the 38% of pairs it is most sure about are 95.2% correct. In AIDE and ML-Master, ForeCritic takes the place of execution during search, and in ForeAgent it takes the place of the LLM judge (Section 4.3). Mean task time drops by 4.4-7.5×, ForeAgent's mean score rises from",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e15"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1281,
+    294,
+    2259,
+    379
+   ],
+   "reading_order": 6,
+   "text": "0.527 to 0.607, and AIDE and ML-Master stay within 0.01 of their original scores (Table 2).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e16"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1281,
+    442,
+    1540,
+    479
+   ],
+   "reading_order": 7,
+   "text": "Contributions.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e17"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    1296,
+    531,
+    2263,
+    666
+   ],
+   "reading_order": 8,
+   "text": "World Reward Models, with proofs that predicting execution cannot beat deciding directly from the same inputs and can mislead the decision.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e18"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    1296,
+    688,
+    2256,
+    774
+   ],
+   "reading_order": 9,
+   "text": "A recipe for training a WRM on executed program pairs and plugging it into search-based ML agents.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e19"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    1296,
+    796,
+    2262,
+    932
+   ],
+   "reading_order": 10,
+   "text": "ForeCritic, which is more accurate than general-purpose LLM judges, is calibrated, and makes three agents 4.47.5× faster at similar or better scores.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e20"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1281,
+    1008,
+    1907,
+    1052
+   ],
+   "reading_order": 11,
+   "text": "2. Choosing Before Executing",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e21"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1280,
+    1096,
+    2256,
+    1231
+   ],
+   "reading_order": 12,
+   "text": "An agent that has proposed several candidate programs must decide which of them to execute. This section sets up that decision and the two kinds of selectors we compare.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e22"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1276,
+    1294,
+    2263,
+    1879
+   ],
+   "reading_order": 13,
+   "text": "Selection before execution. A decision instance X = (x,A) consists of a context x and candidates A = (a1, . . . , aK), drawn from a distribution D that includes the agent's proposal policy. In ML engineering, x contains the task description and a data report, and each ak is a complete program. Executing the candidates would produce outcomes S′ = (s′1 , . . . , s′K ) ∼ P(· | X), such as training logs, and rewards rk = R(x, ak, s′k ) ∈ [0, 1], such as normalized test scores. We write Y = argmaxk rk for the candidate that actually wins, with ties broken uniformly at random. Before anything runs, a candidate is described by its probability of winning and by its expected reward,",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e23"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1320,
+    1917,
+    2259,
+    1957
+   ],
+   "reading_order": 14,
+   "text": null,
+   "latex": "\\eta_{k}(X)=\\mathbb{P}[Y=k\\mid X],\\qquad Q_{k}(X)=\\mathbb{E}[r_{k}\\mid X].",
+   "eq_number": "(1)",
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e24"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1280,
+    1993,
+    2261,
+    2228
+   ],
+   "reading_order": 15,
+   "text": "Accuracy depends on the first and value on the second, and the two can disagree. If candidate 1 always scores 0.6 while candidate 2 scores 0.61 with probability 0.51 and 0 otherwise, candidate 2 wins more often, but candidate 1 has the higher expected reward.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e25"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1281,
+    2251,
+    2263,
+    2388
+   ],
+   "reading_order": 16,
+   "text": "Definition 2.1 (Selector). A selector is a possibly randomized map δ from X to an index in [K] that executes no candidate. Its value, accuracy, and regret are",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e26"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1297,
+    2419,
+    2259,
+    2533
+   ],
+   "reading_order": 17,
+   "text": null,
+   "latex": "\\begin{array}{l l}{{J(\\delta)=\\mathbb{E}\\left[Q_{\\delta(X)}(X)\\right],}}&{{\\mathrm{Acc}(\\delta)=\\mathbb{P}\\big[\\delta(X)=Y\\big],}}\\\\ {{\\mathrm{Reg}(\\delta)=\\mathbb{E}\\big[\\operatorname*{max}_{k}Q_{k}(X)\\big]-J(\\delta).}}&{{}}\\end{array}",
+   "eq_number": "(2)",
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e27"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1281,
+    2592,
+    2256,
+    2729
+   ],
+   "reading_order": 18,
+   "text": "Predicting execution. A world model decides in two steps. It first predicts what executing the candidates would produce, and then judges the prediction.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e28"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1276,
+    2752,
+    2263,
+    2991
+   ],
+   "reading_order": 19,
+   "text": "Definition 2.2 (World-model selector). A world-model selector (Π, g) consists of a prediction kernel Π(· | X) over a space Z of predicted traces and a decision rule g from (X, z) to [K]; it selects g(X, z) with z ∼ Π(· | X). Its decision distribution is πk(X) = P[g(X, z) = k | X].",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e29"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    230,
+    294,
+    1213,
+    634
+   ],
+   "reading_order": 1,
+   "text": "The definition covers simulate-then-evaluate planning, which samples ˆ s′k ∼ ˆ P (· | x, ak) and selects argmaxk ˆR(x, ak, ˆ s′k ) (Sutton, 1991; Ha & Schmidhuber, 2018). It also covers an LLM that reasons about two programs before stating a preference (Zheng et al., 2026), whose reasoning trace plays the role of z. What these selectors share is that they consult nothing beyond X.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e30"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    230,
+    668,
+    1213,
+    854
+   ],
+   "reading_order": 2,
+   "text": "Assumption 2.3 (No new evidence). Given X, the predicted trace and the decision rule's internal randomness are independent of the real outcomes S′ and of the tie-breaking in Y .",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e31"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    230,
+    915,
+    1213,
+    1150
+   ],
+   "reading_order": 3,
+   "text": "The assumption holds for any model size and any amount of reasoning. It fails only when the procedure gathers new evidence, for instance by training a candidate on a subsample of the data or by querying the environment, and such steps are executions.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e32"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    231,
+    1226,
+    1213,
+    1313
+   ],
+   "reading_order": 4,
+   "text": "Deciding directly. AWRM skips the prediction and outputs the decision.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e33"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    229,
+    1347,
+    1213,
+    1736
+   ],
+   "reading_order": 5,
+   "text": "Definition 2.4 (World Reward Model). A World Reward Model is a selector that maps X directly, without generating any intermediate outcome, to either a distribution w(X) in the probability simplex ∆K over the K candidates (a preference WRM, an estimate of η) or a score vector q(X) ∈ RK (a value WRM, an estimate of Q), and selects the argmax. A preference WRM is calibrated if P[Y = k | w(X) = π] = πk for all π and k.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e34"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    230,
+    1792,
+    1213,
+    2178
+   ],
+   "reading_order": 6,
+   "text": "The Bayes preference WRM η maximizes accuracy, and the Bayes value WRM Q maximizes value. The definition constrains what is predicted, not the output layer, so a generative judge fine-tuned to answer without intermediate text is also a WRM. Unlike a reward model for text, whose labels come from human preferences, a WRM learns from the rewards the world returns when actions are executed. Our experiments train a preference WRM for K = 2.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e35"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    231,
+    2254,
+    1206,
+    2357
+   ],
+   "reading_order": 7,
+   "text": "3. What Predicting Execution Can and Cannot Add",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e36"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    229,
+    2400,
+    1213,
+    2585
+   ],
+   "reading_order": 8,
+   "text": "We now ask what a world model's prediction can contribute to the decision (Figure 2). The arguments rely on standard tools (garbling, Gibbs' and Pinsker's inequalities, the simulation lemma), and Appendix A gives the full proofs.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e37"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    231,
+    2652,
+    956,
+    2690
+   ],
+   "reading_order": 9,
+   "text": "3.1. A prediction carries no new evidence",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e38"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    229,
+    2732,
+    1206,
+    2867
+   ],
+   "reading_order": 10,
+   "text": "Whatever a world model predicts is a function of what it was given, so its decision can at best reproduce the best decision that the inputs support.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e39"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    230,
+    2901,
+    1213,
+    2987
+   ],
+   "reading_order": 11,
+   "text": "Theorem 3.1 (Fixed-information ceiling). Under Assump- tion 2.3, every world-model selector (Π, g) with decision",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e40"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1281,
+    293,
+    1651,
+    329
+   ],
+   "reading_order": 12,
+   "text": "distribution π satisfies",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e41"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1291,
+    369,
+    2259,
+    637
+   ],
+   "reading_order": 13,
+   "text": null,
+   "latex": "\\begin{array}{l l}{{\\mathrm{Acc}(\\delta_{\\Pi,g})=\\mathbb{E}\\Bigl[\\sum_{k}\\pi_{k}(X)\\eta_{k}(X)\\Bigr]\\leq\\mathbb{E}\\Bigl[\\operatorname*{max}_{k}\\eta_{k}(X)\\Bigr],}}\\\\ {{J(\\delta_{\\Pi,g})=\\mathbb{E}\\Bigl[\\sum_{k}\\pi_{k}(X)Q_{k}(X)\\Bigr]\\leq\\mathbb{E}\\bigl[\\operatorname*{max}_{k}Q_{k}(X)\\Bigr].}}\\end{array}",
+   "eq_number": "(3)",
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e42"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1279,
+    683,
+    2263,
+    968
+   ],
+   "reading_order": 14,
+   "text": "The right-hand sides are attained by the Bayes preference WRM argmaxη and the Bayes value WRM argmaxQ. Each gap equals the π-weighted shortfall, e.g. E[∑k πk(X)(maxj Qj(X)-Qk(X))] for value, and vanishes if and only if π puts all its mass on maximizers for D-almost every X.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e43"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1281,
+    1020,
+    2263,
+    1256
+   ],
+   "reading_order": 15,
+   "text": "Given X, the decision is independent of the realized rewards. Its expected reward is therefore a π-weighted average of the Qk, and its chance of being right is a π-weighted average of the ηk (Section A.1). In the terms of Blackwell (1953), a predicted trace is a garbling of the inputs.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e44"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1278,
+    1283,
+    2263,
+    1519
+   ],
+   "reading_order": 16,
+   "text": "Corollary 3.2 (No prediction budget crosses the ceiling). For any sequence of world-model selectors satisfying Assumption 2.3, indexed by any measure of effort (rollouts, reasoning tokens, parameters), accuracy and value stay below the bounds in Equation (3).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e45"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1281,
+    1584,
+    2263,
+    1970
+   ],
+   "reading_order": 17,
+   "text": "What the ceiling does not say. Theorem 3.1 compares decision rules that see the same information, not networks of the same size. For a finite selector, the distance to the ceiling is an approximation error. Reasoning spends inference-time computation on it, which can help (Chae et al., 2025), while a WRM spends real executions on it at training time, and Proposition 3.4 ties that effort to accuracy. Which route gets closer for ML programs is an empirical question (Section 5).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e46"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1281,
+    2037,
+    1927,
+    2074
+   ],
+   "reading_order": 18,
+   "text": "3.2. Same decisions, different targets",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e47"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1278,
+    2115,
+    2263,
+    2505
+   ],
+   "reading_order": 19,
+   "text": "Proposition 3.3 (Behavioral equivalence and distillation). (i) For every world-model selector, the preference WRM w = π, sampled, reproduces its decision distribution on every instance, with equal accuracy and value. (ii) Conversely, every preference WRM w is reproduced by the world-model selector that draws z ∼ w(X) and outputs z. (iii) Over all preference WRMs, w = π minimizes the distillation loss E[- log wg(X,z)(X)].",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e48"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1279,
+    2554,
+    2259,
+    2988
+   ],
+   "reading_order": 20,
+   "text": "World-model selectors and WRMs can thus express the same decision rules. They differ in how a rule is computed and in what it is trained to match. The equivalence concerns which rules exist, not what they cost; it does not imply that a network of a given size computes π in one pass, and part (i) matches π by sampling, whereas a deployed selector takes the argmax. Distilling a world model copies its π, mistakes included. The cross-entropy on executed winners targets η instead, and this target controls accuracy.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e49"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    229,
+    966,
+    2256,
+    1136
+   ],
+   "reading_order": 1,
+   "text": "Figure 2. Predicting execution adds no information about the winner. (a) The predicted trace z is computed fromX, so no world-model selector exceeds argmaxη (Theorem 3.1). (b) A world model's decisions are those of a WRM with w = π; distilling it copies its accuracy, while training on executed outcomes targets the ceiling (Propositions 3.3 and 3.4). (c) For value scores, predicting the run adds an error term that grows with the horizon H (Theorem 3.5).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e50"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    230,
+    1233,
+    1213,
+    1373
+   ],
+   "reading_order": 2,
+   "text": "Proposition 3.4 (Cross-entropy controls selection accuracy). Let w be a preference WRM with excess cross-entropy ε = E[- log wY (X)] - E[- log ηY (X)]. Then",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e51"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    480,
+    1396,
+    1209,
+    1473
+   ],
+   "reading_order": 3,
+   "text": null,
+   "latex": "\\mathrm{Acc}(\\delta_{\\eta})-\\mathrm{Acc}(\\delta_{w})\\subseteq\\mathrm{Acc}(\\delta_{w})\\subseteq\\mathrm{V}\\mathrm{z}\\varepsilon.",
+   "eq_number": "(4)",
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e52"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    230,
+    1553,
+    1207,
+    1790
+   ],
+   "reading_order": 4,
+   "text": "The proof applies Pinsker's inequality to ε = E[KL(η ∥w)] (Section A.3). The bound holds at the population level and makes no claim about sample size, but it shows that driving the training objective of Section 4 to zero drives the selector to the ceiling of Theorem 3.1.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e53"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    231,
+    1857,
+    1020,
+    1894
+   ],
+   "reading_order": 5,
+   "text": "3.3. Where predicting the run costs accuracy",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e54"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    231,
+    1936,
+    1213,
+    2381
+   ],
+   "reading_order": 6,
+   "text": "Executing a program unfolds in stages, such as preprocessing, training epochs, and evaluation. Let the real outcome end an H-stage chain s0 = (x, a), sh ∼ Ph(· | sh-1), s′ = sH. A world model imitates the chain with kernels ˆ Ph and scores the predicted end state with an evaluator ˆR, giving ˆ q(x, a) = Eˆ P [ ˆR(x, a, ˆ sH)]. Let εsim = maxh sups TV( ˆ Ph(· | s), Ph(· | s)), where TV(µ, ν) = supE|µ(E) - ν(E)| is the total-variation distance, and εeval = sup| ˆR-R|.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e55"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    228,
+    2409,
+    1213,
+    2798
+   ],
+   "reading_order": 7,
+   "text": "Theorem 3.5 (Error decomposition for value scores). For every (x, a), |ˆ q(x, a) - Q(x, a)| ≤ min{1, Hεsim} + εeval . For value scores with maxk|qk - Qk(X)| ≤ ε on an instance, arg maxk qk loses at most min{1, 2ε} in value there, and nothing when the gap ∆(X) between the two best values exceeds 2ε. Hence a simulate-then-evaluate selector has Reg ≤ 2(min{1, Hεsim} + εeval), and a direct value WRM with sup-error εw has Reg ≤ 2εw.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e56"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    230,
+    2853,
+    1213,
+    2988
+   ],
+   "reading_order": 8,
+   "text": "The simulation term is the one-step form of the compound- ing error of model-based reinforcement learning (Kearns & Singh, 2002; Janner et al., 2019). The next result shows that",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e57"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1281,
+    1234,
+    2256,
+    1320
+   ],
+   "reading_order": 9,
+   "text": "the gap is real and that a wrong prediction can mislead the decision systematically rather than at random.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e58"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1280,
+    1417,
+    2263,
+    1852
+   ],
+   "reading_order": 10,
+   "text": "Proposition 3.6 (Objective mismatch in a restricted family). Let the outcome be a reward bit y ∼ Bern(qk) followed by d decision-irrelevant bits ξj ∼ Bern(mk), with q1 > q2 and m1 < m2, and let the model family tie all 1 + d bits of a candidate to one rate θk. The maximum-likelihood world model in this family, with an exact evaluator, selects the lower-value candidate on every instance whenever d(m2 - m1) > q1 -q2, whereas the same family fitted to the reward bit alone selects the higher-value candidate.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e59"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1279,
+    1975,
+    2261,
+    2465
+   ],
+   "reading_order": 11,
+   "text": "With q = (0.8, 0.3), m = (0.1, 0.9), and d = 10, the likelihood fit gives ˆ θ ≈ (0.16, 0.85), so the world model picks the worse candidate every time, at a regret of 0.5 (Section A.5). The construction mirrors an execution log, in which a few tokens report the metric and many more report progress; a model fit to the whole log learns what makes the log probable rather than what makes the score high (Lambert et al., 2020). InWMA, likewise, predicting the full next observation lowers success below that obtained with no prediction at all (Chae et al., 2025).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e60"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1281,
+    2504,
+    2263,
+    2689
+   ],
+   "reading_order": 12,
+   "text": "Screening more candidates does not make up for such errors. In an idealized Gaussian model (Appendix B), a judge with pairwise accuracy 0.615 needs 907 candidates to match a judge with accuracy 0.794 that sees 8.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e61"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1281,
+    2765,
+    2254,
+    2809
+   ],
+   "reading_order": 13,
+   "text": "4. Building and Using a World Reward Model",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e62"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1279,
+    2853,
+    2256,
+    2988
+   ],
+   "reading_order": 14,
+   "text": "We now build a pairwise WRM for ML programs, train it toward η with the cross-entropy of Proposition 3.4, and plug it into search-based agents (Figure 3).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e63"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    229,
+    1016,
+    2256,
+    1186
+   ],
+   "reading_order": 1,
+   "text": "Figure 3. AWorld Reward Model is a typed decision model trained on what the world returns. (a) Task, data report, and both programs form a shared state; a pointer head scores two short options against a decision token in one forward pass, with no generated token. (b) Program pairs labeled by their executed test scores train the WRMwith cross-entropy. (c) Inside an agent, the WRM settles comparisons, dropping a loser only when confident; execution verifies the chosen program, and its score returns to the search tree.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e64"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    231,
+    1283,
+    915,
+    1320
+   ],
+   "reading_order": 2,
+   "text": "4.1. A WRM as a typed decision model",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e65"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    230,
+    1362,
+    1213,
+    2045
+   ],
+   "reading_order": 3,
+   "text": "A selector inside an agent has to read long programs, compare them, and return a probability that the agent can threshold. Typed decision models (Almeida, 2026; Palmer, 2026) offer this interface, and we adopt the open Kev architecture (Palmer, 2026). A request is serialized as one token sequence. It begins with a state holding the task name, the task description, the data report of Zheng et al. (2026), and both complete programs, followed by a question asking which programwill perform better, two short options, solution 0 and solution 1, and a decision token. A frozen decoder backbone with LoRA adapters reads the sequence once. Let hdec be the last-layer state at the decision token and hi the state at the closing token of option i. A pointer head computes",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e66"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    344,
+    2046,
+    1209,
+    2186
+   ],
+   "reading_order": 4,
+   "text": null,
+   "latex": "\\begin{array}{l l}{{\\ell_{i}=(W_{k}h_{i}+b_{k})^{\\mathsf{T}}(W_{q}h_{\\mathrm{dec}}+b_{q})/\\sqrt{d},}}\\\\ {{w_{i}(X)=\\mathrm{softmax}(\\ell/T)_{i},}}\\end{array}",
+   "eq_number": "(5)",
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e67"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    230,
+    2221,
+    1213,
+    2507
+   ],
+   "reading_order": 5,
+   "text": "where the affine projections map to d = 256 dimensions and the temperature T is fitted after training. Because the decision token attends to both programs, the judgment is comparative. Every output is a valid choice with a probability, and a decision costs one forward pass over the input with no decoding.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e68"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    231,
+    2574,
+    930,
+    2611
+   ],
+   "reading_order": 6,
+   "text": "4.2. Training on what the world returns",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e69"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    231,
+    2652,
+    1206,
+    2988
+   ],
+   "reading_order": 7,
+   "text": "Data. We use a frozen copy of the Predict-Before-Execute corpus (Zheng et al., 2026), which contains 18,438 pairs of complete programs written by ML agents for 26 MLE-bench tasks. Each pair is labeled by which program achieved the better test score when executed, using the corpus's metric directions and its filtering of near-ties. We split the source pairs into 5,000 for training, 250 for development, 250",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e70"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1281,
+    1284,
+    2256,
+    1469
+   ],
+   "reading_order": 8,
+   "text": "for calibration, 500 for an internal test, and 12,438 for the final test, and we keep identical program pairs within one partition. All 26 tasks appear in training, and a program can recur across pairs.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e71"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1281,
+    1533,
+    2263,
+    1620
+   ],
+   "reading_order": 9,
+   "text": "Objective and recipe. The WRM minimizes the crossentropy of the executed winner,",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e72"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1490,
+    1658,
+    2259,
+    1706
+   ],
+   "reading_order": 10,
+   "text": null,
+   "latex": "\\mathcal{L}(\\theta)=\\mathbb{R}_{(}X,Y)\\left[-\\,\\log w\\theta,Y\\left(X\\right)\\right],",
+   "eq_number": "(6)",
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e73"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1280,
+    1746,
+    2263,
+    2281
+   ],
+   "reading_order": 11,
+   "text": "whose population minimizer is η. ForeCritic starts from the released Kev-9B, a frozen Qwen3.5-9B-Base backbone with a LoRA adapter and a pointer head trained for general typed decisions, and updates only the adapter and the head. Each epoch shows every pair in one of six variants (three input formats, two candidate orders). Four epochs, or 628 updates, take 4.2 hours on eight A800 GPUs. We select the checkpoint by development accuracy and fit T by NLL on the calibration partition, which gives T = 1.086 (Guo et al., 2017). Final-test labels are used for neither step (Appendix C).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e74"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1281,
+    2349,
+    2106,
+    2386
+   ],
+   "reading_order": 12,
+   "text": "4.3. Plugging a WRM into search-based agents",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e75"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1281,
+    2453,
+    2263,
+    2988
+   ],
+   "reading_order": 13,
+   "text": "How search-based agents work. Most ML-engineering agents organize their work as a tree whose nodes are candidate programs (Jiang et al., 2025; Liu et al., 2025; Toledo et al., 2025). In each step a selection policy picks a node, an LLM writes a child program by improving the selected one, fixing a bug, or drafting anew, and the child is executed to obtain its validation score. The score serves two purposes. It tells the agent whether the child beats the best program so far, and it steers the policy toward promising parts of the tree. When the budget runs out, the agent submits the best program it has found.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e76"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    230,
+    291,
+    1213,
+    378
+   ],
+   "reading_order": 1,
+   "text": "Algorithm 1 Tree search with a WRM. Colored lines replace the execution of each new candidate.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e77"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    231,
+    1094,
+    1213,
+    1380
+   ],
+   "reading_order": 2,
+   "text": "Where the WRM enters. AWRM takes over the scoring role of execution and leaves the rest of the agent untouched. Instead of running a new child, the agent asks the WRM how likely the child is to beat the incumbent and uses this probability where it used the score (Algorithm 1). Only the submitted program is executed, with repairs if that run fails.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e78"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    231,
+    1556,
+    1213,
+    2489
+   ],
+   "reading_order": 3,
+   "text": "Two examples. AIDE (Jiang et al., 2025) runs a greedy tree search. It drafts several initial solutions, repeatedly improves the best node or debugs a failed one, and keeps the node with the highest validation score. With a WRM, each new node is compared with the incumbent, and the log-odds of winning are added to the node scores that the greedy policy reads. ML-Master (Liu et al., 2025) runs a search in the style of Monte Carlo tree search, which chooses nodes by an upper confidence bound and backs rewards up the tree. With a WRM, the reward of a new node is its probability of beating the best solution so far, and this probability is backed up in place of the executed score. In both agents the search then executes no candidate before the final submission. ForeAgent (Zheng et al., 2026) already avoids most executions. An LLM judges a batch of proposals in a pairwise tournament, and only the topranked program runs. There ForeCritic takes the place of the LLM judge and eliminates a loser only when the winner's probability reaches τ = 0.7 (Algorithm 2).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e79"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    231,
+    2565,
+    552,
+    2610
+   ],
+   "reading_order": 4,
+   "text": "5. Experiments",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e80"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    229,
+    2652,
+    1213,
+    2988
+   ],
+   "reading_order": 5,
+   "text": "We evaluate ForeCritic with four questions. Q1: Does learning from real execution make a selector accurate, including on programs it has never seen (Section 5.2)? Q2: How does it compare with general-purpose LLM judges (Section 5.3)? Q3: Are its probabilities reliable enough to act on (Section 5.4)? Q4: Does it make ML agents faster without hurting their results (Section 5.5)?",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e81"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1279,
+    321,
+    2257,
+    583
+   ],
+   "reading_order": 6,
+   "text": "Table 1. Training on execution outcomes lifts a typed selector by about 24 points, including on unseen programs. Pairwise accuracy (%) of the released Kev-9B and of ForeCritic, its trained version, under identical inputs and labels; \"unseen\" programs are absent from training. ∆: paired difference, significant in every row under a paired bootstrap (over tasks for the macro row).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e82"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1384,
+    607,
+    1591,
+    639
+   ],
+   "reading_order": 7,
+   "text": "Subset (pairs)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e83"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1723,
+    606,
+    2068,
+    639
+   ],
+   "reading_order": 8,
+   "text": "Kev-9B ForeCritic ∆",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e84"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1384,
+    669,
+    1659,
+    701
+   ],
+   "reading_order": 9,
+   "text": "Final test (12,438)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e85"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1755,
+    669,
+    1839,
+    701
+   ],
+   "reading_order": 10,
+   "text": "54.53",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e86"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1930,
+    668,
+    2153,
+    701
+   ],
+   "reading_order": 11,
+   "text": "79.44 +24.91",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e87"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1421,
+    711,
+    1629,
+    743
+   ],
+   "reading_order": 12,
+   "text": "no data report",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e88"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1755,
+    711,
+    1839,
+    743
+   ],
+   "reading_order": 13,
+   "text": "54.46",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e89"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1930,
+    709,
+    2153,
+    743
+   ],
+   "reading_order": 14,
+   "text": "78.55 +24.09",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e90"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1421,
+    751,
+    1839,
+    784
+   ],
+   "reading_order": 15,
+   "text": "≥1 unseen (5,996) 54.10",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e91"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1930,
+    751,
+    2153,
+    784
+   ],
+   "reading_order": 16,
+   "text": "77.18 +23.08",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e92"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1421,
+    794,
+    1643,
+    826
+   ],
+   "reading_order": 17,
+   "text": "2 unseen (501)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e93"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1755,
+    794,
+    1839,
+    826
+   ],
+   "reading_order": 18,
+   "text": "48.10",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e94"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1930,
+    792,
+    2153,
+    826
+   ],
+   "reading_order": 19,
+   "text": "71.46 +23.35",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e95"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1384,
+    835,
+    1652,
+    867
+   ],
+   "reading_order": 20,
+   "text": "Internal test (500)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e96"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1755,
+    835,
+    1839,
+    867
+   ],
+   "reading_order": 21,
+   "text": "52.60",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e97"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1930,
+    834,
+    2153,
+    867
+   ],
+   "reading_order": 22,
+   "text": "78.20 +25.60",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e98"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1384,
+    877,
+    1628,
+    909
+   ],
+   "reading_order": 23,
+   "text": "Task macro (26)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e99"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1755,
+    877,
+    1839,
+    909
+   ],
+   "reading_order": 24,
+   "text": "54.60",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e100"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1930,
+    875,
+    2153,
+    909
+   ],
+   "reading_order": 25,
+   "text": "72.69 +18.10",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e101"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1281,
+    1019,
+    1455,
+    1056
+   ],
+   "reading_order": 26,
+   "text": "5.1. Setup",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e102"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1281,
+    1097,
+    2263,
+    1682
+   ],
+   "reading_order": 27,
+   "text": "Data and baselines. Unless stated otherwise, results are on the final test, 12,438 program pairs held out from training. The main comparison sets ForeCritic against its own initialization, the released Kev-9B, with the same inputs, labels, and architecture, so that the difference isolates what learning from execution adds. The general-purpose judges are Qwen3.5-9B with and without reasoning (1,024-token budget), evaluated on 9,879 final-test pairs, the typed decision model Jev (Almeida, 2026), evaluated on the full final test, and DeepSeek-V3.2 and GPT-5.1, whose accuracies Zheng et al. (2026) report on the full corpus, of which our final test makes up two thirds.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e103"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1280,
+    1747,
+    2263,
+    2183
+   ],
+   "reading_order": 28,
+   "text": "Metrics. We report pairwise accuracy, task-macro accuracy, negative log-likelihood (NLL), the Brier score summed over both classes, and the expected calibration error (ECE) over ten equal-width bins. We call a difference significant when a paired bootstrap, over pairs or over tasks where stated, rejects zero at the 5% level. Since every program belongs to a single task, resampling whole tasks also accounts for pairs that share a program, which makes it the conservative choice.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e104"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1281,
+    2250,
+    2207,
+    2338
+   ],
+   "reading_order": 29,
+   "text": "5.2. Q1: Learning from execution makes the selector accurate",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e105"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1278,
+    2380,
+    2256,
+    2614
+   ],
+   "reading_order": 30,
+   "text": "Training on execution outcomes raises accuracy on the final test from 54.53% to 79.44%, a paired gain of 24.91 points (Table 1). With every task weighted equally, the gain is 18.10 points, and it stays significant when whole tasks are resampled, so a few large tasks do not carry it.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e106"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1281,
+    2654,
+    2263,
+    2988
+   ],
+   "reading_order": 31,
+   "text": "Programs can appear in several pairs, so the final test mixes new pairs of known programs with pairs of new programs. On the 501 pairs in which neither program was seen during training, ForeCritic reaches 71.46%. This is 8 points below its overall accuracy, but Kev-9B, which was trained on none of these programs, drops by 6.4 points on the same pairs, and the gain stays at 23.35 points. These pairs are harder for",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e107"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    231,
+    1475,
+    1213,
+    1610
+   ],
+   "reading_order": 1,
+   "text": "both models, and the benefit of training does not depend on having seen the programs. Removing the data report at test time costs 0.89 points while shortening the input by 63.9%.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e108"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    229,
+    991,
+    1213,
+    1344
+   ],
+   "reading_order": 2,
+   "text": "Figure 4. A WRM trained on real executions outperforms general-purpose judges. (a) Held-out program pairs. ForeCritic, Jev, and Kev-9B on the final test; Qwen3.5-9B on its 9,879-pair subset, where ForeCritic scores 79.9%. Hollow markers are reported by Zheng et al. (2026) on the full corpus, including how often the executed validation score picks the test-score winner. (b) 182 judgments of fresh programs that an agent wrote on ten MLE-Dojo tasks.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e109"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    231,
+    1678,
+    1111,
+    1715
+   ],
+   "reading_order": 3,
+   "text": "5.3. Q2: Comparison with general-purpose LLMs",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e110"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    229,
+    1757,
+    1213,
+    2340
+   ],
+   "reading_order": 4,
+   "text": "Large reasoning models reach 61.5% (DeepSeek-V3.2) and 58.8% (GPT-5.1) on the full corpus (Zheng et al., 2026), general typed decision models stay close to chance (Jev 56.0%, Kev-9B 54.5%), and the same-size Qwen3.5-9B reaches 53.1% with reasoning and 52.8% without (Figure 4a). On the 9,879 pairs shared with the Qwen evaluation, ForeCritic is right 79.9% of the time, a significant gap of 26.8 points. Within one model, reasoning moves the generative judge by 0.3 points, whereas training on executions moves the typed judge by 25.3 points. This is the pattern Corollary 3.2 predicts, since thinking harder about the run does not supply the missing evidence and real runs do.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e111"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    230,
+    2380,
+    1213,
+    2664
+   ],
+   "reading_order": 5,
+   "text": "Execution itself is a useful reference. Ranking two executed programs by their validation scores picks the test-score winner on 72.2% of the corpus's pairs (Zheng et al., 2026), and ForeCritic, which learns from test outcomes, does better without running either program, on an overlapping set of pairs.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e112"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    230,
+    2703,
+    1213,
+    2988
+   ],
+   "reading_order": 6,
+   "text": "The advantage carries over to programs from another source. On 91 pairs of programs that ForeAgent executed on ten MLE-Dojo tasks (Qiang et al., 2025), each judged in both orders, ForeCritic is right on 70.3% of judgments and DeepSeek-V4.1-Flash on 63.7% (Figure 4b), a difference this small sample does not make significant (Section D.3).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e113"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1279,
+    849,
+    2262,
+    1020
+   ],
+   "reading_order": 7,
+   "text": "Figure 5. ForeCritic knows when it is right. Final test, 12,438 pairs. (a) Mean chosen probability against accuracy per bin; Kev9B as one point (mean confidence, accuracy). (b) Accuracy of the decisions kept at threshold τ against the fraction kept.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e114"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1279,
+    1134,
+    2258,
+    1442
+   ],
+   "reading_order": 8,
+   "text": "Table 2. An accurate WRM keeps or raises agent scores at a fraction of the time; a near-chance one lowers them. Mean native score and mean task time over ten MLE-Dojo tasks with each agent's original selector, with Jev, and with ForeCritic, under the same agent configuration; one scored run per task, timed from start to submission. Native metrics differ in scale and direction (7 of 10 are higher-is-better; Figure 11).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e115"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1580,
+    1466,
+    1766,
+    1498
+   ],
+   "reading_order": 9,
+   "text": "Native score",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e116"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1945,
+    1465,
+    2168,
+    1498
+   ],
+   "reading_order": 10,
+   "text": "Task time (s) ↓",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e117"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1299,
+    1527,
+    1390,
+    1559
+   ],
+   "reading_order": 11,
+   "text": "Agent",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e118"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1498,
+    1527,
+    2238,
+    1559
+   ],
+   "reading_order": 12,
+   "text": "Orig. Jev ForeCritic Orig. Jev ForeCritic",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e119"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1299,
+    1590,
+    1388,
+    1622
+   ],
+   "reading_order": 13,
+   "text": "AIDE",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e120"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1492,
+    1590,
+    1681,
+    1622
+   ],
+   "reading_order": 14,
+   "text": "0.600 0.499",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e121"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1771,
+    1590,
+    2064,
+    1622
+   ],
+   "reading_order": 15,
+   "text": "0.599 3,164 738",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e122"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2182,
+    1588,
+    2238,
+    1622
+   ],
+   "reading_order": 16,
+   "text": "725",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e123"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1299,
+    1631,
+    1681,
+    1663
+   ],
+   "reading_order": 17,
+   "text": "ML-Master 0.616 0.484",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e124"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1771,
+    1631,
+    2064,
+    1663
+   ],
+   "reading_order": 18,
+   "text": "0.609 3,711 839",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e125"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2182,
+    1630,
+    2238,
+    1663
+   ],
+   "reading_order": 19,
+   "text": "497",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e126"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1299,
+    1673,
+    1681,
+    1705
+   ],
+   "reading_order": 20,
+   "text": "ForeAgent 0.527 0.472",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e127"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1771,
+    1671,
+    2064,
+    1705
+   ],
+   "reading_order": 21,
+   "text": "0.607 4,111 2,094",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e128"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2182,
+    1671,
+    2238,
+    1705
+   ],
+   "reading_order": 22,
+   "text": "884",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e129"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1280,
+    1840,
+    2261,
+    1926
+   ],
+   "reading_order": 23,
+   "text": "DeepSeek also read 1.44M input tokens and wrote 2,987, while ForeCritic generates none.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e130"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1281,
+    1993,
+    2071,
+    2080
+   ],
+   "reading_order": 24,
+   "text": "5.4. Q3: The probabilities are calibrated and informative",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e131"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1280,
+    2122,
+    2263,
+    2656
+   ],
+   "reading_order": 25,
+   "text": "An agent can act on a probability only if it means what it says. Before any rescaling, ForeCritic's ECE is 0.025, while Kev-9B reports an average confidence of 0.89 at 54.5% accuracy, an ECE of 0.345 (Figure 5a). Temperature scaling lowers ForeCritic's NLL from 0.4364 to 0.4332 and its ECE to 0.016 without changing any decision. It also repairs Kev9B's ECE, but not its accuracy (Figure 9). The probabilities rank decisions as well (Figure 5b). Keeping only decisions above 0.7 retains 72.2% of pairs at 86.8% accuracy, and a threshold of 0.9 retains 38.3% at 95.2%, whereas Kev-9B's most confident 22.7% are 63.5% correct.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e132"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1281,
+    2724,
+    2040,
+    2761
+   ],
+   "reading_order": 26,
+   "text": "5.5. Q4: The WRM inside three ML agents",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e133"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1280,
+    2803,
+    2263,
+    2988
+   ],
+   "reading_order": 27,
+   "text": "Table 2 compares each agent with its original selector, with Jev, and with ForeCritic under the same configuration. In AIDE and ML-Master, ForeCritic takes the place of execu- tion during search, so only the final program and its repairs",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e134"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    230,
+    294,
+    1213,
+    678
+   ],
+   "reading_order": 1,
+   "text": "run. Mean task time falls from 3,164 to 725 seconds in AIDE (4.4×) and from 3,711 to 497 seconds in ML-Master (7.5×), and the mean scores stay within 0.01 of the origi- nal ones. In ForeAgent, ForeCritic takes the place of the LLM judge, mean task time falls from 4,111 to 884 seconds (4.7×), and the mean score rises from 0.527 to 0.607. Fore- Critic’s 446 comparisons take under 3% of the task time, and training it once took 33 A800 GPU-hours (Appendix E).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e135"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    230,
+    717,
+    1211,
+    1052
+   ],
+   "reading_order": 2,
+   "text": "Accuracy is what makes these savings safe. Jev is also a fast typed selector, but it is right on only 56.0% of pairs, and with Jev all three agents end with lower scores (0.499, 0.484, and 0.472). A selector that is often wrong misleads the search, as Section 3.3 describes for wrong predictions. Each entry averages one run per task, so we read these comparisons as descriptive (per-task results in Figure 11).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e136"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    231,
+    1128,
+    577,
+    1173
+   ],
+   "reading_order": 3,
+   "text": "6. Related Work",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e137"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    231,
+    1214,
+    1213,
+    1800
+   ],
+   "reading_order": 4,
+   "text": "World models for planning and for LLMagents. Planning with a learned model of the environment goes back to Dyna (Sutton, 1991) and continues through World Models (Ha & Schmidhuber, 2018), MuZero (Schrittwieser et al., 2020), and Dreamer (Hafner et al., 2023); Ding et al. (2024) survey the area. LLMs now act as world models for reasoning (Hao et al., 2023), web navigation (Gu et al., 2024; Chae et al., 2025), text games (Wang et al., 2024), code execution (Li et al., 2025; FAIR CodeGen team et al., 2025), and ML engineering (Zheng et al., 2026), whose problem and corpus we adopt. We show what such predictions cannot add and train the judge on real executions instead.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e138"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    229,
+    1876,
+    1213,
+    2212
+   ],
+   "reading_order": 5,
+   "text": "Learning values instead of models. Q-learning (Watkins & Dayan, 1992) learns action values without a model. Valueaware model learning (Farahmand et al., 2017) and value equivalence (Grimm et al., 2020) ask a model to be accurate only where values depend on it, and Lambert et al. (2020) show that models trained by likelihood can hurt control. We carry these ideas to one-step selection among programs.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e139"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    230,
+    2289,
+    1213,
+    2725
+   ],
+   "reading_order": 6,
+   "text": "Reward models, verifiers, and judges. Reward models score outputs by human preference (Christiano et al., 2017; Ouyang et al., 2022), verifiers check solutions (Cobbe et al., 2021; Lightman et al., 2024), LLM judges reason in text (Zheng et al., 2023; Zhang et al., 2025), and best-of-N selection with such scorers is a common use of test-time compute (Brown et al., 2024; Snell et al., 2025). AWRM instead predicts, before an action runs, the reward the world will return, and learns it from executed outcomes.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e140"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    231,
+    2801,
+    1213,
+    2988
+   ],
+   "reading_order": 7,
+   "text": "Predicting program performance. NAS performance predictors (White et al., 2021), learning-curve extrapola- tion (Domhan et al., 2015), and regression language models for code (Akhauri et al., 2026) estimate quality without full",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e141"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1281,
+    294,
+    2263,
+    628
+   ],
+   "reading_order": 8,
+   "text": "training, usually for one program at a time; a WRM com- pares free-form programs for the same task, inside agents that iterate with execution feedback (Jiang et al., 2025; Liu et al., 2025; Ou et al., 2025; Yang et al., 2025; Toledo et al., 2025). Typed decision models (Almeida, 2026; Palmer, 2026) provide its interface but, as Table 1 shows, need train- ing on execution to work for ML programs.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e142"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1281,
+    704,
+    1577,
+    749
+   ],
+   "reading_order": 9,
+   "text": "7. Limitations",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e143"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1279,
+    793,
+    2263,
+    1575
+   ],
+   "reading_order": 10,
+   "text": "World Reward Models invite a larger agenda than one paper can complete. The selector here learns from executions on a family of ML tasks and settles one comparison at a time. The general WRM we have in mind would carry over to new tasks and domains, rank many candidates in one pass, and keep learning from its agent's executions, so that every run both uses and improves it. We would also have liked to compare training signals and decision interfaces at matched scale, to extend the theory fromBayes-optimal decisions to finite models and data, and to judge selectors by final reward under a fixed budget across many agents, with value WRMs that predict how much a candidate will score. The same recipe applies wherever actions are expensive to try and their outcomes can be recorded, from experimental design to compiler tuning and robotics, and we leave these domains to future work.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e144"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1281,
+    1651,
+    1569,
+    1696
+   ],
+   "reading_order": 11,
+   "text": "8. Conclusion",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e145"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1279,
+    1739,
+    2263,
+    2223
+   ],
+   "reading_order": 12,
+   "text": "ML agents search by executing programs, and execution is both their most reliable signal and their main cost. Predicting execution saves runs but adds no evidence about which program wins, and its errors mislead the search. A World Reward Model instead learns from real executions the probability that one program beats another and leaves execution to verify the program the agent keeps. ForeCritic picks the better of two ML programs 79.4% of the time, well above general-purpose LLM judges, and makes three agents 4.4-7.5× faster at similar or better scores.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e146"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1281,
+    2299,
+    1661,
+    2344
+   ],
+   "reading_order": 13,
+   "text": "Impact Statement",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e147"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1280,
+    2388,
+    2263,
+    2921
+   ],
+   "reading_order": 14,
+   "text": "This paper studies how agents choose which actions to execute. World Reward Models make that choice cheaper, which can lower the compute and energy spent on executing poor candidates in ML-engineering agents. The same efficiency makes autonomous agents cheaper to run in other settings, including ones where actions have consequences outside a sandbox; a confidently wrong selector can steer an agent toward a harmful action without the friction that execution feedback provides. We recommend keeping execution as verification and using a selector's calibrated probabilities to route uncertain decisions to execution or to a human.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e148"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    231,
+    287,
+    462,
+    331
+   ],
+   "reading_order": 1,
+   "text": "References",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e149"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    231,
+    369,
+    1213,
+    653
+   ],
+   "reading_order": 2,
+   "text": "Akhauri, Y., Song, X., Wongpanich, A., Lewandowski, B., and Abdelfattah, M. S. Regression language models for code. In Proceedings of the 43rd International Conference on Machine Learning, volume 306 of Proceedings of Machine Learning Research, pp. 1578-1601. PMLR, 2026.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e150"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    231,
+    706,
+    1213,
+    891
+   ],
+   "reading_order": 3,
+   "text": "Almeida, D. Introducing system one models & Jev. TypeSafe AI blog, https://typesafe.ai/blog/ introducing-system-one-models-and-jev, 2026. Published September 15, 2026.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e151"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    231,
+    942,
+    1211,
+    1028
+   ],
+   "reading_order": 4,
+   "text": "Blackwell, D. Equivalent comparisons of experiments. The Annals of Mathematical Statistics, 24(2):265-272, 1953.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e152"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    231,
+    1080,
+    1212,
+    1266
+   ],
+   "reading_order": 5,
+   "text": "Brown, B., Juravsky, J., Ehrlich, R., Clark, R., Le, Q. V., R´e, C., and Mirhoseini, A. Large language monkeys: Scaling inference compute with repeated sampling. arXiv preprint arXiv:2407.21787, 2024.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e153"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    231,
+    1318,
+    1211,
+    1553
+   ],
+   "reading_order": 6,
+   "text": "Chae, H., Kim, N., Ong, K. T.-i., Gwak, M., Song, G., et al. Web agents with world models: Learning and leveraging environment dynamics in web navigation. In International Conference on Learning Representations (ICLR), 2025.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e154"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    231,
+    1605,
+    1213,
+    1890
+   ],
+   "reading_order": 7,
+   "text": "Chan, J. S., Chowdhury, N., Jaffe, O., Aung, J., Sherburn, D., Mays, E., Starace, G., Liu, K., Maksin, L., Patwardhan, T., Weng, L., and Madry, A. MLE-bench: Evaluating machine learning agents on machine learning engineering. In International Conference on Learning Representations (ICLR), 2025.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e155"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    231,
+    1942,
+    1211,
+    2127
+   ],
+   "reading_order": 8,
+   "text": "Christiano, P. F., Leike, J., Brown, T., Martic, M., Legg, S., and Amodei, D. Deep reinforcement learning from human preferences. In Advances in Neural Information Processing Systems (NeurIPS), 2017.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e156"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    231,
+    2179,
+    1211,
+    2414
+   ],
+   "reading_order": 9,
+   "text": "Cobbe, K., Kosaraju, V., Bavarian, M., Chen, M., Jun, H., Kaiser, L., Plappert, M., Tworek, J., Hilton, J., Nakano, R., Hesse, C., and Schulman, J. Training verifiers to solve math word problems. arXiv preprint arXiv:2110.14168, 2021.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e157"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    231,
+    2466,
+    1211,
+    2701
+   ],
+   "reading_order": 10,
+   "text": "Ding, J., Zhang, Y., Shang, Y., Feng, J., Zhang, Y., Zong, Z., Yuan, Y., Su, H., Li, N., Piao, J., Deng, Y., Sukiennik, N., Gao, C., Xu, F., and Li, Y. Understanding world or predicting future? a comprehensive survey of world models. arXiv preprint arXiv:2411.14499, 2024.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e158"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    231,
+    2753,
+    1213,
+    2988
+   ],
+   "reading_order": 11,
+   "text": "Domhan, T., Springenberg, J. T., and Hutter, F. Speeding up automatic hyperparameter optimization of deep neural networks by extrapolation of learning curves. In International Joint Conference on Artificial Intelligence (IJCAI), 2015.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e159"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1281,
+    294,
+    2261,
+    479
+   ],
+   "reading_order": 12,
+   "text": "FAIR CodeGen team, Copet, J., Carbonneaux, Q., et al. CWM: An open-weights LLM for research on code generation with world models. arXiv preprint arXiv:2510.02387, 2025.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e160"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1281,
+    527,
+    2263,
+    613
+   ],
+   "reading_order": 13,
+   "text": "Falconer, D. S. and Mackay, T. F. C. Introduction to Quantitative Genetics. Longman, 4 edition, 1996.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e161"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1281,
+    662,
+    2263,
+    947
+   ],
+   "reading_order": 14,
+   "text": "Farahmand, A.-m., Barreto, A., and Nikovski, D. Valueaware loss function for model-based reinforcement learning. In Proceedings of the 20th International Conference on Artificial Intelligence and Statistics, volume 54 of Proceedings of Machine Learning Research, pp. 1486-1494. PMLR, 2017.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e162"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1281,
+    996,
+    2263,
+    1181
+   ],
+   "reading_order": 15,
+   "text": "Grimm, C., Barreto, A., Singh, S., and Silver, D. The value equivalence principle for model-based reinforcement learning. In Advances in Neural Information Processing Systems (NeurIPS), 2020.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e163"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1281,
+    1230,
+    2263,
+    1415
+   ],
+   "reading_order": 16,
+   "text": "Gu, Y., Zhang, K., Ning, Y., Zheng, B., Gou, B., et al. Is your LLM secretly a world model of the internet? model-based planning for web agents. arXiv preprint arXiv:2411.06559, 2024.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e164"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1281,
+    1464,
+    2256,
+    1599
+   ],
+   "reading_order": 17,
+   "text": "Guo, C., Pleiss, G., Sun, Y., and Weinberger, K. Q. On calibration of modern neural networks. In International Conference on Machine Learning (ICML), 2017.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e165"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1281,
+    1647,
+    2256,
+    1734
+   ],
+   "reading_order": 18,
+   "text": "Ha, D. and Schmidhuber, J. World models. arXiv preprint arXiv:1803.10122, 2018.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e166"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1281,
+    1782,
+    2256,
+    1918
+   ],
+   "reading_order": 19,
+   "text": "Hafner, D., Pasukonis, J., Ba, J., and Lillicrap, T. Mastering diverse domains through world models. arXiv preprint arXiv:2301.04104, 2023.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e167"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1281,
+    1967,
+    2261,
+    2152
+   ],
+   "reading_order": 20,
+   "text": "Hao, S., Gu, Y., Ma, H., Hong, J. J., Wang, Z., Wang, D. Z., and Hu, Z. Reasoning with language model is planning with world model. In Conference on Empirical Methods in Natural Language Processing (EMNLP), 2023.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e168"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1281,
+    2201,
+    2263,
+    2386
+   ],
+   "reading_order": 21,
+   "text": "Janner, M., Fu, J., Zhang, M., and Levine, S. When to trust your model: Model-based policy optimization. In Advances in Neural Information Processing Systems (NeurIPS), 2019.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e169"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1281,
+    2435,
+    2261,
+    2620
+   ],
+   "reading_order": 22,
+   "text": "Jiang, Z., Schmidt, D., Srikanth, D., Xu, D., Kaplan, I., Jacenko, D., and Wu, Y. AIDE: AI-driven exploration in the space of code. arXiv preprint arXiv:2502.13138, 2025.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e170"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1281,
+    2669,
+    2263,
+    2804
+   ],
+   "reading_order": 23,
+   "text": "Kearns, M. and Singh, S. Near-optimal reinforcement learning in polynomial time. Machine Learning, 49(2-3): 209-232, 2002.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e171"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1281,
+    2853,
+    2263,
+    2988
+   ],
+   "reading_order": 24,
+   "text": "Lambert, N., Amos, B., Yadan, O., and Calandra, R. Objective mismatch in model-based reinforcement learning. In Proceedings of the 2nd Conference on Learning for",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e172"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    271,
+    293,
+    1213,
+    379
+   ],
+   "reading_order": 1,
+   "text": "Dynamics and Control, volume 120 of Proceedings of Machine Learning Research, pp. 761-770. PMLR, 2020.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e173"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    231,
+    427,
+    1213,
+    612
+   ],
+   "reading_order": 2,
+   "text": "Li, J., Guo, D., Yang, D., Xu, R., Wu, Y., and He, J. CodeI/O: Condensing reasoning patterns via code input-output prediction. In International Conference on Machine Learning (ICML), 2025.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e174"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    231,
+    660,
+    1211,
+    845
+   ],
+   "reading_order": 3,
+   "text": "Lightman, H., Kosaraju, V., Burda, Y., Edwards, H., Baker, B., Lee, T., Leike, J., Schulman, J., Sutskever, I., and Cobbe, K. Let's verify step by step. In International Conference on Learning Representations (ICLR), 2024.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e175"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    231,
+    892,
+    1213,
+    1077
+   ],
+   "reading_order": 4,
+   "text": "Liu, Z., Cai, Y., Zhu, X., Zheng, Y., Chen, R., Wen, Y., Wang, Y., E, W., and Chen, S. ML-Master: Towards AI-for-AI via integration of exploration and reasoning. arXiv preprint arXiv:2506.16499, 2025.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e176"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    231,
+    1125,
+    1213,
+    1310
+   ],
+   "reading_order": 5,
+   "text": "Ou, Y., Luo, Y., Zheng, J., Wei, L., Yu, Z., Qiao, S., Zhang, J., Zheng, D., Mao, Y., Gao, Y., Chen, H., and Zhang, N. AutoMind: Adaptive knowledgeable agent for automated data science. arXiv preprint arXiv:2506.10974, 2025.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e177"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    231,
+    1357,
+    1213,
+    1592
+   ],
+   "reading_order": 6,
+   "text": "Ouyang, L., Wu, J., Jiang, X., Almeida, D., Wainwright, C. L., Mishkin, P., Zhang, C., Agarwal, S., Slama, K., Ray, A., et al. Training language models to follow instructions with human feedback. In Advances in Neural Information Processing Systems (NeurIPS), 2022.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e178"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    231,
+    1640,
+    1213,
+    1775
+   ],
+   "reading_order": 7,
+   "text": "Palmer, J. Kev 1.0: Open-weight typed decision models. Software release, https://github.com/jaredpalmer/ kev/releases/tag/kev-1.0, 2026.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e179"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    231,
+    1823,
+    1213,
+    2058
+   ],
+   "reading_order": 8,
+   "text": "Qiang, R., Zhuang, Y., Li, Y., Dingu Sagar V K, Zhang, R., Li, C., Wong, I. S.-H., Yang, S., Liang, P., Zhang, C., and Dai, B. MLE-Dojo: Interactive environments for empowering LLM agents in machine learning engineering. arXiv preprint arXiv:2505.07782, 2025.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e180"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    231,
+    2105,
+    1211,
+    2340
+   ],
+   "reading_order": 9,
+   "text": "Schrittwieser, J., Antonoglou, I., Hubert, T., Simonyan, K., Sifre, L., Schmitt, S., Guez, A., Lockhart, E., Hassabis, D., Graepel, T., Lillicrap, T., and Silver, D. Mastering Atari, Go, chess and shogi by planning with a learned model. Nature, 588:604-609, 2020.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e181"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    231,
+    2388,
+    1213,
+    2573
+   ],
+   "reading_order": 10,
+   "text": "Sheppard, W. F. On the application of the theory of error to cases of normal distribution and normal correlation. Philosophical Transactions of the Royal Society of London, Series A, 192:101-167, 1899.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e182"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    231,
+    2620,
+    1206,
+    2805
+   ],
+   "reading_order": 11,
+   "text": "Snell, C., Lee, J., Xu, K., and Kumar, A. Scaling LLM test-time compute optimally can be more effective than scaling model parameters. In International Conference on Learning Representations (ICLR), 2025.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e183"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    231,
+    2853,
+    1212,
+    2988
+   ],
+   "reading_order": 12,
+   "text": "Sutton, R. S. Dyna, an integrated architecture for learning, planning, and reacting. ACM SIGART Bulletin, 2(4): 160-163, 1991.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e184"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1281,
+    293,
+    2263,
+    379
+   ],
+   "reading_order": 13,
+   "text": "Thurstone, L. L. A law of comparative judgment. Psychological Review, 34(4):273-286, 1927.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e185"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1281,
+    427,
+    2263,
+    612
+   ],
+   "reading_order": 14,
+   "text": "Toledo, E., Hambardzumyan, K., Josifoski, M., et al. AI research agents for machine learning: Search, exploration, and generalization in MLE-bench. arXiv preprint arXiv:2507.02554, 2025.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e186"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1281,
+    659,
+    2263,
+    844
+   ],
+   "reading_order": 15,
+   "text": "Wang, R., Todd, G., Xiao, Z., Yuan, X., Cˆot´e, M.-A., et al. Can language models serve as text-based world simulators? In Annual Meeting of the Association for Computational Linguistics (ACL), 2024.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e187"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1281,
+    891,
+    2256,
+    977
+   ],
+   "reading_order": 16,
+   "text": "Watkins, C. J. C. H. and Dayan, P. Q-learning. Machine Learning, 8(3-4):279-292, 1992.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e188"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1281,
+    1025,
+    2263,
+    1210
+   ],
+   "reading_order": 17,
+   "text": "White, C., Zela, A., Ru, R., Liu, Y., and Hutter, F. How powerful are performance predictors in neural architecture search? In Advances in Neural Information Processing Systems (NeurIPS), 2021.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e189"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1281,
+    1257,
+    2263,
+    1492
+   ],
+   "reading_order": 18,
+   "text": "Yang, X., Yang, X., Fang, S., Zhang, Y., Wang, J., Xian, B., Li, Q., Li, J., Xu, M., Li, Y., Pan, H., Zhang, Y., Liu, W., Shen, Y., Chen, W., and Bian, J. R&D-Agent: An LLM-agent framework towards autonomous data science. arXiv preprint arXiv:2505.14738, 2025.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e190"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1281,
+    1539,
+    2261,
+    1724
+   ],
+   "reading_order": 19,
+   "text": "Zhang, L., Hosseini, A., Bansal, H., Kazemi, M., Kumar, A., and Agarwal, R. Generative verifiers: Reward modeling as next-token prediction. In International Conference on Learning Representations (ICLR), 2025.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e191"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1281,
+    1772,
+    2263,
+    2106
+   ],
+   "reading_order": 20,
+   "text": "Zheng, J., Zhang, J., Luo, Y., Mao, Y., Gao, Y., Du, L., Chen, H., and Zhang, N. Can we predict before executing machine learning agents? In Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers), pp. 3941-3974. Association for Computational Linguistics, 2026. doi: 10.18653/v1/2026.acl-long.182.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e192"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1281,
+    2154,
+    2261,
+    2438
+   ],
+   "reading_order": 21,
+   "text": "Zheng, L., Chiang, W.-L., Sheng, Y., Zhuang, S., Wu, Z., Zhuang, Y., Lin, Z., Li, Z., Li, D., Xing, E. P., Zhang, H., Gonzalez, J. E., and Stoica, I. Judging LLM-as-a-judge with MT-bench and chatbot arena. In Advances in Neural Information Processing Systems (NeurIPS), Datasets and Benchmarks Track, 2023.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e193"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    231,
+    287,
+    429,
+    331
+   ],
+   "reading_order": 1,
+   "text": "A. Proofs",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e194"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    229,
+    373,
+    2257,
+    510
+   ],
+   "reading_order": 2,
+   "text": "Throughout Sections A.1 to A.5, X ∼ D, rewards lie in [0, 1], conditional statements hold for D-almost every X, and 1{·} is the indicator of an event. We use one property of the total-variation distance TV(µ, ν) = supE|µ(E) - ν(E)|: for probability measures µ, ν and a measurable f with values in [0, 1],",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e195"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    436,
+    584,
+    2259,
+    812
+   ],
+   "reading_order": 3,
+   "text": null,
+   "latex": "\\begin{array}{l l l}{{\\pounds_{\\mu}f-\\bar{\\mit\\lbrack E_{\\nu}f=\\int_{0}^{1}\\left(\\mu(f>t)-\\nu(f>t\\right)\\right)\\,d t}}}&{{\\qquad}}&{{\\qquad}}&{{\\qquad}}&{{\\scriptstyle\\lbrack\\mathrm{ayercakerepresentarsu~of~}f\\in[0,1]\\right)}}\\\\ {{\\mit\\Xi\\int_{\\cfrac{1}{\\mit\\lbrack V}\\left(\\mu,\\nu\\right)}\\end{array}\\right.}}&{{\\qquad}}&{{\\qquad}}&{{\\qquad}}\\\\ {{\\qquad\\qquad}}&{{\\qquad}}&{{\\qquad}}\\\\ {{\\mit\\Xi\\int_{\\rbrace}^{1}\\mit\\lbrack\\Psi(\\mu,\\nu)\\right),}}&{{\\qquad}}&{{\\qquad}}\\end{array}",
+   "eq_number": "(7)",
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e196"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    231,
+    883,
+    1186,
+    923
+   ],
+   "reading_order": 4,
+   "text": "and exchanging µ and ν gives |Eµf - Eνf | ≤ TV(µ, ν).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e197"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    231,
+    987,
+    763,
+    1024
+   ],
+   "reading_order": 5,
+   "text": "A.1. Fixed-information ceiling",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e198"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    231,
+    1054,
+    2256,
+    1202
+   ],
+   "reading_order": 6,
+   "text": "Proof of Theorem 3.1. Fix X and write ˆ k = g(X, z) for the selected index. By Definition 2.2, ˆ k is a function of X, of z ∼ Π(· | X), and of the rule's internal randomness. By Assumption 2.3, the last two are independent of the outcomes and of the tie-breaking in Y given X, so",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e199"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1096,
+    1245,
+    2259,
+    1292
+   ],
+   "reading_order": 7,
+   "text": null,
+   "latex": "{\\hat{k}}\\,\\ln\\,(S^{\\prime},Y)\\mid X.",
+   "eq_number": "(8)",
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e200"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    228,
+    1390,
+    1345,
+    1448
+   ],
+   "reading_order": 8,
+   "text": "Value. Exactly one index is selected, so rˆk = ∑k rk1{ˆ k = k}, and",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e201"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    332,
+    1520,
+    2155,
+    2155
+   ],
+   "reading_order": 9,
+   "text": null,
+   "latex": "\\begin{array}{l}{\\beta|\\beta|i|\\mathrm{~,~}\\\\ {\\vdots}\\\\ {\\vdots}\\\\ {\\vdots}\\\\ {\\vdots}\\\\ {\\vdots}\\\\ {\\vdots}\\\\ {\\vdots}\\\\ {\\vdots}\\\\ {\\vdots}\\\\ {\\vdots}\\\\ {\\vdots}\\\\ {\\vdots}\\\\ {\\vdots}\\\\ {\\vdots}\\\\ {\\vdots}\\\\ {\\vdots}\\\\ {\\vdots}\\\\ {\\vdots}\\\\ {\\vdots}\\\\ {\\downarrow}\\quad\\beta!}\\end{array}",
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e202"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    592,
+    2108,
+    766,
+    2168
+   ],
+   "reading_order": 10,
+   "text": null,
+   "latex": "{\\operatorname{id}\\!\\cdot\\!\\times}\\mathcal{Q}_{j}\\left(X\\right)",
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e203"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    228,
+    2271,
+    1417,
+    2319
+   ],
+   "reading_order": 11,
+   "text": "Accuracy. The events {ˆ k = k, Y = k}, k ∈ [K], partition {ˆ k = Y }, so",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e204"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    519,
+    2398,
+    1968,
+    2818
+   ],
+   "reading_order": 12,
+   "text": null,
+   "latex": "\\begin{array}{c c}{{\\mathrm{P}[\\hat{k}=Y\\mid X]=\\sum_{k=1}^{K}\\mathrm{P}[\\hat{k}=k,\\;Y=k\\,|\\;X]}}&{{\\qquad\\qquad\\qquad}}\\\\ {{\\qquad\\qquad\\qquad\\qquad\\qquad\\qquad\\qquad({\\mathrm{Equaion\\;(s))}})}}\\\\ {{\\qquad\\qquad\\qquad\\qquad\\qquad\\qquad\\qquad({\\mathrm{ag~for~laluajue}}).}}\\end{array}",
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e205"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    231,
+    2890,
+    2256,
+    2988
+   ],
+   "reading_order": 13,
+   "text": "By the tower property, J(δΠ,g) = E[E[rˆk | X]] and Acc(δΠ,g) = E[P[ˆ k = Y | X]]; taking expectations of the two displays gives Equation (3).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e206"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    230,
+    288,
+    699,
+    339
+   ],
+   "reading_order": 1,
+   "text": "Gap. Since ∑k πk(X) = 1,",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e207"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    582,
+    367,
+    1905,
+    641
+   ],
+   "reading_order": 2,
+   "text": null,
+   "latex": "\\begin{array}{l l}{{\\mathbb{E}\\Bigl[\\operatorname*{max}Q_{j}(X)\\Bigr]-J(\\delta_{\\Pi,g})=\\mathbb{E}\\Bigl[\\sum_{k=1}^{K}\\pi_{k}(X)\\operatorname*{max}Q_{j}(X)-\\sum_{k=1}^{K}\\pi_{k}(X)Q_{k}(X)\\Bigr]}}\\\\ {{=\\mathbb{E}\\Bigl[\\sum_{k=1}^{K}\\pi_{k}(X)\\bigl(\\operatorname*{max}Q_{j}(X)-Q_{k}(X)\\bigr)\\Bigr],}}\\end{array}",
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e208"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    231,
+    669,
+    2257,
+    806
+   ],
+   "reading_order": 3,
+   "text": "and the same computation with η in place of Q gives the accuracy gap. Each summand is a product of two nonnegative factors, so a gap is zero if and only if, for D-almost every X, πk(X) > 0 implies that k maximizes Q(X) (respectively η(X)).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e209"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    228,
+    837,
+    2256,
+    987
+   ],
+   "reading_order": 4,
+   "text": "Attainment. The rule δ⋆ (X) = argmaxk Qk(X), with ties broken by the smallest index, depends on X only and generates no outcome, so it is a value WRM. Its decision distribution is a point mass on a maximizer, so the gap vanishes and J(δ⋆ ) = E[maxk Qk(X)]. The same argument shows that argmaxk ηk is a preference WRM with Acc = E[maxk ηk(X)].",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e210"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    230,
+    1045,
+    2256,
+    1132
+   ],
+   "reading_order": 5,
+   "text": "Proof of Corollary 3.2. Let (Πb, gb)b∈B be world-model selectors indexed by any effort parameter b, each satisfying Assumption 2.3. Theorem 3.1 applies to each b, and its right-hand sides do not depend on b, so",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e211"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    612,
+    1162,
+    1875,
+    1251
+   ],
+   "reading_order": 6,
+   "text": null,
+   "latex": "\\operatorname*{sup}_{\\theta\\in B}\\operatorname{Acc}(\\delta_{\\Pi_{b},g_{b}})\\leq\\mathbb{E}\\left[\\operatorname*{max}_{k}\\eta_{k}(X)\\right],\\qquad{\\operatorname*{sup}_{b\\in B}J(\\delta_{\\Pi_{b},g_{b}})\\leq\\mathbb{E}\\Bigl[\\operatorname*{max}_{k}Q_{k}(X)\\Bigr],",
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e212"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    231,
+    1283,
+    1555,
+    1318
+   ],
+   "reading_order": 7,
+   "text": "and every limit of accuracies or values along the family obeys the same bounds.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e213"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    231,
+    1386,
+    999,
+    1423
+   ],
+   "reading_order": 8,
+   "text": "A.2. Behavioral equivalence and distillation",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e214"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    226,
+    1464,
+    2256,
+    1600
+   ],
+   "reading_order": 9,
+   "text": "Proof of Proposition 3.3. (i) From a world model to a WRM. Fix a world-model selector (Π, g) and set w = π; this is a map from X to ∆K that generates no outcome. The sampled WRM draws ˜ k ∼ π(X) with fresh randomness, independent of (S′ , Y ) given X. For every k,",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e215"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    839,
+    1602,
+    1648,
+    1653
+   ],
+   "reading_order": 10,
+   "text": null,
+   "latex": "\\mathbb{P}\\left[\\tilde{k}\\,=\\,k\\mid X\\,\\right]\\,=\\,\\pi\\,_{k}(X)\\,=\\,\\mathbb{P}\\left[g(X,{\\mathfrak{z}})\\,=\\,k\\mid X\\right],",
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e216"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    231,
+    1680,
+    2256,
+    1765
+   ],
+   "reading_order": 11,
+   "text": "so the two selectors have the same decision distribution on every instance. Both satisfy Equation (8), so the computation in the proof of Theorem 3.1 applies to each:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e217"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    361,
+    1798,
+    2126,
+    1894
+   ],
+   "reading_order": 12,
+   "text": null,
+   "latex": "\\mathbb{Z}[r_{\\bar{k}}\\mid X]=\\sum_{k}\\pi_{k}(X)Q_{k}(X)=\\mathbb{E}[r_{\\bar{k}}\\mid X],\\qquad\\mathbb{P}[{\\tilde{k}}=Y\\mid X]=\\sum_{k}\\pi_{k}(X)\\eta_{k}(X)=\\mathbb{P}[{\\hat{k}}=Y\\mid X].",
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e218"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    230,
+    1924,
+    1193,
+    1959
+   ],
+   "reading_order": 13,
+   "text": "Taking expectations gives equal value and equal accuracy.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e219"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    228,
+    1997,
+    2256,
+    2137
+   ],
+   "reading_order": 14,
+   "text": "(ii) From a WRM to a world model. Given a preference WRM w, take Z = [K], Π(· | X) = w(X), and g(X, z) = z. The trace is drawn with randomness independent of (S′ , Y ) given X, so Assumption 2.3 holds, and P[g(X, z) = k | X] = Π({k} | X) = wk(X).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e220"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    228,
+    2171,
+    2172,
+    2212
+   ],
+   "reading_order": 15,
+   "text": "(iii) Distillation. Fix X and abbreviate πk = πk(X) and wk = wk(X). The teacher outputs k with probability πk, so",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e221"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    380,
+    2244,
+    2107,
+    2639
+   ],
+   "reading_order": 16,
+   "text": null,
+   "latex": "\\begin{array}{r l}{\\mathbb{E}[-\\log w_{g}(X,z)(X)\\mid X]=-\\sum_{k=1}^{K}\\pi_{k}\\log w_{k}\\qquad}&{{}\\qquad}\\\\ {\\,}&{{}=-\\sum_{k=1}^{K}\\pi_{k}\\log\\pi_{k}+\\sum_{k=1}^{K}\\pi_{k}\\log\\frac{\\pi_{k}}{w_{k}}\\qquad}&{{}{\\mathrm{(ald~and~subract}\\sum_{k}\\pi_{k}\\log\\pi_{k})},}\\\\ {\\geq H(\\pi)+\\operatorname{K}_{k}\\ln\\xi_{k}\\qquad}&{{}{\\mathrm{(clobs}}^{*}{\\mathrm{inequalip)}},}\\end{array}",
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e222"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    230,
+    2677,
+    2256,
+    2764
+   ],
+   "reading_order": 17,
+   "text": "with equality if and only if w = π. The entropy H(π) does not depend on w, so the conditional loss is minimized exactly at w(X) = π(X), and integrating over X shows that w = π minimizes the distillation loss, uniquely up to D-null sets.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e223"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    230,
+    2802,
+    2257,
+    2988
+   ],
+   "reading_order": 18,
+   "text": "Sampling versus argmax. Part (i) matches the teacher by sampling. The deterministic rule argmaxk wk with w = π can be less or more accurate: with K = 2 and η = (0.9, 0.1), the teacher π = (0.4, 0.6) is right with probability 0.4 · 0.9 + 0.6 · 0.1 = 0.42 and its argmax with probability 0.1, whereas for π = (0.6, 0.4) the teacher is right with probability 0.58 and its argmax with probability 0.9. Nor need π equal η, so distillation inherits the teacher's errors.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e224"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    231,
+    292,
+    1050,
+    330
+   ],
+   "reading_order": 1,
+   "text": "A.3. Cross-entropy controls selection accuracy",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e225"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    231,
+    370,
+    2210,
+    407
+   ],
+   "reading_order": 2,
+   "text": "Proof of Proposition 3.4. Step 1: the excess cross-entropy is an expected KL divergence. Given X, Y has law η(X), so",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e226"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    664,
+    440,
+    1823,
+    668
+   ],
+   "reading_order": 3,
+   "text": null,
+   "latex": "\\begin{array}{c}{{\\varepsilon=\\mathbb{E}\\left[-\\log w_{Y}(X)\\right]-\\mathbb{E}\\big[-\\log\\eta_{Y}(X)\\big]=\\mathbb{E}\\Big[\\mathbb{E}\\Big[\\log\\frac{\\eta_{Y}(X)}{w_{k}(X)}\\Big]\\right].}}\\\\ {{\\mathbf{\\beta=\\mathbb{E}\\Big[\\sum_{k=1}^{K}\\eta_{k}(X)\\mathrm{log}\\frac{\\eta_{k}(X)}{w_{k}(X)}\\Big]=\\mathbb{E}\\big[\\mathrm{KL}\\big(\\eta(\\eta(X)\\big]\\big|\\big|w(X)\\Big].}}\\end{array}",
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e227"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    786,
+    658,
+    846,
+    684
+   ],
+   "reading_order": 4,
+   "text": null,
+   "latex": "\\stackrel{\\neg}{k=1}",
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e228"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    230,
+    736,
+    2256,
+    841
+   ],
+   "reading_order": 5,
+   "text": "Step 2: accuracy of a deterministic rule. For a selector δ that is a function of X, Acc(δ) = E[P[Y = δ(X) | X]] = E[ηδ(X)(X)]. With i(X) = argmaxk ηk(X) and j(X) = argmaxk wk(X),",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e229"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    824,
+    868,
+    1663,
+    917
+   ],
+   "reading_order": 6,
+   "text": null,
+   "latex": "\\mathrm{Acc}(\\delta_{\\eta})-\\mathrm{Acc}(\\delta_{w})=\\mathbb{E}\\big[\\eta_{i(X)}(X)-\\eta_{j(X)}(X)\\big].",
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e230"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    230,
+    974,
+    2256,
+    1061
+   ],
+   "reading_order": 7,
+   "text": "Step 3: the gap on one instance. Fix X and drop it from the notation. If i = j, the gap is zero. Otherwise wi ≤ wj by the choice of j, and",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e231"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    522,
+    1098,
+    1842,
+    1332
+   ],
+   "reading_order": 8,
+   "text": null,
+   "latex": "\\begin{array}{l l}{{\\eta_{i}-\\eta_{j}=(\\eta_{i}-w_{i})+(w_{i}-w_{j})+(w_{j}-\\eta_{j})}}\\\\ {{\\leq(\\eta_{i}-w_{i})+(w_{j}-\\eta_{j})}}&{{}}\\\\ {{\\leq|\\eta_{i}-w_{i}|+|\\eta_{j}-w_{j}|}}&{{}}\\\\ {{\\leq\\sqrt{2\\,\\mathrm{KL}(\\eta\\,|\\,w)}}}&{{}}&{{\\mathrm{(Pinsker^{\\gamma}s\\,i n e q t)}}}\\end{array}",
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e232"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1597,
+    1295,
+    1965,
+    1332
+   ],
+   "reading_order": 9,
+   "text": "(Pinsker's inequality).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e233"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    230,
+    1395,
+    1887,
+    1431
+   ],
+   "reading_order": 10,
+   "text": "Step 4: averaging. Taking expectations and applying Jensen's inequality to the concave square root,",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e234"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    492,
+    1449,
+    1995,
+    1526
+   ],
+   "reading_order": 11,
+   "text": null,
+   "latex": "\\mathrm{Acc}(\\delta_{\\eta})-\\mathrm{Acc}(\\delta_{w})\\leq\\mathrm{E}\\left[\\sqrt{2\\,\\mathrm{KL}(\\eta(X)\\,\\|\\,w(X))}\\right]\\leq\\sqrt{2\\,\\mathrm{E}\\,[\\mathrm{KL}(\\eta(X)\\,\\|\\,w(X))]}=\\sqrt{2\\varepsilon}.",
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e235"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    231,
+    1594,
+    682,
+    1631
+   ],
+   "reading_order": 12,
+   "text": "A.4. Error decomposition",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e236"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    231,
+    1672,
+    2256,
+    1762
+   ],
+   "reading_order": 13,
+   "text": "Lemma A.1 (Composition of simulation errors). Let µh and ˆµh be the laws of sh under the real kernels and under the model kernels, started from the same s0. Then TV(ˆµH, µH) ≤ min{1, Hεsim}.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e237"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    230,
+    1814,
+    2263,
+    1914
+   ],
+   "reading_order": 14,
+   "text": "Proof. For h ≥ 1 and every measurable event E, µh(E) = ∫ Ph(E | s)µh-1(ds) and ˆµh(E) = ∫ ˆ Ph(E | s) ˆµh-1(ds). Adding and subtracting ∫ Ph(E | s) ˆµh-1(ds),",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e238"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    447,
+    1942,
+    2040,
+    2096
+   ],
+   "reading_order": 15,
+   "text": null,
+   "latex": "\\dot{\\mu}_{h}(E)-\\mu_{h}(E)=\\left\\{\\frac{\\left(\\dot{P}_{h}(E\\mid s)-P_{h}(E\\mid s)\\right)\\dot{\\mu}_{h-1}(d s)+\\int P_{h}(E\\mid s)\\left(\\dot{\\mu}_{h-1}-\\mu_{h-1}\\right)(d s)}{\\frac{\\langle\\dot{s}\\rangle}{\\mathrm{{TI}}}}\\right\\}^{1/h_{s+1}}\\ .",
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e239"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    230,
+    2131,
+    2256,
+    2232
+   ],
+   "reading_order": 16,
+   "text": "For every s, | ˆ Ph(E | s) - Ph(E | s)| ≤ TV( ˆ Ph(· | s), Ph(· | s)) ≤ εsim, so |(I)| ≤ εsim. The map s ↦→ Ph(E | s) takes values in [0, 1], so Equation (7) gives |(II)| ≤ TV(ˆµh-1, µh-1). Taking the supremum over E,",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e240"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    736,
+    2266,
+    1751,
+    2306
+   ],
+   "reading_order": 17,
+   "text": null,
+   "latex": "\\mathrm{TV}(\\dot{\\mu}_{h},\\mu_{h})\\leq\\varepsilon_{\\mathrm{sim}}+\\mathrm{TV}(\\dot{\\mu}_{h-1},\\mu_{h-1}),\\qquad h=1,\\cdot\\cdot\\cdot{\\cdot}{\\cdot}{\\cdot}{\\cdot}{\\cdot}{\\cdot}{\\cdot}{\\cdot}{\\cdot}{\\cdot}{\\cdot}{\\cdot}{\\cdot}{\\cdot}{\\cdot}{\\cdot}{\\cdot}{\\cdot}{\\cdot}{\\cdot}{\\cdot}{\\cdot}{\\cdot}{\\cdot}",
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e241"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    231,
+    2340,
+    1508,
+    2380
+   ],
+   "reading_order": 18,
+   "text": "Both chains start at s0, so TV(ˆµ0, µ0) = 0, and unrolling the recursion gives",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e242"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    540,
+    2414,
+    1947,
+    2454
+   ],
+   "reading_order": 19,
+   "text": null,
+   "latex": "\\mathrm{TV}(\\hat{\\mu}_{H},\\mu_{H})\\leq\\varepsilon_{\\mathrm{sim}}+\\mathrm{TV}(\\hat{\\mu}_{H-1},\\mu_{H-1})\\leq\\cdot\\cdot\\leq H\\varepsilon_{\\mathrm{sim}}+\\mathrm{TV}(\\hat{\\mu}_{0},\\mu_{0})=H\\varepsilon_{\\mathrm{sim}}.",
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e243"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    231,
+    2489,
+    1073,
+    2526
+   ],
+   "reading_order": 20,
+   "text": "Finally, TV ≤ 1 for any two probability measures.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e244"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    231,
+    2580,
+    2256,
+    2683
+   ],
+   "reading_order": 21,
+   "text": "Proof of Theorem 3.5. Value error. Fix (x, a) and write R(s) = R(x, a, s) and ˆR(s) = ˆR(x, a, s), so that Q(x, a) = EµH [R] and ˆ q(x, a) = EˆµH [ ˆR]. Then",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e245"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    292,
+    2708,
+    2195,
+    2976
+   ],
+   "reading_order": 22,
+   "text": null,
+   "latex": "\\begin{array}{r l}{{\\ddot{q}}(x,a)-Q(x,a)|=|\\Xi_{\\dot{\\mu}\\mu}[\\bar{R}-R|+|\\Xi_{\\dot{\\mu}\\mu}[R]-\\Xi_{\\mu,n}[R])|}\\\\ {\\leq\\int_{\\eta(\\mathbf{\\pi}\\neq\\Omega|\\Upsilon(\\bar{\\mu}\\bar{\\mu})\\cdot\\bar{\\kappa}_{\\mathrm{\\scriptsize{\\scriptsize{\\scriptsize{ren}}}}}[R]-\\Xi_{\\mu,n}[R]]}\\\\ {\\leq\\varepsilon_{\\mathrm{\\scriptsize{\\scriptsize{ren}}}}+\\Pi(\\bar{\\mu}\\mu)\\cdot\\bar{\\kappa}_{\\mathrm{\\scriptsize{\\scriptsize{\\scriptsize{\\scriptsize{\\scriptsize{\\scriptstyle{\\scriptstyle{\\scriptstyle{\\scriptstyle{\\scriptstyle{\\scriptstyle{\\small{\\scriptstyle{\\scriptstyle{\\scriptstyle{\\tiny(HiHi}}}}}}}}}}}}}}}}}}\\\\ {\\quad\\mathrm{({\\scriptstyle{\\mathrm{\\scriptsize{\\small{\\small{\\small{\\scriptstyle{\\scriptstyle{\\scriptstyle{\\small{\\scriptstyle{\\small{\\small{\\small{\\scriptstyle{\\scriptstyle{\\scriptstyle{\\small{\\scriptstyle{\\scriptstyle{\\scriptstyle{\\scriptstyle{\\scriptstyle{\\scriptstyle{\\scriptstyle{\\scriptstyle{\\scriptstyle{\\scriptstyle\\scriptstyle{\\scriptstyle{\\scriptstyle{\\scriptstyle{\\scriptstyle{\\scriptstyle{\\scriptstyle{\\scriptstyle{\\scriptstyle{\\scriptstyle{\\scriptstyle{\\scriptstyle{\\scriptstyle\\scriptstyle{\\scriptstyle{\\scriptstyle{\\scriptstyle\\scriptstyle{\\scriptstyle{\\scriptstyle{\\scriptstyle\\scriptstyle{\\scriptstyle{\\scriptstyle{\\scriptstyle{\\scriptstyle{\\scriptstyle\\scriptstyle{\\scriptstyle\\scriptstyle{\\scriptstyle{\\scriptstyle\\scriptstyle\\scriptstyle\\scriptstyle\\scriptstyle{\\scriptstyle{\\scriptstyle{\\scriptstyle{\\scriptstyle\\scriptstyle\\scriptstyle{\\scriptstyle{\\scriptstyle{\\scriptstyle{\\scriptstyle",
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e246"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    230,
+    282,
+    2263,
+    379
+   ],
+   "reading_order": 1,
+   "text": "Selection. Fix an instance with maxk|qk -Qk| ≤ ε, and let k⋆ ∈ argmaxk Qk and ˆ k ∈ argmaxk qk, so that qk⋆ ≤ qˆk . Then",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e247"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    787,
+    406,
+    1700,
+    512
+   ],
+   "reading_order": 2,
+   "text": null,
+   "latex": "\\begin{array}{c}{{Q_{k^{\\star}}-Q_{\\hat{k}}=\\left(Q_{k^{\\star}}-q_{k^{\\star}}\\right)+\\left(q_{k^{\\star}}-q_{\\hat{k}}\\right)+\\left(q_{\\hat{k}}-Q_{\\hat{k}}\\right)}}\\\\ {{\\leq\\varepsilon+0+\\varepsilon=2\\varepsilon.}}\\end{array}",
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e248"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    230,
+    544,
+    2256,
+    653
+   ],
+   "reading_order": 3,
+   "text": "Values lie in [0, 1], so the loss is also at most 1. If ˆ k does not maximize Q, then Qˆk is at most the second-best value and the loss is at least ∆(X); hence ∆(X) > 2ε forces Qˆk = Qk⋆ .",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e249"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    230,
+    680,
+    2256,
+    720
+   ],
+   "reading_order": 4,
+   "text": "Regret. For a simulate-then-evaluate selector, the value error holds for every candidate with ε = min{1, Hεsim} + εeval, so",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e250"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    736,
+    744,
+    1751,
+    798
+   ],
+   "reading_order": 5,
+   "text": null,
+   "latex": "\\mathrm{Reg}=\\mathbb{E}[Q_{k^{*}}(X)-Q_{{\\underline{{{k}}}}}(X)]\\leq2(\\operatorname*{min}\\{1,H\\varepsilon_{\\mathrm{sim}}\\}+\\varepsilon_{\\mathrm{eval}}).",
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e251"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    231,
+    821,
+    2116,
+    865
+   ],
+   "reading_order": 6,
+   "text": "For a direct value WRM with supX,k|qk(X) - Qk(X)| ≤ εw, the same argument with ε = εw gives Reg ≤ 2εw.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e252"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    231,
+    926,
+    1046,
+    963
+   ],
+   "reading_order": 7,
+   "text": "A.5. Objective mismatch in a restricted family",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e253"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    231,
+    997,
+    2256,
+    1140
+   ],
+   "reading_order": 8,
+   "text": "Proof of Proposition 3.6. True values. Under candidate ak the outcome is s′ = (y, ξ1, . . . , ξd) with independent coordinates y ∼ Bern(qk) and ξj ∼ Bern(mk), and the reward is R(s′ ) = y. Hence Qk = E[y] = qk, and q1 > q2 makes a1 the higher-value candidate.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e254"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    230,
+    1178,
+    2256,
+    1265
+   ],
+   "reading_order": 9,
+   "text": "Likelihood fit. The tied-rate family models all 1 + d coordinates of candidate k as independent Bern(θk). The population log-likelihood of candidate k is",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e255"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    578,
+    1295,
+    1909,
+    1421
+   ],
+   "reading_order": 10,
+   "text": null,
+   "latex": "\\ell_{k}(\\theta)=\\operatorname{\\mathbb{E}}\\left[y\\log\\theta+(1-y)\\log(1-\\theta)+\\sum_{j=1}^{d}\\left(\\xi_{j}\\log\\theta+(1-\\xi_{j})\\log(1-\\theta)\\right)\\right]",
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e256"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    680,
+    1449,
+    1604,
+    1489
+   ],
+   "reading_order": 11,
+   "text": null,
+   "latex": "=(q_{k}+d m_{k})\\log\\theta+(1+d-q_{k}-d m_{k})\\log(1-\\theta).",
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e257"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    895,
+    1553,
+    1584,
+    1646
+   ],
+   "reading_order": 12,
+   "text": null,
+   "latex": "\\ell_{k}^{\\prime}(\\theta)=\\frac{q_{k}+d m_{k}}{\\theta}-\\frac{1+d-q_{k}-d m_{k}}{1-\\theta}",
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e258"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    231,
+    1521,
+    445,
+    1556
+   ],
+   "reading_order": 13,
+   "text": "Its derivative",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e259"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    231,
+    1661,
+    990,
+    1698
+   ],
+   "reading_order": 14,
+   "text": "is strictly decreasing on (0, 1) and vanishes at",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e260"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    230,
+    1811,
+    910,
+    1846
+   ],
+   "reading_order": 15,
+   "text": "which is therefore the unique maximizer.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e261"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    230,
+    1873,
+    2263,
+    1971
+   ],
+   "reading_order": 16,
+   "text": "Selection. With the exact evaluator, the world model's value estimate is the model's mean of the reward bit, ˆ qk = Eˆ θk [y] = ˆ θk . Then",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e262"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    676,
+    1970,
+    1811,
+    2062
+   ],
+   "reading_order": 17,
+   "text": null,
+   "latex": "\\hat{q}_{2}-\\hat{q}_{1}=\\frac{(q_{2}+d m_{2})-(q_{1}+d m_{1})}{1+d}=\\frac{d(m_{2}-m_{1})-(q_{1}-q_{2})}{1+d},",
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e263"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    230,
+    2078,
+    2256,
+    2167
+   ],
+   "reading_order": 18,
+   "text": "which is positive exactly when d(m2 -m1) > q1 - q2. In that case the selector chooses a2 on every instance, with value regret Q1 - Q2 = q1 - q2.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e264"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    230,
+    2202,
+    2256,
+    2292
+   ],
+   "reading_order": 19,
+   "text": "Reward-only fit. Fitting the same family to the reward bit alone maximizes qk log θ + (1 - qk) log(1 - θ), whose unique maximizer is θk = qk by the same derivative argument with d = 0. The estimates are (q1, q2), and the argmax is a1.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e265"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    230,
+    2327,
+    1211,
+    2364
+   ],
+   "reading_order": 20,
+   "text": "Example. With q = (0.8, 0.3), m = (0.1, 0.9), and d = 10,",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e266"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    587,
+    2389,
+    1900,
+    2482
+   ],
+   "reading_order": 21,
+   "text": null,
+   "latex": "{\\hat{\\theta}}_{1}={\\frac{0.8+10\\cdot0.1}{11}}={\\frac{1.8}{11}}\\approx0.164,\\qquad{\\hat{\\theta}}_{2}={\\frac{0.3+10\\cdot0.9}{11}}={\\frac{9.3}{11}}\\approx0.845,",
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e267"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    231,
+    2502,
+    1765,
+    2542
+   ],
+   "reading_order": 22,
+   "text": "and d(m2 - m1) = 8 > 0.5 = q1 - q2, so the selector picks a2 with regret 0.8 - 0.3 = 0.5.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e268"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    228,
+    2577,
+    1668,
+    2613
+   ],
+   "reading_order": 23,
+   "text": "Winner probability. For independent reward bits with ties broken uniformly at random,",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e269"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    846,
+    2639,
+    1641,
+    2829
+   ],
+   "reading_order": 24,
+   "text": null,
+   "latex": "\\begin{array}{l}{{\\eta_{1}=\\mathbb{P}[y_{1}=1,\\ y_{2}=0]+{\\frac{1}{2}}\\,\\mathbb{P}[y_{1}=y_{2}]}}\\\\ {{=\\ q_{1}(1-q_{2})+{\\frac{1}{2}}\\left(q_{1}q_{2}+(1-q_{1})(1-q_{2})\\right)}}\\end{array}",
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e270"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    230,
+    2851,
+    2256,
+    2988
+   ],
+   "reading_order": 25,
+   "text": "which is 0.75 in the example. Even the Bayes preference selector, which picks a1, is right with probability 0.75, and the likelihood-fitted world model, which picks a2, is right with probability 0.25. The construction concerns population objectives in this tied-rate family.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e271"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1101,
+    1704,
+    1386,
+    1797
+   ],
+   "reading_order": 26,
+   "text": null,
+   "latex": "\\hat{\\theta}_{k}=\\frac{q_{k}+d p n_{k}}{1+d},",
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e272"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    231,
+    287,
+    914,
+    331
+   ],
+   "reading_order": 1,
+   "text": "B. Idealized Gaussian Screening",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e273"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    231,
+    375,
+    2256,
+    460
+   ],
+   "reading_order": 2,
+   "text": "Cheap judges let an agent screen more candidates. To ask how much breadth can compensate for accuracy, we leave the bounded setting of Section 2 and adopt the classical model of comparative judgment (Thurstone, 1927).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e274"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    230,
+    490,
+    2261,
+    630
+   ],
+   "reading_order": 3,
+   "text": "Assumption B.1 (Idealized Gaussian screening). On an instance, candidate values Vk and fixed judge scores Sk form independent and identically distributed pairs (Vk, Sk), k ∈ [K], each bivariate normal with value mean µV , value spread σ, score mean µS, score spread σS, and correlation ρ ∈ [0, 1].",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e275"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    231,
+    656,
+    2256,
+    755
+   ],
+   "reading_order": 4,
+   "text": "Lemma B.2 (Pairwise accuracy determines correlation). Under Assumption B.1, the pairwise accuracy of the judge is p = P[Si > Sj | Vi > Vj] = 1 2 + 1π arcsinρ.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e276"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    230,
+    771,
+    1721,
+    826
+   ],
+   "reading_order": 5,
+   "text": "Theorem B.3 (Screening law). Under Assumption B.1, selecting ˆ k = argmaxk Sk yields",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e277"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    794,
+    867,
+    2259,
+    922
+   ],
+   "reading_order": 6,
+   "text": null,
+   "latex": "\\mathbb{E}[V_{k}]-\\mathbb{E}[V_{k}]=\\rho\\,\\sigma\\,e_{K},\\qquad e_{K}=\\mathbb{E}[\\operatorname*{max}_{k\\leq K}Z_{k}],",
+   "eq_number": "(9)",
+   "page_num": 15,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e278"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    231,
+    937,
+    2263,
+    1057
+   ],
+   "reading_order": 7,
+   "text": "where Z1, . . . , ZK are independent standard normal and eK is their expected maximum; eK increases in K, e2 = 1/√π, and eK ≤ √2 lnK.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e279"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    231,
+    1083,
+    2256,
+    1181
+   ],
+   "reading_order": 8,
+   "text": "Corollary B.4 (Breadth compensates slowly). A judge with correlation ρW screening KW candidates matches the expected gain of one with ρR > ρW screening KR only if eKW ≥ (ρR/ρW)eKR , which requires KW ≥ exp((ρR/ρW)2 e2KR /2).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e280"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    229,
+    1898,
+    2256,
+    2023
+   ],
+   "reading_order": 9,
+   "text": "Figure 6. In the idealized Gaussian model, breadth compensates for accuracy only slowly. (a) Lemma B.2 maps pairwise accuracy p to correlation ρ. (b) Expected gain ρ eK in units of σ (Theorem B.3) for illustrative p = 0.615 and p = 0.794: the p = 0.615 judge needs K = 907 candidates to match the p = 0.794 judge at K = 8. Curves are analytic and are not fitted to the agents studied here.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e281"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    230,
+    2081,
+    2263,
+    2366
+   ],
+   "reading_order": 10,
+   "text": "Theorem B.3 is the breeder's equation of quantitative genetics (Falconer &Mackay, 1996): response to selection equals intensity times accuracy times spread. For illustrative pairwise accuracies of 0.615 and 0.794, the levels reported for an LLM judge and measured for ForeCritic on different test sets, Lemma B.2 gives ρ = 0.35 and 0.80, and the first judge needs at least 175 and exactly 907 candidates to match what the second obtains from 8 (Figures 6 and 7). The conclusion depends on the idealization: Gaussian values are unbounded, a pairwise selector need not define a global score, accuracy against a noisy winner is not accuracy against expected value, and whether breadth pays also depends on the cost of generating candidates.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e282"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    231,
+    2434,
+    425,
+    2471
+   ],
+   "reading_order": 11,
+   "text": "B.1. Proofs",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e283"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    231,
+    2512,
+    2256,
+    2598
+   ],
+   "reading_order": 12,
+   "text": "Proof of Lemma B.2. Fix i ̸= j and let U = Vi - Vj and W = Si - Sj . The pairs (Vi, Si) and (Vj , Sj) are independent and identically distributed, so",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e284"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    472,
+    2645,
+    2015,
+    2756
+   ],
+   "reading_order": 13,
+   "text": null,
+   "latex": "\\begin{array}{c}{{\\mathrm{Var}(U)=\\mathrm{Var}(V_{i})+\\mathrm{Var}(V_{j})=2\\sigma^{2},~~~~~~\\mathrm{Var}(W)=\\mathrm{Zor}(S_{i})+\\mathrm{Var}(S_{j})=2\\sigma_{S}^{2},}}\\\\ {{\\mathrm{Cov}(U,W)=\\mathrm{Cov}(V_{i},S_{i})+\\mathrm{Cov}(V_{j},S_{j})-\\mathrm{Cov}(V_{i},S_{j})-\\mathrm{Cov}(V_{i},S_{i})=2\\rho\\sigma\\sigma_{S}-0.}}\\end{array}",
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e285"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    231,
+    2809,
+    1359,
+    2846
+   ],
+   "reading_order": 14,
+   "text": "Hence (U,W) is a centered bivariate normal vector with correlation",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e286"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    904,
+    2897,
+    1588,
+    3005
+   ],
+   "reading_order": 15,
+   "text": null,
+   "latex": "\\frac{\\mathrm{Cbov}(U,W)}{\\sqrt{\\mathrm{Var}(U)\\,\\mathrm{Var}(W)}}=\\frac{\\ 2\\rho\\sigma\\sigma_{S}}{\\sqrt{2\\sigma^{2}\\cdot2\\sigma_{S}^{2}}}=\\rho.",
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e287"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    231,
+    285,
+    2257,
+    379
+   ],
+   "reading_order": 1,
+   "text": "Sheppard's formula (Sheppard, 1899) for such a vector gives P[U > 0,W > 0] = 14 + 1 2π arcsin ρ, and P[U > 0] = 12 by symmetry. Therefore",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 16,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e288"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    534,
+    426,
+    1953,
+    543
+   ],
+   "reading_order": 2,
+   "text": null,
+   "latex": "p=\\mathbb{P}[W>0\\mid U>0]={\\frac{\\mathbb{P}[U>0,\\ W>0]}{\\mathbb{P}[U>0]}}={\\frac{{\\frac{1}{4}}+{\\frac{1}{2\\pi}}\\arcsin\\rho}{{\\frac{1}{2}}}}={\\frac{1}{2}}+{\\frac{1}{\\pi}}\\arcsin\\rho.",
+   "eq_number": null,
+   "page_num": 16,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e289"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    231,
+    605,
+    2263,
+    691
+   ],
+   "reading_order": 3,
+   "text": "Proof of Theorem B.3. Conditional mean. Set Zk = (Sk - µS)/σS, so that Z1, . . . , ZK are independent standard normal. For a bivariate normal pair,",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 16,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e290"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    807,
+    688,
+    1680,
+    785
+   ],
+   "reading_order": 4,
+   "text": null,
+   "latex": "\\mathbb{E}[V_{k}\\mid S_{k}]=\\mu_{V}+\\rho\\,{\\frac{\\sigma}{\\sigma_{S}}}\\left(S_{k}-\\mu_{S}\\right)=\\mu_{V}+\\rho\\sigma Z_{k}.",
+   "eq_number": null,
+   "page_num": 16,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e291"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    230,
+    814,
+    2256,
+    904
+   ],
+   "reading_order": 5,
+   "text": "The pairs are independent across candidates, so Vk is independent of (Sj)j̸=k given Sk, and E[Vk | S1, . . . , SK] = E[Vk | Sk ].",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 16,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e292"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    230,
+    932,
+    1730,
+    987
+   ],
+   "reading_order": 6,
+   "text": "Selected value. The index ˆ k = argmaxk Sk = argmaxk Zk is a function of the scores, so",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 16,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e293"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    760,
+    1033,
+    1727,
+    1390
+   ],
+   "reading_order": 7,
+   "text": null,
+   "latex": "\\begin{array}{l l}{\\operatorname{\\mathbb{E}}[V_{\\hat{k}}\\mid S_{1},\\ldots,S_{K}]=\\sum_{k=1}^{K}\\mathbf{1}\\{{\\hat{k}}=k\\}\\operatorname{E}[V_{k}\\mid S_{1},\\ldots,S_{K}]}\\\\ {\\operatorname{\\qquad}=\\mu_{V}+\\rho\\sigma Z_{\\hat{k}}=\\mu_{V}+\\rho\\sigma\\mathbf{E}_{\\hat{k}<K}^{}}\\end{array}",
+   "eq_number": null,
+   "page_num": 16,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e294"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    230,
+    1444,
+    2074,
+    1492
+   ],
+   "reading_order": 8,
+   "text": "Taking expectations gives E[Vˆk ] = µV + ρσeK, and E[Vk] = µV for every fixed k, which proves Equation (9).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 16,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e295"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    229,
+    1519,
+    1438,
+    1559
+   ],
+   "reading_order": 9,
+   "text": "Monotonicity. maxk≤K+1 Zk ≥ maxk≤K Zk pointwise, so eK+1 ≥ eK.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 16,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e296"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    229,
+    1586,
+    2256,
+    1688
+   ],
+   "reading_order": 10,
+   "text": "Two candidates. Using max(a, b) = 12 (a + b) + 12 |a - b| and Z1 - Z2 ∼ N(0, 2), whose absolute value has mean √2 · √2/π,",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 16,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e297"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    755,
+    1697,
+    1732,
+    1790
+   ],
+   "reading_order": 11,
+   "text": null,
+   "latex": "e_{2}={\\frac{1}{2}}\\mathrm{fE}[Z_{1}+Z_{2}]+{\\frac{1}{2}}\\mathrm{fE}|Z_{1}-Z_{2}|=0+{\\frac{1}{2}}\\cdot{\\frac{2}{\\sqrt{\\pi}}}={\\frac{1}{\\sqrt{\\pi}}}.",
+   "eq_number": null,
+   "page_num": 16,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e298"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    230,
+    1849,
+    743,
+    1886
+   ],
+   "reading_order": 12,
+   "text": "Upper bound. For every t > 0,",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 16,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e299"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    307,
+    1934,
+    2180,
+    2221
+   ],
+   "reading_order": 13,
+   "text": null,
+   "latex": "\\begin{array}{r l}{\\exp(t\\,e_{K})\\leq\\mathbb{E}{\\Big[}\\exp(t\\,\\operatorname*{max}_{k}Z_{k}){\\Big]}}&{({\\mathrm{~denstris~sinequaily,~exp~comvex}})}\\\\ {\\geq\\equiv\\mathbb{E}{\\Big[}\\operatorname*{max}_{k}{\\mathrm{exp(tZ_{k})}}{\\Big]}\\leq\\sum_{k=1}^{K}\\mathbb{E}{\\big[}\\exp(t\\,Z_{k}){\\Big]}}&{({\\mathrm{~onstrine{larkige~termsis~sit~sis~ermosit~sigat~nost~nos~thetris~simen}})}\\\\ {=K\\exp(t^{2}/2)}&{(\\operatorname{tmaxrimentionsigeraisensigalersins~sigatmosis~connsisisisis~sisin})}\\end{array}",
+   "eq_number": null,
+   "page_num": 16,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e300"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    230,
+    2250,
+    2256,
+    2372
+   ],
+   "reading_order": 14,
+   "text": "Taking logarithms and dividing by t, eK ≤ (lnK)/t + t/2. The right-hand side is minimized at t = √2 lnK, where it equals √2 ln K.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 16,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e301"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    231,
+    2445,
+    2256,
+    2531
+   ],
+   "reading_order": 15,
+   "text": "Proof of Corollary B.4. By Theorem B.3, the two judges gain ρWσeKW and ρRσeKR over the average candidate. The first matches the second exactly when",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 16,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e302"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    850,
+    2569,
+    1637,
+    2666
+   ],
+   "reading_order": 16,
+   "text": null,
+   "latex": "\\rho_{W}\\sigma e_{K_{W}}\\geq\\rho_{R}\\sigma e_{K_{R}}~\\Longleftrightarrow~e_{K_{W}}\\geq\\frac{\\rho_{R}}{\\rho_{W}}~e_{K_{R}}.",
+   "eq_number": null,
+   "page_num": 16,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e303"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    231,
+    2684,
+    2256,
+    2803
+   ],
+   "reading_order": 17,
+   "text": "Since eKW ≤ √2 lnKW, this requires √2 lnKW ≥ (ρR/ρW) eKR , that is, lnKW ≥ (ρR/ρW)2 e2KR /2; exponentiating gives the bound.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 16,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e304"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    231,
+    2845,
+    2256,
+    2987
+   ],
+   "reading_order": 18,
+   "text": "Lemma B.5 (Knockout compounding). In a single-elimination bracket over K = 2m candidates, suppose that, in every round and conditionally on having survived, the best candidate wins its match with probability p, independently of earlier rounds. Then it is selected with probability pm = Klog2 p .",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 16,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e305"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    231,
+    293,
+    2254,
+    379
+   ],
+   "reading_order": 1,
+   "text": "Proof. Let Br be the event that the best candidate wins its match in round r. It is selected exactly when B1 ∩ · · · ∩Bm occurs, so by the chain rule and the assumption,",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e306"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    565,
+    422,
+    1922,
+    548
+   ],
+   "reading_order": 2,
+   "text": null,
+   "latex": "\\mathbb{P}[B_{1}\\cap\\cdot\\cdot\\cdot\\leftarrow]\\,B_{m}]=\\prod_{r=1}^{m}\\mathbb{P}[B_{r}\\mid B_{1}\\cap\\cdot\\cdot\\cdot\\cap B_{r-1}]=p^{m}=2^{m\\log_{2}p}=K^{\\log_{2}p}.",
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e307"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    230,
+    619,
+    2257,
+    754
+   ],
+   "reading_order": 3,
+   "text": "The conditional accuracy in Lemma B.5 is the accuracy of the best candidate against its actual opponents, which generally differs from the average pairwise accuracy over all pairs; the lemma is an idealization, not a prediction for the tournaments of Section 4.3.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e308"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    231,
+    822,
+    618,
+    859
+   ],
+   "reading_order": 4,
+   "text": "B.2. Numerical values",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e309"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    229,
+    1540,
+    2261,
+    1702
+   ],
+   "reading_order": 5,
+   "text": "Figure 7. The expected maximum of K standard normals grows like √lnK. eK = ∫ zKϕ(z)Φ(z)K-1 dz by numerical integration, with ϕ and Φ the standard normal density and distribution function, against the bound √2 ln K of Theorem B.3. Multiplying K by 128, from 8 to 1024, multiplies eK by 2.3. The marked points give the catch-up example: e907 is ρR/ρW = 2.26 times e8.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e310"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    231,
+    1801,
+    2257,
+    2038
+   ],
+   "reading_order": 6,
+   "text": "Catch-up example. For illustrative pairwise accuracies pW = 0.615 and pR = 0.794, Lemma B.2 gives ρW = 0.3535 and ρR = 0.7978. Matching the pR judge at KR = 8 requires eKW ≥ (ρR/ρW) e8 = 3.2131. Corollary B.4 gives KW ≥ 174.5, so at least 175; numerically e906 = 3.21298 and e907 = 3.21330, so the smallest sufficient KW is 907. A Monte Carlo check with 100,000 draws per setting, for ρ ∈ {0, 0.35, 0.8} and K ∈ {2, 8, 32}, matches Equation (9) and Lemma B.2 within five standard errors; this verifies the formulas, not their fit to real agents.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e311"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    231,
+    2114,
+    1082,
+    2159
+   ],
+   "reading_order": 7,
+   "text": "C. Data, Training, and Inference Details",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e312"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    231,
+    2200,
+    2261,
+    2536
+   ],
+   "reading_order": 8,
+   "text": "Partitions. We split the 18,438 source pairs of the corpus once, before training, into five partitions: 5,000 pairs for training, 250 for development, 250 for calibration, 500 for an internal test, and 12,438 for the final test. No source pair, and no identical unordered pair of programs, appears in two partitions; tasks are shared across partitions, and a program can appear in pairs of different partitions. Development pairs select the checkpoint, calibration pairs fit the temperature, and the internal test is a check run once; the final test carries the main results, scored once with the full input and once without the data report. Of its 12,438 pairs, 5,996 contain at least one program absent from training and 501 contain two. A few identical program pairs carry conflicting labels in the source corpus; we keep them as they are.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e313"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    231,
+    2602,
+    2263,
+    2988
+   ],
+   "reading_order": 9,
+   "text": "Model and optimization. ForeCritic keeps the backbone of the released Kev-9B, Qwen3.5-9B-Base, frozen in BF16, and initializes the LoRA adapter (rank 16, α = 32, dropout 0.05) and the pointer head from Kev-9B (Palmer, 2026); only these two parts are trained. The pointer head consists of the two affine projections of Equation (5), from 4,096 to 256 dimensions. Each training pair is rendered in three input formats (full JSON, JSON without the data report, and sectioned text) and in both candidate orders, and each epoch draws one of the six variants per pair, so the model sees every pair once per epoch in a varying surface form. We minimize Equation (6) with AdamW (weight decay 0.01, gradient clipping at 1.0) at learning rates of 10−5 for the adapter and 2 × 10−5 for the head, with 5% linear warm-up and cosine decay to 10% of the peak. An effective batch of 32 pairs (micro-batch 1, gradient accumulation 4, eight GPUs) gives 628 updates over four epochs. Inputs",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e314"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    231,
+    294,
+    2256,
+    379
+   ],
+   "reading_order": 1,
+   "text": "are never truncated; the longest has about 46K tokens. Training on eight A800 GPUs takes 4.18 hours, including loading and validation.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 18,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e315"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    231,
+    443,
+    2259,
+    629
+   ],
+   "reading_order": 2,
+   "text": "Selection and calibration. We keep the checkpoint with the highest development accuracy, breaking ties by lower NLL; this is the final, fourth-epoch checkpoint, at 78.4% development accuracy. We then fit the temperature T of Equation (5) by minimizing NLL on the calibration partition over a logarithmic grid, which gives T = 1.086 for ForeCritic and T = 12.29 for Kev-9B. Neither step uses final-test labels.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 18,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e316"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    231,
+    684,
+    2256,
+    763
+   ],
+   "reading_order": 3,
+   "text": "Input format. A request places all content in a state and asks one question with two short options. The following synthetic request illustrates the schema; real candidates are complete programs.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 18,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e317"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    230,
+    1183,
+    2256,
+    1268
+   ],
+   "reading_order": 4,
+   "text": "The response is the chosen option with a probability for each option. Main results score the original order once; swapping is used only as training augmentation and in the order analysis of Section D.3.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 18,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e318"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    231,
+    1344,
+    685,
+    1389
+   ],
+   "reading_order": 5,
+   "text": "D. Additional Results",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 18,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e319"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    231,
+    1431,
+    1408,
+    1468
+   ],
+   "reading_order": 6,
+   "text": "D.1. Shared-pair comparison with Qwen and an earlier adaptation",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 18,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e320"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    229,
+    2104,
+    2257,
+    2229
+   ],
+   "reading_order": 7,
+   "text": "Figure 8. On the 9,879 pairs common to all evaluations, only the execution-adapted models clearly exceed chance. Pairwise accuracy on the same pairs and labels; the models differ in weights, inputs, and training. Kev fine-tune v1 is an earlier adaptation with a different recipe and split. Labels on the right give ForeCritic's paired advantage, which is significant against every model.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 18,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e321"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    231,
+    2289,
+    2257,
+    2424
+   ],
+   "reading_order": 8,
+   "text": "Figure 8 places the two Qwen judges, the released Kev-9B, and an earlier adaptation on the 9,879 final-test pairs that every evaluation covers. Reasoning raises Qwen3.5-9B from 52.82% to 53.12%, and neither adaptation trained on these pairs. The earlier adaptation reaches 60.82%; the recipe of Section 4.2 reaches 79.89%.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 18,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e322"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    231,
+    2491,
+    647,
+    2529
+   ],
+   "reading_order": 9,
+   "text": "D.2. Probability quality",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 18,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e323"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    230,
+    2571,
+    2256,
+    2756
+   ],
+   "reading_order": 10,
+   "text": "Temperature scaling lowers Kev-9B's NLL from 1.525 to 0.685 and its ECE from 0.345 to 0.025, but its accuracy stays at 54.53%, and above τ = 0.6 it accepts no decision at all (Figure 9). For ForeCritic, scaling changes NLL only from 0.4364 to 0.4332 and ECE from 0.0251 to 0.0163, because the raw probabilities are already close to calibrated. Raising τ from 0.5 to 0.95 shrinks ForeCritic's accepted share from 100% to 25.2% and raises its accuracy from 79.4% to 97.3%.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 18,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e324"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    231,
+    2823,
+    591,
+    2861
+   ],
+   "reading_order": 11,
+   "text": "D.3. Transfer details",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 18,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e325"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    230,
+    2903,
+    2256,
+    2988
+   ],
+   "reading_order": 12,
+   "text": "The transfer candidates are the 48 programs with a public validation metric that ForeAgent executed with ForeCritic as its selector on ten MLE-Dojo tasks; one task, random-acts-of-pizza, also occurs in ForeCritic’s training corpus. Both",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 18,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e326"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    267,
+    827,
+    568,
+    853
+   ],
+   "reading_order": 1,
+   "text": "lower is better for all three",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 19,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e327"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    230,
+    1261,
+    2256,
+    1446
+   ],
+   "reading_order": 2,
+   "text": "judges receive the same fields and question; ForeCritic reads compact JSON, and DeepSeek-V4.1-Flash reads the fields as text with temperature 0, at most 200 output tokens, and reasoning disabled. The accuracy difference stays insignificant when whole tasks are resampled. Probabilities recovered from the logged confidences have an approximate ECE of 0.037 without refitting the temperature, and a threshold of 0.7 keeps 90 of 182 judgments (49.5%) with 72 correct (80.0%).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 19,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e328"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    229,
+    935,
+    2263,
+    1151
+   ],
+   "reading_order": 3,
+   "text": "Figure 9. Temperature scaling refines an already calibrated ForeCritic and repairs Kev-9B's probabilities but not its accuracy; ForeCritic's confidence trades coverage for accuracy. Final test, 12,438 pairs. (a) NLL, Brier score summed over the two classes, and ECE over ten bins, before and after temperature scaling; accuracy is unchanged by scaling (54.53% for Kev-9B, 79.44% for ForeCritic). (b) Fraction of decisions kept and their accuracy when only decisions with chosen-class probability at least τ are accepted; thresholds were not tuned on these labels.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 19,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e329"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    229,
+    2076,
+    2263,
+    2201
+   ],
+   "reading_order": 4,
+   "text": "Figure 10. On fresh agent candidates, ForeCritic is more accurate in each presentation order but less order-consistent than DeepSeek. 91 pairs from ten MLE-Dojo tasks. (a) Accuracy in each order and, for ForeCritic, after averaging the two orders' probabilities. (b) Each pair judged in both orders is right twice, right once (the two orders disagree), or wrong twice.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 19,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e330"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    231,
+    2334,
+    2256,
+    2532
+   ],
+   "reading_order": 5,
+   "text": "Order consistency and averaging. After mapping both orders back to the same programs, ForeCritic makes the same choice on 69 of 91 pairs (75.8%): 53 are right in both orders, 16 wrong in both, and 22 split (Figure 10); DeepSeek is consistent on 82.4%. If the presentation order carries no information about the winner, the swap σ of the two candidates satisfies η(σX) = ση(X). The order-averaged predictor ¯w(X) = 12 [w(X) + σw(σX)] then satisfies",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 19,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e331"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    419,
+    2592,
+    2068,
+    2741
+   ],
+   "reading_order": 6,
+   "text": null,
+   "latex": "\\begin{array}{l l}{\\mathbb{E}[-\\log\\bar{w}_{Y}(X)]=\\mathbb{E}\\Bigl[-\\log{\\Bigl(}{\\frac{1}{2}}w_{Y}(X)+{\\frac{1}{2}}{\\big(}\\sigma w(\\sigma X){\\bigr)}_{Y}{\\Bigr)}}&{\\qquad}&{\\qquad}&{\\qquad}\\\\ {\\leq{\\frac{1}{2}}\\mathbb{E}[-\\log w_{Y}(X)]+{\\frac{1}{2}}\\mathbb{E}[-\\log(\\sigma w(\\sigma X))_{Y}]}\\end{array}",
+   "eq_number": null,
+   "page_num": 19,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e332"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    230,
+    2803,
+    2263,
+    2988
+   ],
+   "reading_order": 7,
+   "text": "so its excess cross-entropy, and with it the bound of Proposition 3.4, is no worse than the mean over the two orders. Averaging ForeCritic's two probabilities per pair yields 63 of 91 correct (69.23%), an insignificant change of -1.10 points from the mean single-order accuracy; in this sample, order averaging neither helps nor clearly hurts accuracy, at the price of a second forward pass.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 19,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e333"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    231,
+    287,
+    829,
+    331
+   ],
+   "reading_order": 1,
+   "text": "E. Agent Integration Details",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 20,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e334"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    230,
+    373,
+    2263,
+    659
+   ],
+   "reading_order": 2,
+   "text": "Settings. All runs use DeepSeek-V4.1-Flash for code generation with temperature 0.5, at most 20 generations per step, a 6-hour task limit, a 3,600-second execution timeout, and a final repair budget of 2. AIDE and ML-Master start from 5 drafts and search with a verification budget of 0; ForeAgent starts from 3 drafts with batches of 10 and threshold τ = 0.7 on the chosen-class probability, judging each pair in one order with the first position alternating across comparisons (Algorithm 2). AIDE and ForeAgent use a fixed seed; ML-Master does not expose one. Each configuration contributes one scored run per task.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 20,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e335"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    230,
+    713,
+    1730,
+    750
+   ],
+   "reading_order": 3,
+   "text": "Algorithm 2 Confidence-gated pairwise tournament with a WRM (ForeAgent integration)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 20,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e336"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    231,
+    1670,
+    2261,
+    2006
+   ],
+   "reading_order": 4,
+   "text": "Cost accounting. Task time is a run's elapsed wall-clock time from start to scored submission. It includes the data report, code generation, every selector call, and the final execution with up to two repairs, and it excludes loading ForeCritic, which the service does once before the runs. The 446 ForeCritic comparisons in the 30 runs took about 560 seconds of logged service time in total, including queueing (median 1.2 seconds). Each comparison is one prefill over the task, report, and both programs, with no decoding. One-time costs lie outside task time: adaptation took 4.18 hours on eight A800 GPUs (33.4 GPU-hours), and the 5,000 training labels reuse executions from the Predict-Before-Execute corpus. Code generation calls the same model in every configuration.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 20,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e337"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    230,
+    2072,
+    2263,
+    2258
+   ],
+   "reading_order": 5,
+   "text": "Per-task results and re-scoring. We re-scored all 30 ForeCritic submissions independently against the private test answers (Figure 11). Averaged over tasks, the native scores are 0.5994 for AIDE, 0.6088 for ML-Master, and 0.6068 for ForeAgent. A few long tasks account for much of the time: aerial-cactus for AIDE (45 minutes) and ForeAgent (27 minutes), and crowdflower-weather for ForeAgent (76 minutes).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 20,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e338"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    231,
+    2324,
+    2256,
+    2610
+   ],
+   "reading_order": 6,
+   "text": "Original and Jev selectors. The original-selector and Jev rows of Table 2 use the same agent configuration, tasks, and scoring as the ForeCritic runs. In the original AIDE and ML-Master, candidates are executed during search; in the original ForeAgent, an LLM judge settles the tournament. We report their mean native scores and mean task times, which follow the same definitions; their per-task values are not reproduced here. Because native metrics differ in scale and direction, these means summarize each configuration rather than measure a common quantity, and with one run per task we do not test the differences for significance.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 20,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e339"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    229,
+    2021,
+    2261,
+    2192
+   ],
+   "reading_order": 1,
+   "text": "Figure 11. With ForeCritic as selector, the three agents are within 4% of each other on five of ten tasks, and a few long tasks dominate task time. One scored run per task. (a) Relative gap between each agent's native score and the best of the three on that task, taking the metric direction into account (0 is the best); under each task are its metric, direction, and best score, and the bottom row gives the mean native scores of Table 2. (b) Task time in minutes.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 21,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e340"
+  }
+ ],
+ "preannotation": {
+  "tool": "docling (layout + text layer) + pix2tex (LaTeX)",
+  "version": "2.145.0",
+  "pix2tex_version": "0.1.4",
+  "date": "2026-11-16T08:32:23+00:00",
+  "options": {
+   "do_ocr": false,
+   "do_table_structure": false,
+   "do_formula_enrichment": false
+  },
+  "dpi": 300,
+  "pages_total": 21,
+  "pages_kept": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21
+  ],
+  "max_pages": 0,
+  "dropped_labels": {
+   "picture": 11,
+   "table": 3,
+   "code": 3
+  },
+  "suspect_equations": [
+   "e212",
+   "e227",
+   "e246",
+   "e251",
+   "e285",
+   "e300"
+  ],
+  "status": "needs_human_correction"
+ }
+}

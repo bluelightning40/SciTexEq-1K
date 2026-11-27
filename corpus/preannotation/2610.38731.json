@@ -1,0 +1,4236 @@
+{
+ "arxiv_id": "2610.38731",
+ "metadata": {
+  "title": "Value Function-Guided MPPI for Hierarchical Planning and Control in Off-Road Autonomous Navigation",
+  "category": "cs.RO",
+  "queried_category": "cs",
+  "date": "2026-10-28T19:25:23Z",
+  "link": "https://arxiv.org/abs/2610.38731"
+ },
+ "split": "train",
+ "pages": [
+  {
+   "page_num": 1,
+   "image": "2610.38731_page_1.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 2,
+   "image": "2610.38731_page_2.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 3,
+   "image": "2610.38731_page_3.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 4,
+   "image": "2610.38731_page_4.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 5,
+   "image": "2610.38731_page_5.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 6,
+   "image": "2610.38731_page_6.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 7,
+   "image": "2610.38731_page_7.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 8,
+   "image": "2610.38731_page_8.png",
+   "width": 2550,
+   "height": 3300
+  }
+ ],
+ "entities": [
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    228,
+    309,
+    2322,
+    451
+   ],
+   "reading_order": 1,
+   "text": "Value Function-Guided MPPI for Hierarchical Planning and Control in Off-Road Autonomous Navigation",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e1"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    598,
+    529,
+    1950,
+    578
+   ],
+   "reading_order": 2,
+   "text": "Anoushka Alavilli1 , Raymond Song1 , Guanya Shi1 , and Jeff Schneider1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e2"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    681,
+    1245,
+    1835
+   ],
+   "reading_order": 3,
+   "text": "Abstract-Autonomous navigation in off-road terrain is commonly achieved using hierarchical control and planning architectures that rely on explicit cost maps and one-way information flow from a high-level planner to a low-level controller, decoupling planning from the true execution cost experienced during control. We propose a hierarchical planning and control framework in which information flows bidirectionally, allowing the low-level controller to guide trajectory selection at the planning level. The highest level of the hierarchy is a Model Predictive Path Integral (MPPI) control-style planner that determines optimal trajectories and passes these waypoints to a pretrained low-level reinforcement learning (RL) controller. Rather than drawing from an explicit cost map, our MPPI planner leverages the value function of the RL controller as an implicit cost representation. In this formulation, MPPI serves as a trajectory exploration mechanism, while the lowlevel controller's value function guides the search. To account for the distribution shift seen by the value function between training and evaluation, we propose an online policy evaluation process that adapts the value function to unseen driving experiences, and we demonstrate this adaptation in unseen off-road simulation environments. We evaluate our approach in a high-fidelity off-road driving simulator across a range of challenging terrain conditions and compare its performance against a baseline MPPI controller. The results demonstrate that our method achieves safer and more effective navigation to goal locations while eliminating the need for explicit cost maps and enabling tighter coupling between planning and control.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e3"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    543,
+    1894,
+    927,
+    1930
+   ],
+   "reading_order": 4,
+   "text": "I. INTRODUCTION",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e4"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    1969,
+    1245,
+    2652
+   ],
+   "reading_order": 5,
+   "text": "Autonomous navigation in off-road environments requires vehicles to safely traverse from a start to a goal location while interacting with complex, unstructured terrain. This task is challenging due to both terrain properties, such as low traction in sand or deformability of mud, and terrain geometries, including steep slopes, ditches, and uneven surfaces that can induce unsafe vehicle dynamics such as excessive pitch and roll. While there is substantial prior work on perceiving and modeling both categories of terrain features, in this work we focus specifically on planning and control under challenging terrain geometries. Our goal is to enable a vehicle to safely navigate from start to goal by selecting and executing trajectories that avoid or carefully traverse geometrically hazardous regions.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e5"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    2668,
+    1245,
+    2853
+   ],
+   "reading_order": 6,
+   "text": "Central to this work is the notion that the true “cost” of traversing terrain is highly dependent on the control that is deployed. For example, take the situation of a vehicle driving down a steep slope. The vehicle might experience unsafe",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e6"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    680,
+    2325,
+    1014
+   ],
+   "reading_order": 7,
+   "text": "toppling if it passes over the slope quickly, but it could also feasibly pass over the slope safely at a lower speed. Therefore, the “cost” of this hill is not only dependent on the hill geometry but also on the control law deployed. Results from works such as [12] validate this hypothesis in their findings that velocity observations aid in predicting costs of trajectory traversal.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e7"
+  },
+  {
+   "type": "text_block",
+   "subtype": "footnote",
+   "bbox": [
+    260,
+    2913,
+    956,
+    2941
+   ],
+   "reading_order": 8,
+   "text": "*This work was not supported by any organization",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e8"
+  },
+  {
+   "type": "text_block",
+   "subtype": "footnote",
+   "bbox": [
+    225,
+    2945,
+    1245,
+    3055
+   ],
+   "reading_order": 9,
+   "text": "1 The authors are with the Robotics Institute, Carnegie Mellon University, Pittsburgh, PA 15213, USA. {apalavil, rysong, guanyas, jeff4}@andrew.cmu.edu",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e9"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    1028,
+    2325,
+    2060
+   ],
+   "reading_order": 10,
+   "text": "Model Predictive Path Integral (MPPI) control [30] is a powerful method that has had much demonstrated success in autonomous locomotion, both in off-road and agile locomotion tasks [13], [11], [9], [23], [1]. Key to MPPI's success are the parallelizable open-loop dynamics rollouts, the optimization costs for which are generally determined from a learned or predefined cost map of the terrain. These cost maps can be learned via methods such as semantic and geometric assessment [26] or via self-supervised learning [22], [18]. Simultaneously, reinforcement learning (RL) policies have demonstrated strong performance in learning control laws for agile robots [24], [16], [17], [20]. Unlike traditional cost maps, which assign costs based primarily on terrain understanding, RL policies learn value functions that estimate expected return under the control behavior they induce. Consequently, these value functions provide an implicit estimate of trajectory cost conditioned on the control policy. This raises a natural question: rather than relying on an explicit cost map, can we instead use a policy's learned value function as a measure of terrain drivability for navigation?",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e10"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    2075,
+    2325,
+    2857
+   ],
+   "reading_order": 11,
+   "text": "In traditional hierarchical autonomy stacks, information flows top-down: a high-level planner proposes trajectories, and a low-level controller attempts to track these trajectories, as in [15]. This decoupling can lead to repeated failures when the planned trajectories are not feasible under the true execution dynamics of the controller, and particularly in off-road environments where terrain-vehicle interactions are complex and highly nonlinear [11]. In our hierarchical algorithm, the low-level controller actively informs the planning process. By using the value function of the low-level RL controller to provide an estimate of the expected return under its own control policy, the planner naturally selects trajectories that the robot is expected to be able to traverse. This enables the planner to favor trajectories that not only meet navigation goal requirements but also are realizable by the low-level tracking controller.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e11"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    2872,
+    2325,
+    3057
+   ],
+   "reading_order": 12,
+   "text": "Our hierarchical algorithm effectively induces an implicit cost map, shaped by the controller’s learned understanding of terrain difficulty and vehicle limitations, without requiring explicit terrain labeling or cost map learning. By leveraging",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e12"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    1676,
+    1245,
+    2011
+   ],
+   "reading_order": 1,
+   "text": "the value function as an execution-aware cost signal, we en- able planning to account for the coupled effects of terrain and control without explicitly modeling them. This perspective frames cost maps not as standalone learned representations of the environment but as quantities that can be implicitly derived from the capabilities and limitations of the control policy itself.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e13"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    225,
+    1326,
+    2325,
+    1562
+   ],
+   "reading_order": 2,
+   "text": "Fig. 1: Overview of our value-guided planning framework. We pre-train RL policies to provide both an actor πθ(s) and a value function Vϕ(s). MPPI samples candidate trajectories and evaluates them using a cost that combines goal progress with the negative value estimate, treating -Vϕ(s) as a control-aware cost. The selected trajectory is executed by the policy, and the resulting experience can be used to update the value function online. This enables planning to be guided by the expected performance of the controller without requiring an explicit cost map.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e14"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    267,
+    2025,
+    1116,
+    2060
+   ],
+   "reading_order": 3,
+   "text": "We summarize our main contributions as follows:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e15"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    267,
+    2083,
+    1245,
+    2218
+   ],
+   "reading_order": 4,
+   "text": "The first formulation of MPPI that uses, as a cost function, the negative expected return estimated by a pretrained RL value function.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e16"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    267,
+    2232,
+    1245,
+    2368
+   ],
+   "reading_order": 5,
+   "text": "A hierarchical planning framework with bidirectional feedback between planning and control, enabling online adaptation that mitigates repeated control failures.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e17"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    267,
+    2382,
+    1245,
+    2617
+   ],
+   "reading_order": 6,
+   "text": "An off-road navigation algorithm that can plug into a real autonomy stack with ease, as the algorithm does not use privileged information from the simulator that cannot be adequately replicated using sensory inputs from onboard systems.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e18"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    267,
+    2631,
+    1245,
+    2716
+   ],
+   "reading_order": 7,
+   "text": "A new perspective on the form and role of cost maps for off-road driving.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e19"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    225,
+    2758,
+    1245,
+    2844
+   ],
+   "reading_order": 8,
+   "text": "A. Costmap Learning, Traversability Estimation, and Dynamics Modeling",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e20"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    2872,
+    1245,
+    3057
+   ],
+   "reading_order": 9,
+   "text": "Prior work in off-road navigation has focused on learning terrain representations for planning and control, typically through costmaps, traversability estimation, or learned dy- namics models. These methods differ in their observation",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e21"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    1676,
+    2325,
+    1762
+   ],
+   "reading_order": 10,
+   "text": "modality, how they are trained, and in the type of information they aim to predict.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e22"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    1774,
+    2325,
+    2309
+   ],
+   "reading_order": 11,
+   "text": "Explicit Terrain Representations. Approaches such as [26] and [22] learn dense bird's-eye view (BEV) representations from sensor data using offline supervision. [26] constructs traversability costmaps from sparse LiDAR and uses inpainting for occluded regions. [22] extends this approach to camera-based perception, predicting multi-layer terrain representations for both ground and ceiling structure. While [22] incorporates self-supervised depth completion and pseudo-labeling, it relies on manually annotated data. These BEV maps integrate well with planning but require curated datasets and do not adapt online.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e23"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    2324,
+    2325,
+    3057
+   ],
+   "reading_order": 12,
+   "text": "Recent work reduces reliance on manual labels by leveraging self-supervision from onboard sensing and interaction. [9] learns BEV elevation and traversability maps using hindsight labels, while works such as [19] learn terrain affordances directly from real-world experience. [4] extends this to online adaptation by continuously updating a visual traversability model using LiDAR supervision. Other approaches include using proprioceptive feedback to aid in visual understanding [5], or contrastive learning for traversability estimation [18]. Uncertainty-aware traversability estimation has also been explored [7], [4]. While these methods improve scalability and generalization, they typically produce static cost predictions not explicitly conditioned on the controller. Some works [3] partly account for this gap directly by predicting traversal speed in their cost maps.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e24"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    231,
+    1245,
+    616
+   ],
+   "reading_order": 1,
+   "text": "Our approach assumes that 3D elevation data is sufficient for estimating terrain traversability. In practice, terrain semantics may provide additional information about properties such as deformability (e.g., mud or sand). In this work, however, we focus on the planning-control interface rather than perception. Our framework is compatible with richer perceptual inputs, which could be incorporated into the RL policy observations without changing the overall algorithm.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e25"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    628,
+    1245,
+    1313
+   ],
+   "reading_order": 2,
+   "text": "Learning Costmaps from Demonstration and Interaction. In [29], an explicit discretized costmap is learned by minimizing the discrepancy between expert and MPPIgenerated state visitation distributions, favoring routes from MPPI that are similar to those taken by the expert. WVN [8], which addresses traversability for quadrupedal robots, also uses human trajectory data but in a different manner. The robot learns from a few minutes of human data and correlates poor velocity tracking with lower traversability scores. After the inital data collection phase, the robot navigates by itself using its learned costmap. Thus, both of these approaches learn where the robot should travel, whereas ours jointly considers the terrain and the control policy that influences how robot executes the route.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e26"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    1327,
+    1245,
+    2210
+   ],
+   "reading_order": 3,
+   "text": "SALON [28] uses self-supervision to associate BEV terrain features with costs measured during prior traversal. It learns a velocity-conditioned costmap that predicts expected \"roughness\" (quantified by IMU and suspension readings) and a speedmap that estimates the maximum speed allowable under a user-specified roughness limit. Similar to SALON, METAVerse [25] also uses self-supervised learning from physical vehicle-terrain interactions to continuously adapt cost predictions in real time. METAVerse associates LiDAR geometry and speed with traversability cost quantified by vertical acceleration and then adapts a neural costmap predictor using gradient updates from recent experience. Our work is similar in motivation to both of these works; however, our MPPI cost formulation captures a tradeoff between terrain difficulty and goal progress. By training the value function with a reward that jointly considers progress as well as controller and terrain penalties, our planner may select a rougher yet feasible route for goal-reaching tasks.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e27"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    2222,
+    1245,
+    2808
+   ],
+   "reading_order": 4,
+   "text": "Learned Dynamics for Planning. An adjacent line of work learns predictive models of vehicle dynamics for use in planning. Methods such as [23] predict dynamics from proprioception and local terrain geometry as part of their MPPI framework. Other works, such as [11], rely strictly on odometry and proprioception by using a \"hybrid\" architecture. Works such as [10] improve upon this category of approach by incorporating visual terrain information in the dynamics model predictions to better capture terrain interactions. These methods implicitly capture terrain difficulty and are useful for predictions over short horizons while cost maps serve as a method for longer-horizon cost analysis.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e28"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    2820,
+    1245,
+    3057
+   ],
+   "reading_order": 5,
+   "text": "Online Adaptation of Learned Models. Several works address the challenge of adapting to novel or out-ofdistribution environments through online learning. In perception, methods such as [4] and [5] use self-supervision to continuously update visual models during deployment.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e29"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    231,
+    2325,
+    466
+   ],
+   "reading_order": 6,
+   "text": "In contrast, other approaches such as [21] adapt the control model itself to allow model-based controllers such as MPPI to better reflect the current terrain conditions. In our method, we adapt the value function of our RL policy to better predict the costs experienced during deployment.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e30"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    481,
+    2325,
+    815
+   ],
+   "reading_order": 7,
+   "text": "Overall, prior work either learns explicit traversability maps or short-horizon dynamics models to assess costs. In contrast, our approach does not learn a model and instead uses a learned value function to provide a control-aware estimate of terrain difficulty that directly shapes trajectory optimization, bridging control and planning without requiring explicit costmap supervision or dynamics modeling.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e31"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1305,
+    858,
+    2083,
+    894
+   ],
+   "reading_order": 8,
+   "text": "B. Value Functions for Planning and Control",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e32"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    922,
+    2325,
+    2004
+   ],
+   "reading_order": 9,
+   "text": "Recent work has explored incorporating value functions into model predictive control (MPC) to mitigate the myopic behavior induced by short planning horizons. TD-MPC [14] learns a parametric Q-value function via temporal difference learning alongside a latent dynamics model, and uses this value function to estimate the terminal return of sampled trajectories. To assess the costs of non-terminal waypoints, TD-MPC uses a jointly-learned reward function that is separate from the value function. In contrast, [15] proposes a non-parametric alternative by treating a sampling-based planner as an approximate value function, where each node encodes a cost-to-go estimate that can be queried during control. Both approaches use value functions to bootstrap the terminal cost of trajectories, improving long-horizon reasoning without increasing planning complexity. However, these methods either rely on learned reward models and extensive training [14] or assume access to a global planning structure or map [15], which may not be available in unseen environments. In contrast, our approach uses a learned value function not only as a terminal bootstrap but also as a dense, waypoint-wise cost that shapes the trajectory over a local horizon rather than across a global map.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e33"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1676,
+    2047,
+    1954,
+    2083
+   ],
+   "reading_order": 10,
+   "text": "II. METHODS",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e34"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1305,
+    2110,
+    1684,
+    2146
+   ],
+   "reading_order": 11,
+   "text": "A. RL Policy Training",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e35"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    2174,
+    2325,
+    2708
+   ],
+   "reading_order": 12,
+   "text": "We first train a low-level RL controller to track waypoint sequences. All training and evaluations are conducted in the Johnson Valley environment in BeamNG [2]. The controller is trained using Proximal Policy Optimization (PPO) [24]. Training waypoint trajectories are constructed from over 3.5K meters of human-teleoperated driving trajectories collected in the simulator. At each timestep, the policy receives as input the next waypoints along these trajectories and is trained to track them. The learned policy outputs continuous control commands (steering and throttle) to follow the waypoint sequence.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e36"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    2722,
+    2325,
+    3057
+   ],
+   "reading_order": 13,
+   "text": "The policy observation consists of (i) the distance and heading to the next N = 3 waypoints, (ii) the vehicle’s current speed, and (iii) a 6 × 6 meter elevation map of the terrain directly in front of the vehicle, downsampled to 3 × 3. All observations are stacked over the previous three frames. The elevation map is derived from a nadir-pointing depth camera in the simulation and post-processed into a",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e37"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    2523,
+    1245,
+    3057
+   ],
+   "reading_order": 1,
+   "text": "local height map before being provided to the policy. We use only geometric terrain information and do not include semantic labels or other visual features. Because the map is generated directly from simulator depth measurements, it can be viewed as a ground-truth elevation observation and contains no unknown cells. Vegetation and rocks are present in the initial raw depth reading; however, because the elevation map is heavily downsampled, the effects of vegetation and small rocks are largely removed from the final height-map observation in practice. Importantly, vegetation does not alter the dynamics of the vehicle in the simulator.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e38"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    225,
+    1736,
+    1245,
+    2370
+   ],
+   "reading_order": 2,
+   "text": "Fig. 2: Comparison between baseline MPPI, our algorithm, and our algorithm with online adaptation. All trajectories were unseen during training. In (A), our method incurs damage midway through the trajectory, while the online adaptation variant avoids this region through online updates alone, without any prior knowledge that this region would cause damage. In (A), (B), and (E), the baseline MPPI algorithm becomes stuck and is unable to complete its planned route. In (C), our algorithm demonstrates its ability to follow existing trails, which provide safer traversal than off-trail terrain. In (D), our algorithm with online adaptation reaches the maximum time limit and does not complete the trajectory.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e39"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    231,
+    2325,
+    367
+   ],
+   "reading_order": 3,
+   "text": "The reward function (Eq. 1) penalizes unsafe behavior, including damage, vertical acceleration, and vertical jerk, while rewarding progress toward waypoints, as described by:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e40"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1362,
+    438,
+    2325,
+    545
+   ],
+   "reading_order": 4,
+   "text": null,
+   "latex": "\\begin{array}{l l}{{r(s,a)=\\beta_{1}\\Delta\\mathrm{waypt~dist}+\\beta_{2}\\Delta\\mathrm{damage}}}\\\\ {{{}}}&{{+\\beta_{3}\\mathrm{clip(jerk_{z})+\\beta_{4}\\mathrm{clip(aceleraion_{z}),}}}\\end{array}",
+   "eq_number": "(1)",
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e41"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    568,
+    2325,
+    654
+   ],
+   "reading_order": 5,
+   "text": "where β1, β2, β3, β4 are reward weights defined in the Appendix.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e42"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    668,
+    2325,
+    1401
+   ],
+   "reading_order": 6,
+   "text": "To integrate policy value estimates into planning, we additionally train a separate critic on single-waypoint tracking tasks. This critic observes only the next waypoint (N = 1) and is trained on episodes that terminate once the vehicle reaches within a distance dacceptance threshold of the waypoint. The training is otherwise unchanged from that of the waypoint-tracking policy. This design isolates the cost of executing short trajectory segments, enabling consistent evaluation of candidate trajectories within the MPPI framework. While a single-waypoint policy could also be used for control, we find it insufficient for stable driving at higher speeds due to the lack of lookahead information. See Fig. 1 for a summary of the policy and critic training as well as the Appendix for a complete list of all hyperparameters used in training.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e43"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1305,
+    1437,
+    1909,
+    1473
+   ],
+   "reading_order": 7,
+   "text": "B. MPPI with Critic Residual Cost",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e44"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    1500,
+    2325,
+    1785
+   ],
+   "reading_order": 8,
+   "text": "The second level of our hierarchical algorithm is an MPPIstyle planner that incorporates the pre-trained critic (Section II-A) as a residual cost. The planner samples trajectories in action space (steering and throttle) and propagates them forward using a kinematic bicycle model with Ackermann steering to produce candidate waypoint trajectories.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e45"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    1798,
+    2325,
+    2432
+   ],
+   "reading_order": 9,
+   "text": "The cost of each trajectory (Eq. 2) is computed as the sum of waypoint-wise costs along the trajectory. Each waypoint cost (Eq. 3) consists of (i) a Euclidean distance term that encourages progress toward the goal and (ii) a residual cost given by the negative expected return estimated by the pretrained critic. This residual term provides a control-aware measure of terrain difficulty. To ensure goal completion, the residual cost weight λres is set to zero when the vehicle is within one planning horizon of the goal, as described by Eq. 4. Let τ = {wi}Ni=1 denote a candidate trajectory containing N waypoints, oi denote the critic observation constructed at waypoint position wi, g denote the goal position, and dhorizon denote the planner's spatial horizon, 40 m.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e46"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1620,
+    2476,
+    2325,
+    2602
+   ],
+   "reading_order": 10,
+   "text": null,
+   "latex": "C(\\tau)~=~\\sum_{i=1}^{N}c\\bigl(w_{i},o_{i}\\bigr),",
+   "eq_number": "(2)",
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e47"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1337,
+    2663,
+    2325,
+    2711
+   ],
+   "reading_order": 11,
+   "text": null,
+   "latex": "c(w_{i},o_{i})\\ =\\ \\lambda_{\\mathrm{goul}}\\,\\|u_{i}-g\\|_{2}\\ +\\ \\lambda_{\\mathrm{res}}\\,\\alpha_{i}\\,\\big(\\,-\\,V_{\\mathrm{ppo}}(o_{i})\\big).",
+   "eq_number": "(3)",
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e48"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1502,
+    2772,
+    2325,
+    2885
+   ],
+   "reading_order": 12,
+   "text": null,
+   "latex": "\\alpha_{i}\\;=\\;\\left\\{\\!\\!\\begin{array}{c c}{{0,}}&{{\\mathrm{if~}\\left|\\left|w_{i}-g\\right|\\right|_{2}\\,\\le\\,d_{\\mathrm{horizon}},}}\\\\ {{1,}}&{{\\mathrm{otherwise,}}}\\end{array}\\right.",
+   "eq_number": "(4)",
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e49"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    2921,
+    2325,
+    3057
+   ],
+   "reading_order": 13,
+   "text": "To evaluate the critic at arbitrary points along sampled trajectories, we construct critic observations by holding non- terrain inputs (e.g., speed and waypoint spacing) fixed while",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e50"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    2822,
+    1245,
+    3057
+   ],
+   "reading_order": 1,
+   "text": "varying only the lookahead terrain observation. This isolates the contribution of terrain geometry to the critic’s value estimates, ensuring that differences in residual cost across trajectories arise from terrain variation rather than changes in control inputs or waypoint configuration.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e51"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    225,
+    1847,
+    1245,
+    2680
+   ],
+   "reading_order": 2,
+   "text": "Fig. 3: Comparison of pitch and vertical jerk violations across all 64 evaluation trajectories for the MPPI baseline ((A), (B)), our algorithm ((C), (D)), and our algorithm with online adaptation ((E), (F)). Panels (A), (C), and (E) show pitch violations exceeding 0.4 rad (22.9◦ ), while (B), (D), and (F) show vertical jerk violations exceeding 10e-2 m/s3 . The violations are colored by their severity and are no more than 0.7 rad. and 2 m/s3 for pitch and jerk respectively. The MPPI baseline includes an explicit pitch cost term, whereas our method is trained with a jerk penalty in the reward function. When divided into equally-spaced buckets of low, medium, and high violation severity, the MPPI baseline recorded 317, 51, and 19 jerk violations and 84, 0, and 0 pitch violations, respectively; ours recorded 22, 1, and 0 jerk violations and 11, 1, and 0 pitch violations; and ours with online adaptation recorded 31, 0, and 0 jerk violations and 1, 1, and 3 pitch violations.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e52"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    231,
+    2325,
+    616
+   ],
+   "reading_order": 3,
+   "text": "Lookahead terrain observations are obtained by sampling elevation patches from a nadir-pointing camera in the simulator centered at each waypoint along the trajectory. The planning horizon is limited to 40 m to reflect the range of typical onboard mapping systems, which can reliably provide local elevation maps up to 50 m or further [9], [27]. Notably, our method does not require access to a global map or semantic cost annotations.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e53"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1305,
+    662,
+    2325,
+    748
+   ],
+   "reading_order": 4,
+   "text": "C. Policy Evaluation for Critic Fine-Tuning and Continual Learning",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e54"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    778,
+    2325,
+    1112
+   ],
+   "reading_order": 5,
+   "text": "The pre-trained critic from Section II-A is further refined through an offline policy evaluation step. Due to the large, sparse, negative penalties in the reward function, the critic severely underestimates value, although it appropriately learns to estimate relative value correctly (for example, smooth terrain is estimated to have higher value than uneven terrain, but the values of both are underestimated).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e55"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    1127,
+    2325,
+    1661
+   ],
+   "reading_order": 6,
+   "text": "To recalibrate the critic, rollout data is collected by executing the pre-trained policy, pre-trained critic, and MPPI planner across all training trajectories to record observationreward pairs. Monte Carlo returns computed from these rollouts are then used to fine-tune the critic, reducing the gap between predicted value and actual return. The critic is trained for 1000 epochs on this dataset. The resulting critic maintains its ability to distinguish terrain difficulty while providing better-calibrated value estimates and is used in all subsequent experiments, both with and without online adaptation.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e56"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    1676,
+    2325,
+    2060
+   ],
+   "reading_order": 7,
+   "text": "To enable continual learning from driving experience, we incorporate an online adaptation mechanism. Every nupdate freq. = 10 control steps, newly collected rollout data is added to a replay buffer, and the value function is fine-tuned on the full replay buffer for 100 epochs. This online adaptation improves performance on unseen trajectories compared to the hierarchical algorithm without adaptation, as discussed in Section III.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e57"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1505,
+    2107,
+    2125,
+    2143
+   ],
+   "reading_order": 8,
+   "text": "III. EXPERIMENTAL RESULTS",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e58"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    2174,
+    2325,
+    2408
+   ],
+   "reading_order": 9,
+   "text": "We evaluate our algorithm through ablations and comparisons against baselines. We compare three algorithms: (i) our hierarchical algorithm without online adaptation, (ii) our hierarchical algorithm with online adaptation, and (iii) a baseline MPPI implementation.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e59"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    2423,
+    2325,
+    3057
+   ],
+   "reading_order": 10,
+   "text": "The baseline MPPI implementation uses a kinematic bicycle model (KBM) for forward rollouts and includes goal and pitch cost terms, which were implemented following [13]. We do not include additional cost terms from [13], such as rollover and semantic costs. The semantic cost is excluded to ensure a fair comparison, as our algorithm does not use semantic information. Our algorithm is deployed as described in Section II, using the offline fine-tuned critic from Section II-C. For the online variant, the critic is updated every nupdate freq. = 10 control steps (2 seconds), and finetuned for 100 epochs at each update. All implementation details and training hyperparameters for both the baseline and our method are provided in the Appendix.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e60"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    231,
+    1245,
+    865
+   ],
+   "reading_order": 1,
+   "text": "All algorithms are evaluated on 64 randomly generated start-goal pairs in the BeamNG Johnson Valley lakebed environment [2]. Although trajectories may pass through terrain seen during training, each trajectory includes at least some unseen terrain, and all have either an unseen start or goal waypoint. (See Fig. 4 (A) for a visualization of the training data coverage and start-goal evaluation waypoints.) The start-goal distances range from 70.0 m to 170.0 m to match the training distribution. Each episode is limited to 50 seconds (250 control steps at 5 Hz). All trajectories are theoretically feasible within this allotted time, and thus this limit provides a consistent time budget to evaluate traversal efficiency.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e61"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    225,
+    896,
+    1245,
+    931
+   ],
+   "reading_order": 2,
+   "text": "A. Trajectory-Level Behavior and Terrain-Aware Navigation",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e62"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    957,
+    1245,
+    1192
+   ],
+   "reading_order": 3,
+   "text": "Fig. 2 shows a qualitative comparison of trajectories generated by baseline MPPI, our method, and our method with online adaptation across representative unseen start-goal pairs. These examples highlight consistent differences in how each method reasons about terrain and selects paths.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e63"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    1205,
+    1245,
+    1539
+   ],
+   "reading_order": 4,
+   "text": "The baseline MPPI implementation tends to follow routes that remain close to the straight-line path between the start and goal, deviating only when necessary to reduce pitch cost. As a result, it frequently commits to traversing uneven or difficult terrain, which can lead to failure. This behavior is evident in Fig. 2(A), (B), and (E), where MPPI becomes stuck and is unable to complete the route.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e64"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    1552,
+    1245,
+    1936
+   ],
+   "reading_order": 5,
+   "text": "In contrast, our methods produce trajectories that better navigate difficult terrain. It often selects paths that deviate from the straight-line direction in order to avoid rough regions, even without explicit terrain labels. For example, in Fig. 2(C), our method follows an existing trail rather than cutting directly across uneven terrain, indicating that the learned value function captures preferences for safer, more traversable regions even when they are unseen.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e65"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    1948,
+    1245,
+    2681
+   ],
+   "reading_order": 6,
+   "text": "The online adaptation variant further improves this behavior by adjusting the value function during execution. This enables the system to react to local terrain conditions that were not fully captured during offline training. In Fig. 2(A), although the non-adaptive method incurs damage about halfway through the trajectory, the online adaptation variant avoids this region through online updates alone, without prior knowledge that it is unsafe (this can be seen in the region where the blue and green lines deviate in Fig. 2(A)). More broadly, the online method produces trajectories that more consistently avoid high-cost terrain and exhibit larger deviations when necessary. However, this adaptation is not always sufficient to guarantee success, as shown in Fig. 2(D), where the method reaches the time limit without completing the trajectory.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e66"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    2694,
+    1245,
+    2879
+   ],
+   "reading_order": 7,
+   "text": "Overall, these examples illustrate that our approach, particularly with online adaptation, leads to safer and more terrain-aware navigation compared to baseline MPPI, while maintaining the ability to generalize to unseen environments.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e67"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    225,
+    2909,
+    1133,
+    2945
+   ],
+   "reading_order": 8,
+   "text": "B. Quantitative Evaluation of Traversal Performance",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e68"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    2970,
+    1245,
+    3057
+   ],
+   "reading_order": 9,
+   "text": "1) High-level Performance Metrics and Failure Modes: Table I summarizes performance across all 64 evaluation",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e69"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    1863,
+    2325,
+    2745
+   ],
+   "reading_order": 10,
+   "text": "trajectories. Our method and its online variant succeed on 55 and 54 trajectories, respectively, compared to 35 for the MPPI baseline, demonstrating improved robustness in chal- lenging off-road terrain. We also report total distance trav- eled and displacement to quantify how much each method deviates from straight-line paths. Our methods exhibit signif- icantly higher distance-to-displacement ratios than the MPPI baseline, indicating less direct trajectories. This behavior re- flects the value function’s preference for smoother and safer terrain, and corresponds to reduced vertical jerk, acceleration, and orientation deviations (quantified in Table I), indicating more stable traversal. The online adaptation variant further amplifies this effect, often producing longer, more conserva- tive trajectories. While this can improve terrain avoidance, it also leads to increased path lengths and occasional failures due to exceeding the 250-step time budget. Additional failure modes across all methods include getting stuck on steep slopes and rocks.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e70"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1305,
+    1144,
+    2325,
+    1727
+   ],
+   "reading_order": 11,
+   "text": "TABLE I: Comparison of navigation performance and terrain interaction metrics across methods. Each algorithm is evaluated on 64 randomly sampled start-goal pairs, all unseen during training. Episodes terminate after a maximum of 50 seconds (250 control steps) and are marked as failures if the goal is not reached within this budget (denoted \"timeout\"). Other episodes terminate with the vehicle stuck (on a steep slope, for example), and these failures are denoted \"stuck.\" Reported values reflect trajectory statistics aggregated over all trials; lower values in Z-axis motion and orientation indicate smoother traversal. Note: p10 and p90 represent the 10th and 90th percentile of values, respectively.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e71"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1339,
+    260,
+    1447,
+    293
+   ],
+   "reading_order": 12,
+   "text": "Metric",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e72"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1698,
+    260,
+    1793,
+    293
+   ],
+   "reading_order": 13,
+   "text": "MPPI",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e73"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1914,
+    260,
+    2291,
+    293
+   ],
+   "reading_order": 14,
+   "text": "Ours Ours Online",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e74"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1339,
+    316,
+    1611,
+    349
+   ],
+   "reading_order": 15,
+   "text": "Task Performance",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e75"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1339,
+    351,
+    1558,
+    383
+   ],
+   "reading_order": 16,
+   "text": "Success (sum)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e76"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1674,
+    350,
+    2030,
+    384
+   ],
+   "reading_order": 17,
+   "text": "35 (55%) 55 (86%)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e77"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2118,
+    351,
+    2261,
+    383
+   ],
+   "reading_order": 18,
+   "text": "52 (81%)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e78"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1339,
+    386,
+    1444,
+    418
+   ],
+   "reading_order": 19,
+   "text": "Failure",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e79"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1674,
+    386,
+    2017,
+    418
+   ],
+   "reading_order": 20,
+   "text": "29 (45%) 9 (14%)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e80"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2118,
+    386,
+    2261,
+    418
+   ],
+   "reading_order": 21,
+   "text": "12 (19%)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e81"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1376,
+    420,
+    1462,
+    452
+   ],
+   "reading_order": 22,
+   "text": "Stuck",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e82"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1727,
+    420,
+    1764,
+    452
+   ],
+   "reading_order": 23,
+   "text": "28",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e83"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1945,
+    420,
+    1963,
+    452
+   ],
+   "reading_order": 24,
+   "text": "7",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e84"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2180,
+    420,
+    2199,
+    452
+   ],
+   "reading_order": 25,
+   "text": "6",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e85"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1376,
+    454,
+    1502,
+    486
+   ],
+   "reading_order": 26,
+   "text": "Timeout",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e86"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1736,
+    454,
+    1755,
+    486
+   ],
+   "reading_order": 27,
+   "text": "1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e87"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1945,
+    454,
+    1963,
+    486
+   ],
+   "reading_order": 28,
+   "text": "2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e88"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2180,
+    454,
+    2199,
+    486
+   ],
+   "reading_order": 29,
+   "text": "6",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e89"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1339,
+    495,
+    1621,
+    527
+   ],
+   "reading_order": 30,
+   "text": "Dist. Traveled (m)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e90"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1708,
+    495,
+    1783,
+    527
+   ],
+   "reading_order": 31,
+   "text": "5495",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e91"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1917,
+    495,
+    1991,
+    527
+   ],
+   "reading_order": 32,
+   "text": "9252",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e92"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2104,
+    486,
+    2273,
+    526
+   ],
+   "reading_order": 33,
+   "text": "1.29 × 105",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e93"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1339,
+    529,
+    1612,
+    561
+   ],
+   "reading_order": 34,
+   "text": "Displacement (m)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e94"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1708,
+    529,
+    1783,
+    561
+   ],
+   "reading_order": 35,
+   "text": "5157",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e95"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1917,
+    529,
+    1991,
+    561
+   ],
+   "reading_order": 36,
+   "text": "6966",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e96"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2152,
+    529,
+    2227,
+    561
+   ],
+   "reading_order": 37,
+   "text": "6813",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e97"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1339,
+    583,
+    1677,
+    623
+   ],
+   "reading_order": 38,
+   "text": "Z-axis Motion (×102 )",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e98"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1339,
+    624,
+    1498,
+    658
+   ],
+   "reading_order": 39,
+   "text": "z-jerk p10",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e99"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1713,
+    626,
+    1778,
+    658
+   ],
+   "reading_order": 40,
+   "text": "0.17",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e100"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1921,
+    626,
+    1987,
+    658
+   ],
+   "reading_order": 41,
+   "text": "0.14",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e101"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2157,
+    624,
+    2222,
+    658
+   ],
+   "reading_order": 42,
+   "text": "0.12",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e102"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1339,
+    659,
+    1498,
+    692
+   ],
+   "reading_order": 43,
+   "text": "z-jerk p90",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e103"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1713,
+    660,
+    1778,
+    692
+   ],
+   "reading_order": 44,
+   "text": "6.60",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e104"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1921,
+    660,
+    1987,
+    692
+   ],
+   "reading_order": 45,
+   "text": "2.75",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e105"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2157,
+    659,
+    2222,
+    692
+   ],
+   "reading_order": 46,
+   "text": "2.60",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e106"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1339,
+    693,
+    1523,
+    727
+   ],
+   "reading_order": 47,
+   "text": "z-jerk mean",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e107"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1671,
+    693,
+    2274,
+    727
+   ],
+   "reading_order": 48,
+   "text": "2.9 ± 5.9 1.27 ± 1.4 1.15 ± 1.3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e108"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1339,
+    728,
+    1517,
+    761
+   ],
+   "reading_order": 49,
+   "text": "z-accel p10",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e109"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1722,
+    729,
+    1769,
+    761
+   ],
+   "reading_order": 50,
+   "text": "1.2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e110"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1931,
+    729,
+    1977,
+    761
+   ],
+   "reading_order": 51,
+   "text": "0.6",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e111"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2166,
+    728,
+    2213,
+    761
+   ],
+   "reading_order": 52,
+   "text": "0.4",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e112"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1339,
+    762,
+    1517,
+    796
+   ],
+   "reading_order": 53,
+   "text": "z-accel p90",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e113"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1727,
+    763,
+    1764,
+    796
+   ],
+   "reading_order": 54,
+   "text": "32",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e114"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1935,
+    763,
+    1973,
+    796
+   ],
+   "reading_order": 55,
+   "text": "12",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e115"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2171,
+    762,
+    2208,
+    796
+   ],
+   "reading_order": 56,
+   "text": "11",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e116"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1339,
+    797,
+    1542,
+    830
+   ],
+   "reading_order": 57,
+   "text": "z-accel mean",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e117"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1680,
+    797,
+    2029,
+    830
+   ],
+   "reading_order": 58,
+   "text": "14 ± 17 5.4 ± 5.9",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e118"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2114,
+    796,
+    2265,
+    830
+   ],
+   "reading_order": 59,
+   "text": "4.8 ± 5.4",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e119"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1339,
+    852,
+    1736,
+    892
+   ],
+   "reading_order": 60,
+   "text": "Orientation (rad.) (×102 )",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e120"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1339,
+    895,
+    1485,
+    927
+   ],
+   "reading_order": 61,
+   "text": "Pitch p10",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e121"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1722,
+    895,
+    1769,
+    927
+   ],
+   "reading_order": 62,
+   "text": "2.0",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e122"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1931,
+    893,
+    1977,
+    927
+   ],
+   "reading_order": 63,
+   "text": "1.0",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e123"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2166,
+    893,
+    2213,
+    927
+   ],
+   "reading_order": 64,
+   "text": "1.0",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e124"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1339,
+    929,
+    1485,
+    961
+   ],
+   "reading_order": 65,
+   "text": "Pitch p90",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e125"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1727,
+    929,
+    1764,
+    961
+   ],
+   "reading_order": 66,
+   "text": "27",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e126"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1935,
+    928,
+    1973,
+    961
+   ],
+   "reading_order": 67,
+   "text": "20",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e127"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2171,
+    929,
+    2208,
+    961
+   ],
+   "reading_order": 68,
+   "text": "21",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e128"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1339,
+    964,
+    1510,
+    996
+   ],
+   "reading_order": 69,
+   "text": "Pitch mean",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e129"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1675,
+    962,
+    2030,
+    996
+   ],
+   "reading_order": 70,
+   "text": "13 ± 9.9 8.0 ± 7.6",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e130"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2114,
+    962,
+    2265,
+    996
+   ],
+   "reading_order": 71,
+   "text": "8.0 ± 7.9",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e131"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1339,
+    998,
+    1473,
+    1030
+   ],
+   "reading_order": 72,
+   "text": "Roll p10",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e132"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1722,
+    998,
+    1769,
+    1030
+   ],
+   "reading_order": 73,
+   "text": "2.0",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e133"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1931,
+    997,
+    1977,
+    1030
+   ],
+   "reading_order": 74,
+   "text": "1.0",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e134"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2166,
+    997,
+    2213,
+    1030
+   ],
+   "reading_order": 75,
+   "text": "1.0",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e135"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1339,
+    1033,
+    1473,
+    1065
+   ],
+   "reading_order": 76,
+   "text": "Roll p90",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e136"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1727,
+    1033,
+    1764,
+    1065
+   ],
+   "reading_order": 77,
+   "text": "26",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e137"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1935,
+    1033,
+    1973,
+    1065
+   ],
+   "reading_order": 78,
+   "text": "19",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e138"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2171,
+    1031,
+    2208,
+    1065
+   ],
+   "reading_order": 79,
+   "text": "18",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e139"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1339,
+    1067,
+    1497,
+    1099
+   ],
+   "reading_order": 80,
+   "text": "Roll mean",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e140"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1675,
+    1066,
+    2030,
+    1099
+   ],
+   "reading_order": 81,
+   "text": "12 ± 9.1 8.0 ± 7.9",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e141"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2115,
+    1066,
+    2264,
+    1099
+   ],
+   "reading_order": 82,
+   "text": "9.0 ± 7.0",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e142"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    2771,
+    2325,
+    3057
+   ],
+   "reading_order": 83,
+   "text": "2) Traversal Disturbance Metrics: Our method achieves lower peak and average vertical jerk and acceleration com- pared to both the baseline MPPI and the non-adaptive variant, indicating that the planned trajectories better account for terrain-induced disturbances and that our controller handles uneven terrain in a way that reduces disturbances. These",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e143"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    2016,
+    1245,
+    2649
+   ],
+   "reading_order": 1,
+   "text": "improvements are consistent across both lower (p10) and upper (p90) percentiles, suggesting that our approach reduces not only typical but also worst-case disturbances. Similarly, improvements in pitch and roll statistics show that our method more effectively avoids geometrically challenging terrain, resulting in smoother and more stable vehicle motion. The online adaptation variant further improves these metrics in most cases, achieving the lowest jerk and acceleration overall. These gains come alongside higher success rates, demonstrating that our approach improves both traversal safety and task completion, even though it follows less direct paths. Figure 3 shows trajectories traversed and locations of pitch and jerk violations for each algorithm.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e144"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    225,
+    1203,
+    1245,
+    1886
+   ],
+   "reading_order": 2,
+   "text": "Fig. 4: (A) Visualization of training data coverage and evaluation start-goal waypoints. (B) Trajectories traversed by the online adaptation variant of our algorithm, colored by the incurred reward as defined in Eq. 1. (C) and (D) show value estimates of the traversed terrain during execution for our algorithm without and with online adaptation, respectively. These value maps can be interpreted as implicit cost maps over the visited regions. After online adaptation, regions associated with lower reward decrease in value (i.e., appear lighter), reflecting updated terrain estimates. Despite this, the algorithm continues to favor on-trail paths, as they are predicted to have higher value than off-trail terrain. All colorbars are scaled between the 10th and 90th percentiles of the plotted values.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e145"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    2672,
+    1245,
+    3057
+   ],
+   "reading_order": 3,
+   "text": "3) Implicit Cost Map Visualization: We visualize the algorithm’s estimated value function along the executed trajectories as a heatmap over the traversed terrain in Fig. 4. This provides an interpretable view of the implicit cost map encoded by the learned value function. Regions pre- dicted to have higher value correspond to smoother and more traversable terrain, while rough or disruptive areas are assigned lower value. As expected, the value estimates",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e146"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    231,
+    2325,
+    317
+   ],
+   "reading_order": 4,
+   "text": "align with terrain quality, indicating that the learned model captures meaningful structure in the environment.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e147"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1434,
+    357,
+    2196,
+    392
+   ],
+   "reading_order": 5,
+   "text": "IV. CONCLUSIONS & FUTURE WORK",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e148"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    419,
+    2325,
+    1003
+   ],
+   "reading_order": 6,
+   "text": "In this paper, we introduced a hierarchical off-road navigation framework in which an MPPI-style planner uses the value function of a low-level RL controller as an executionaware cost signal. This coupling enables the planner to select trajectories that are both goal-directed and realizable under the controller's true behavior, without requiring explicit semantic cost maps. We also proposed an online policy evaluation procedure that adapts the value function during deployment, improving robustness on unseen terrain. Our results in high-fidelity simulation show that value-guided planning reduces vehicle disturbance and improves success rates compared to baseline MPPI.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e149"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    1016,
+    2325,
+    1500
+   ],
+   "reading_order": 7,
+   "text": "Future work will incorporate visual information to extend the value function beyond geometric terrain hazards to challenging terrain properties as well. While this work focuses on terrain geometries such as hills, ditches, and uneven surfaces, deployment in densely cluttered environments will require obstacle detection. We therefore plan to augment MPPI with a lethal obstacle cost for trajectories intersecting detected obstacles, while retaining the learned value function to evaluate controller-dependent terrain difficulty. Finally, we plan to validate the framework on a physical vehicle.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e150"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1705,
+    1540,
+    1925,
+    1576
+   ],
+   "reading_order": 8,
+   "text": "APPENDIX",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e151"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1305,
+    2906,
+    2325,
+    3042
+   ],
+   "reading_order": 9,
+   "text": "TABLE II: Hyperparameters used in all implementations. PPO policy training is performed using the standard StableBaselines3 implementation [6].",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e152"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1463,
+    1670,
+    1733,
+    1703
+   ],
+   "reading_order": 10,
+   "text": "Hyperparameter",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e153"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2046,
+    1670,
+    2136,
+    1703
+   ],
+   "reading_order": 11,
+   "text": "Value",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e154"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1463,
+    1734,
+    1783,
+    1766
+   ],
+   "reading_order": 12,
+   "text": "PPO Policy Training",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e155"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1463,
+    1779,
+    1880,
+    1811
+   ],
+   "reading_order": 13,
+   "text": "Training data coverage (m)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e156"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2015,
+    1770,
+    2165,
+    1810
+   ],
+   "reading_order": 14,
+   "text": "3.5 × 103",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e157"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1463,
+    1820,
+    1802,
+    1852
+   ],
+   "reading_order": 15,
+   "text": "Waypoint spacing (m)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e158"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2082,
+    1820,
+    2100,
+    1852
+   ],
+   "reading_order": 16,
+   "text": "4",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e159"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1463,
+    1862,
+    1965,
+    1894
+   ],
+   "reading_order": 17,
+   "text": "Waypoint acceptance thresh. (m)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e160"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2082,
+    1862,
+    2100,
+    1894
+   ],
+   "reading_order": 18,
+   "text": "3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e161"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1463,
+    1902,
+    1743,
+    1937
+   ],
+   "reading_order": 19,
+   "text": "Reward weight β1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e162"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2054,
+    1903,
+    2128,
+    1935
+   ],
+   "reading_order": 20,
+   "text": "1000",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e163"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1463,
+    1944,
+    1743,
+    1978
+   ],
+   "reading_order": 21,
+   "text": "Reward weight β2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e164"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2047,
+    1945,
+    2135,
+    1977
+   ],
+   "reading_order": 22,
+   "text": "-1000",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e165"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1463,
+    1985,
+    1743,
+    2020
+   ],
+   "reading_order": 23,
+   "text": "Reward weight β3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e166"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2057,
+    1986,
+    2125,
+    2019
+   ],
+   "reading_order": 24,
+   "text": "-100",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e167"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1463,
+    2027,
+    1743,
+    2061
+   ],
+   "reading_order": 25,
+   "text": "Reward weight β4",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e168"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2075,
+    2028,
+    2106,
+    2060
+   ],
+   "reading_order": 26,
+   "text": "-5",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e169"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1463,
+    2090,
+    1879,
+    2123
+   ],
+   "reading_order": 27,
+   "text": "MPPI-style Planner (Ours)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e170"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1463,
+    2133,
+    1783,
+    2165
+   ],
+   "reading_order": 28,
+   "text": "# Trajectory samples",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e171"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2063,
+    2133,
+    2119,
+    2165
+   ],
+   "reading_order": 29,
+   "text": "100",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e172"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1463,
+    2174,
+    1653,
+    2206
+   ],
+   "reading_order": 30,
+   "text": "Horizon (m)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e173"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2072,
+    2174,
+    2110,
+    2206
+   ],
+   "reading_order": 31,
+   "text": "40",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e174"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1463,
+    2216,
+    1802,
+    2248
+   ],
+   "reading_order": 32,
+   "text": "Waypoint spacing (m)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e175"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2082,
+    2216,
+    2100,
+    2248
+   ],
+   "reading_order": 33,
+   "text": "4",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e176"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1463,
+    2259,
+    1529,
+    2294
+   ],
+   "reading_order": 34,
+   "text": "λgoal",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e177"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2018,
+    2251,
+    2162,
+    2292
+   ],
+   "reading_order": 35,
+   "text": "1 × 10-3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e178"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1463,
+    2300,
+    1515,
+    2335
+   ],
+   "reading_order": 36,
+   "text": "λres",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e179"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2082,
+    2302,
+    2100,
+    2334
+   ],
+   "reading_order": 37,
+   "text": "1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e180"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1463,
+    2364,
+    1740,
+    2396
+   ],
+   "reading_order": 38,
+   "text": "Offline Finetuning",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e181"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1463,
+    2409,
+    1880,
+    2441
+   ],
+   "reading_order": 39,
+   "text": "Training data coverage (m)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e182"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2015,
+    2401,
+    2165,
+    2441
+   ],
+   "reading_order": 40,
+   "text": "3.5 × 103",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e183"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1463,
+    2451,
+    1605,
+    2483
+   ],
+   "reading_order": 41,
+   "text": "# Epochs",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e184"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2054,
+    2451,
+    2128,
+    2483
+   ],
+   "reading_order": 42,
+   "text": "1000",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e185"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1463,
+    2492,
+    1622,
+    2524
+   ],
+   "reading_order": 43,
+   "text": "Batch size",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e186"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2063,
+    2492,
+    2119,
+    2524
+   ],
+   "reading_order": 44,
+   "text": "256",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e187"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1463,
+    2555,
+    1744,
+    2587
+   ],
+   "reading_order": 45,
+   "text": "Online Adaptation",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e188"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1463,
+    2597,
+    1785,
+    2629
+   ],
+   "reading_order": 46,
+   "text": "Update frequency (s)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e189"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2082,
+    2597,
+    2100,
+    2629
+   ],
+   "reading_order": 47,
+   "text": "2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e190"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1463,
+    2638,
+    1605,
+    2670
+   ],
+   "reading_order": 48,
+   "text": "# Epochs",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e191"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2063,
+    2638,
+    2119,
+    2670
+   ],
+   "reading_order": 49,
+   "text": "100",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e192"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1463,
+    2680,
+    1622,
+    2712
+   ],
+   "reading_order": 50,
+   "text": "Batch size",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e193"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2063,
+    2680,
+    2119,
+    2712
+   ],
+   "reading_order": 51,
+   "text": "256",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e194"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1463,
+    2742,
+    1694,
+    2775
+   ],
+   "reading_order": 52,
+   "text": "MPPI Baseline",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e195"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1463,
+    2785,
+    1728,
+    2817
+   ],
+   "reading_order": 53,
+   "text": "Pitch cost weight",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e196"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2068,
+    2785,
+    2114,
+    2817
+   ],
+   "reading_order": 54,
+   "text": "0.5",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e197"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1463,
+    2826,
+    1724,
+    2858
+   ],
+   "reading_order": 55,
+   "text": "Goal cost weight",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e198"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2068,
+    2826,
+    2114,
+    2858
+   ],
+   "reading_order": 56,
+   "text": "1.0",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e199"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    619,
+    231,
+    851,
+    267
+   ],
+   "reading_order": 1,
+   "text": "REFERENCES",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e200"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    242,
+    299,
+    1245,
+    476
+   ],
+   "reading_order": 2,
+   "text": "Juan Alvarez-Padilla, John Z Zhang, Sofia Kwok, John M Dolan, and Zachary Manchester. Real-time whole-body control of legged robots with model-predictive path integral control. In 2025 IEEE International Conference on Robotics and Automation (ICRA), pages 14721-14727. IEEE, 2025.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e201"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    242,
+    485,
+    749,
+    514
+   ],
+   "reading_order": 3,
+   "text": "BeamNG GmbH. BeamNG.tech.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e202"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    242,
+    523,
+    1245,
+    663
+   ],
+   "reading_order": 4,
+   "text": "Xiaoyi Cai, Michael Everett, Jonathan R. Fink, and Jonathan P. How. Risk-aware off-road navigation via a learned speed distribution map. 2022 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS), pages 2931-2937, 2022.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e203"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    242,
+    672,
+    1245,
+    850
+   ],
+   "reading_order": 5,
+   "text": "Eric Chen, Cherie Ho, Mukhtar Maulimov, Chen Wang, and Sebastian Scherer. Learning-on-the-drive: Self-supervised adaptive long-range perception for high-speed offroad driving. In 2024 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS), pages 9588-9595, 2024.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e204"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    242,
+    859,
+    1245,
+    999
+   ],
+   "reading_order": 6,
+   "text": "Jiaqi Chen, Jonas Frey, Ruyi Zhou, Takahiro Miki, Georg Martius, and Marco Hutter. Identifying terrain physical parameters from vision - towards physical-parameter-aware locomotion and navigation. IEEE Robotics and Automation Letters, 9(11):9279-9286, 2024.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e205"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    242,
+    1008,
+    1245,
+    1112
+   ],
+   "reading_order": 7,
+   "text": "Antonin Raffin et al. Stable-baselines3: Reliable reinforcement learning implementations. Journal of Machine Learning Research, 22(268):1-8, 2021.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e206"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    242,
+    1120,
+    1245,
+    1261
+   ],
+   "reading_order": 8,
+   "text": "David D. Fan, Kyohei Otsu, Yuki Kubo, Anushri Dixit, Joel Burdick, and Ali-Akbar Agha-Mohammadi. Step: Stochastic traversability evaluation and planning for risk-aware off-road navigation. In Robotics: Science and Systems (RSS), 2021.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e207"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    242,
+    1270,
+    1245,
+    1410
+   ],
+   "reading_order": 9,
+   "text": "Jonas Frey, Matias Mattamala, Nived Chebrolu, Cesar Cadena, Maurice Fallon, and Marco Hutter. Fast Traversability Estimation for Wild Visual Navigation. In Proceedings of Robotics: Science and Systems, Daegu, Republic of Korea, July 2023.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e208"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    242,
+    1419,
+    1245,
+    1597
+   ],
+   "reading_order": 10,
+   "text": "Jonas Frey, Manthan Patel, Deegan Atha, Julian Nubert, David Fan, Ali Agha, Curtis Padgett, Patrick Spieler, Marco Hutter, and Shehryar Khattak. Roadrunner-learning traversability estimation for autonomous off-road driving. IEEE Transactions on Field Robotics, 1:192-212, 2024.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e209"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    225,
+    1606,
+    1245,
+    1784
+   ],
+   "reading_order": 11,
+   "text": "Jason Gibson, Anoushka Alavilli, Erica Tevere, Evangelos A. Theodorou, and Patrick Spieler. Dynamics modeling using visual terrain features for high-speed autonomous off-road driving. In 2025 IEEE International Conference on Robotics and Automation (ICRA), pages 9809-9815, 2025.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e210"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    225,
+    1793,
+    1245,
+    2008
+   ],
+   "reading_order": 12,
+   "text": "Jason Gibson, Bogdan Vlahov, David Fan, Patrick Spieler, Daniel Pastor, Ali-akbar Agha-Mohammadi, and Evangelos A. Theodorou. A multi-step dynamics modeling framework for autonomous driving in multiple environments. In Proceedings of the IEEE International Conference on Robotics and Automation (ICRA), pages 7959-7965. IEEE, 2023.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e211"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    225,
+    2017,
+    1245,
+    2158
+   ],
+   "reading_order": 13,
+   "text": "Mateo Guaman Castro, Samuel Triest, Wenshan Wang, Jason M. Gregory, Felix Sanchez, John G. Rogers III, and Sebastian Scherer. How does it feel? self-supervised costmap learning for off-road vehicle traversability, 2023.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e212"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    225,
+    2167,
+    1245,
+    2307
+   ],
+   "reading_order": 14,
+   "text": "Tyler Han, Alex Liu, Anqi Li, Alexander Spitzer, Guanya Shi, and Byron Boots. Model predictive control for aggressive driving over uneven terrain. In Robotics: Science and Systems (RSS), Delft, Netherlands, 2024.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e213"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    225,
+    2316,
+    1245,
+    2382
+   ],
+   "reading_order": 15,
+   "text": "Nicklas Hansen, Xiaolong Wang, and Hao Su. Temporal difference learning for model predictive control. In ICML, 2022.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e214"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    225,
+    2391,
+    1245,
+    2494
+   ],
+   "reading_order": 16,
+   "text": "Nathan Hatch and Byron Boots. The value of planning for infinitehorizon model predictive control. 2021 IEEE International Conference on Robotics and Automation (ICRA), pages 7372-7378, 2021.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e215"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    225,
+    2503,
+    1245,
+    2681
+   ],
+   "reading_order": 17,
+   "text": "Nicolas Manfred Otto Heess, TB Dhruva, Srinivasan Sriram, Jay Lemmon, Josh Merel, Greg Wayne, Yuval Tassa, Tom Erez, Ziyun Wang, S. M. Ali Eslami, Martin A. Riedmiller, and David Silver. Emergence of locomotion behaviours in rich environments. ArXiv, abs/1707.02286, 2017.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e216"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    225,
+    2690,
+    1245,
+    2755
+   ],
+   "reading_order": 18,
+   "text": "Jemin Hwangbo and et al. Learning agile and dynamic motor skills for legged robots. Science Robotics, 2019.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e217"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    225,
+    2764,
+    1245,
+    2905
+   ],
+   "reading_order": 19,
+   "text": "Sanghun Jung, JoonHo Lee, Xiangyun Meng, Byron Boots, and Alexander Lambert. V-strong: Visual self-supervised traversability learning for off-road navigation. In 2024 IEEE International Conference on Robotics and Automation (ICRA), pages 1766-1773, 2024.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e218"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    225,
+    2914,
+    1245,
+    3017
+   ],
+   "reading_order": 20,
+   "text": "Gregory Kahn, Pieter Abbeel, and Sergey Levine. Badgr: An autonomous self-supervised learning-based navigation system. IEEE Robotics and Automation Letters, 6(2):1312-1319, 2021.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e219"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1305,
+    237,
+    2325,
+    303
+   ],
+   "reading_order": 21,
+   "text": "Sergey Levine and et al. End-to-end training of deep visuomotor policies. JMLR, 2016.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e220"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1305,
+    312,
+    2325,
+    490
+   ],
+   "reading_order": 22,
+   "text": "Jacob Levy, Jason Gibson, Bogdan Vlahov, Carla Everett, David Fan, Ilia Krichevsky, Patrick Spieler, and Evangelos Theodorou. Metalearning online dynamics model adaptation in off-road autonomous driving. In Robotics: Science and Systems (RSS), Los Angeles, CA, USA, June 2025.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e221"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1305,
+    498,
+    2325,
+    714
+   ],
+   "reading_order": 23,
+   "text": "Xiangyun Meng, Nathan Hatch, Alexander Lambert, Anqi Li, Nolan Wagener, Matthew Schmittle, JoonHo Lee, Wentao Yuan, Zoey Chen, Samuel Deng, Greg Okopal, Dieter Fox, Byron Boots, and Amirreza Shaban. Terrainnet: Visual modeling of complex terrain for highspeed, off-road navigation. In Robotics: Science and Systems (RSS), Daegu, Republic of Korea, July 2023.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e222"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1305,
+    723,
+    2325,
+    863
+   ],
+   "reading_order": 24,
+   "text": "Pascal Roth, Jonas Frey, Cesar Cadena, and Marco Hutter. Learned perceptive forward dynamics model for safe and platform-aware robotic navigation. In Robotics: Science and Systems (RSS 2025), 2025.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e223"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1305,
+    872,
+    2325,
+    975
+   ],
+   "reading_order": 25,
+   "text": "John Schulman, Filip Wolski, Prafulla Dhariwal, Alec Radford, and Oleg Klimov. Proximal policy optimization algorithms. CoRR, abs/1707.06347, 2017.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e224"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1305,
+    984,
+    2325,
+    1125
+   ],
+   "reading_order": 26,
+   "text": "Junwon Seo, Taekyung Kim, Seongyong Ahn, and Kiho Kwak. Metaverse: Meta-learning traversability cost map for off-road navigation. In 2024 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS), pages 13190-13197, 2024.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e225"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1305,
+    1134,
+    2325,
+    1349
+   ],
+   "reading_order": 27,
+   "text": "Amirreza Shaban, Xiangyun Meng, JoonHo Lee, Byron Boots, and Dieter Fox. Semantic terrain classification for off-road autonomous driving. In Aleksandra Faust, David Hsu, and Gerhard Neumann, editors, Proceedings of the 5th Conference on Robot Learning, volume 164 of Proceedings of Machine Learning Research, pages 619-629. PMLR, 08-11 Nov 2022.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e226"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1305,
+    1358,
+    2325,
+    1573
+   ],
+   "reading_order": 28,
+   "text": "Matthew Sivaprakasam, Parv Maheshwari, Mateo Guaman Castro, Samuel Triest, Micah Nye, Steve Willits, Andrew Saba, Wenshan Wang, and Sebastian Scherer. Tartandrive 2.0: More modalities and better infrastructure to further self-supervised learning research in offroad driving tasks. In 2024 IEEE International Conference on Robotics and Automation (ICRA), pages 12606-12606, 2024.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e227"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1305,
+    1582,
+    2325,
+    1685
+   ],
+   "reading_order": 29,
+   "text": "Matthew Sivaprakasam, Samuel Triest, Cherie Ho, Shubhra Aich, Jeric Lew, Isaiah Adu, Wenshan Wang, and Sebastian Scherer. Salon: Selfsupervised adaptive learning for off-road navigation, 2024.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e228"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1305,
+    1694,
+    2325,
+    1872
+   ],
+   "reading_order": 30,
+   "text": "Samuel Triest, Mateo Guaman Castro, Parv Maheshwari, Matthew Sivaprakasam, Wenshan Wang, and Sebastian Scherer. Learning risk-aware costmaps via inverse reinforcement learning for off-road navigation. In 2023 IEEE International Conference on Robotics and Automation (ICRA), pages 924-930, 2023.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e229"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1305,
+    1881,
+    2325,
+    2021
+   ],
+   "reading_order": 31,
+   "text": "Grady Williams, Paul Drews, Brian Goldfain, James M. Rehg, and Evangelos A. Theodorou. Aggressive driving with model predictive path integral control. In 2016 IEEE International Conference on Robotics and Automation (ICRA), pages 1433-1440, 2016.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e230"
+  }
+ ],
+ "preannotation": {
+  "tool": "docling (layout + text layer) + pix2tex (LaTeX)",
+  "version": "2.145.0",
+  "pix2tex_version": "0.1.4",
+  "date": "2026-11-16T01:57:20+00:00",
+  "options": {
+   "do_ocr": false,
+   "do_table_structure": false,
+   "do_formula_enrichment": false
+  },
+  "dpi": 300,
+  "pages_total": 8,
+  "pages_kept": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "max_pages": 0,
+  "dropped_labels": {
+   "picture": 4,
+   "table": 2
+  },
+  "suspect_equations": [
+   "e41",
+   "e49"
+  ],
+  "status": "needs_human_correction"
+ }
+}

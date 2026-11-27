@@ -1,0 +1,2549 @@
+{
+ "arxiv_id": "2610.38337",
+ "metadata": {
+  "title": "DIFUZZI: A Differential Fuzzing Tool for Code Functional Similarity Assessment",
+  "category": "cs.SE",
+  "queried_category": "cs",
+  "date": "2026-10-28T06:36:57Z",
+  "link": "https://arxiv.org/abs/2610.38337"
+ },
+ "split": "train",
+ "pages": [
+  {
+   "page_num": 1,
+   "image": "2610.38337_page_1.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 2,
+   "image": "2610.38337_page_2.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 3,
+   "image": "2610.38337_page_3.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 4,
+   "image": "2610.38337_page_4.png",
+   "width": 2550,
+   "height": 3300
+  }
+ ],
+ "entities": [
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    299,
+    232,
+    2254,
+    434
+   ],
+   "reading_order": 1,
+   "text": "DIFUZZI: A Differential Fuzzing Tool for Code Functional Similarity Assessment",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e1"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    552,
+    514,
+    1124,
+    707
+   ],
+   "reading_order": 2,
+   "text": "Simantika Bhattacharjee Dristi University of Virginia Charlottesville, Virginia, USA nwc8gr@virginia.edu",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e2"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1471,
+    514,
+    1987,
+    707
+   ],
+   "reading_order": 3,
+   "text": "Matthew B. Dwyer University of Virginia Charlottesville, Virginia, USA matthewbdwyer@virginia.edu",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e3"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    867,
+    1250,
+    1565
+   ],
+   "reading_order": 4,
+   "text": "Abstract-A range of software engineering tasks, such as optimization and refactoring, seek to preserve the behavior of software components and require methods to assess functional similarity. Research has explored formal approaches to prove functional equivalence and used machine learning methods to approximate it, but the former does not scale and does not quantify the extent of similarity and the latter struggles when subtle semantic differences are present. Differential fuzzing offers a scalable approach for differencing programs semantically, but applying it often requires substantial manual effort to construct input generators that are well-suited to a target pair of programs. To address this challenge, we introduce DIFUZZI, which incorporates an LLM-based generator synthesis step that is iteratively validated and repaired. By automating this step, DIFUZZI paves the way for broader applicability of differential fuzzing. We release DIFUZZI at https://github.com/Dristi123/difuzzi tool, with a demonstration video at https://youtu.be/FlHNOHuo9WE",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e4"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1576,
+    1250,
+    1651
+   ],
+   "reading_order": 5,
+   "text": "Index Terms-Equivalence Checking, Functional Similarity Assessment, Fuzzing",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e5"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    565,
+    1730,
+    889,
+    1765
+   ],
+   "reading_order": 6,
+   "text": "I. INTRODUCTION",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e6"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1810,
+    1250,
+    2842
+   ],
+   "reading_order": 7,
+   "text": "Assessing the functional correctness of candidate programs against reference implementations is fundamental to a wide range of software engineering (SE) tasks such as code generation, refactoring, optimization, and translation [1]-[3]. While binary correctness metrics distinguish correct from incorrect programs, continuous functional similarity scores capture the extent of behavioral agreement, providing finer-grained feedback for debugging and iterative code improvement [4], [5]. However, existing approaches to functional similarity assessment have several limitations. Unit testing provides executionbased evidence but requires adequate predefined test suites. On the other hand, static code evaluation metrics (CEMs) like CodeBLEU [6] offer inexpensive, execution-free evaluation but remain sensitive to surface-level similarities that may not reflect functional behavior [7]. Similarly, LLM-judges can estimate similarity without execution [8] but often struggle to reason about deeper program semantics [9]. Differential fuzzing offers a promising solution to these limitations by dynamically generating test inputs without requiring predefined test suites, while providing execution-based evidence of functional similarity that LLM-judges or static metrics lack.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e7"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2859,
+    1250,
+    2994
+   ],
+   "reading_order": 8,
+   "text": "Despite its potential, differential fuzzing remains underex- plored for code similarity and correctness evaluation. The few existing approaches [1], [7] often require manual intervention,",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e8"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    866,
+    2346,
+    951
+   ],
+   "reading_order": 9,
+   "text": "making large-scale analysis impractical, while the lack of open-source end-to-end tools further limits practical adoption.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e9"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    966,
+    2346,
+    1450
+   ],
+   "reading_order": 10,
+   "text": "To address these gaps, in this paper, we present DIFUZZI, an automated, coverage-guided differential fuzzing tool that estimates functional similarity between source code implementations. Given a reference and a candidate , DIFUZZI generates test inputs guided by coverage feedback from both implementations, executes them on the same inputs, and compares their outputs to assess functional agreement. Supporting Python and Java at both function and file levels, DIFUZZI provides finegrained functional similarity scores and also identifies concrete counterexamples that establish non-equivalence.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e10"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1465,
+    2346,
+    1998
+   ],
+   "reading_order": 11,
+   "text": "DIFUZZI offers a fully automated workflow comprising LLM-based input generator synthesis, automated validation, and coverage-guided differential fuzzing. First, an LLM synthesizes a problem-specific generator that transforms raw fuzzer bytes into valid program inputs. DIFUZZI then validates the LLM-synthesized generator for structural correctness, robustness, and input validity, using feedback-driven LLM repair to address failures. Once validated, the generator is integrated with a coverage-guided fuzzer, which mutates input bytes using coverage feedback from both implementations to exercise different execution paths and assess their functional agreement.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e11"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2013,
+    2346,
+    2198
+   ],
+   "reading_order": 12,
+   "text": "Our experiments in Section IV, conducted on 500 Python and Java program pairs from 5 benchmarks, demonstrate DIFUZZI's effectiveness in functional similarity estimation relative to baselines.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e12"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1644,
+    2244,
+    2002,
+    2280
+   ],
+   "reading_order": 13,
+   "text": "II. RELATED WORK",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e13"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2310,
+    2346,
+    2694
+   ],
+   "reading_order": 14,
+   "text": "Existing tools for comparing program behavior primarily focus on finding inputs that expose functional differences. For example, CrossHair [10] employs differential symbolic execution to detect such differences, whereas Mokav [11] leverages LLMs and execution feedback to generate difference-exposing tests (DETs). While these approaches can identify counterexamples that establish non-equivalence, they do not indicate the extent of behavioral agreement between the two programs.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e14"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2709,
+    2346,
+    2994
+   ],
+   "reading_order": 15,
+   "text": "The use of differential fuzzing for functional correctness assessment is not new. However, prior approaches [1], [7] are limited to Python, rely on manually validated input generators, and lack a publicly available, general-purpose tool. Furthermore, neither systematically evaluates the effectiveness of differential fuzzing itself for functional similarity estimation.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e15"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    296,
+    955,
+    1146,
+    983
+   ],
+   "reading_order": 1,
+   "text": "Fig. 1. Example of input generator synthesis (Section III-A1)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e16"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1096,
+    1250,
+    1281
+   ],
+   "reading_order": 2,
+   "text": "This work addresses these gaps by introducing DIFUZZI, which automates the workflow and supports both Python and Java, and by empirically evaluating DIFUZZI's effectiveness against existing approaches.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e17"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    568,
+    1363,
+    886,
+    1399
+   ],
+   "reading_order": 3,
+   "text": "III. FRAMEWORK",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e18"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1453,
+    1250,
+    1639
+   ],
+   "reading_order": 4,
+   "text": "Given a reference program R, one or more candidate implementations of the same problem, at least one example input, and an optional NL description of R, DIFUZZI estimates the functional similarity of each candidate C to R.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e19"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1657,
+    1250,
+    2043
+   ],
+   "reading_order": 5,
+   "text": "Assumptions. DIFUZZI makes two assumptions about R and C: (a) Each program is self-contained, i.e., includes all necessary dependencies (e.g., helper functions and imports), and can be executed in isolation; and (b) Each program produces a comparable output, through return values (function level) or standard output (file level). These outputs define the scope of observable behavior in the current version of DIFUZZI.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e20"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    204,
+    2124,
+    422,
+    2160
+   ],
+   "reading_order": 6,
+   "text": "A. Approach",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e21"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2204,
+    1250,
+    2289
+   ],
+   "reading_order": 7,
+   "text": "Fig. 2 presents the overall architecture of DIFUZZI, highlighting the three main steps discussed below.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e22"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    204,
+    2310,
+    1250,
+    2994
+   ],
+   "reading_order": 8,
+   "text": "Input Generator Synthesis: Since DIFUZZI uses fuzzers that operate on raw bytes without knowledge of programspecific input constraints, it is necessary that the test inputs remain valid and relevant to the programs under test. To address this, step 1 uses few-shot prompting to have an LLM synthesize an input generator, given R, example inputs, and an optional NL description. The synthesized generator transforms raw fuzzer bytes into valid inputs for R. As shown in Fig. 1, the synthesized generator for binary search produces sorted lists of distinct integers and varies the search target t by either selecting an element from the list or by generating an independent integer. This ensures that the generated inputs satisfy R's constraints and cover both scenarios: where the target is present in the list and where it is absent.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e23"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    1300,
+    1156,
+    2346,
+    1342
+   ],
+   "reading_order": 9,
+   "text": "Validation and Repair: In Step 2, DIFUZZI identifies and addresses potential errors in LLM-synthesized input generators before fuzzing. To eliminate manual effort, DIFUZZI applies three automated guardrails, each targeting a specific property:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e24"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    1341,
+    1360,
+    2346,
+    1497
+   ],
+   "reading_order": 10,
+   "text": "G1 (Structural Correctness): Verifies that the generator compiles successfully and implements the required generate (See Fig. 1) interface.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e25"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    1341,
+    1509,
+    2346,
+    1646
+   ],
+   "reading_order": 11,
+   "text": "G2 (Robustness): Executes the input generator on 100 randomly generated byte sequences, checking that each produces an input without exceptions or timeouts.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e26"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    1341,
+    1659,
+    2346,
+    1796
+   ],
+   "reading_order": 12,
+   "text": "G3 (Input Validity): Checks whether each input generated during G2 is valid for R. An input is considered valid if R returns or exits normally within the time limit.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e27"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1300,
+    998,
+    2346,
+    1064
+   ],
+   "reading_order": 13,
+   "text": "Fig. 2. Overview of DIFUZZI. The input generator is synthesized and validated once per reference program and reused for each candidate.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e28"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1816,
+    2346,
+    2051
+   ],
+   "reading_order": 14,
+   "text": "If any check fails, DIFUZZI feeds the error messages and failing examples back to the LLM to guide generator repair. If no generator passes all checks within three attempts, DIFUZZI reports the unresolved failures and terminates without estimating functional similarity for the reference and its candidates.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e29"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    1300,
+    2063,
+    2346,
+    2647
+   ],
+   "reading_order": 15,
+   "text": "Coverage-guided Differential Fuzzing: In the final step, the validated input generator is integrated with a coverageguided fuzzer. A single fuzz target combining both R and C is constructed, where each generated input is passed to both implementations and their outputs are compared. Note that while the LLM-synthesized generator (Section III-A1) defines the input space, coverage-guided fuzzing drives the exploration of that space towards diverse inputs. The generator is excluded from coverage instrumentation so that fuzzing is guided solely by coverage from R and C. Duplicate inputs are discarded, and fuzzing continues until the target number of distinct inputs (1,000 by default) or the time limit (60 s by default) is reached.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e30"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2659,
+    2346,
+    2796
+   ],
+   "reading_order": 16,
+   "text": "Similarity score. DIFUZZI measures functional similarity as the fraction of evaluated inputs X on which R and C exhibit the same outcome (identical outputs or both failing):",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e31"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1345,
+    2833,
+    2346,
+    2870
+   ],
+   "reading_order": 17,
+   "text": null,
+   "latex": "s i m(R,C)=|\\{x\\in X:R(x)\\simeq C(x)\\}|/|X|\\in[0,1].",
+   "eq_number": "(1)",
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e32"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2908,
+    2346,
+    2994
+   ],
+   "reading_order": 18,
+   "text": "where a score of 1 indicates that no evaluated input dis- tinguishes the two programs, with lower scores reflecting a",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e33"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    217,
+    1250,
+    354
+   ],
+   "reading_order": 1,
+   "text": "greater proportion of inputs on which C deviates from R. When a binary decision is needed, the score can be mapped to a verdict: eq(R, C) = (sim(R, C) = 1).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e34"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    367,
+    1250,
+    553
+   ],
+   "reading_order": 2,
+   "text": "Each execution produces an HTML report (See https: //github.com/Dristi123/difuzzi tool) summarizing functional similarity, identified counterexamples, and line and branch coverage of R and C.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e35"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    204,
+    591,
+    804,
+    627
+   ],
+   "reading_order": 3,
+   "text": "B. Implementation and Tool Usage",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e36"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    655,
+    1250,
+    1039
+   ],
+   "reading_order": 4,
+   "text": "DIFUZZI is written in about 2,600 lines of Python code, requiring Python 3.12+ and JDK 17-19 for Java support. For Python, it uses Atheris [12] as the fuzzer and coverage.py for coverage measurement, while Java uses Jazzer [13] and JaCoCo, respectively. DIFUZZI supports Kimi and Google Gemini APIs and allows flexible model selection from either provider. A typical invocation for evaluating cand.py (C) against ref.py (R) with input examples in ex.txt is:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e37"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    234,
+    1096,
+    1131,
+    1121
+   ],
+   "reading_order": 5,
+   "text": "difuzzi ref.py cand.py --examples ex.txt",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e38"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1176,
+    1250,
+    1461
+   ],
+   "reading_order": 6,
+   "text": "DIFUZZI provides 14 command-line options for flexible configuration, including --early-stop, which terminates fuzzing at the first disagreement and returns a counterexample, thereby reducing testing cost when only a binary verdict is needed. All other command-line options, implementation details and setup instructions are documented in the repository.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e39"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    574,
+    1501,
+    880,
+    1536
+   ],
+   "reading_order": 7,
+   "text": "IV. EVALUATION",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e40"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    204,
+    1562,
+    390,
+    1598
+   ],
+   "reading_order": 8,
+   "text": "A. Dataset",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e41"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1625,
+    1250,
+    2259
+   ],
+   "reading_order": 9,
+   "text": "We build our evaluation dataset using five widely used coding benchmarks: CodeContests-Python, HumanEval+, and MBPP+ for Python, along with CodeContests-Java and HumanEval-X for Java, sampling 50 tasks from each. For each task, we pair the reference implementation R with two candidate implementations C: a single-edit mutant generated using MutPy [14] (Python) or Major [15] (Java), and a nonmutant implementation. While mutants introduce subtle code changes, non-mutants are expected to exhibit greater structural differences from the reference. Non-mutants are drawn from human-written solutions in CodeContests or generated using Qwen 2.5 Coder-32B for the other benchmarks that lack human-written solutions. This yields 500 R-C pairs.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e42"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2273,
+    1250,
+    2557
+   ],
+   "reading_order": 10,
+   "text": "To approximate ground-truth functional similarity, we execute R and C on the benchmark-provided test suites and compute their output agreement (Eq. 1). The median number of tests used to estimate ground-truth similarity is 944 for HumanEval+, 108 for MBPP+, 888 for HumanEval-X, and 201 for CodeContests (Python and Java).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e43"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    204,
+    2596,
+    420,
+    2632
+   ],
+   "reading_order": 11,
+   "text": "B. Baselines",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e44"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2659,
+    1250,
+    2994
+   ],
+   "reading_order": 12,
+   "text": "We compare DIFUZZI against four baselines that can provide continuous similarity scores: CodeScore [4], a CEM, and three LLM judges. We select CodeScore because it is trained on program execution outcomes, unlike other commonly used CEMs that rely on textual similarity to reference implementations. For the LLM judges, we use Kimi K2.5, Gemini 2.5 Flash, and Qwen 2.5 Coder-32B.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e45"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1345,
+    224,
+    2301,
+    327
+   ],
+   "reading_order": 13,
+   "text": "TABLE I SPEARMAN'S ρ WITH THE GROUND-TRUTH SIMILARITY. THE \"ALL\" COLUMN IS COMPUTED OVER ALL 500 PAIRS",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e46"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1689,
+    384,
+    1783,
+    413
+   ],
+   "reading_order": 14,
+   "text": "Python",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e47"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2059,
+    384,
+    2117,
+    413
+   ],
+   "reading_order": 15,
+   "text": "Java",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e48"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    442,
+    1438,
+    471
+   ],
+   "reading_order": 16,
+   "text": "Technique",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e49"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1584,
+    442,
+    2338,
+    471
+   ],
+   "reading_order": 17,
+   "text": "Mutant Non-mutant Mutant Non-mutant All",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e50"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    501,
+    1446,
+    530
+   ],
+   "reading_order": 18,
+   "text": "CodeScore",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e51"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1603,
+    501,
+    1661,
+    530
+   ],
+   "reading_order": 19,
+   "text": "0.31",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e52"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1779,
+    501,
+    1837,
+    530
+   ],
+   "reading_order": 20,
+   "text": "0.52",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e53"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1976,
+    501,
+    1992,
+    530
+   ],
+   "reading_order": 21,
+   "text": "-",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e54"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2152,
+    501,
+    2168,
+    530
+   ],
+   "reading_order": 22,
+   "text": "-",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e55"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2288,
+    501,
+    2346,
+    530
+   ],
+   "reading_order": 23,
+   "text": "0.35",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e56"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    539,
+    1445,
+    567
+   ],
+   "reading_order": 24,
+   "text": "Kimi K2.5",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e57"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1603,
+    539,
+    1661,
+    567
+   ],
+   "reading_order": 25,
+   "text": "0.51",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e58"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1779,
+    539,
+    1837,
+    567
+   ],
+   "reading_order": 26,
+   "text": "0.77",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e59"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1955,
+    539,
+    2013,
+    567
+   ],
+   "reading_order": 27,
+   "text": "0.84",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e60"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2131,
+    539,
+    2189,
+    567
+   ],
+   "reading_order": 28,
+   "text": "0.84",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e61"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2288,
+    539,
+    2346,
+    567
+   ],
+   "reading_order": 29,
+   "text": "0.86",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e62"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    576,
+    1536,
+    605
+   ],
+   "reading_order": 30,
+   "text": "Gemini 2.5 Flash",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e63"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1603,
+    576,
+    1661,
+    605
+   ],
+   "reading_order": 31,
+   "text": "0.65",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e64"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1779,
+    576,
+    1837,
+    605
+   ],
+   "reading_order": 32,
+   "text": "0.57",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e65"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1955,
+    576,
+    2013,
+    605
+   ],
+   "reading_order": 33,
+   "text": "0.80",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e66"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2131,
+    576,
+    2189,
+    605
+   ],
+   "reading_order": 34,
+   "text": "0.62",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e67"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2288,
+    576,
+    2346,
+    605
+   ],
+   "reading_order": 35,
+   "text": "0.81",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e68"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    614,
+    1525,
+    642
+   ],
+   "reading_order": 36,
+   "text": "Qwen 2.5 Coder",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e69"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1603,
+    614,
+    1661,
+    642
+   ],
+   "reading_order": 37,
+   "text": "0.33",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e70"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1779,
+    614,
+    1837,
+    642
+   ],
+   "reading_order": 38,
+   "text": "0.40",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e71"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1955,
+    614,
+    2013,
+    642
+   ],
+   "reading_order": 39,
+   "text": "0.51",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e72"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2131,
+    614,
+    2189,
+    642
+   ],
+   "reading_order": 40,
+   "text": "0.32",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e73"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2288,
+    614,
+    2346,
+    642
+   ],
+   "reading_order": 41,
+   "text": "0.63",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e74"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1301,
+    673,
+    1419,
+    701
+   ],
+   "reading_order": 42,
+   "text": "DIFUZZI",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e75"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1603,
+    671,
+    1661,
+    701
+   ],
+   "reading_order": 43,
+   "text": "0.81",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e76"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1779,
+    671,
+    1837,
+    701
+   ],
+   "reading_order": 44,
+   "text": "0.90",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e77"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1955,
+    671,
+    2013,
+    701
+   ],
+   "reading_order": 45,
+   "text": "0.92",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e78"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2131,
+    671,
+    2189,
+    701
+   ],
+   "reading_order": 46,
+   "text": "0.91",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e79"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2288,
+    671,
+    2346,
+    701
+   ],
+   "reading_order": 47,
+   "text": "0.94",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e80"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1300,
+    813,
+    1689,
+    849
+   ],
+   "reading_order": 48,
+   "text": "C. Experimental Setup",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e81"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    877,
+    2346,
+    1311
+   ],
+   "reading_order": 49,
+   "text": "We prompt each LLM-judge to assign a functional similarity score in [0, 1] given the task description, the reference and the candidate. For CodeScore, we use its released pretrained checkpoint and treat its predicted pass ratio as the similarity score. Since CodeScore is trained on Python, we evaluate it only on Python pairs. We run DIFUZZI with the task description, a single example input, its default budgets, and Kimi K2.5 for input generator synthesis. Table I reports Spearman's ρ between each technique's score and the ground-truth.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e82"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1300,
+    1351,
+    1713,
+    1387
+   ],
+   "reading_order": 50,
+   "text": "D. Results and Analysis",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e83"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1414,
+    2346,
+    1998
+   ],
+   "reading_order": 51,
+   "text": "DIFUZZI correlates most strongly with the ground-truth across all settings (Table I), reaching ρ = 0.94 overall, compared to 0.86 for the best baseline. CodeScore and Qwen 2.5 Coder exhibit weak correlations across all settings, whereas the closed-source models (Kimi K2.5, Gemini 2.5 Flash) achieve comparatively stronger results. Interestingly, no single LLM judge consistently outperforms the others across all settings (on Python mutants, Gemini leads Kimi, ρ = 0.65 vs. 0.51; on Python non-mutants, Kimi leads Gemini, 0.77 vs. 0.57). This variation raises concerns about relying on a single LLM judge across settings, in contrast to DIFUZZI, which outperforms all baselines throughout.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e84"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2012,
+    2346,
+    2496
+   ],
+   "reading_order": 52,
+   "text": "We further compare DIFUZZI with the LLM judges on nonequivalence detection and counterexample validity (Table II). For non-equivalence detection, we measure the percentage of ground-truth non-equivalent pairs that each technique correctly identifies (similarity score < 1, Eq. 1). For pairs identified as non-equivalent, we ask each LLM to provide up to 20 counterexamples, the same maximum number in DIFUZZI's report. Counterexample validity is measured as the percentage of reported inputs that produce different outputs when executed on R and C.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e85"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2510,
+    2346,
+    2994
+   ],
+   "reading_order": 53,
+   "text": "As Table II shows, the LLM judges detect nearly all non-equivalent single-edit mutants, but their detection rates drop substantially for non-mutants (Kimi: 82%, Gemini: 75%, Qwen: 51%), compared to 92% for DIFUZZI. We hypothesize that LLMs may have learned common mutation patterns during training, allowing them to identify single-edit mutants easily, whereas the greater structural diversity of independently written human and LLM solutions makes non-equivalence harder to detect. Counterexample validity similarly drops to 86% for Kimi and 11% for Qwen on non-mutants. In contrast, DIFUZZI",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e86"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    249,
+    224,
+    1205,
+    290
+   ],
+   "reading_order": 1,
+   "text": "TABLE II NON-EQUIVALENCE DETECTION AND COUNTEREXAMPLE VALIDITY.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e87"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    548,
+    351,
+    835,
+    380
+   ],
+   "reading_order": 2,
+   "text": "Non-equivalence (%)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e88"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    971,
+    351,
+    1211,
+    380
+   ],
+   "reading_order": 3,
+   "text": "Cex. Validity (%)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e89"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    409,
+    342,
+    438
+   ],
+   "reading_order": 4,
+   "text": "Technique",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e90"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    519,
+    409,
+    615,
+    438
+   ],
+   "reading_order": 5,
+   "text": "Mutant",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e91"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    715,
+    409,
+    1248,
+    438
+   ],
+   "reading_order": 6,
+   "text": "Non-mut. Mutant Non-mut.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e92"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    468,
+    349,
+    497
+   ],
+   "reading_order": 7,
+   "text": "Kimi K2.5",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e93"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    542,
+    467,
+    592,
+    497
+   ],
+   "reading_order": 8,
+   "text": "100",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e94"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    762,
+    468,
+    795,
+    497
+   ],
+   "reading_order": 9,
+   "text": "82",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e95"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    974,
+    468,
+    1007,
+    497
+   ],
+   "reading_order": 10,
+   "text": "93",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e96"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1167,
+    468,
+    1200,
+    497
+   ],
+   "reading_order": 11,
+   "text": "86",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e97"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    506,
+    440,
+    534
+   ],
+   "reading_order": 12,
+   "text": "Gemini 2.5 Flash",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e98"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    542,
+    504,
+    592,
+    534
+   ],
+   "reading_order": 13,
+   "text": "100",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e99"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    762,
+    506,
+    795,
+    534
+   ],
+   "reading_order": 14,
+   "text": "75",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e100"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    974,
+    506,
+    1007,
+    534
+   ],
+   "reading_order": 15,
+   "text": "90",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e101"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1167,
+    506,
+    1200,
+    534
+   ],
+   "reading_order": 16,
+   "text": "72",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e102"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    543,
+    429,
+    572
+   ],
+   "reading_order": 17,
+   "text": "Qwen 2.5 Coder",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e103"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    550,
+    543,
+    584,
+    572
+   ],
+   "reading_order": 18,
+   "text": "95",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e104"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    762,
+    543,
+    795,
+    572
+   ],
+   "reading_order": 19,
+   "text": "51",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e105"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    974,
+    543,
+    1007,
+    572
+   ],
+   "reading_order": 20,
+   "text": "43",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e106"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1167,
+    543,
+    1200,
+    572
+   ],
+   "reading_order": 21,
+   "text": "11",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e107"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    205,
+    602,
+    323,
+    631
+   ],
+   "reading_order": 22,
+   "text": "DIFUZZI",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e108"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    542,
+    601,
+    592,
+    631
+   ],
+   "reading_order": 23,
+   "text": "100",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e109"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    762,
+    601,
+    795,
+    631
+   ],
+   "reading_order": 24,
+   "text": "92",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e110"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    965,
+    601,
+    1015,
+    631
+   ],
+   "reading_order": 25,
+   "text": "100",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e111"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1159,
+    601,
+    1208,
+    631
+   ],
+   "reading_order": 26,
+   "text": "100",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e112"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    739,
+    1250,
+    1124
+   ],
+   "reading_order": 27,
+   "text": "achieves 100% counterexample validity by construction, as every reported counterexample is verified through execution to produce different outputs for R and C. Beyond these empirical results, DIFUZZI offers a conceptual advantage: its coverageguided fuzzing and reported coverage statistics allow users to assess how extensively the programs were tested and thereby better interpret the similarity scores, whereas LLM judges lack comparable evidence of testing thoroughness.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e113"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1138,
+    1250,
+    1572
+   ],
+   "reading_order": 28,
+   "text": "Finally, we evaluate the quality of the input generators through coverage and input validity. During our experiments, DIFUZZI achieved mean branch coverage of 96% for Python and 99% for Java references, providing strong evidence of diverse program behavior exploration. Moreover, only 8 of the 459K inputs generated by DIFUZZI (< 0.01%) caused a reference failure, suggesting that the generators largely produce valid inputs. Together, these results support the effectiveness of our input generator synthesis and validation steps.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e114"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    567,
+    1612,
+    888,
+    1647
+   ],
+   "reading_order": 29,
+   "text": "V. APPLICATIONS",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e115"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1674,
+    1250,
+    2557
+   ],
+   "reading_order": 30,
+   "text": "The differential fuzzing approach underlying DIFUZZI has supported three of our prior studies addressing distinct software engineering problems. In [7], it was used to build a benchmark with ground-truth functional similarity scores for evaluating CEMs. In our study of LLM-generated code refactorings [1], we applied it to assess functional equivalence between original and refactored code, uncovering behavioral differences missed by existing test suites. In [16], differential fuzzing supported code summary evaluation by measuring the functional similarity between the original code and code regenerated from summaries. However, these studies required substantial manual effort to configure and execute differential fuzzing, motivating us to refine and automate the workflow and make DIFUZZI publicly available. We envision DIFUZZI's broader applications in regression testing, validation of automated program repairs, code optimizations, and other tasks requiring functional similarity estimates, which DIFUZZI can provide without relying on pre-existing test cases.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e116"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    483,
+    2597,
+    971,
+    2632
+   ],
+   "reading_order": 31,
+   "text": "VI. THREATS TO VALIDITY",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e117"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2659,
+    1250,
+    2994
+   ],
+   "reading_order": 32,
+   "text": "The validity and input diversity of LLM-synthesized gen- erators may affect our findings. To mitigate this risk, we validate and repair generators before fuzzing and rely on coverage-guided fuzzing, rather than the LLM, to explore the input space. The ground-truth similarity estimates (Section IV) may not reflect true functional similarity, as they are derived from finite test suites. Nevertheless, we use extended test",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e118"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    218,
+    2346,
+    404
+   ],
+   "reading_order": 33,
+   "text": "suites where available to obtain a reasonable approximation of ground truth. Finally, although DIFUZZI generates a large number of inputs per pair, we note that agreement on these inputs is not a formal proof of functional equivalence.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e119"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1655,
+    438,
+    1990,
+    474
+   ],
+   "reading_order": 34,
+   "text": "VII. CONCLUSION",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e120"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    500,
+    2346,
+    1333
+   ],
+   "reading_order": 35,
+   "text": "This work presents DIFUZZI, an open-source differential fuzzing tool for estimating functional similarity without preexisting test suites. It uses LLM-based input generator synthesis, automated validation, and coverage-guided fuzzing to estimate functional similarity and identify counterexamples. Experiments demonstrate that DIFUZZI achieves very strong correlations with ground-truth scores, while ensuring 100% counterexample validity by construction. Moreover, the synthesized input generators achieve high coverage and input validity, demonstrating that DIFUZZI can reliably automate the workflow. We hope that the provided repository, documentation, and demonstration video will facilitate broader adoption of DIFUZZI. As future work, we plan to extend DIFUZZI to support cross-language functional similarity assessment and broaden its scope of observable behavior beyond return values and standard output to include side effects such as changes to global state and file writes.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e121"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1707,
+    1367,
+    1939,
+    1403
+   ],
+   "reading_order": 36,
+   "text": "REFERENCES",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e122"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1317,
+    1432,
+    2346,
+    1572
+   ],
+   "reading_order": 37,
+   "text": "S. B. Dristi and M. B. Dwyer, \"A differential fuzzing-based evaluation of functional equivalence in llm-generated code refactorings,\" in Proceedings of the 34th ACM International Conference on the Foundations of Software Engineering, ser. FSE Companion '26, 2026, p. 1708-1712.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e123"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1317,
+    1581,
+    2346,
+    1684
+   ],
+   "reading_order": 38,
+   "text": "M. L. Siddiq et al., \"The fault in our stars: Quality assessment of code generation benchmarks,\" in 2024 IEEE International Conference on Source Code Analysis and Manipulation (SCAM), 2024, pp. 201-212.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e124"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1317,
+    1693,
+    2346,
+    1797
+   ],
+   "reading_order": 39,
+   "text": "A. G. Shypula et al., \"Learning performance-improving code edits,\" in The Twelfth International Conference on Learning Representations, 2024.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e125"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1317,
+    1805,
+    2346,
+    1871
+   ],
+   "reading_order": 40,
+   "text": "Y. Dong et al., \"Codescore: Evaluating code generation by learning code execution,\" ACM Trans. Softw. Eng. Methodol., vol. 34, no. 3, Feb. 2025.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e126"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1317,
+    1880,
+    2346,
+    1983
+   ],
+   "reading_order": 41,
+   "text": "C. C. Le et al., \"Benchmarking code improvement with progressive, adaptive, and interactive feedback,\" 2026. [Online]. Available: https: //arxiv.org/abs/2607.01360",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e127"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1317,
+    1992,
+    2346,
+    2058
+   ],
+   "reading_order": 42,
+   "text": "S. Ren et al., \"Codebleu: a method for automatic evaluation of code synthesis,\" 2020. [Online]. Available: https://arxiv.org/abs/2009.10297",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e128"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1317,
+    2067,
+    2346,
+    2133
+   ],
+   "reading_order": 43,
+   "text": "S. B. Dristi and M. B. Dwyer, \"Local: Countering surface bias in code evaluation metrics,\" Proc. ACM Softw. Eng., vol. 3, no. FSE, Jun. 2026.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e129"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1317,
+    2141,
+    2346,
+    2208
+   ],
+   "reading_order": 44,
+   "text": "M. Meeus et al., \"Detecting functional memorization in code language models,\" 2026. [Online]. Available: https://arxiv.org/abs/2606.12764",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e130"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1317,
+    2216,
+    2346,
+    2357
+   ],
+   "reading_order": 45,
+   "text": "A. Wei et al., \"EquiBench: Benchmarking large language models' reasoning about program semantics via equivalence checking,\" in Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing, Nov. 2025, pp. 33868-33881.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e131"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    2366,
+    2346,
+    2432
+   ],
+   "reading_order": 46,
+   "text": "P. Schanely, \"Crosshair,\" https://github.com/pschanely/CrossHair, 2026, gitHub repository, accessed October 19, 2026.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e132"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    2440,
+    2346,
+    2506
+   ],
+   "reading_order": 47,
+   "text": "K. Etemadi et al., \"Mokav: Execution-driven differential testing with llms,\" Journal of Systems and Software, vol. 230, p. 112571, Dec. 2025.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e133"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    2515,
+    2346,
+    2581
+   ],
+   "reading_order": 48,
+   "text": "\"Atheris: A coverage-guided, native python fuzzer,\" https://github.com/ google/atheris, 2020.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e134"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    2589,
+    2346,
+    2693
+   ],
+   "reading_order": 49,
+   "text": "S. Dechand et al., \"Jazzer: Coverage-guided fuzzing for semantic vulnerabilities in the java ecosystem,\" in 2026 IEEE Symposium on Security and Privacy (SP), 2026, pp. 3720-3739.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e135"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    2702,
+    2346,
+    2768
+   ],
+   "reading_order": 50,
+   "text": "K. Hałas and Contributors, \"MutPy: Mutation testing tool for python,\" https://github.com/mutpy/mutpy, 2015.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e136"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    2777,
+    2346,
+    2880
+   ],
+   "reading_order": 51,
+   "text": "R. Just, \"The major mutation framework: efficient and scalable mutation analysis for java,\" in International Symposium on Software Testing and Analysis, 2014.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e137"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    2889,
+    2346,
+    2992
+   ],
+   "reading_order": 52,
+   "text": "S. B. Dristi and M. B. Dwyer, \"Sonar: Task-aware code summary evaluation for llm consumers without references,\" 2026. [Online]. Available: https://arxiv.org/abs/2608.04195",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e138"
+  }
+ ],
+ "preannotation": {
+  "tool": "docling (layout + text layer) + pix2tex (LaTeX)",
+  "version": "2.145.0",
+  "pix2tex_version": "0.1.4",
+  "date": "2026-11-16T01:42:35+00:00",
+  "options": {
+   "do_ocr": false,
+   "do_table_structure": false,
+   "do_formula_enrichment": false
+  },
+  "dpi": 300,
+  "pages_total": 4,
+  "pages_kept": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "max_pages": 0,
+  "dropped_labels": {
+   "picture": 2,
+   "table": 2
+  },
+  "suspect_equations": [],
+  "status": "needs_human_correction"
+ }
+}

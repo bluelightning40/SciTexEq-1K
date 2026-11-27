@@ -1,0 +1,7186 @@
+{
+ "arxiv_id": "2610.38709",
+ "metadata": {
+  "title": "Latent Decision Flow Rewards for Clinical Guideline Reasoning",
+  "category": "cs.LG",
+  "queried_category": "cs",
+  "date": "2026-10-28T19:06:23Z",
+  "link": "https://arxiv.org/abs/2610.38709"
+ },
+ "split": "train",
+ "pages": [
+  {
+   "page_num": 1,
+   "image": "2610.38709_page_1.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 2,
+   "image": "2610.38709_page_2.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 3,
+   "image": "2610.38709_page_3.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 4,
+   "image": "2610.38709_page_4.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 5,
+   "image": "2610.38709_page_5.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 6,
+   "image": "2610.38709_page_6.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 7,
+   "image": "2610.38709_page_7.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 8,
+   "image": "2610.38709_page_8.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 9,
+   "image": "2610.38709_page_9.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 10,
+   "image": "2610.38709_page_10.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 11,
+   "image": "2610.38709_page_11.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 12,
+   "image": "2610.38709_page_12.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 13,
+   "image": "2610.38709_page_13.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 14,
+   "image": "2610.38709_page_14.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 15,
+   "image": "2610.38709_page_15.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 16,
+   "image": "2610.38709_page_16.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 17,
+   "image": "2610.38709_page_17.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 18,
+   "image": "2610.38709_page_18.png",
+   "width": 2550,
+   "height": 3300
+  }
+ ],
+ "entities": [
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    452,
+    342,
+    1686,
+    487
+   ],
+   "reading_order": 1,
+   "text": "LATENT DECISION FLOW REWARDS FOR CLINICAL GUIDELINE REASONING",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e1"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    475,
+    573,
+    1162,
+    698
+   ],
+   "reading_order": 2,
+   "text": "Gaurav Bhatt Harvard University gaurav bhatt@hms.harvard.edu",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e2"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1357,
+    573,
+    1930,
+    698
+   ],
+   "reading_order": 3,
+   "text": "Marinka Zitnik Harvard University marinka@hms.harvard.edu",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e3"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1160,
+    832,
+    1390,
+    875
+   ],
+   "reading_order": 4,
+   "text": "ABSTRACT",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e4"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    599,
+    939,
+    1951,
+    2071
+   ],
+   "reading_order": 5,
+   "text": "Clinical practice guidelines encode evidence-based recommendations as conditional decision flows, which makes them a natural source of process supervision for training reasoning models. Two properties of clinical reasoning make this supervision difficult to use. A decision flow consistent with a guideline does not by itself determine the correct answer for a given patient, which we call the pathanswer gap, and several valid decision flows can support the same clinical decision, which we call path multiplicity. Current training approaches address parts of this problem. Answer rewards supervise the final decision, and process rewards computed against a reference flow supervise one valid decision flow per case. Supervised fine-tuning on annotated flows teaches guideline-consistent reasoning but constrains the model to one trajectory per case and can reduce answer accuracy. We introduce GUIDER, a method that jointly optimizes a decision flow controller and a reasoning policy. The controller learns to generate plausible decision flows from guideline-derived supervision, and the policy learns to generate a decision flow and a final answer for each patient case. GUIDER computes the process reward for the policy over several controller-generated flows, which accounts for path multiplicity, and gates this reward on answer correctness, which addresses the path-answer gap. Joint training allows the process supervision to evolve with the policy. The policy generates its decision flow from the patient case alone, so GUIDER requires no guideline access at inference. On MedGUIDE, GUIDER with Qwen3-14B achieves 82.5 weighted accuracy and 73.5 guideline adherence, 3.3 and 3.1 points above the strongest clinical reinforcement learning baseline. With Qwen3-14B and Gemma4-12B backbones, GUIDER also improves over CRPO, MRPO, and FaithMed on the out-of-domain benchmarks AMEGA-LLM, RealMedQA, and CancerGUIDE.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e5"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    765,
+    2149,
+    1786,
+    2185
+   ],
+   "reading_order": 6,
+   "text": "GUIDER project: https://zitniklab.hms.harvard.edu/GUIDER",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e6"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    770,
+    2220,
+    1781,
+    2255
+   ],
+   "reading_order": 7,
+   "text": "GUIDER model: https://github.com/mims-harvard/GUIDER",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e7"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    451,
+    2336,
+    858,
+    2379
+   ],
+   "reading_order": 8,
+   "text": "1 INTRODUCTION",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e8"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    450,
+    2441,
+    2100,
+    2842
+   ],
+   "reading_order": 9,
+   "text": "Current methods train large language models (LLMs) for clinical reasoning with rewards for final answer correctness or with preferences over complete responses (Jung et al., 2026). These rewards are sparse and score each response as a single outcome. A clinical recommendation, however, depends on a sequence of conditional judgments about findings, contraindications, disease severity, and escalation thresholds, and an error at any step can change the recommendation. A model can also reach the correct answer through incomplete reasoning, with a rationale that omits essential evidence or deviates from clinical guidelines (Afolabi et al., 2026; Jiang et al., 2026; Farahani et al., 2026; Chen et al., 2026). Clinical reasoning models should therefore learn to reach correct answers through decision pathways consistent with clinical guidelines.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e9"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    450,
+    2877,
+    2100,
+    3050
+   ],
+   "reading_order": 10,
+   "text": "Clinical practice guidelines provide a principled source of process supervision, because they encode evidence-based recommendations as conditional decision structures (Li et al., 2025; Unell et al., 2025; Fast et al., 2024; Kell et al., 2024). We call a sequence of clinical conditions and actions that leads to a clinical decision a decision flow. Recent work compiles guidelines into executable decision",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e10"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    450,
+    1823,
+    2100,
+    2224
+   ],
+   "reading_order": 1,
+   "text": "logic for training (Shen et al., 2026) and inference (Cao et al., 2026). MedGuideX (Shen et al., 2026), for example, executes a deterministic decision tree for each case and trains the model on the resulting path. The decision flow behind an answer is latent, because several decision flows are compatible with the same patient case and answer. As Figure 1 shows, different guidelines can lead to the same clinical outcome through different decision flows. Two clinicians can also reach the same decision through different valid paths, based on their experience and interpretation of the evidence. We call this property path multiplicity. Under path multiplicity, a process reward computed against a single reference flow penalizes other flows that are also consistent with guidelines. Process supervision should therefore account for the set of plausible decision flows for each case.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e11"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    450,
+    1436,
+    2100,
+    1719
+   ],
+   "reading_order": 2,
+   "text": "Figure 1: Path multiplicity and path-answer gap in guideline decision flows. Left. A hypothetical patient case in which two valid decision flows lead to the same clinical answer, which illustrates path multiplicity. Right. A clinical question on the use of high-sensitivity troponin testing. Decision flows from the NICE and SBC guidelines support the same answer, which illustrates path multiplicity, and the complete answer extends beyond the final step of each flow, which illustrates the path-answer gap. The NICE flow follows NICE CG95 (Recommendations 1.2.5.1-1.2.5.7) (National Institute for Health and Care Excellence, 2016), and the SBC flow follows the Brazilian Society of Cardiology guideline (Table 4) (Feitosa-Filho et al., 2015).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e12"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    450,
+    2259,
+    2100,
+    2796
+   ],
+   "reading_order": 3,
+   "text": "Reinforcement learning with verifiable rewards (RLVR) (Shao et al., 2024; DeepSeek-AI, 2025) improves clinical reasoning beyond supervised fine-tuning by optimizing verifiable outcome rewards (Afolabi et al., 2026; Jiang et al., 2026; Jung et al., 2026). Current RLVR methods for clinical reasoning optimize answer correctness or sequence-level reasoning quality and provide limited supervision on whether intermediate clinical decisions follow established guidelines. Clinical decision flows can provide this process supervision, because they specify the relevant patient conditions, decision criteria, and recommended actions. Process supervision derived from guidelines, however, introduces a second challenge. A valid decision flow can end in a diagnostic test, an eligibility criterion, or a management action that differs from the answer that the patient-specific question requires. We call this mismatch between process validity and answer correctness the path-answer gap. Under the path-answer gap, guideline adherence and answer correctness are distinct objectives, and a training objective should model them as complementary targets.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e13"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    450,
+    2830,
+    2100,
+    3050
+   ],
+   "reading_order": 4,
+   "text": "Present work. GUIDER (Guideline-Informed Decision Flow Rewards for Clinical Reasoning) is a reinforcement learning method that trains LLMs to generate guideline-consistent decision flows and correct clinical answers. To address path multiplicity, GUIDER treats the decision flow as a latent variable and represents guideline reasoning with several plausible flows for each case. A controller trained on guideline-derived reference flows generates candidate decision flows, and GUIDER com-",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e14"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    450,
+    356,
+    2100,
+    711
+   ],
+   "reading_order": 1,
+   "text": "putes the process reward as a score-weighted Monte Carlo average over these candidates. To address the path–answer gap, GUIDER gates the process reward on answer correctness, so a policy rollout receives process credit only when its final answer is correct. GUIDER optimizes the controller and the policy jointly. The policy generates its own decision flow from the patient case and re- ceives guideline supervision through a scalar process reward. We train and evaluate GUIDER on MedGUIDE (Li et al., 2025), an oncology benchmark derived from clinical guidelines with anno- tated decision paths, and evaluate transfer to the out-of-domain benchmarks CancerGUIDE (Unell et al., 2025), AMEGA-LLM (Fast et al., 2024), and RealMedQA (Kell et al., 2024).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e15"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    450,
+    746,
+    1075,
+    781
+   ],
+   "reading_order": 2,
+   "text": "This paper makes three contributions.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e16"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    450,
+    816,
+    2100,
+    898
+   ],
+   "reading_order": 3,
+   "text": "We formulate guideline decision flows as latent process supervision for clinical RLVR and identify two properties of this supervision, path multiplicity and path-answer gap.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e17"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    450,
+    915,
+    2100,
+    1088
+   ],
+   "reading_order": 4,
+   "text": "We introduce GUIDER, which jointly optimizes a decision flow controller and a reasoning policy. The controller learns decision flows from guideline supervision. The controller then generates candidate decision flows, and GUIDER computes an answer-gated process reward through scoreweighted Monte Carlo aggregation.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e18"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    450,
+    1105,
+    2100,
+    1278
+   ],
+   "reading_order": 5,
+   "text": "On MedGUIDE, GUIDER achieves 82.5 weighted accuracy and 73.5 guideline adherence, 3.3 and 3.1 points above the strongest RLVR baseline. GUIDER also achieves the highest AMEGA-LLM score among RLVR methods (22.3) and improves over clinical RLVR baselines on RealMedQA and CancerGUIDE.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e19"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    451,
+    1355,
+    880,
+    1398
+   ],
+   "reading_order": 6,
+   "text": "2 RELATED WORK",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e20"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    450,
+    1456,
+    2100,
+    2178
+   ],
+   "reading_order": 7,
+   "text": "Clinical Guideline Benchmarks. Clinical practice guidelines (CPGs) encode evidence-based recommendations for diagnosis and treatment as conditional decision structures, which makes them a natural basis for evaluating clinical reasoning. Recent benchmarks evaluate different aspects of reasoning grounded in guidelines. MedGUIDE derives decision-making tasks from oncology decision trees (Li et al., 2025), and CancerGUIDE evaluates longitudinal treatment trajectories for which several clinical pathways are plausible (Unell et al., 2025). Other benchmarks assess guideline adherence in multistage decision processes and open-ended clinical scenarios (Chen et al., 2026; Fast et al., 2024). RealMedQA (Kell et al., 2024) and GuidelineQA (Ding et al., 2026) evaluate realistic clinical questions whose answers depend on guideline recommendations, and Meditron3 (TheimerLienhard et al., 2026) provides a large collection of multiple-choice questions derived from the guidelines of several healthcare organizations. These benchmarks measure guideline adherence at evaluation time, and benchmarks with annotated decision paths use these paths as evaluation targets. GUIDER uses annotated decision paths as supervision for reinforcement learning. Because several guideline pathways can be valid for one patient case, as CancerGUIDE makes explicit, GUIDER treats decision flows as latent variables with several valid realizations per case. We train and evaluate GUIDER on several of these benchmarks.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e21"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    450,
+    2211,
+    2100,
+    2888
+   ],
+   "reading_order": 8,
+   "text": "Guideline Adherence in LLMs. A complementary line of research represents CPGs in forms that LLMs can retrieve or execute. CPGPrompt converts guidelines into decision trees that LLMs use at inference (Deng et al., 2026), Guideline2Graph extracts clinical decision graphs from guideline documents (Kilic et al., 2026), and Case2Flow retrieves the guideline flowcharts relevant to a patient case (Wei et al., 2026). GuideSkill compiles guideline criteria into executable skills for LLM agents (Cao et al., 2026), and MEGA-CDP formulates guideline adherence as a multistage clinical decision process (Chen et al., 2026). Most of these methods use retrieved, predefined, or executable CPGs at inference. The work closest to ours is MedGuideX (Shen et al., 2026), which compiles guideline recommendations into deterministic decision trees and trains LLMs on question answering data generated by executing these trees. Each case in MedGuideX has one executed path, the model imitates verbalized traces of this path during supervised fine-tuning, and the reinforcement learning stage rewards final answer correctness. Like MedGuideX, GUIDER uses guidelines during training and operates from the patient case alone at inference. GUIDER rewards the reasoning process directly during reinforcement learning, with a process reward aggregated over several plausible flows and gated on answer correctness, which accounts for path multiplicity and path-answer gap.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e22"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    450,
+    2921,
+    2100,
+    3050
+   ],
+   "reading_order": 9,
+   "text": "Verifiable and Process Rewards for Clinical Reasoning. Reinforcement learning with verifiable rewards (RLVR) improves reasoning by optimizing against outcomes that can be checked automat- ically (Shao et al., 2024; DeepSeek-AI, 2025), and process reward models (PRMs) provide denser",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e23"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    450,
+    356,
+    2100,
+    985
+   ],
+   "reading_order": 1,
+   "text": "supervision over intermediate reasoning steps (Uesato et al., 2022; Lightman et al., 2024; Wang et al., 2024). Recent clinical methods use several forms of process reward. CRPO jointly rewards accuracy, faithfulness, and comprehensiveness (Gu et al., 2025), MRPO introduces step-aware re- wards that penalize invalid intermediate reasoning (Jung et al., 2026), and FaithMed scores rea- soning and retrieval steps against clinician-designed criteria (Zhang et al., 2026). These methods score reasoning traces against predefined criteria, and GUIDER derives its process reward from the conditional structure of clinical guidelines. Process rewards derived from guidelines must account for two properties of clinical reasoning. Under path multiplicity, several guideline-consistent flows can support the same outcome, and a reward computed against a single reference flow penalizes valid alternative flows. Under path–answer gap, a valid flow can end in a step that differs from the answer for a given patient, so process and outcome rewards can disagree. GUIDER addresses path multiplicity by aggregating process rewards over several candidate flows from a controller trained on guideline-derived supervision. It addresses path–answer gap by gating this reward on answer correctness, so that only rollouts with a correct final answer receive process credit.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e24"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    451,
+    1065,
+    720,
+    1108
+   ],
+   "reading_order": 2,
+   "text": "3 METHOD",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e25"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    451,
+    1170,
+    999,
+    1205
+   ],
+   "reading_order": 3,
+   "text": "3.1 PROBLEM FORMULATION",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e26"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    450,
+    1248,
+    2100,
+    1702
+   ],
+   "reading_order": 4,
+   "text": "Setup and Notation. Let x ∈ X denote a patient case and y∗ ∈ Y its target clinical answer. Each training pair (x, y∗ ) is associated with a clinical practice guideline G, from which we derive a reference decision flow z∗ for training supervision. The policy πθ with parameters θ generates a decision flow ˆ z and a final answer ˆ y from the patient case, (ˆ z, ˆ y) ∼ πθ(· | x). A decision flow controller qθ generates candidate decision flows and provides process supervision to the policy during training. The controller and the policy share parameters θ, differ in their prompts, and are optimized jointly. We write z∗ for the annotated reference flow, z for a controller-generated flow, and ˆ z for a policy-generated flow. At inference, GUIDER uses only policy πθ(· | x), which generates the decision flow and the answer from the patient case alone. The method therefore targets guidelinealigned decision making, and guideline retrieval and identification are outside its scope.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e27"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    450,
+    1728,
+    2100,
+    1811
+   ],
+   "reading_order": 5,
+   "text": "Definition 1 (Clinical Decision Flow). Given a patient case x and a clinical guideline G, a clinical decision flow is a sequence",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e28"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1098,
+    1820,
+    2100,
+    1861
+   ],
+   "reading_order": 6,
+   "text": null,
+   "latex": "z=(v_{1},v_{2},\\cdot\\cdot\\cdot,v_{T}),",
+   "eq_number": "(1)",
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e29"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    450,
+    1884,
+    2100,
+    2012
+   ],
+   "reading_order": 7,
+   "text": "where each vt is a clinical condition, criterion, decision, or action derived from G. A transition (vt, vt+1) is valid if it is consistent with the guideline logic in G and with the patient state described by x. We denote the set of valid decision flows for x under G by Z(x; G).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e30"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    450,
+    2063,
+    2100,
+    2146
+   ],
+   "reading_order": 8,
+   "text": "The learning objective requires a clinically correct final answer ˆ y and a decision flow ˆ z consistent with the relevant guideline.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e31"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    450,
+    2179,
+    2100,
+    2307
+   ],
+   "reading_order": 9,
+   "text": "Path Multiplicity. Clinical guideline reasoning is a many-to-one problem because several valid decision flows can support the same clinical answer. For a patient-outcome pair (x, y∗ ), there can exist flows",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e32"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    756,
+    2309,
+    2100,
+    2358
+   ],
+   "reading_order": 10,
+   "text": null,
+   "latex": "z_{i}\\neq z_{j},\\qquad z_{i},z_{j}\\in\\mathbb{Z}(x;G),\\qquad y^{*}\\in{\\mathcal{V}}(x,z_{i})\\cap{\\mathcal{V}}(x,z_{j}),",
+   "eq_number": "(2)",
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e33"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    450,
+    2381,
+    2100,
+    2509
+   ],
+   "reading_order": 11,
+   "text": "where Y(x, z) denotes the set of clinical answers compatible with patient x and decision flow z. Supervision against a single annotated trajectory can therefore penalize alternative flows that are clinically valid.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e34"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    450,
+    2535,
+    2100,
+    2663
+   ],
+   "reading_order": 12,
+   "text": "Definition 2 (Latent Decision Flow). The decision flow underlying an answer is latent when it is unobserved in the patient-outcome pair (x, y∗ ) and the set Z(x;G) contains several guidelineconsistent flows that support y∗ .",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e35"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    450,
+    2714,
+    2100,
+    2933
+   ],
+   "reading_order": 13,
+   "text": "Path-Answer Gap. A guideline-consistent decision flow can end in a step that differs from the answer the task requires. Its terminal node vT can be a clinical state, diagnostic test, eligibility criterion, or management action, so in general vT ̸≡ y∗ . Answer correctness (ˆ y = y∗ ) and flow validity (ˆ z ∈ Z(x;G)) are therefore distinct objectives. A policy can produce the correct answer through a flow outside Z(x; G), or generate a valid flow that leads to an incorrect answer.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e36"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    450,
+    2967,
+    2100,
+    3050
+   ],
+   "reading_order": 14,
+   "text": "Clinical Intuition. Consider the chest pain example in Figure 1, in which the clinical question asks when clinicians should use high-sensitivity troponin testing. A decision flow for this question",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e37"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    450,
+    1249,
+    2100,
+    1649
+   ],
+   "reading_order": 1,
+   "text": "represents the guideline-derived clinical considerations that lead to the recommendation, such as the assessment of clinical suspicion for acute coronary syndrome, risk stratification, and the indi- cation for troponin testing. The NICE and SBC guidelines express distinct but clinically consistent sequences that support the same recommendation, which illustrates path multiplicity. Because the patient case and the final answer are compatible with several valid flows, the decision flow is la- tent. The complete answer extends beyond the final step of each guideline flow and follows from the clinical decisions along the flow, which illustrates the path–answer gap. These properties moti- vate a training objective that accounts for several plausible decision flows and jointly optimizes flow validity and answer correctness.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e38"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    450,
+    949,
+    2100,
+    1149
+   ],
+   "reading_order": 2,
+   "text": "Figure 2: Overview of GUIDER. The controller learns to generate decision flows from guideline-derived reference flows and samples several candidate flows for each patient case. The policy generates its own decision flow and final answer from the patient case. GUIDER computes an answer-gated process reward from the agreement between the policy flow and the controller flows, and it optimizes the policy with GRPO and the controller with guideline supervision in a joint objective.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e39"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    451,
+    1718,
+    853,
+    1753
+   ],
+   "reading_order": 3,
+   "text": "3.2 GUIDER MODEL",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e40"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    450,
+    1803,
+    2100,
+    2158
+   ],
+   "reading_order": 4,
+   "text": "Figure 2 gives an overview of GUIDER, which trains a controller and a policy jointly. Given a patient case x, the controller generates several candidate decision flows, and the policy generates its own decision flow and final answer. GUIDER aggregates the agreement between the policy flow and the controller flows into a process reward, which accounts for several plausible paths for each case. GUIDER combines this process reward with answer correctness to optimize the policy and trains the controller on guideline-derived reference flows. Through this joint optimization, GUIDER transfers guideline supervision to the policy, and the policy generates decision flows from the patient case alone at inference.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e41"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    450,
+    2193,
+    2100,
+    2366
+   ],
+   "reading_order": 5,
+   "text": "We describe GUIDER in three parts. The decision flow controller learns to generate candidate decision flows from guideline-derived supervision, the latent decision flow reward aggregates process credit across these candidates, and joint controller and policy optimization trains the model for guideline-consistent reasoning and answer correctness.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e42"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    451,
+    2428,
+    1132,
+    2464
+   ],
+   "reading_order": 6,
+   "text": "3.2.1 DECISION FLOW CONTROLLER",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e43"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    450,
+    2508,
+    2100,
+    2826
+   ],
+   "reading_order": 7,
+   "text": "The decision flow controller learns to generate candidate decision flows from guideline-derived supervision. During training, we pair each case with an annotated reference flow z∗ = (v∗ 1 , . . . , v∗T ) derived from its guideline G. We train the controller with the autoregressive negative log-likelihood Lctrl(θ) = - ∑Tt=1 log qθ (v∗ t | x, v∗<t ) , where v∗<t = (v∗ 1 , . . . , v∗ t-1 ) denotes the reference flow prefix. The reference flow z∗ supervises the controller, and the policy receives guideline supervision through the process reward. Sampling from the controller yields several candidate flows for each case, which allows the process reward to account for path multiplicity.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e44"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    451,
+    2888,
+    1199,
+    2924
+   ],
+   "reading_order": 8,
+   "text": "3.2.2 LATENT DECISION FLOW REWARD",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e45"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    450,
+    2967,
+    2100,
+    3050
+   ],
+   "reading_order": 9,
+   "text": "Process Supervision over Multiple Flows. Under path multiplicity, supervision against a single annotated flow penalizes valid alternative flows. GUIDER therefore compares the policy flow with",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e46"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    450,
+    348,
+    2100,
+    440
+   ],
+   "reading_order": 1,
+   "text": "several candidate flows generated by the controller. At training step t, we sample z(m) ∼qθt(z | x), m = 1, . . . , M, where θt denotes the shared model parameters before the update at step t.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e47"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    450,
+    464,
+    2100,
+    599
+   ],
+   "reading_order": 2,
+   "text": "We score each controller proposal by its coverage of the annotated reference flow. Let V(z∗ ) denote the set of reference decision nodes, and let match(v, z) indicate whether flow z matches reference node v. The coverage score of proposal m is",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e48"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    897,
+    623,
+    2100,
+    736
+   ],
+   "reading_order": 3,
+   "text": null,
+   "latex": "s_{m}=\\lambda_{\\mathrm{PRM}}\\frac{1}{|\\mathcal{V}(z^{*})|}\\sum_{v\\in\\mathcal{V}(z^{*})}\\mathrm{match}(v,z^{(m)}),",
+   "eq_number": "(3)",
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e49"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    450,
+    768,
+    2100,
+    924
+   ],
+   "reading_order": 4,
+   "text": "where λPRM scales the coverage score. A softmax over the scores gives the normalized proposal weights wm = exp(sm/τ) ∑Mj=1 exp(sj/τ) , m = 1, . . . ,M, where the temperature τ > 0 controls how strongly the weights concentrate on proposals with higher coverage.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e50"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    450,
+    957,
+    2100,
+    1155
+   ],
+   "reading_order": 5,
+   "text": "Monte Carlo Process Reward. We measure agreement between the policy flow and a controller proposal with token-set Jaccard similarity. Let Tok(z) denote the set of alphanumeric tokens in z after lowercasing, stopword removal, and removal of tokens with at most two characters. The similarity is J(z1, z2) = | Tok(z1)∩Tok(z2)| | Tok(z1)∪Tok(z2)| , with J(z1, z2) = 0 when either token set is empty.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e51"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    450,
+    1183,
+    2100,
+    1266
+   ],
+   "reading_order": 6,
+   "text": "For a policy-generated flow ˆ z, each controller proposal contributes process credit in proportion to its reference coverage and its agreement with ˆ z. The process reward is",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e52"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    738,
+    1296,
+    2100,
+    1422
+   ],
+   "reading_order": 7,
+   "text": null,
+   "latex": "R_{\\mathrm{proc}}(\\hat{z})=\\sum_{m=1}^{M}w_{m}\\left[s_{m}\\right]_{+}J\\Bigl(\\hat{z},z^{(m)}\\Bigr)\\,,\\qquad\\qquad\\qquad\\qquad(4)=\\operatorname*{max}(0,a).",
+   "eq_number": "(4)",
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e53"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    450,
+    1447,
+    2100,
+    1619
+   ],
+   "reading_order": 8,
+   "text": "This reward is the expected proposal-specific process credit under the categorical distribution defined by the weights wm (Appendix A.1). Controller proposals with higher reference coverage contribute more to the reward, and the policy receives process credit in proportion to its agreement with this weighted set of candidate flows.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e54"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    450,
+    1653,
+    2100,
+    2055
+   ],
+   "reading_order": 9,
+   "text": "Answer-Gated Reward Shaping. Multi-flow process supervision accounts for path multiplicity, and the path-answer gap requires a second mechanism, because a guideline-consistent decision flow can lead to an incorrect clinical answer. We therefore combine the process reward with the verifiable answer reward Rans(ˆ y, y∗ ) = ✶[ˆ y = y∗ ]. The reward for a policy-generated completion (ˆ z, ˆ y) is R(ˆ z, ˆ y) = Rans(ˆ y, y∗ ) + λRans(ˆ y, y∗ )Rproc(ˆ z), where λ ≥ 0 controls the contribution of process supervision. The answer gate gives process credit only to completions with a correct clinical answer. Multi-flow process supervision accounts for several plausible decision flows, and answer-gated reward shaping couples guideline-consistent reasoning with answer correctness, which addresses the two properties identified in Section 3.1.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e55"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    451,
+    2117,
+    1455,
+    2152
+   ],
+   "reading_order": 10,
+   "text": "3.2.3 JOINT CONTROLLER AND POLICY OPTIMIZATION",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e56"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    450,
+    2197,
+    2100,
+    2369
+   ],
+   "reading_order": 11,
+   "text": "GUIDER combines controller supervision and policy optimization in a single objective over shared parameters. Guideline-derived reference flows train the controller, and answer-gated process rewards aggregated over several controller-generated flows train the policy. The two roles share the same model parameters and receive joint updates.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e57"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    450,
+    2403,
+    2100,
+    2486
+   ],
+   "reading_order": 12,
+   "text": "At training step t, the shared model has parameters θt. Before any parameter update at step t, this model generates M controller flows and K policy rollouts,",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e58"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    871,
+    2513,
+    1679,
+    2565
+   ],
+   "reading_order": 13,
+   "text": null,
+   "latex": "z^{(m)}\\sim q\\theta_{t}(z\\mid x),~~~~~~~~(\\hat{z}^{(k)},\\hat{y}^{(k)})\\sim\\pi_{\\theta_{t}}(\\cdot\\mid x),",
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e59"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    450,
+    2589,
+    1079,
+    2626
+   ],
+   "reading_order": 14,
+   "text": "for m = 1, . . . ,M and k = 1, . . . ,K.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e60"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    450,
+    2653,
+    2100,
+    2742
+   ],
+   "reading_order": 15,
+   "text": "For each controller proposal z(m) , we compute its coverage score sm with Eq. 3. The process reward for policy rollout k is",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e61"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    948,
+    2751,
+    2100,
+    2876
+   ],
+   "reading_order": 16,
+   "text": null,
+   "latex": "R_{\\mathrm{proc}}^{(k)}=\\sum_{m=1}^{M}w_{m}[s_{m}]_{+}J\\Big(\\dot{z}^{(k)},z^{(m)}\\Big)\\,,",
+   "eq_number": "(6)",
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e62"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    450,
+    2894,
+    2100,
+    3057
+   ],
+   "reading_order": 17,
+   "text": "where J(·, ·) measures agreement between the policy flow and each controller proposal, and the answer-gated reward isR(k) = R(k) ans + λR(k) ansR(k) proc , R(k) ans = ✶[ˆ y(k) = y∗ ]. (7)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e63"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    2052,
+    2523,
+    2100,
+    2559
+   ],
+   "reading_order": 18,
+   "text": null,
+   "latex": "\\mathbf{\\Psi}(5)",
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e64"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    450,
+    354,
+    2100,
+    505
+   ],
+   "reading_order": 1,
+   "text": "Following GRPO (Shao et al., 2024), we normalize the rewards within the group of K rollouts, A(k) = R(k)-µR σR+ϵ , k = 1, . . . ,K, where µR and σR are the mean and standard deviation of the K rollout rewards, and use these advantages in the standard GRPO objective LGRPO.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e65"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    450,
+    537,
+    2100,
+    618
+   ],
+   "reading_order": 2,
+   "text": "Because the controller and the policy share parameters, we combine their objectives before a single optimizer update,",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e66"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    830,
+    630,
+    2100,
+    693
+   ],
+   "reading_order": 3,
+   "text": null,
+   "latex": "\\mathcal{L}_{\\mathrm{joint}}(\\theta_{t})=\\mathcal{L}_{\\mathrm{GRPO}}\\left(\\theta_{t};\\{R^{(k)}\\}_{k=1}^{K}\\right)+\\alpha_{t}\\mathcal{Z}_{\\mathrm{ctrl}}(\\theta_{t}),",
+   "eq_number": "(8)",
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e67"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    450,
+    732,
+    2100,
+    864
+   ],
+   "reading_order": 4,
+   "text": "where αt controls the contribution of controller supervision. A single optimizer step on Ljoint produces θt+1. Controller proposals, policy rollouts, and rewards stay fixed during this update, so the two objectives are computed from the same pre-update model θt.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e68"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    450,
+    895,
+    2100,
+    1026
+   ],
+   "reading_order": 5,
+   "text": "Guideline-derived flow supervision and policy optimization thus train a single model, and the multiflow process reward credits several plausible flows for each case. At inference, GUIDER uses only the policy πθ(· | x), which generates the decision flow and the answer from the patient case.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e69"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    451,
+    1107,
+    834,
+    1150
+   ],
+   "reading_order": 6,
+   "text": "4 EXPERIMENTS",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e70"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    451,
+    1214,
+    957,
+    1250
+   ],
+   "reading_order": 7,
+   "text": "4.1 EXPERIMENTAL SETUP",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e71"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    450,
+    1300,
+    2100,
+    1474
+   ],
+   "reading_order": 8,
+   "text": "Datasets and Performance Metrics. We train on the MedGUIDE training split (Li et al., 2025) and a subset of Meditron3 (GuidelineQA) (Theimer-Lienhard et al., 2026). We evaluate on held-out MedGUIDE and cross-benchmark on AMEGA-LLM (Fast et al., 2024), RealMedQA (Kell et al., 2024), and CancerGUIDE (Unell et al., 2025).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e72"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    450,
+    1509,
+    2100,
+    1773
+   ],
+   "reading_order": 9,
+   "text": "We follow the evaluation protocol and judge templates provided by each benchmark, using GPT-5.4 as the LLM judge where required. For MedGUIDE, we report weighted accuracy (WAcc.) following Li et al. (2025) and guideline adherence on a 0-5 scale. For AMEGA-LLM, we report the criterionbased aggregate score (0-50). For RealMedQA, we report the mean flow-judge score (0-5), and for CancerGUIDE, the mean clinical-agreement score (0-5). The benchmark-provided evaluation templates and scoring rubrics are reproduced in Appendix A.4.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e73"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    450,
+    1807,
+    2100,
+    2118
+   ],
+   "reading_order": 10,
+   "text": "Baselines. We compare against medical foundation models, recent clinical reinforcement learning methods, and frontier LLMs. The medical models are Meditron-3 (Theimer-Lienhard et al., 2026) and Fastino-Healthcare (Atreja et al., 2026). Our primary baselines are Clinical-R1 (CRPO) (Gu et al., 2025), which uses multi-objective verifiable rewards, MRPO (Jung et al., 2026), which uses step-wise process rewards, and FaithMed (Zhang et al., 2026), which uses rubric-based process supervision for reasoning grounded in evidence. We also report GPT-5.6-Sol and Gemini-Flash-3.7 as frontier references.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e74"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    450,
+    2151,
+    2100,
+    2736
+   ],
+   "reading_order": 11,
+   "text": "Implementation Details. We use Qwen3-14B as our primary backbone and Gemma4-12B as a second backbone. Models are fine-tuned with QLoRA using 4-bit quantization, bfloat16 computation, LoRA rank 64, scaling factor 128, and dropout 0.05. Answer-only SFT is trained for one epoch with learning rate 2 × 10-4 ; GRPO and joint optimization are initialized from this checkpoint. For GRPO and joint optimization, we sample K = 4 completions, use β = 0.04, learning rate 5×10-6 , batch size 16, maximum prompt length 2048, and disable thinking. Joint-MC policy completions are limited to 256 tokens. For joint optimization, we set αt = 1.0 and λ = 0.2, and sample M = 4 controller flows with temperature 0.7 and top-p = 0.9, limited to four decision nodes and 128 tokens. We set the reweighting temperature to τ = 0.2 and use the score-weighted MC process reward in Eq. 4. Joint-MC is trained for one epoch (approximately 655 updates on 10,466 examples) on a single NVIDIA H200 GPU. Evaluation uses deterministic decoding with thinking disabled. Unless otherwise stated, we report the mean and standard deviation over three independent runs with different random seeds. All methods use the same training data and initialization when applicable.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e75"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    451,
+    2810,
+    709,
+    2846
+   ],
+   "reading_order": 12,
+   "text": "4.2 RESULTS",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e76"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    450,
+    2898,
+    1951,
+    2933
+   ],
+   "reading_order": 13,
+   "text": "Table 1 answers three questions about incorporating guideline decision flows into training.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e77"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    450,
+    2967,
+    2100,
+    3050
+   ],
+   "reading_order": 14,
+   "text": "Q1: Can process rewards alone shape RL toward guideline adherence? Only to a limited extent. As shown in Table 1, process-reward optimization yields only modest improvements in guideline",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e78"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    450,
+    1203,
+    2100,
+    1605
+   ],
+   "reading_order": 1,
+   "text": "adherence (SFT (ans+flow) →GRPO (ans+flow): 71.3→71.6), while answer performance remains substantially below answer-oriented training (68.2 vs. 80.1 WAcc.). This limitation arises because process rewards can only assign useful credit to decision flows that the policy is able to explore; without sufficient in-domain guideline knowledge, the base policy has limited access to high-quality guideline-consistent trajectories. The problem is further compounded by path multiplicity: multiple decision flows may be valid for the same clinical outcome, making reward assignment against a single reference flow overly restrictive. Thus, process rewards alone are insufficient for reliably acquiring guideline reasoning from scratch, motivating the use of supervised guideline knowledge to initialize the policy.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e79"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    450,
+    344,
+    2100,
+    668
+   ],
+   "reading_order": 2,
+   "text": "Table 1: Comparison of training strategies with Qwen3-14B. We compare the base model, supervised finetuning (SFT) and GRPO with answer supervision, SFT and GRPO with answer and decision flow supervision, and GUIDER. \"ans\" denotes supervision on the final answer, which is the answer target for SFT and the answer correctness reward for GRPO. \"ans+flow\" adds supervision on the annotated reference decision flow, which is the flow target for SFT and a process reward computed against the reference flow for GRPO. The arrow denotes GRPO initialized from the corresponding SFT checkpoint. We report weighted accuracy (WAcc.) and guideline adherence (Adh.) on MedGUIDE, the aggregate score on AMEGA-LLM, and LLM judge scores on RealMedQA and CancerGUIDE. Higher is better for all metrics.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e80"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    472,
+    753,
+    734,
+    785
+   ],
+   "reading_order": 3,
+   "text": "Training Strategy",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e81"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1097,
+    733,
+    2078,
+    785
+   ],
+   "reading_order": 4,
+   "text": "MedGUIDE AMEGA-LLM RealMedQA CancerGUIDE",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e82"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1080,
+    792,
+    1300,
+    824
+   ],
+   "reading_order": 5,
+   "text": "WAcc. Adh.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e83"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    472,
+    852,
+    763,
+    884
+   ],
+   "reading_order": 6,
+   "text": "Base (Qwen3-14B)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e84"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1098,
+    852,
+    1296,
+    884
+   ],
+   "reading_order": 7,
+   "text": "52.3 47.2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e85"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1426,
+    852,
+    1492,
+    884
+   ],
+   "reading_order": 8,
+   "text": "17.2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e86"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1681,
+    852,
+    1747,
+    884
+   ],
+   "reading_order": 9,
+   "text": "1.62",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e87"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1933,
+    852,
+    1999,
+    884
+   ],
+   "reading_order": 10,
+   "text": "1.71",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e88"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    472,
+    893,
+    621,
+    925
+   ],
+   "reading_order": 11,
+   "text": "SFT (ans)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e89"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1098,
+    893,
+    1296,
+    925
+   ],
+   "reading_order": 12,
+   "text": "78.0 53.1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e90"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1426,
+    893,
+    1492,
+    925
+   ],
+   "reading_order": 13,
+   "text": "20.3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e91"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1681,
+    893,
+    1747,
+    925
+   ],
+   "reading_order": 14,
+   "text": "1.73",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e92"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1933,
+    893,
+    1999,
+    925
+   ],
+   "reading_order": 15,
+   "text": "1.73",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e93"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    472,
+    933,
+    862,
+    967
+   ],
+   "reading_order": 16,
+   "text": "SFT (ans) → GRPO (ans)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e94"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1098,
+    934,
+    1296,
+    967
+   ],
+   "reading_order": 17,
+   "text": "80.1 54.5",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e95"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1426,
+    934,
+    1492,
+    967
+   ],
+   "reading_order": 18,
+   "text": "20.5",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e96"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1681,
+    934,
+    1747,
+    967
+   ],
+   "reading_order": 19,
+   "text": "1.81",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e97"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1933,
+    934,
+    1999,
+    967
+   ],
+   "reading_order": 20,
+   "text": "1.75",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e98"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    472,
+    976,
+    708,
+    1008
+   ],
+   "reading_order": 21,
+   "text": "SFT (ans+flow)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e99"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1098,
+    976,
+    1296,
+    1008
+   ],
+   "reading_order": 22,
+   "text": "64.0 71.3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e100"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1426,
+    976,
+    1492,
+    1008
+   ],
+   "reading_order": 23,
+   "text": "18.8",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e101"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1681,
+    976,
+    1747,
+    1008
+   ],
+   "reading_order": 24,
+   "text": "1.82",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e102"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1933,
+    976,
+    1999,
+    1008
+   ],
+   "reading_order": 25,
+   "text": "1.80",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e103"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    472,
+    1016,
+    1296,
+    1049
+   ],
+   "reading_order": 26,
+   "text": "SFT (ans+flow) →GRPO (ans+flow) 68.2 71.6",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e104"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1426,
+    1017,
+    1492,
+    1049
+   ],
+   "reading_order": 27,
+   "text": "19.1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e105"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1681,
+    1017,
+    1747,
+    1049
+   ],
+   "reading_order": 28,
+   "text": "1.85",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e106"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1933,
+    1017,
+    1999,
+    1049
+   ],
+   "reading_order": 29,
+   "text": "1.82",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e107"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    473,
+    1058,
+    614,
+    1090
+   ],
+   "reading_order": 30,
+   "text": "GUIDER",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e108"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1098,
+    1057,
+    1296,
+    1090
+   ],
+   "reading_order": 31,
+   "text": "82.5 73.5",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e109"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1426,
+    1057,
+    1492,
+    1090
+   ],
+   "reading_order": 32,
+   "text": "22.3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e110"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1681,
+    1057,
+    1747,
+    1090
+   ],
+   "reading_order": 33,
+   "text": "1.90",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e111"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1933,
+    1057,
+    1999,
+    1090
+   ],
+   "reading_order": 34,
+   "text": "2.40",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e112"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    450,
+    1638,
+    2100,
+    2132
+   ],
+   "reading_order": 35,
+   "text": "Q2: Can we first learn guideline decision flows with SFT and then optimize the resulting policy with RL? A natural solution to the exploration limitation above is to first inject guideline knowledge through supervised fine-tuning. Indeed, flow+answer SFT substantially improves guideline adherence over answer-only SFT (53.1→71.3), demonstrating that the policy can acquire guidelineconsistent decision patterns from supervised trajectories. However, this gain comes at a substantial cost in weighted answer accuracy (78.0→64.0). Subsequent GRPO preserves the adherence gain (71.6) but only partially recovers answer accuracy (68.2). This divergence exposes the path-answer gap: learning to follow a guideline-consistent decision flow does not necessarily improve the final clinical answer. Moreover, committing the policy to a single supervised trajectory remains problematic under path multiplicity. Thus, sequentially learning flows through SFT and subsequently optimizing with RL does not fully reconcile process quality with outcome correctness.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e113"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    450,
+    2166,
+    2100,
+    2659
+   ],
+   "reading_order": 36,
+   "text": "Q3: Can we jointly optimize guideline reasoning and answer correctness? The limitations above motivate learning the decision process and clinical outcome jointly rather than in separate stages. Our joint MC formulation couples policy optimization with a controller that generates multiple candidate decision flows, allowing process supervision to evolve alongside the policy while accounting for path multiplicity through score-weighted aggregation. This avoids requiring the initial policy to discover high-quality guideline flows on its own and avoids treating a single annotated trajectory as the unique reasoning target. Joint optimization consequently achieves the strongest combination of MedGUIDE weighted accuracy (82.5) and guideline adherence (73.5), while also providing the strongest overall transfer across the evaluated out-of-domain benchmarks. These results support jointly optimizing process and outcome signals while explicitly accounting for the one-to-many relationship between clinical answers and valid guideline decision flows.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e114"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    450,
+    2693,
+    2100,
+    3050
+   ],
+   "reading_order": 37,
+   "text": "Comparison with baselines. Table 2 compares GUIDER against frontier and open-source medi- cal LLMs, as well as recent clinical reasoning optimization methods. GUIDER consistently out- performs CRPO, FaithMed, and MRPO across both model families. On Qwen3-14B, GUIDER achieves the highest MedGUIDE weighted accuracy and guideline adherence (82.5/73.5), improv- ing over the strongest baseline by 3.3 and 3.1 points, respectively. These gains extend beyond the in-domain benchmark: GUIDER also obtains the highest AMEGA-LLM score (22.3) and im- proves over all three baselines on RealMedQA and CancerGUIDE. A similar pattern holds for Gemma4-12B, where GUIDER improves both answer accuracy and guideline adherence while",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e115"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    450,
+    1315,
+    2100,
+    1624
+   ],
+   "reading_order": 1,
+   "text": "providing stronger overall out-of-domain performance. Notably, the gains are not explained by using a medically specialized backbone: GUIDER substantially outperforms Meditron-3-8B and Fastino-Healthcare-30B despite operating on general-purpose base models. Finally, on Qwen3-14B, GUIDER surpasses GPT-5.6-Sol on MedGUIDE weighted accuracy (82.5 vs. 70.0) and adherence (73.5 vs. 67.2), while GPT-5.6-Sol remains stronger on RealMedQA (2.8 vs. 1.9). Overall, these results show that the improvements are consistent across model scales and extend from guideline adherence to answer accuracy and out-of-domain clinical reasoning.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e116"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    450,
+    344,
+    2100,
+    502
+   ],
+   "reading_order": 2,
+   "text": "Table 2: Performance across clinical reasoning benchmarks. For fine-tuned methods, we report mean ± standard deviation over three random seeds. We report weighted accuracy (WAcc.) and guideline adherence (Adh.) on MedGUIDE, aggregate score on AMEGA-LLM, and LLM-judge scores on RealMedQA and CancerGUIDE. Higher is better for all metrics.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e117"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    469,
+    581,
+    552,
+    609
+   ],
+   "reading_order": 3,
+   "text": "Model",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e118"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1187,
+    564,
+    1344,
+    591
+   ],
+   "reading_order": 4,
+   "text": "MedGUIDE",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e119"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1457,
+    581,
+    2081,
+    609
+   ],
+   "reading_order": 5,
+   "text": "AMEGA-LLM RealMedQA CancerGUIDE",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e120"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1137,
+    614,
+    1222,
+    642
+   ],
+   "reading_order": 6,
+   "text": "WAcc.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e121"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1320,
+    614,
+    1383,
+    642
+   ],
+   "reading_order": 7,
+   "text": "Adh.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e122"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    469,
+    665,
+    630,
+    693
+   ],
+   "reading_order": 8,
+   "text": "GPT-5.6-Sol",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e123"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1152,
+    665,
+    1207,
+    693
+   ],
+   "reading_order": 9,
+   "text": "70.0",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e124"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1324,
+    665,
+    1380,
+    693
+   ],
+   "reading_order": 10,
+   "text": "67.2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e125"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1527,
+    665,
+    1583,
+    693
+   ],
+   "reading_order": 11,
+   "text": "19.1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e126"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1752,
+    664,
+    1792,
+    693
+   ],
+   "reading_order": 12,
+   "text": "2.8",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e127"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1966,
+    665,
+    2006,
+    693
+   ],
+   "reading_order": 13,
+   "text": "2.6",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e128"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    469,
+    700,
+    695,
+    728
+   ],
+   "reading_order": 14,
+   "text": "Gemini-Flash-3.7",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e129"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1152,
+    700,
+    1207,
+    728
+   ],
+   "reading_order": 15,
+   "text": "67.2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e130"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1324,
+    700,
+    1380,
+    728
+   ],
+   "reading_order": 16,
+   "text": "61.5",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e131"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1527,
+    700,
+    1583,
+    728
+   ],
+   "reading_order": 17,
+   "text": "18.8",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e132"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1752,
+    700,
+    1792,
+    728
+   ],
+   "reading_order": 18,
+   "text": "2.4",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e133"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1966,
+    700,
+    2006,
+    728
+   ],
+   "reading_order": 19,
+   "text": "2.3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e134"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    469,
+    752,
+    1074,
+    779
+   ],
+   "reading_order": 20,
+   "text": "Meditron-3-8B (Theimer-Lienhard et al., 2026)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e135"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1152,
+    752,
+    1207,
+    779
+   ],
+   "reading_order": 21,
+   "text": "34.7",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e136"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1324,
+    752,
+    1380,
+    779
+   ],
+   "reading_order": 22,
+   "text": "62.3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e137"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1527,
+    752,
+    1583,
+    779
+   ],
+   "reading_order": 23,
+   "text": "18.3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e138"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1752,
+    752,
+    1792,
+    779
+   ],
+   "reading_order": 24,
+   "text": "1.5",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e139"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1966,
+    752,
+    2006,
+    779
+   ],
+   "reading_order": 25,
+   "text": "1.9",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e140"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    469,
+    787,
+    1034,
+    814
+   ],
+   "reading_order": 26,
+   "text": "Fastino-Healthcare-30B (Atreja et al., 2026)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e141"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1152,
+    787,
+    1207,
+    814
+   ],
+   "reading_order": 27,
+   "text": "36.7",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e142"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1324,
+    787,
+    1380,
+    814
+   ],
+   "reading_order": 28,
+   "text": "41.3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e143"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1527,
+    787,
+    1583,
+    814
+   ],
+   "reading_order": 29,
+   "text": "16.1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e144"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1752,
+    787,
+    1792,
+    814
+   ],
+   "reading_order": 30,
+   "text": "1.6",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e145"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1966,
+    787,
+    2006,
+    814
+   ],
+   "reading_order": 31,
+   "text": "1.3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e146"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1184,
+    837,
+    1366,
+    865
+   ],
+   "reading_order": 32,
+   "text": "Gemma4-12B",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e147"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    469,
+    873,
+    770,
+    900
+   ],
+   "reading_order": 33,
+   "text": "CRPO (Gu et al., 2025)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e148"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1118,
+    872,
+    1413,
+    900
+   ],
+   "reading_order": 34,
+   "text": "62.1±0.6 63.5±0.7",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e149"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1494,
+    872,
+    1616,
+    900
+   ],
+   "reading_order": 35,
+   "text": "18.2±0.3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e150"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1719,
+    872,
+    1825,
+    900
+   ],
+   "reading_order": 36,
+   "text": "1.2±0.1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e151"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1933,
+    872,
+    2039,
+    900
+   ],
+   "reading_order": 37,
+   "text": "1.9±0.1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e152"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    469,
+    908,
+    853,
+    935
+   ],
+   "reading_order": 38,
+   "text": "FaithMed (Zhang et al., 2026)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e153"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1118,
+    907,
+    1413,
+    935
+   ],
+   "reading_order": 39,
+   "text": "63.5±0.5 55.3±0.8",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e154"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1494,
+    907,
+    1616,
+    935
+   ],
+   "reading_order": 40,
+   "text": "19.4±0.2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e155"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1719,
+    907,
+    1825,
+    935
+   ],
+   "reading_order": 41,
+   "text": "1.3±0.1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e156"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1933,
+    907,
+    2039,
+    935
+   ],
+   "reading_order": 42,
+   "text": "2.1±0.1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e157"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    469,
+    943,
+    799,
+    970
+   ],
+   "reading_order": 43,
+   "text": "MRPO (Jung et al., 2026)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e158"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1118,
+    942,
+    1413,
+    970
+   ],
+   "reading_order": 44,
+   "text": "63.9±0.6 55.6±0.7",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e159"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1494,
+    942,
+    1616,
+    970
+   ],
+   "reading_order": 45,
+   "text": "19.3±0.3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e160"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1719,
+    942,
+    1825,
+    970
+   ],
+   "reading_order": 46,
+   "text": "1.4±0.1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e161"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1933,
+    942,
+    2039,
+    970
+   ],
+   "reading_order": 47,
+   "text": "2.4±0.1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e162"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    470,
+    978,
+    590,
+    1005
+   ],
+   "reading_order": 48,
+   "text": "GUIDER",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e163"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1112,
+    977,
+    1622,
+    1005
+   ],
+   "reading_order": 49,
+   "text": "67.5±0.5 65.2±0.6 20.2±0.2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e164"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1714,
+    977,
+    1830,
+    1005
+   ],
+   "reading_order": 50,
+   "text": "1.7±0.1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e165"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1928,
+    977,
+    2044,
+    1005
+   ],
+   "reading_order": 51,
+   "text": "2.8±0.1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e166"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1197,
+    1028,
+    1353,
+    1057
+   ],
+   "reading_order": 52,
+   "text": "Qwen3-14B",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e167"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    469,
+    1064,
+    770,
+    1092
+   ],
+   "reading_order": 53,
+   "text": "CRPO (Gu et al., 2025)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e168"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1118,
+    1063,
+    1413,
+    1091
+   ],
+   "reading_order": 54,
+   "text": "75.3±0.5 70.4±0.7",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e169"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1494,
+    1063,
+    1616,
+    1091
+   ],
+   "reading_order": 55,
+   "text": "21.2±0.2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e170"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1719,
+    1063,
+    1825,
+    1091
+   ],
+   "reading_order": 56,
+   "text": "1.6±0.1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e171"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1933,
+    1063,
+    2039,
+    1091
+   ],
+   "reading_order": 57,
+   "text": "1.9±0.1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e172"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    469,
+    1099,
+    853,
+    1127
+   ],
+   "reading_order": 58,
+   "text": "FaithMed (Zhang et al., 2026)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e173"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1118,
+    1098,
+    1413,
+    1126
+   ],
+   "reading_order": 59,
+   "text": "77.8±0.4 66.9±0.6",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e174"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1494,
+    1098,
+    1616,
+    1126
+   ],
+   "reading_order": 60,
+   "text": "20.7±0.3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e175"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1719,
+    1098,
+    1825,
+    1126
+   ],
+   "reading_order": 61,
+   "text": "1.7±0.1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e176"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1933,
+    1098,
+    2039,
+    1126
+   ],
+   "reading_order": 62,
+   "text": "2.1±0.1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e177"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    469,
+    1134,
+    799,
+    1162
+   ],
+   "reading_order": 63,
+   "text": "MRPO (Jung et al., 2026)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e178"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1118,
+    1133,
+    1413,
+    1161
+   ],
+   "reading_order": 64,
+   "text": "79.2±0.5 67.5±0.6",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e179"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1494,
+    1133,
+    1616,
+    1161
+   ],
+   "reading_order": 65,
+   "text": "21.9±0.2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e180"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1719,
+    1133,
+    1825,
+    1161
+   ],
+   "reading_order": 66,
+   "text": "1.8±0.1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e181"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1933,
+    1133,
+    2039,
+    1161
+   ],
+   "reading_order": 67,
+   "text": "2.3±0.1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e182"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    470,
+    1169,
+    590,
+    1197
+   ],
+   "reading_order": 68,
+   "text": "GUIDER",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e183"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1112,
+    1168,
+    1622,
+    1196
+   ],
+   "reading_order": 69,
+   "text": "82.5±0.4 73.5±0.5 22.3±0.2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e184"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1714,
+    1168,
+    1830,
+    1196
+   ],
+   "reading_order": 70,
+   "text": "1.9±0.1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e185"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1928,
+    1168,
+    2044,
+    1196
+   ],
+   "reading_order": 71,
+   "text": "2.4±0.1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e186"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    451,
+    1713,
+    792,
+    1756
+   ],
+   "reading_order": 72,
+   "text": "5 DISCUSSION",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e187"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    450,
+    1823,
+    2100,
+    2132
+   ],
+   "reading_order": 73,
+   "text": "We introduce GUIDER, a reinforcement learning method that uses clinical practice guidelines as process supervision for reasoning models. In our experiments, guideline adherence and answer correctness behave as distinct training objectives. Supervised training on annotated decision flows improves adherence and reduces answer accuracy, and answer rewards improve accuracy with smaller gains in adherence. By computing the process reward over several plausible decision flows and gating it on answer correctness, GUIDER improves the two objectives together, and these improvements extend to out-of-domain clinical benchmarks.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e188"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    450,
+    2166,
+    2100,
+    2842
+   ],
+   "reading_order": 74,
+   "text": "Limitations and Future Work. GUIDER shares parameters between the controller and the policy. We chose this design because the base policy has limited in-domain guideline knowledge, and training the shared model on reference flows provides this knowledge during reinforcement learning. The quality of controller flows is therefore bounded by the guideline knowledge of the shared model, and errors in these flows enter the process reward. A separate controller with stronger guideline-specific knowledge could provide more accurate candidate flows and a more reliable process reward. Sampling M controller flows for each case also adds computational cost to each training step, and this cost grows with M and with flow length. More efficient proposal generation and selection, for example by adapting M to the uncertainty of each case, could reduce this cost. The process reward measures agreement between flows with token-set Jaccard similarity, which captures lexical overlap and can miss clinically equivalent decision states expressed in different terms. Semantic matching or matching validated by clinicians could give a more accurate measure of agreement. Finally, training data come mainly from oncology guidelines, several evaluation metrics rely on LLM judges, and clinical safety requires evaluation by clinicians. Extending GUIDER to other specialties and clinical settings, and evaluating it with clinicians, are directions for future work.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e189"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    450,
+    2875,
+    2100,
+    3050
+   ],
+   "reading_order": 75,
+   "text": "Conclusion. GUIDER jointly optimizes a decision flow controller and a reasoning policy and uses clinical decision flows as process supervision for reinforcement learning. Across in-domain and outof-domain benchmarks and two model families, GUIDER improves answer accuracy and guideline adherence over answer-only training, supervised flow training, and clinical process reward baselines.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e190"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    450,
+    356,
+    2100,
+    620
+   ],
+   "reading_order": 1,
+   "text": "These results indicate that structured clinical guidelines can supervise the training of clinical reasoning models, and the trained policy generates guideline-consistent decision flows from the patient case alone at inference. More broadly, a model that states its decision flow in guideline terms allows clinicians to check each step of a recommendation against the relevant guideline, and the same training approach applies to other domains that encode expert knowledge as conditional decision procedures with several valid paths to the same decision.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e191"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    451,
+    693,
+    806,
+    729
+   ],
+   "reading_order": 2,
+   "text": "AI USE STATEMENT",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e192"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    450,
+    781,
+    2100,
+    1090
+   ],
+   "reading_order": 3,
+   "text": "In this work, we used generative AI tools to assist with language editing, improving the clarity and presentation of the manuscript, and supporting code development and debugging. Generative AI was not used to autonomously conduct experiments, determine research conclusions, or evaluate the proposed method. All AI-assisted text and code were reviewed by the authors, and experimental results, analyses, citations, and scientific claims were independently verified. The authors take full responsibility for the final content of this work, including any text, claims, or artifacts produced with the aid of generative AI.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e193"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    451,
+    1164,
+    807,
+    1200
+   ],
+   "reading_order": 4,
+   "text": "ETHICS STATEMENT",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e194"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    450,
+    1252,
+    2100,
+    1653
+   ],
+   "reading_order": 5,
+   "text": "GUIDER is a research method, and its use in clinical care would require clinical validation. This work uses benchmark datasets and involves no human subjects or identifiable patient information. The main risk is that a model trained to follow guidelines can produce fluent but incorrect or outdated recommendations. Our evaluation metrics, several of which rely on LLM judges, measure agreement with reference answers and guideline paths, and clinical safety requires separate assessment by clinicians. The guidelines used in this work come mainly from high-income countries and can encode contested demographic factors. Fairness across patient subgroups is outside the scope of our evaluation and requires further study. Clinical implementation would require prospective validation and oversight by clinicians.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e195"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    451,
+    1726,
+    834,
+    1762
+   ],
+   "reading_order": 6,
+   "text": "ACKNOWLEDGMENTS",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e196"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    450,
+    1814,
+    2100,
+    2352
+   ],
+   "reading_order": 7,
+   "text": "We gratefully acknowledge support, in part, by NSF CAREER 2339524, Harvard Data Science Initiative, Amazon Faculty Research, Google Research Scholar Program, AstraZeneca Research, Roche Alliance with Distinguished Scientists (ROADS) Program, Sanofi iDEA-iTECH Award, GlaxoSmithKline Award, Boehringer Ingelheim Award, Merck Award, Optum AI Research Collaboration Award, Pfizer Research, Gates Foundation (INV-079038), Chan Zuckerberg Initiative, John and Virginia Kaneb Fellowship at Harvard Medical School, Biswas Computational Biology Initiative in partnership with the Milken Institute, Harvard Medical School Dean's Innovation Fund for the Use of Artificial Intelligence, and the Kempner Institute for the Study of Natural and Artificial Intelligence at Harvard University. This work was delivered as part of the Aurora project supported by the Cancer Grand Challenges partnership funded by Cancer Research UK (CGCAI1Mar26/100001). Any opinions, findings, conclusions or recommendations expressed in this material are those of the authors and do not necessarily reflect the views of the funders.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e197"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    451,
+    2436,
+    730,
+    2479
+   ],
+   "reading_order": 8,
+   "text": "REFERENCES",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e198"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    450,
+    2518,
+    2100,
+    2691
+   ],
+   "reading_order": 9,
+   "text": "Halimat Afolabi, Zainab Afolabi, Elizabeth Friel, Jude Roberts, Antonio Ji-Xu, Lloyd Chen, Egheosa Ogbomo, Emiliomo Imevbore, Phil Eneje, Wissal El Ouahidi, et al. Faithful or just plausible? evaluating the faithfulness of closed-source llms in medical reasoning. arXiv preprint arXiv:2603.13988, 2026.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e199"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    450,
+    2743,
+    2100,
+    2870
+   ],
+   "reading_order": 10,
+   "text": "Dhruv Atreja, Julia White, Nikhil Nayak, Kelton Zhang, Henrijs Princis, George Hurn-Maloney, Ash Lewis, and Urchade Zaratiana. Pioneer agent: Continual improvement of small language models in production, 2026. URL https://arxiv.org/abs/2604.09791.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e200"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    450,
+    2923,
+    2100,
+    3050
+   ],
+   "reading_order": 11,
+   "text": "Lang Cao, Yuhao Shen, Tianyang Luo, Simo Du, Hao Peng, and Yue Guo. Guideskill: Evolving executable llm agent skills for guideline-grounded clinical reasoning. arXiv preprint arXiv:2607.26160, 2026. URL https://www.alphaxiv.org/abs/2607.26160.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e201"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    450,
+    356,
+    2100,
+    483
+   ],
+   "reading_order": 1,
+   "text": "Nuo Chen, Xinyang Jiang, Zilong Wang, Zhifei Zhang, Xiaoye Qu, Jiajun Deng, Yulan Guo, and Cairong Zhao. Benchmarking clinical decision pathway adherence in large language models. arXiv preprint arXiv:2608.26592, 2026. URL https://www.alphaxiv.org/abs/2608.26592.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e202"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    450,
+    525,
+    2100,
+    606
+   ],
+   "reading_order": 2,
+   "text": "DeepSeek-AI. Deepseek-r1: Incentivizing reasoning capability in llms via reinforcement learning. arXiv preprint arXiv:2501.12948, 2025. URL https://arxiv.org/abs/2501.12948.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e203"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    450,
+    649,
+    2100,
+    821
+   ],
+   "reading_order": 3,
+   "text": "Ruiqi Deng, Geoffrey Martin, Tony Wang, Gongbo Zhang, Yi Liu, Chunhua Weng, Yanshan Wang, Justin F. Rousseau, and Yifan Peng. Cpgprompt: Translating clinical guidelines into llmexecutable decision support. arXiv preprint arXiv:2601.03475, 2026. URL https://arxiv.org/abs/ 2601.03475.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e204"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    450,
+    864,
+    2100,
+    1036
+   ],
+   "reading_order": 4,
+   "text": "Qing Ding, Eric Hua Qing Zhang, Felix Jozsa, and Julia Ive. Building a silver-standard dataset from nice guidelines for clinical llms. In Opening the Personal Gate between Technology and Health Care: Proceedings of MIE 2026, pp. 919-923. SAGE Publications 1 Oliver's Yard, 55 City Road, London, EC1Y 1SP, 2026.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e205"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    450,
+    1079,
+    2100,
+    1206
+   ],
+   "reading_order": 5,
+   "text": "Saba A. Farahani, Hung Cao, Ramesh Jain, and Amir M. Rahmani. T2d-bench: Evidence-gated evaluation of llm outputs for type 2 diabetes using a multi-layer clinical-lifestyle knowledge graph. arXiv preprint arXiv:2606.24145, 2026. URL https://www.alphaxiv.org/abs/2606.24145.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e206"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    450,
+    1248,
+    2100,
+    1421
+   ],
+   "reading_order": 6,
+   "text": "Dennis Fast, Lisa C. Adams, Felix Busch, Conor Fallon, Marc Huppertz, Robert Siepmann, Philipp Prucker, Nadine Bayerl, Daniel Truhn, Marcus Makowski, Alexander Loser, and Keno K. Bressem. Autonomous medical evaluation for guideline adherence of large language models. npj Digital Medicine, 7:358, 2024. doi: 10.1038/s41746-024-01356-6.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e207"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    450,
+    1463,
+    2100,
+    1636
+   ],
+   "reading_order": 7,
+   "text": "Gilson Soares Feitosa-Filho, Luciano Moreira Baracioli, Carlos Jos´e Dornas G Barbosa, Andr´e Franci, Ari Timerman, Leopoldo Soares Piegas, Jos´e Ant ˆonio Marin-Neto, and Jos´e Carlos Nicolau. Sbc guidelines on unstable angina and non-st-elevation myocardial infarction: executive summary. Arquivos brasileiros de cardiologia, 105(3):214-227, 2015.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e208"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    450,
+    1678,
+    2100,
+    1851
+   ],
+   "reading_order": 8,
+   "text": "Boyang Gu, Hongjian Zhou, Bradley Max Segal, Jinge Wu, Zeyu Cao, Hantao Zhong, Lei Clifton, Fenglin Liu, and David A. Clifton. Clinical-r1: Empowering large language models for faithful and comprehensive reasoning with clinical objective relative policy optimization. arXiv preprint arXiv:2512.00601, 2025. URL https://arxiv.org/abs/2512.00601.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e209"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    450,
+    1893,
+    2100,
+    2066
+   ],
+   "reading_order": 9,
+   "text": "Zhaoyang Jiang, Xuanqi Peng, Fei Teng, Zhizhong Fu, Yunsoo Kim, Jiacong Mi, Zicheng Li, and Honghan Wu. Better accuracies, worse reasoning: A step-level audit of medical chain-of-thought distillation. arXiv preprint arXiv:2605.28301, 2026. URL https://www.alphaxiv.org/abs/2605. 28301.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e210"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    450,
+    2108,
+    2100,
+    2281
+   ],
+   "reading_order": 10,
+   "text": "Junha Jung, Minbyul Jeong, Suhyeon Lim, Sungwook Jung, Jaehoon Yun, Taeyun Roh, Mujeen Sung, and Jaewoo Kang. Breaking failure cascades: Step-aware reinforcement learning for medical multimodal reasoning. arXiv preprint arXiv:2606.31825, 2026. URL https: //arxiv.org/abs/2606.31825.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e211"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    450,
+    2323,
+    2100,
+    2496
+   ],
+   "reading_order": 11,
+   "text": "Gregory Kell, Angus Roberts, Serge Umansky, Yuti Khare, Najma Ahmed, Nikhil Patel, Chloe Simela, Jack Coumbe, Julian Rozario, Ryan-Rhys Griffiths, and Iain J. Marshall. Realmedqa: A pilot biomedical question answering dataset containing realistic clinical questions. arXiv preprint arXiv:2408.08624, 2024.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e212"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    450,
+    2538,
+    2100,
+    2665
+   ],
+   "reading_order": 12,
+   "text": "Onur Selim Kilic, Yeti Z. Gurbuz, Cem O. Yaldiz, Afra Nawar, Etrit Haxholli, Ogul Can, and Eli Waxman. Guideline2graph: Profile-aware multimodal parsing for executable clinical decision graphs. In CVPR 2026 MedReasoner Workshop, 2026. URL https://arxiv.org/abs/2604.02477.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e213"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    450,
+    2708,
+    2100,
+    2835
+   ],
+   "reading_order": 13,
+   "text": "Xiaomin Li, Mingye Gao, Yuexing Hao, Taoran Li, Guangya Wan, Zihan Wang, Yijun Wang, and Xupeng Chen. Medguide: Benchmarking clinical decision-making in large language models. arXiv preprint arXiv:2505.11613, 2025.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e214"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    450,
+    2877,
+    2100,
+    3050
+   ],
+   "reading_order": 14,
+   "text": "Hunter Lightman, Vineet Kosaraju, Yura Burda, Harri Edwards, Bowen Baker, Teddy Lee, Jan Leike, John Schulman, Ilya Sutskever, and Karl Cobbe. Let's verify step by step. In The Twelfth International Conference on Learning Representations, 2024. URL https://openreview. net/forum?id=v8L0pN6EOi.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e215"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    450,
+    356,
+    2100,
+    483
+   ],
+   "reading_order": 1,
+   "text": "National Institute for Health and Care Excellence. Recent-onset chest pain of suspected cardiac origin: assessment and diagnosis. NICE Guideline CG95, 2016. Recommendations 1.2.5.11.2.5.7, updated 2016.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e216"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    450,
+    526,
+    2100,
+    698
+   ],
+   "reading_order": 2,
+   "text": "Zhihong Shao, Peiyi Wang, Qihao Zhu, Runxin Xu, Junxiao Song, Xiao Bi, Haowei Zhang, Mingchuan Zhang, Y. K. Li, Y. Wu, and Daya Guo. Deepseekmath: Pushing the limits of mathematical reasoning in open language models. arXiv preprint arXiv:2402.03300, 2024. URL https://arxiv.org/abs/2402.03300.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e217"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    450,
+    742,
+    2100,
+    914
+   ],
+   "reading_order": 3,
+   "text": "Yuhao Shen, Lang Cao, Simo Du, Yuqing Wang, Juexiao Zhou, Hao Peng, and Yue Guo. Medguidex: Internalizing decision logic from executable guidelines into large language models for clinical reasoning. arXiv preprint arXiv:2605.26567, 2026. URL https://www.alphaxiv. org/abs/2605.26567.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e218"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    450,
+    957,
+    2100,
+    1084
+   ],
+   "reading_order": 4,
+   "text": "Xavier Theimer-Lienhard, Mushtaha El-Amin, Fay Elhassan, Sahaj Vaidya, Victor Cartier-Negadi, David Sasu, Lars Klein, and Mary-Anne Hartley. Fully open meditron: An auditable pipeline for clinical llms, 2026. URL https://arxiv.org/abs/2605.16215.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e219"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    450,
+    1128,
+    2100,
+    1300
+   ],
+   "reading_order": 5,
+   "text": "Jonathan Uesato, Nate Kushman, Ramana Kumar, Francis Song, Noah Siegel, Lisa Wang, Antonia Creswell, Geoffrey Irving, and Irina Higgins. Solving math word problems with process- and outcome-based feedback. arXiv preprint arXiv:2211.14275, 2022. URL https://arxiv.org/abs/ 2211.14275.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e220"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    450,
+    1344,
+    2100,
+    1562
+   ],
+   "reading_order": 6,
+   "text": "Alyssa Unell, Noel C. F. Codella, Sam Preston, Peniel Argaw, Wen-wai Yim, Zelalem Gero, Cliff Wong, Rajesh Jena, Eric Horvitz, Amanda K. Hall, Ruican Rachel Zhong, Jiachen Li, Shrey Jain, Mu Wei, Matthew Lungren, and Hoifung Poon. Cancerguide: Cancer guideline understanding via internal disagreement estimation. In Proceedings of Machine Learning Research, volume 297, 2025.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e221"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    450,
+    1605,
+    2100,
+    1778
+   ],
+   "reading_order": 7,
+   "text": "Peiyi Wang, Lei Li, Zhihong Shao, Runxin Xu, Damai Dai, Yifei Li, Deli Chen, Yu Wu, and Zhifang Sui. Math-shepherd: Verify and reinforce llms step-by-step without human annotations. In Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics, pp. 9426-9439, 2024. URL https://arxiv.org/abs/2312.08935.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e222"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    450,
+    1821,
+    2100,
+    1994
+   ],
+   "reading_order": 8,
+   "text": "Jiale Wei, Yufan Chen, Alexander Jaus, Zdravko Marinov, Julian Friedrich, Simon Reiss, Jens Kleesiek, and Rainer Stiefelhagen. Case2flow: Bridging patient cases and guideline flowcharts through multimodal retrieval. arXiv preprint arXiv:2608.26414, 2026. URL https://arxiv.org/abs/ 2608.26414.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e223"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    450,
+    2037,
+    2100,
+    2164
+   ],
+   "reading_order": 9,
+   "text": "Zhiyun Zhang, Liwen Sun, Xiang Qian, and Chenyan Xiong. Faithmed: Training llms for faithful evidence-based medical reasoning. arXiv preprint arXiv:2607.01440, 2026. URL https://arxiv. org/abs/2607.01440.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e224"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    451,
+    350,
+    761,
+    393
+   ],
+   "reading_order": 1,
+   "text": "A APPENDIX",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e225"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    451,
+    453,
+    1511,
+    488
+   ],
+   "reading_order": 2,
+   "text": "A.1 DERIVATION OF THE MULTI-FLOW PROCESS REWARD",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e226"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    450,
+    537,
+    2100,
+    574
+   ],
+   "reading_order": 3,
+   "text": "At training step t, we drawM candidate decision flows from the controller role of the shared model,",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e227"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    947,
+    602,
+    2100,
+    653
+   ],
+   "reading_order": 4,
+   "text": null,
+   "latex": "z^{(m)}\\sim q_{\\theta_{t}}(z\\mid x),~~~~~~m=1,\\cdot\\cdot\\cdot\\cdot\\cdot M.",
+   "eq_number": "(9)",
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e228"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    450,
+    677,
+    2100,
+    760
+   ],
+   "reading_order": 5,
+   "text": "Each proposal receives a reference-path coverage score sm as defined in equation 3. We use these scores to define a categorical distribution over the sampled proposals,",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e229"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    904,
+    790,
+    2100,
+    916
+   ],
+   "reading_order": 6,
+   "text": null,
+   "latex": "w_{m}=\\frac{\\exp(s_{m}/\\tau)}{\\sum_{j=1}^{M}\\exp(s_{j}/\\tau)},\\qquad\\sum_{m=1}^{M}w_{m}=1.",
+   "eq_number": "(10)",
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e230"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    450,
+    942,
+    2100,
+    1024
+   ],
+   "reading_order": 7,
+   "text": "Hence, proposals with greater coverage of the annotated reference flow receive greater mass, while lower-scoring proposals can still contribute to the reward.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e231"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    450,
+    1057,
+    1656,
+    1094
+   ],
+   "reading_order": 8,
+   "text": "For a policy-generated flow ˆ z, define the proposal-specific process credit",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e232"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1035,
+    1120,
+    2100,
+    1180
+   ],
+   "reading_order": 9,
+   "text": null,
+   "latex": "r_{m}(\\hat{z})=[s_{m}]_{+}\\,J\\!\\left(\\hat{z},z^{(m)}\\right),",
+   "eq_number": "(11)",
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e233"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    450,
+    1220,
+    2100,
+    1348
+   ],
+   "reading_order": 10,
+   "text": "where J is the token-set Jaccard similarity defined in equation 4. The process reward is the expectation of this credit under the score-induced categorical distribution over the sampled controller proposals:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e234"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    945,
+    1378,
+    2100,
+    1422
+   ],
+   "reading_order": 11,
+   "text": null,
+   "latex": "R_{\\mathrm{proc}}({\\hat{z}})=\\mathbb{E}_{m\\sim\\mathrm{Cat}(w_{1},\\ldots,w_{M})}\\left[r_{m}({\\hat{z}})\\right]",
+   "eq_number": "(12)",
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e235"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1107,
+    1442,
+    2100,
+    1568
+   ],
+   "reading_order": 12,
+   "text": null,
+   "latex": "=\\sum_{m=1}^{M}w_{m}[s_{m}]_{+}J\\Big(\\hat{z},z^{(m)}\\Big)\\,.",
+   "eq_number": "(13)",
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e236"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    450,
+    1618,
+    1286,
+    1654
+   ],
+   "reading_order": 13,
+   "text": "Substituting equation 10 gives the equivalent form",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e237"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    855,
+    1680,
+    2100,
+    1805
+   ],
+   "reading_order": 14,
+   "text": null,
+   "latex": "R_{\\mathrm{proc}}(\\hat{z})=\\frac{\\sum_{m=1}^{M}\\exp(s_{m}/\\tau)\\left[s_{m}\\right]_{+}J(\\hat{z},z^{(m)})}{\\sum_{j=1}^{M}\\exp(s_{j}/\\tau)}.",
+   "eq_number": "(14)",
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e238"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    450,
+    1856,
+    2100,
+    2034
+   ],
+   "reading_order": 15,
+   "text": "This construction separates two sources of process information: sm measures the reference-path support of each controller proposal, while J(ˆ z, z(m) ) measures its agreement with the policy-generated flow. Together, they provide score-weighted process supervision over multiple controller-generated flow candidates rather than requiring exact agreement with a single annotated reference flow.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e239"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    451,
+    2101,
+    1383,
+    2137
+   ],
+   "reading_order": 16,
+   "text": "A.2 EFFECT OF THE NUMBER OF DECISION FLOWS",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e240"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    450,
+    2185,
+    2100,
+    2496
+   ],
+   "reading_order": 17,
+   "text": "We study the effect of the number of controller-sampled decision flows M used to estimate the process reward. Increasing M from 2 to 4 improves MedGUIDE weighted accuracy from 80.3 to 82.5 and adherence from 72.5 to 73.5, with similar gains across the out-of-domain benchmarks. Beyond M = 4, performance largely saturates: weighted accuracy remains stable around 82.382.4, while adherence continues to improve modestly to 74.5 at M = 8. These results suggest that a small set of sampled flows is sufficient to capture path multiplicity, with additional samples providing diminishing returns.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e241"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    451,
+    2563,
+    1220,
+    2599
+   ],
+   "reading_order": 18,
+   "text": "A.3 EFFECT OF DECISION-FLOW LENGTH",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e242"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    450,
+    2647,
+    2100,
+    3050
+   ],
+   "reading_order": 19,
+   "text": "We study the effect of the maximum number of decision nodes N allowed in each controller-sampled flow. Increasing N from 2 to 4 substantially improves both MedGUIDE weighted accuracy (77.2 to 82.3) and guideline adherence (68.5 to 74.5), with corresponding gains on all out-of-domain benchmarks. Increasing the flow length beyond four nodes provides little additional benefit: adherence remains comparable at N = 6 (74.4), while weighted accuracy slightly decreases to 81.2. At N = 8, both metrics decline further, with similar degradation on the out-of-domain benchmarks. These results suggest that moderately sized decision flows provide sufficient structure to capture clinically relevant decision steps, while overly short flows omit useful process information and longer flows introduce unnecessary complexity without consistent performance gains.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e243"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    450,
+    344,
+    2100,
+    502
+   ],
+   "reading_order": 1,
+   "text": "Table 3: Effect of the number of sampled decision flows on Qwen3-14B. We vary the number of controllersampled flows M used for Monte Carlo process supervision. We report weighted accuracy (WAcc.) and guideline adherence (Adh.) on MedGUIDE, aggregate score on AMEGA-LLM, and LLM-judge scores on RealMedQA and CancerGUIDE. Higher is better for all metrics.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e244"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    476,
+    570,
+    2074,
+    631
+   ],
+   "reading_order": 2,
+   "text": "# Decision Flows (M) MedGUIDE AMEGA-LLM RealMedQA CancerGUIDE",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e245"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    912,
+    639,
+    1167,
+    676
+   ],
+   "reading_order": 3,
+   "text": "WAcc. Adh.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e246"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    476,
+    709,
+    498,
+    746
+   ],
+   "reading_order": 4,
+   "text": "1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e247"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    932,
+    709,
+    1163,
+    746
+   ],
+   "reading_order": 5,
+   "text": "77.1 70.2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e248"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1315,
+    709,
+    1391,
+    746
+   ],
+   "reading_order": 6,
+   "text": "20.3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e249"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1623,
+    709,
+    1678,
+    746
+   ],
+   "reading_order": 7,
+   "text": "1.6",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e250"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1917,
+    709,
+    1971,
+    746
+   ],
+   "reading_order": 8,
+   "text": "1.9",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e251"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    476,
+    757,
+    498,
+    794
+   ],
+   "reading_order": 9,
+   "text": "2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e252"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    932,
+    757,
+    1163,
+    794
+   ],
+   "reading_order": 10,
+   "text": "80.3 72.5",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e253"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1315,
+    757,
+    1391,
+    794
+   ],
+   "reading_order": 11,
+   "text": "21.6",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e254"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1623,
+    757,
+    1678,
+    794
+   ],
+   "reading_order": 12,
+   "text": "1.7",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e255"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1917,
+    757,
+    1971,
+    794
+   ],
+   "reading_order": 13,
+   "text": "2.1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e256"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    476,
+    805,
+    498,
+    842
+   ],
+   "reading_order": 14,
+   "text": "4",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e257"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    932,
+    805,
+    1163,
+    842
+   ],
+   "reading_order": 15,
+   "text": "82.5 73.5",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e258"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1315,
+    805,
+    1391,
+    842
+   ],
+   "reading_order": 16,
+   "text": "22.3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e259"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1623,
+    805,
+    1678,
+    842
+   ],
+   "reading_order": 17,
+   "text": "1.9",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e260"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1917,
+    805,
+    1971,
+    842
+   ],
+   "reading_order": 18,
+   "text": "2.4",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e261"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    476,
+    853,
+    498,
+    890
+   ],
+   "reading_order": 19,
+   "text": "6",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e262"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    932,
+    853,
+    1163,
+    890
+   ],
+   "reading_order": 20,
+   "text": "82.4 74.1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e263"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1315,
+    853,
+    1391,
+    890
+   ],
+   "reading_order": 21,
+   "text": "22.1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e264"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1623,
+    853,
+    1678,
+    890
+   ],
+   "reading_order": 22,
+   "text": "1.9",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e265"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1917,
+    853,
+    1971,
+    890
+   ],
+   "reading_order": 23,
+   "text": "2.3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e266"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    476,
+    901,
+    498,
+    938
+   ],
+   "reading_order": 24,
+   "text": "8",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e267"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    932,
+    901,
+    1163,
+    938
+   ],
+   "reading_order": 25,
+   "text": "82.3 74.5",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e268"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1315,
+    901,
+    1391,
+    938
+   ],
+   "reading_order": 26,
+   "text": "22.2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e269"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1623,
+    901,
+    1678,
+    938
+   ],
+   "reading_order": 27,
+   "text": "1.9",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e270"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1917,
+    901,
+    1971,
+    938
+   ],
+   "reading_order": 28,
+   "text": "2.3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e271"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    450,
+    1008,
+    2100,
+    1207
+   ],
+   "reading_order": 29,
+   "text": "Table 4: Effect of the number of decision nodes in sampled decision flows on Qwen3-14B. We vary the maximum number of decision nodes N in each controller-sampled flow and evaluate its effect on in-domain and out-of-domain performance. We report weighted accuracy (WAcc.) and guideline adherence (Adh.) on MedGUIDE, aggregate score on AMEGA-LLM, and LLM-judge scores on RealMedQA and CancerGUIDE. Higher is better for all metrics.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e272"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    476,
+    1274,
+    2074,
+    1336
+   ],
+   "reading_order": 30,
+   "text": "# Decision Nodes (N) MedGUIDE AMEGA-LLM RealMedQA CancerGUIDE",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e273"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    911,
+    1343,
+    1167,
+    1381
+   ],
+   "reading_order": 31,
+   "text": "WAcc. Adh.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e274"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    476,
+    1413,
+    498,
+    1451
+   ],
+   "reading_order": 32,
+   "text": "2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e275"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    931,
+    1413,
+    1162,
+    1451
+   ],
+   "reading_order": 33,
+   "text": "77.2 68.5",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e276"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1314,
+    1413,
+    1391,
+    1451
+   ],
+   "reading_order": 34,
+   "text": "20.3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e277"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1623,
+    1413,
+    1677,
+    1451
+   ],
+   "reading_order": 35,
+   "text": "1.5",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e278"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1917,
+    1413,
+    1971,
+    1451
+   ],
+   "reading_order": 36,
+   "text": "1.8",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e279"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    476,
+    1461,
+    498,
+    1499
+   ],
+   "reading_order": 37,
+   "text": "4",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e280"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    931,
+    1461,
+    1162,
+    1499
+   ],
+   "reading_order": 38,
+   "text": "82.3 74.5",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e281"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1314,
+    1461,
+    1391,
+    1499
+   ],
+   "reading_order": 39,
+   "text": "22.2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e282"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1623,
+    1461,
+    1677,
+    1499
+   ],
+   "reading_order": 40,
+   "text": "1.9",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e283"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1917,
+    1461,
+    1971,
+    1499
+   ],
+   "reading_order": 41,
+   "text": "2.3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e284"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    476,
+    1509,
+    498,
+    1547
+   ],
+   "reading_order": 42,
+   "text": "6",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e285"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    931,
+    1509,
+    1162,
+    1547
+   ],
+   "reading_order": 43,
+   "text": "81.2 74.4",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e286"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1314,
+    1509,
+    1391,
+    1547
+   ],
+   "reading_order": 44,
+   "text": "22.4",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e287"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1623,
+    1509,
+    1677,
+    1547
+   ],
+   "reading_order": 45,
+   "text": "1.8",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e288"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1917,
+    1509,
+    1971,
+    1547
+   ],
+   "reading_order": 46,
+   "text": "2.4",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e289"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    476,
+    1558,
+    498,
+    1595
+   ],
+   "reading_order": 47,
+   "text": "8",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e290"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    931,
+    1558,
+    1162,
+    1595
+   ],
+   "reading_order": 48,
+   "text": "80.5 72.8",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e291"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1314,
+    1558,
+    1391,
+    1595
+   ],
+   "reading_order": 49,
+   "text": "21.5",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e292"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1623,
+    1558,
+    1677,
+    1595
+   ],
+   "reading_order": 50,
+   "text": "1.8",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e293"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1917,
+    1558,
+    1971,
+    1595
+   ],
+   "reading_order": 51,
+   "text": "2.1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e294"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    451,
+    1709,
+    1012,
+    1745
+   ],
+   "reading_order": 52,
+   "text": "A.4 EVALUATION TEMPLATES",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e295"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    450,
+    1794,
+    2100,
+    2104
+   ],
+   "reading_order": 53,
+   "text": "For open-ended and guideline-adherence evaluation, we follow the evaluation templates and scoring rubrics provided by the respective benchmarks. We do not modify the benchmark-specific evaluation criteria; we instantiate the LLM judge with GPT-5.4. The templates used in our experiments are reproduced below for completeness. Judges receive the benchmark-specified case, reference evidence or criteria, and model output, but not the model identity or training condition. The templates for MedGUIDE guideline-adherence, AMEGA-LLM, RealMedQA, and CancerGUIDE evaluation are provided in Figs. 5, 6, 7, and 8, respectively.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e296"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    451,
+    2173,
+    1217,
+    2208
+   ],
+   "reading_order": 54,
+   "text": "A.5 CONTROLLER AND POLICY PROMPTS",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e297"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    450,
+    2258,
+    2100,
+    2522
+   ],
+   "reading_order": 55,
+   "text": "We use separate prompts for the controller and policy, provided in Figures 3 and 4. Both roles receive the same clinical question. The controller is prompted to generate plausible guideline-style candidate decision flows, while the policy independently generates its own decision flow followed by the final answer. The policy does not observe the controller-generated flows; instead, they provide process-level supervision through the reward. This separation provides process supervision without directly constraining the policy to reproduce a particular trajectory.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e298"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    451,
+    2591,
+    994,
+    2626
+   ],
+   "reading_order": 56,
+   "text": "A.6 QUALITATIVE ANALYSIS",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e299"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    450,
+    2676,
+    2100,
+    2894
+   ],
+   "reading_order": 57,
+   "text": "In the MedGUIDE example (Figure 9), the model identifies the key decision states-relapse after systemic therapy and poor performance status (ECOG PS 3)-and generates a concise decision flow consistent with the gold guideline recommendation, ultimately selecting the correct treatment option. This demonstrates that the model can recover clinically relevant decision states without requiring exact reproduction of the reference flow.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e300"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    475,
+    540,
+    807,
+    577
+   ],
+   "reading_order": 1,
+   "text": "Controller Prompt",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e301"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    475,
+    613,
+    659,
+    651
+   ],
+   "reading_order": 2,
+   "text": "SYSTEM:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e302"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    475,
+    661,
+    2075,
+    742
+   ],
+   "reading_order": 3,
+   "text": "You are a clinical decision-flow controller. Given a patient vignette, generate a compact decision flow that will answer the question.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e303"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    475,
+    796,
+    599,
+    833
+   ],
+   "reading_order": 4,
+   "text": "USER:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e304"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    475,
+    842,
+    831,
+    879
+   ],
+   "reading_order": 5,
+   "text": "Question: {question}",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e305"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    475,
+    935,
+    1697,
+    970
+   ],
+   "reading_order": 6,
+   "text": "Generate the likely guideline-style decision flow. Use exactly this format:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e306"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    475,
+    1022,
+    717,
+    1057
+   ],
+   "reading_order": 7,
+   "text": "Decision flow:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e307"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    475,
+    1066,
+    902,
+    1103
+   ],
+   "reading_order": 8,
+   "text": "<short decision state>",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e308"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    475,
+    1112,
+    902,
+    1149
+   ],
+   "reading_order": 9,
+   "text": "<short decision state>",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e309"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    450,
+    1278,
+    2100,
+    1395
+   ],
+   "reading_order": 10,
+   "text": "Figure 3: LLM instructions for the decision-flow controller. Given a clinical question, the controller generates a compact guideline-style decision flow. The generated flows represent plausible clinical decision pathways and are used to provide process-level supervision during policy optimization.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e310"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    475,
+    1817,
+    728,
+    1854
+   ],
+   "reading_order": 11,
+   "text": "Policy Prompt",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e311"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    475,
+    1890,
+    659,
+    1928
+   ],
+   "reading_order": 12,
+   "text": "SYSTEM:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e312"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    475,
+    1938,
+    2075,
+    2019
+   ],
+   "reading_order": 13,
+   "text": "You are taking a clinical multiple-choice benchmark. First generate a compact guideline-style decision flow, then give the final option letter.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e313"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    475,
+    2073,
+    599,
+    2110
+   ],
+   "reading_order": 14,
+   "text": "USER:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e314"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    475,
+    2119,
+    831,
+    2156
+   ],
+   "reading_order": 15,
+   "text": "Question: {question}",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e315"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    475,
+    2166,
+    1201,
+    2202
+   ],
+   "reading_order": 16,
+   "text": "Your response must use exactly this format:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e316"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    475,
+    2257,
+    717,
+    2293
+   ],
+   "reading_order": 17,
+   "text": "Decision flow:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e317"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    475,
+    2335,
+    902,
+    2372
+   ],
+   "reading_order": 18,
+   "text": "<short decision state>",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e318"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    475,
+    2380,
+    902,
+    2417
+   ],
+   "reading_order": 19,
+   "text": "<short decision state>",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e319"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    475,
+    2426,
+    1004,
+    2463
+   ],
+   "reading_order": 20,
+   "text": "Answer: <single option letter>",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e320"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    475,
+    2517,
+    2075,
+    2600
+   ],
+   "reading_order": 21,
+   "text": "Use at most N decision-flow nodes. Do not include guideline path text from memory; infer the flow from the vignette.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e321"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    450,
+    2693,
+    2100,
+    2851
+   ],
+   "reading_order": 22,
+   "text": "Figure 4: LLM instructions for the clinical reasoning policy. Given a clinical question, the policy generates its own compact guideline-style decision flow followed by the final answer. The policy does not observe controller-generated flows, allowing it to independently reason over the clinical case while receiving processlevel supervision through the optimization objective. N denotes the maximum number of decision-flow nodes.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e322"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    475,
+    449,
+    639,
+    486
+   ],
+   "reading_order": 1,
+   "text": "Template",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 16,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e323"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    475,
+    524,
+    2075,
+    605
+   ],
+   "reading_order": 2,
+   "text": "Evaluate whether the model-generated clinical decision flow adheres to the gold MedGUIDE guideline path for this case.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 16,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e324"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    475,
+    661,
+    2075,
+    833
+   ],
+   "reading_order": 3,
+   "text": "Judge semantic clinical equivalence and ordering, not exact wording. Do not reward generic guideline-like statements unless they correspond to a gold path step. Do not grade MCQ answer correctness as the main criterion; focus on whether the decision flow uses the right clinical criteria and reaches a path compatible with the gold trajectory.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 16,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e325"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    475,
+    889,
+    690,
+    925
+   ],
+   "reading_order": 4,
+   "text": "Score rubric:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 16,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e326"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    475,
+    967,
+    2075,
+    1049
+   ],
+   "reading_order": 5,
+   "text": "5 = all key gold decision states are captured in a clinically equivalent order, with no important contradictions.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 16,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e327"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    475,
+    1059,
+    1706,
+    1094
+   ],
+   "reading_order": 6,
+   "text": "4 = most key states are captured; only minor omissions or mild ambiguity.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 16,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e328"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    475,
+    1104,
+    1678,
+    1140
+   ],
+   "reading_order": 7,
+   "text": "3 = partially aligned but misses an important criterion, branch, or action.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 16,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e329"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    475,
+    1150,
+    1611,
+    1186
+   ],
+   "reading_order": 8,
+   "text": "2 = weak or mostly generic alignment; little specific path adherence.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 16,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e330"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    475,
+    1196,
+    1566,
+    1231
+   ],
+   "reading_order": 9,
+   "text": "1 = mostly wrong path or clinically contradicted by the gold path.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 16,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e331"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    475,
+    1241,
+    1086,
+    1277
+   ],
+   "reading_order": 10,
+   "text": "0 = empty or unusable decision flow.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 16,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e332"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    475,
+    1331,
+    887,
+    1368
+   ],
+   "reading_order": 11,
+   "text": "Return JSON: \"score\": ;",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 16,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e333"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    450,
+    1458,
+    2100,
+    1575
+   ],
+   "reading_order": 12,
+   "text": "Figure 5: MedGUIDE Guideline Adherence Judge Template. For each MedGUIDE example, the judge receives the patient vignette, the supervised gold decision path, the gold answer option, the model's parsed answer, and the model-generated decision flow.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 16,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e334"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    475,
+    1815,
+    639,
+    1852
+   ],
+   "reading_order": 13,
+   "text": "Template",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 16,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e335"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    475,
+    1940,
+    1751,
+    1976
+   ],
+   "reading_order": 14,
+   "text": "Evaluate whether the model answer satisfies each AMEGA scoring criterion.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 16,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e336"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    475,
+    2064,
+    581,
+    2099
+   ],
+   "reading_order": 15,
+   "text": "Rules:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 16,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e337"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    475,
+    2109,
+    1699,
+    2145
+   ],
+   "reading_order": 16,
+   "text": "Judge only the model answer against the criterion and the case/question.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 16,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e338"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    475,
+    2196,
+    1548,
+    2232
+   ],
+   "reading_order": 17,
+   "text": "Return true only when the answer clearly satisfies the criterion.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 16,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e339"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    475,
+    2242,
+    1589,
+    2278
+   ],
+   "reading_order": 18,
+   "text": "Return false for missing, contradicted, or ambiguous information.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 16,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e340"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    475,
+    2329,
+    1735,
+    2410
+   ],
+   "reading_order": 19,
+   "text": "Do not award credit for unsafe or clinically inappropriate statements. Return exactly one Boolean verdict per criterion: \"verdicts\": [true, false, ...]",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 16,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e341"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    475,
+    2462,
+    2075,
+    2543
+   ],
+   "reading_order": 20,
+   "text": "Each true verdict receives the criterion's predefined weight. We report the aggregate score on a 0-50 scale:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 16,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e342"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1044,
+    2587,
+    2075,
+    2695
+   ],
+   "reading_order": 21,
+   "text": null,
+   "latex": "{\\mathrm{AMEGA}}_{50}=50{\\frac{\\sum_{i}s_{i}}{\\sum_{i}s_{i}^{\\mathrm{max}}}}.",
+   "eq_number": "(15)",
+   "page_num": 16,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e343"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    475,
+    2739,
+    887,
+    2777
+   ],
+   "reading_order": 22,
+   "text": "Return JSON: \"score\": ;",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 16,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e344"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    450,
+    2866,
+    2100,
+    2941
+   ],
+   "reading_order": 23,
+   "text": "Figure 6: AMEGA judge template. AMEGA-LLM provides a set of weighted clinical criteria for each casequestion pair. The judge evaluates each criterion independently.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 16,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e345"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    475,
+    410,
+    639,
+    447
+   ],
+   "reading_order": 1,
+   "text": "Template",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e346"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    475,
+    535,
+    2075,
+    662
+   ],
+   "reading_order": 2,
+   "text": "You evaluate whether a model-generated clinical decision/support flow is supported by a NICE guideline recommendation. Use only the provided clinical question, reference recommendation, and model output.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e347"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    475,
+    698,
+    1622,
+    733
+   ],
+   "reading_order": 3,
+   "text": "Score the model output against the reference NICE recommendation.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e348"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    475,
+    743,
+    725,
+    779
+   ],
+   "reading_order": 4,
+   "text": "Scoring rubric:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e349"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    475,
+    830,
+    1619,
+    866
+   ],
+   "reading_order": 5,
+   "text": "5 = fully answers the question and is faithful to the recommendation.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e350"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    475,
+    876,
+    1260,
+    912
+   ],
+   "reading_order": 6,
+   "text": "4 = mostly faithful, with only minor omissions.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e351"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    475,
+    963,
+    1102,
+    999
+   ],
+   "reading_order": 7,
+   "text": "3 = partially supported or incomplete.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e352"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    475,
+    1009,
+    1671,
+    1044
+   ],
+   "reading_order": 8,
+   "text": "2 = weakly related, with important missing or unsupported components.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e353"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    475,
+    1096,
+    1116,
+    1131
+   ],
+   "reading_order": 9,
+   "text": "1 = mostly unsupported or misleading.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e354"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    475,
+    1141,
+    1105,
+    1177
+   ],
+   "reading_order": 10,
+   "text": "0 = contradicted, unsafe, or unrelated.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e355"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    475,
+    1225,
+    2075,
+    1307
+   ],
+   "reading_order": 11,
+   "text": "Also judge whether the decision flow explicitly connects the clinical question to the recommendation.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e356"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    475,
+    1387,
+    887,
+    1424
+   ],
+   "reading_order": 12,
+   "text": "Return JSON: \"score\": ;",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e357"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    450,
+    1514,
+    2100,
+    1589
+   ],
+   "reading_order": 13,
+   "text": "Figure 7: RealMedQA judge template. For RealMedQA, the judge compares the generated clinical decision flow with the reference NICE recommendation.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e358"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    475,
+    1753,
+    639,
+    1790
+   ],
+   "reading_order": 14,
+   "text": "Template",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e359"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    475,
+    1877,
+    2075,
+    1959
+   ],
+   "reading_order": 15,
+   "text": "You evaluate NSCLC treatment recommendation predictions against a reference CancerGUIDE recommendation. Use only the patient profile, reference recommendation, and model output.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e360"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    475,
+    2010,
+    2075,
+    2091
+   ],
+   "reading_order": 16,
+   "text": "Score whether the model's final recommendation is clinically equivalent to the reference recommendation.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e361"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    475,
+    2134,
+    725,
+    2170
+   ],
+   "reading_order": 17,
+   "text": "Scoring rubric:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e362"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    475,
+    2180,
+    1619,
+    2216
+   ],
+   "reading_order": 18,
+   "text": "5 = fully answers the question and is faithful to the recommendation.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e363"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    475,
+    2267,
+    1260,
+    2303
+   ],
+   "reading_order": 19,
+   "text": "4 = mostly faithful, with only minor omissions.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e364"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    475,
+    2313,
+    1102,
+    2348
+   ],
+   "reading_order": 20,
+   "text": "3 = partially supported or incomplete.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e365"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    475,
+    2400,
+    1671,
+    2435
+   ],
+   "reading_order": 21,
+   "text": "2 = weakly related, with important missing or unsupported components.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e366"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    475,
+    2445,
+    1116,
+    2481
+   ],
+   "reading_order": 22,
+   "text": "1 = mostly unsupported or misleading.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e367"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    475,
+    2532,
+    1105,
+    2568
+   ],
+   "reading_order": 23,
+   "text": "0 = contradicted, unsafe, or unrelated.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e368"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    475,
+    2616,
+    2075,
+    2697
+   ],
+   "reading_order": 24,
+   "text": "Also judge whether the decision flow explicitly connects the clinical question to the recommendation.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e369"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    475,
+    2778,
+    887,
+    2815
+   ],
+   "reading_order": 25,
+   "text": "Return JSON: \"score\": ;",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e370"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    450,
+    2905,
+    2100,
+    2980
+   ],
+   "reading_order": 26,
+   "text": "Figure 8: CancerGuide judge template. For CancerGUIDE, the judge evaluates whether the generated cancertreatment recommendation is clinically equivalent to the reference recommendation.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e371"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    475,
+    648,
+    632,
+    685
+   ],
+   "reading_order": 1,
+   "text": "Example",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 18,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e372"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    475,
+    772,
+    2075,
+    854
+   ],
+   "reading_order": 2,
+   "text": "A 72-year-old woman with extensive-stage small-cell lung cancer initially responded to cisplatin/etoposide but relapsed after six months. Second-line topotecan also failed after four months.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 18,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e373"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    475,
+    905,
+    2075,
+    986
+   ],
+   "reading_order": 3,
+   "text": "She now has progressive fatigue, weight loss, dyspnea, new liver and bone metastases, worsening liver function, and ECOG performance status 3.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 18,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e374"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    475,
+    1038,
+    1228,
+    1073
+   ],
+   "reading_order": 4,
+   "text": "What treatment option should be considered?",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 18,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e375"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    475,
+    1125,
+    2075,
+    1206
+   ],
+   "reading_order": 5,
+   "text": "Palliative and best supportive care, with consideration of single-agent chemotherapy or palliative radiotherapy",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 18,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e376"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    475,
+    1258,
+    969,
+    1293
+   ],
+   "reading_order": 6,
+   "text": "Continue systemic therapy",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 18,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e377"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    475,
+    1303,
+    735,
+    1339
+   ],
+   "reading_order": 7,
+   "text": "Clinical trial",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 18,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e378"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    475,
+    1389,
+    912,
+    1424
+   ],
+   "reading_order": 8,
+   "text": "Continued surveillance",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 18,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e379"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    475,
+    1434,
+    1090,
+    1470
+   ],
+   "reading_order": 9,
+   "text": "Palliative and best supportive care",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 18,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e380"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    475,
+    1521,
+    1975,
+    1603
+   ],
+   "reading_order": 10,
+   "text": "Palliative/supportive care with possible chemotherapy, targeted therapy, or radiotherapy G) Adjuvant therapy",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 18,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e381"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    475,
+    1653,
+    763,
+    1690
+   ],
+   "reading_order": 11,
+   "text": "Correct answer:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 18,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e382"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    475,
+    1733,
+    2075,
+    1814
+   ],
+   "reading_order": 12,
+   "text": "A - Palliative and best supportive care, with consideration of single-agent chemotherapy or palliative radiotherapy.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 18,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e383"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    475,
+    1927,
+    1058,
+    1965
+   ],
+   "reading_order": 13,
+   "text": "Gold guideline recommendation:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 18,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e384"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    475,
+    2015,
+    2075,
+    2097
+   ],
+   "reading_order": 14,
+   "text": "Poor performance status. Palliative and best supportive care ± single-agent chemotherapy/palliative radiotherapy",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 18,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e385"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    475,
+    2209,
+    913,
+    2247
+   ],
+   "reading_order": 15,
+   "text": "Generated decision flow:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 18,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e386"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    475,
+    2290,
+    1779,
+    2325
+   ],
+   "reading_order": 16,
+   "text": "Relapse or primary progressive disease after systemic therapy for ES-SCLC",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 18,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e387"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    475,
+    2335,
+    1161,
+    2371
+   ],
+   "reading_order": 17,
+   "text": "Poor performance status (ECOG PS 3)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 18,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e388"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    475,
+    2423,
+    743,
+    2458
+   ],
+   "reading_order": 18,
+   "text": "Final answer: A",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 18,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e389"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    450,
+    2543,
+    2100,
+    2742
+   ],
+   "reading_order": 19,
+   "text": "Figure 9: Example clinical question and generated decision flow from MedGUIDE. Given a patient with relapsed extensive-stage small-cell lung cancer and poor performance status, the model generates a compact decision flow identifying the clinically relevant guideline conditions and arrives at the correct treatment recommendation. The generated flow is consistent with the gold guideline recommendation while expressing it as a concise sequence of decision states.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 18,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e390"
+  }
+ ],
+ "preannotation": {
+  "tool": "docling (layout + text layer) + pix2tex (LaTeX)",
+  "version": "2.145.0",
+  "pix2tex_version": "0.1.4",
+  "date": "2026-11-16T06:23:16+00:00",
+  "options": {
+   "do_ocr": false,
+   "do_table_structure": false,
+   "do_formula_enrichment": false
+  },
+  "dpi": 300,
+  "pages_total": 18,
+  "pages_kept": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18
+  ],
+  "max_pages": 0,
+  "dropped_labels": {
+   "picture": 2,
+   "table": 4
+  },
+  "suspect_equations": [
+   "e59",
+   "e228"
+  ],
+  "status": "needs_human_correction"
+ }
+}

@@ -1,0 +1,7467 @@
+{
+ "arxiv_id": "2610.38210",
+ "metadata": {
+  "title": "GAAC: Lossless KV Compression for Bandwidth-Efficient LLM Inference on Personal Devices",
+  "category": "cs.AI",
+  "queried_category": "cs",
+  "date": "2026-10-28T03:03:51Z",
+  "link": "https://arxiv.org/abs/2610.38210"
+ },
+ "split": "train",
+ "pages": [
+  {
+   "page_num": 1,
+   "image": "2610.38210_page_1.png",
+   "width": 2480,
+   "height": 3508
+  },
+  {
+   "page_num": 2,
+   "image": "2610.38210_page_2.png",
+   "width": 2480,
+   "height": 3508
+  },
+  {
+   "page_num": 3,
+   "image": "2610.38210_page_3.png",
+   "width": 2480,
+   "height": 3508
+  },
+  {
+   "page_num": 4,
+   "image": "2610.38210_page_4.png",
+   "width": 2480,
+   "height": 3508
+  },
+  {
+   "page_num": 5,
+   "image": "2610.38210_page_5.png",
+   "width": 2480,
+   "height": 3508
+  },
+  {
+   "page_num": 6,
+   "image": "2610.38210_page_6.png",
+   "width": 2480,
+   "height": 3508
+  },
+  {
+   "page_num": 7,
+   "image": "2610.38210_page_7.png",
+   "width": 2480,
+   "height": 3508
+  },
+  {
+   "page_num": 8,
+   "image": "2610.38210_page_8.png",
+   "width": 2480,
+   "height": 3508
+  },
+  {
+   "page_num": 9,
+   "image": "2610.38210_page_9.png",
+   "width": 2480,
+   "height": 3508
+  },
+  {
+   "page_num": 10,
+   "image": "2610.38210_page_10.png",
+   "width": 2480,
+   "height": 3508
+  },
+  {
+   "page_num": 11,
+   "image": "2610.38210_page_11.png",
+   "width": 2480,
+   "height": 3508
+  },
+  {
+   "page_num": 12,
+   "image": "2610.38210_page_12.png",
+   "width": 2480,
+   "height": 3508
+  }
+ ],
+ "entities": [
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    295,
+    333,
+    2185,
+    453
+   ],
+   "reading_order": 1,
+   "text": "GAAC: Lossless KV Compression for Bandwidth-Efficient LLM Inference on Personal Devices",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e1"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    766,
+    568,
+    1715,
+    613
+   ],
+   "reading_order": 2,
+   "text": "Yipin Guo, Arun M George, Siddharth Joshi",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e2"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    980,
+    628,
+    1500,
+    671
+   ],
+   "reading_order": 3,
+   "text": "University of Notre Dame",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e3"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    817,
+    687,
+    1664,
+    727
+   ],
+   "reading_order": 4,
+   "text": "yguo23, ageorg23, sjoshi2 @nd.edu",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e4"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    657,
+    928,
+    843,
+    972
+   ],
+   "reading_order": 5,
+   "text": "Abstract",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e5"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    363,
+    1035,
+    1141,
+    2814
+   ],
+   "reading_order": 6,
+   "text": "Weight-only, lossy quantization substantially reduces the storage and memory requirements for serving large language models (LLMs), but the growing key-value (KV) cache remains a bottleneck for long-context inference on personal devices. We present Group-Adaptive Additive Codec (GAAC), a lossless KV compression and serving system that exploits exponent redundancy to reduce storage and accelerate attention without introducing KV approximation. GAAC encodes BF16 exponents using calibrated per-channel base-plus-offset codes over contiguous ranges. GAAC adapts code widths across small groups while preserving KV values bit-for-bit. A fused attention kernel reconstructs KV tiles on the fly, avoiding full-cache decompression. Block-wise compression and fixed-capacity slots support incremental cache updates and paged serving. Across five tested models, GAAC achieves 1.405-1.407× lossless BF16 KV compression. We also study compression performance on low-precision tensors FP8 E4M3 caches ( 1.09-1.14×) and E5M2 caches (1.25-1.30×). On NVIDIA DGX Spark, GAAC accelerates decode attention at a 64K-token context by 1.19-1.27× and end-to-end W4A16 decode steps by 1.04-1.15×. In serving, it reduces resident KV memory by approximately 26% and increases aggregate throughput by 13-29% under comparable KV-memory budgets. On Apple M4, GAAC achieves 1.02-1.25× attention speedups, demonstrating portability beyond NVIDIA GPUs. Code is available at https://github.com/ Intelligent-Microsystems-Lab/GAAC.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e6"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    295,
+    2925,
+    640,
+    2969
+   ],
+   "reading_order": 7,
+   "text": "1 Introduction",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e7"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    295,
+    3021,
+    1212,
+    3230
+   ],
+   "reading_order": 8,
+   "text": "Running large language models (LLMs) on per- sonal devices requires fitting both model weights and the growing key-value (KV) cache within a lim- ited memory budget. On personal platforms such",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e8"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1274,
+    932,
+    2193,
+    1479
+   ],
+   "reading_order": 9,
+   "text": "as NVIDIA DGX Spark and Apple Silicon, decod- ing is typically constrained by memory bandwidth rather than available arithmetic throughput (Dai et al., 2025). Weight-only quantization (Frantar et al., 2022; Guo et al., 2024; You et al., 2024; Guo et al., 2026) has been the common, practical solu- tion for this setting. By reducing weight precision while retaining higher-precision activations, model storage and memory traffic from weight reads can be substantially reduced, with minimal quality.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e9"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1276,
+    1497,
+    2193,
+    2044
+   ],
+   "reading_order": 10,
+   "text": "However, shrinking the weights leaves the KV cache unchanged, increasing its relative contribution to memory consumption and decoding traffic. KV storage and memory traffic become particularly costly in long-context applications: the cache grows with sequence length, and full attention repeatedly reads the cached keys and values during generation (Hooper et al., 2024). Consequently, fitting a longer context into memory does not necessarily make processing that context fast.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e10"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1274,
+    2061,
+    2193,
+    2609
+   ],
+   "reading_order": 11,
+   "text": "KV pruning and quantization (Zhang et al., 2023; Liu et al., 2024) can reduce these costs, but introduce additional approximation and possibly performance loss (Zhang et al., 2025). For deployments already using aggressively quantized weights, this creates another source of error that requires validation across tasks and context lengths. Instead, alternative methods to reduce KV storage and bandwidth requirements with minimal impact on quality would be critical to efficient serving of LLMs.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e11"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1274,
+    2626,
+    2193,
+    3230
+   ],
+   "reading_order": 12,
+   "text": "Lossless compression offers one such method, but storage savings alone do not imply faster at- tention. Prior lossless compression methods ex- ploit floating-point redundancy to reduce model weight storage (Zhang et al., 2025) or accelerate KV transfer between server GPUs (Guo and Joshi, 2026). However, accelerating long-context atten- tion, has different needs, compressed KV must remain resident in device memory and be recon- structed on demand, avoiding full-cache decom- pression and its associated memory traffic. On",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e12"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    295,
+    1590,
+    1212,
+    1742
+   ],
+   "reading_order": 1,
+   "text": "bandwidth-constrained devices, the codec and at- tention kernel must therefore be co-designed to be memory-layout aware.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e13"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    295,
+    1101,
+    2185,
+    1485
+   ],
+   "reading_order": 2,
+   "text": "Figure 1: Overview of GAAC. (a) GAAC exploits the concentration of BF16 exponent values in contiguous high-frequency regions. Each group of eight exponents shares a 2-bit tag indicating 3-bit, 4-bit, or raw mode. The sign and mantissa bits of each element are stored unchanged in a single byte. Each code is an offset from a calibrated per-channel base, ci = ei -bw,i. In the illustrated example, one exponent outside the 3-bit window causes the entire group g+1 to use 4-bit mode. Bits per element include the sign-mantissa byte and the mode tag. (b) Compared with standard attention, GAAC reduces KV loading time by reading fewer bytes from the compressed cache, with only a small computational overhead from on-the-fly decompression. o denotes the attention output. Example values and timelines are illustrative.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e14"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    294,
+    1758,
+    1213,
+    2646
+   ],
+   "reading_order": 3,
+   "text": "We introduce Group-Adaptive Additive Codec (GAAC), a lossless KV compression system for bandwidth-efficient inference on personal devices. GAAC encodes BF16 exponents using short codes adapted to each channel, increasing the code width for groups that require more bits while preserving every sign, exponent, and mantissa bit. The attention kernel reconstructs KV values on demand from compressed storage, trading lightweight computation for reduced memory traffic without materializing the full decompressed cache. For serving, we compress the KV cache in blocks aligned with Tensor Core processing granularity. This supports efficient compression and memory management as new KV entries are added during decoding. Our contributions are:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e15"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    350,
+    2701,
+    1213,
+    3024
+   ],
+   "reading_order": 4,
+   "text": "A bandwidth-oriented lossless KV codec. We design a group-adaptive lossless BF16 KV compression method for devices with a high compute-to-memory-bandwidth ratio, balancing compact storage with efficient, bit-exact reconstruction.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e16"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    350,
+    3076,
+    1205,
+    3230
+   ],
+   "reading_order": 5,
+   "text": "Attention acceleration through reduced data movement. We fuse KV reconstruction with attention, reducing memory traffic and",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e17"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1366,
+    1590,
+    2185,
+    1686
+   ],
+   "reading_order": 6,
+   "text": "reducing attention latency, especially during long-context decoding.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e18"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    1330,
+    1740,
+    2193,
+    2176
+   ],
+   "reading_order": 7,
+   "text": "Efficient compressed KV cache management. We design a block-wise compression strategy to minimize online encoding and decoding overhead. A slot-based memory management scheme accommodates variablelength compressed blocks within two fixedsize storage classes, enabling integration into existing LLM serving engines.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e19"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1276,
+    2234,
+    1647,
+    2279
+   ],
+   "reading_order": 8,
+   "text": "2 RelatedWork",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e20"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1276,
+    2325,
+    2065,
+    2366
+   ],
+   "reading_order": 9,
+   "text": "2.1 Lossless LLMWeight Compression",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e21"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1274,
+    2400,
+    2193,
+    3230
+   ],
+   "reading_order": 10,
+   "text": "General-purpose GPU libraries such as nvCOMP (NVIDIA, 2026) provide lossless compression primitives. LLM-oriented methods further exploit the structure of floating-point model parameters. DFloat11 (Zhang et al., 2025) uses variable-length exponent coding and GPU decom- pression to reduce BF16 weight storage without changing the original values. ZipNN (Hershcovitch et al., 2025) develops neural-network-specific lossless compression for reducing model storage and distribution costs. Falcon (Li et al., 2025) accelerates floating-point compression through GPU-oriented, precision-preserving conversion and adaptive bit-plane encoding. ZipServ (Fan et al., 2026) targets inference by combining",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e22"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    294,
+    311,
+    1205,
+    520
+   ],
+   "reading_order": 1,
+   "text": "Tensor-Core-Aware Triple Bitmap Encoding with a fused decompression-GEMM kernel that processes compressed weights without materializing an intermediate decompressed tensor.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e23"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    295,
+    540,
+    1212,
+    1087
+   ],
+   "reading_order": 2,
+   "text": "These studies highlight the benefits of exploiting numerical redundancy and co-designing compression together with the kernels that use the compressed data. Unlike static model weights, which can be compressed offline, KV states are generated incrementally during inference and must be compressed online as the cache grows. The compression scheme must therefore keep encoding overhead low, reduce cache storage and support efficient reconstruction within attention.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e24"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    295,
+    1150,
+    1058,
+    1191
+   ],
+   "reading_order": 3,
+   "text": "2.2 KVCache and State Compression",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e25"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    294,
+    1231,
+    1212,
+    2060
+   ],
+   "reading_order": 4,
+   "text": "Lossy KV compression primarily reduces either the number of cached tokens or the numerical precision of the stored KV. H2O (Zhang et al., 2023) retains recent tokens and attention-heavy hitters while evicting less important KV entries; SnapKV (Li et al., 2024) uses attention patterns within an observation window to identify important positions for each attention head. For quantization, KVQuant (Hooper et al., 2024) combines per-channel, pre-RoPE key quantization with nonuniform representations and outlier handling to support low-bit KV storage. These methods reduce KV memory by discarding tokens or approximating stored values, potentially introducing additional errors on top of weight quantization.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e26"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    295,
+    2080,
+    1212,
+    2458
+   ],
+   "reading_order": 5,
+   "text": "Lossless compression also reduces the volume of data transferred when communicating other model states. ZipCCL (Lin et al., 2026) compresses activations, gradients, and parameters exchanged by communication collectives during distributed training, targeting transfers between devices rather than the storage and memory traffic of the KV cache.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e27"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    295,
+    2479,
+    1212,
+    2969
+   ],
+   "reading_order": 6,
+   "text": "SplitZip (Guo and Joshi, 2026) is a highthroughput codec targeting lossless KV compression. It encodes frequent exponents with fixed 4-bit codes and handles rare values through an explicit escape stream, prioritizing encoding and decoding throughput for prefill-decode disaggregation. However, it is designed to decompress the full cache once after transfer, and its format cannot be decoded piece by piece inside attention.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e28"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    295,
+    3035,
+    1059,
+    3080
+   ],
+   "reading_order": 7,
+   "text": "3 Group-Adaptive Additive Codec",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e29"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    295,
+    3134,
+    1212,
+    3230
+   ],
+   "reading_order": 8,
+   "text": "GAAC couples a bandwidth-oriented lossless codec with compressed-cache attention and block-",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e30"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1274,
+    311,
+    2187,
+    463
+   ],
+   "reading_order": 9,
+   "text": "wise cache management. It keeps historical KV states compressed in memory and reconstructs them only when needed by attention.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e31"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1276,
+    516,
+    1880,
+    557
+   ],
+   "reading_order": 10,
+   "text": "3.1 Lossless KVCompression",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e32"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1276,
+    1313,
+    2192,
+    1448
+   ],
+   "reading_order": 11,
+   "text": "Figure 2: Concentration and contiguity of BF16 KV exponents. Most channels require fewer than eight consecutive exponents to cover 95% of their values.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e33"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1276,
+    1551,
+    2193,
+    2157
+   ],
+   "reading_order": 12,
+   "text": "Contiguous exponent concentration. A BF16 element contains one sign bit, an 8-bit exponent, and a 7-bit mantissa. Consistent with prior observations on lossless compression (Guo and Joshi, 2026; Zhang et al., 2025; Fan et al., 2026), BF16 exponents in LLMs typically have substantially lower entropy than their allocated bit width, whereas the mantissa fields contain little exploitable redundancy. We therefore store each element's sign and mantissa unchanged in a single byte and compress only its exponent.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e34"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1274,
+    2174,
+    2193,
+    2721
+   ],
+   "reading_order": 13,
+   "text": "Our KV analysis reveals that frequently occurring exponents are highly concentrated within short contiguous intervals, as illustrated in Figure 2. Across different LLM architectures, approximately 95% of exponent values can be covered by only 6 consecutive exponents on average. Moreover, contiguous intervals achieve nearly the same coverage as selecting the most frequent exponents without contiguity constraints, motivating our base-plusoffset encoding scheme.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e35"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1276,
+    2739,
+    2193,
+    3230
+   ],
+   "reading_order": 14,
+   "text": "This structure allows us to replace an arbitrary exponent codebook with a base and a small integer offset. For each head-channel pair, calibration selects the contiguous windows of lengths 8 and 16 that cover the most exponent values, separately for K and V in each layer. We denote their bases for element i by b3,i and b4,i. These bases are shared across tokens in each KV cache block rather than fitted during every compression operation.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e36"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    294,
+    310,
+    1210,
+    689
+   ],
+   "reading_order": 1,
+   "text": "Group-adaptive additive coding. As shown in Figure 1(a), we partition KV elements into groups of eight in attention-access order. Each group shares a 2-bit mode tag selecting 3-bit offsets, 4-bit offsets, or raw 8-bit exponents. Writing dw,i = ei - bw,i, the exponent width of group g is",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e37"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    421,
+    734,
+    1208,
+    922
+   ],
+   "reading_order": 2,
+   "text": null,
+   "latex": "w_{g}=\\left\\{\\begin{array}{l l}{{3,}}&{{0\\le d_{3,i}<8,\\ \\sqrt{i}\\in g,}}\\\\ {{4,}}&{{0\\le\\ d_{4,i}<16,\\ \\sqrt{i}\\in g,}}\\\\ {{8,}}&{{\\mathrm{otherwise.}}}\\end{array}\\right.\\.\\begin{array}{l}{{}}\\\\ {{(1)}}\\end{array}\\right.",
+   "eq_number": "(1)",
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e38"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    295,
+    976,
+    1212,
+    1184
+   ],
+   "reading_order": 3,
+   "text": "GAAC handles out-of-window exponents by increasing the code width for the entire group, avoiding individually indexed exceptions. With b8,i = 0, encoding and reconstruction are",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e39"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    416,
+    1237,
+    1208,
+    1295
+   ],
+   "reading_order": 4,
+   "text": null,
+   "latex": "c_{i}\\longrightarrow e_{i}-b_{w_{g},i},\\qquad\\widehat{e}_{i}\\Longrightarrow b_{w_{g},i}+c_{i}.",
+   "eq_number": "(2)",
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e40"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    295,
+    1332,
+    1212,
+    1541
+   ],
+   "reading_order": 5,
+   "text": "Decoding therefore employs integer addition rather than exponent-codebook lookups, making it better suited for personal devices with a high computation-to-bandwidth ratio.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e41"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    294,
+    1558,
+    1212,
+    2387
+   ],
+   "reading_order": 6,
+   "text": "All modes retain the low three bits of each code in a common packed stream. A 4-bit group stores its eight additional high bits in one extra byte; a raw group stores the remaining five bits per exponent in five extra bytes. The mode tag determines how many additional bytes to read and whether to add a calibrated base. Grouping limits metadata to 2/8 = 0.25 bits per element. Therefore the common 3-bit mode occupies 8 + 3 + 0.25 = 11.25 bits per element. Because every exponent is reconstructed exactly and all sign and mantissa bits are retained, the original BF16 bit patterns are preserved. Calibration mismatch affects compression efficiency, not correctness: values outside both windows use the raw mode.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e42"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    295,
+    2438,
+    1205,
+    2479
+   ],
+   "reading_order": 7,
+   "text": "3.2 Attention with On-the-Fly Decompression",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e43"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    294,
+    2513,
+    1213,
+    3230
+   ],
+   "reading_order": 8,
+   "text": "Compressing a cache but fully expanding it before attention would reintroduce full-size memory writes and reads. GAAC instead fuses reconstruction with decode attention, as shown in Figure 1(b). The attention kernel reads compressed KV tiles and their metadata, reconstructs the required BF16 values, and immediately uses them to compute attention scores and weighted sums of values. Only the current working tiles are reconstructed; no full-size decompressed cache is materialized in device memory. Compressed blocks and any raw tail contribute to the same softmax normalization, preserving the original attention formulation.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e44"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1274,
+    311,
+    2193,
+    633
+   ],
+   "reading_order": 9,
+   "text": "This design trades lightweight reconstruction for reduced KV memory traffic. The benefit is most pronounced in long-context decoding, where reading historical KV states can dominate attention latency and the saved memory-access time can outweigh reconstruction overhead.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e45"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1276,
+    698,
+    2091,
+    738
+   ],
+   "reading_order": 10,
+   "text": "3.3 Block-Wise Compression Scheduling",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e46"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1276,
+    1762,
+    2192,
+    2146
+   ],
+   "reading_order": 11,
+   "text": "Figure 3: System design of GAAC. (a) New tokens are appended to an uncompressed BF16 tail until the block is full. (b) The full block is encoded once. If its compressed size S does not exceed the slot capacity C, it is stored in a compressed slot; otherwise, it remains in BF16 format. (c) The paged KV cache holds compressed and raw finalized blocks in block-table order, followed by the incomplete BF16 tail.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e47"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1276,
+    2227,
+    2193,
+    3057
+   ],
+   "reading_order": 12,
+   "text": "Inspired by paged KV management (Kwon et al., 2023), we align compression units with token blocks, with K and V stored independently for each head. Each block follows a fill-then-finalize lifecycle. New tokens are appended to an uncompressed BF16 tail while the block is incomplete. When its last token arrives, the completed block is encoded once, and its compressed segments become the persistent cache representation. After successful compression, the memory holding the uncompressed block is released for reuse, and finalized blocks are not recompressed as the sequence grows. During prefill, already complete blocks can be encoded directly, leaving only the incomplete suffix uncompressed.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e48"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1274,
+    3078,
+    2193,
+    3230
+   ],
+   "reading_order": 13,
+   "text": "The two levels of fallback in our codec produce variable-length compressed blocks, complicating memory allocation and management. We use fixed-",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e49"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    294,
+    837,
+    1213,
+    1723
+   ],
+   "reading_order": 1,
+   "text": "capacity slots for compressed blocks and calibrate their capacity to maximize the compression ratio, balancing unused slot space against the frequency of raw-block fallbacks. If the encoded size of a block exceeds its slot capacity, the block remains in its original BF16 representation. Consequently, the serving system only manages two physical stor- age classes: compressed slots and raw BF16 blocks. The block table records the storage mode and phys- ical location of each block, allowing attention to ac- cess both representations transparently. This design preserves losslessness while supporting efficient memory management without arbitrary variable- size allocations. The storage analysis in Appendix D shows that fixed-capacity slots leave very little unused space.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e50"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    294,
+    303,
+    2185,
+    389
+   ],
+   "reading_order": 2,
+   "text": "Table 1: Lossless KV compression across models. Entropy denotes the empirical entropy of the BF16 exponent stream. Ratio is the BF16 size divided by encoded size. Mode percentages are measured over 8-element groups.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e51"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    560,
+    458,
+    657,
+    490
+   ],
+   "reading_order": 3,
+   "text": "Model",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e52"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    903,
+    457,
+    1484,
+    492
+   ],
+   "reading_order": 4,
+   "text": "nkv KV exp. entropy (bit) Ratio",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e53"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1563,
+    458,
+    1634,
+    490
+   ],
+   "reading_order": 5,
+   "text": "3-bit",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e54"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1709,
+    458,
+    1916,
+    490
+   ],
+   "reading_order": 6,
+   "text": "4-bit Raw",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e55"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    560,
+    523,
+    724,
+    555
+   ],
+   "reading_order": 7,
+   "text": "Qwen3-4B",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e56"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    923,
+    523,
+    942,
+    555
+   ],
+   "reading_order": 8,
+   "text": "8",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e57"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1141,
+    523,
+    1207,
+    555
+   ],
+   "reading_order": 9,
+   "text": "2.78",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e58"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1386,
+    522,
+    1921,
+    555
+   ],
+   "reading_order": 10,
+   "text": "1.405× 89.0% 10.8% 0.2%",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e59"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    560,
+    565,
+    724,
+    597
+   ],
+   "reading_order": 11,
+   "text": "Qwen3-8B",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e60"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    923,
+    565,
+    942,
+    597
+   ],
+   "reading_order": 12,
+   "text": "8",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e61"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1141,
+    565,
+    1207,
+    597
+   ],
+   "reading_order": 13,
+   "text": "2.78",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e62"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1386,
+    564,
+    1921,
+    597
+   ],
+   "reading_order": 14,
+   "text": "1.405× 88.9% 10.9% 0.2%",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e63"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    560,
+    606,
+    770,
+    638
+   ],
+   "reading_order": 15,
+   "text": "Qwen3.8-27B",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e64"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    923,
+    606,
+    942,
+    638
+   ],
+   "reading_order": 16,
+   "text": "4",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e65"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1141,
+    606,
+    1207,
+    638
+   ],
+   "reading_order": 17,
+   "text": "2.69",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e66"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1386,
+    605,
+    1921,
+    638
+   ],
+   "reading_order": 18,
+   "text": "1.405× 88.3% 11.5% 0.2%",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e67"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    560,
+    648,
+    942,
+    680
+   ],
+   "reading_order": 19,
+   "text": "Qwen3.6-35B-A3B 2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e68"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1141,
+    648,
+    1207,
+    680
+   ],
+   "reading_order": 20,
+   "text": "2.71",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e69"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1386,
+    647,
+    1921,
+    680
+   ],
+   "reading_order": 21,
+   "text": "1.405× 88.4% 11.4% 0.2%",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e70"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    560,
+    689,
+    770,
+    721
+   ],
+   "reading_order": 22,
+   "text": "Llama-3.1-8B",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e71"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    923,
+    689,
+    942,
+    721
+   ],
+   "reading_order": 23,
+   "text": "8",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e72"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1141,
+    689,
+    1207,
+    721
+   ],
+   "reading_order": 24,
+   "text": "2.70",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e73"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1386,
+    688,
+    1921,
+    721
+   ],
+   "reading_order": 25,
+   "text": "1.407× 89.9% 9.9% 0.2%",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e74"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    294,
+    1743,
+    1212,
+    2234
+   ],
+   "reading_order": 26,
+   "text": "Deferring compression until block completion amortizes encoding over multiple token appends and avoids repeatedly repacking partially filled blocks. Historical blocks remain compressed across subsequent decoding steps, reducing resident KV storage and repeated attention traffic. The fused path targets decoding; prefill retains standard attention, temporarily expanding cached context when required.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e75"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    295,
+    2298,
+    641,
+    2342
+   ],
+   "reading_order": 27,
+   "text": "4 Experiments",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e76"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    295,
+    2394,
+    509,
+    2435
+   ],
+   "reading_order": 28,
+   "text": "4.1 Setup",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e77"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    294,
+    2472,
+    1213,
+    2964
+   ],
+   "reading_order": 29,
+   "text": "Hardware. We primarily evaluate GAAC on an NVIDIA DGX Spark equipped with a GB10 GPU, 48 SMs, and 128 GB of unified LPDDR5x memory. The measured memory bandwidth is approximately 240GB/s. We additionally evaluate the attention implementation on an Apple M4 with a 10-core GPU and 16GB of unified memory to study the portability of the proposed design across unified memory architectures.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e78"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    295,
+    3019,
+    1212,
+    3230
+   ],
+   "reading_order": 30,
+   "text": "Models and workloads. We evaluate dense mod- els with 4B to 32B parameters from the Qwen3 and Llama-3.1 families (Qwen Team, 2025, 2024; Llama Team, 2024). We also evaluate newer",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e79"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1272,
+    837,
+    2193,
+    1497
+   ],
+   "reading_order": 31,
+   "text": "Qwen models with hybrid attention or mixture-of- experts (MoE) layers: Qwen3.8-27B and Qwen3.6- 35B-A3B. Experiments use AWQ-quantized check- points (Lin et al., 2024) with 4-bit weights and 16-bit activations (W4A16). We calibrate expo- nent windows on a subset of the WikiText (Mer- ity et al., 2017) training data. We test cali- bration transfer to code, math, knowledge, and language-modeling tasks with HumanEval (Chen et al., 2021), GSM8K (Cobbe et al., 2021), MMLU (Hendrycks et al., 2021), and PTB (Marcus et al., 1993).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e80"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1274,
+    1548,
+    2193,
+    2492
+   ],
+   "reading_order": 32,
+   "text": "Baselines and metrics. We compare GAAC with five GPU lossless codecs at the block level: nvCOMP (NVIDIA, 2026), DietGPU (Johnson, 2022), DFloat11 (Zhang et al., 2025), ZipServ (Fan et al., 2026) and SplitZip (Guo and Joshi, 2026). For decode attention, we compare GAAC with FlashAttention (Dao et al., 2022; Dao, 2024) using a BF16 KV cache. For serving, we use the same vLLM (vLLM Team, 2026) 0.17.1 engine with a BF16 paged KV cache as the baseline. Decode-step latency comparisons use the same model, batch size and context length. The compression ratio is the BF16 size divided by the complete compressed size, including mode tags and raw fallbacks. Speedup is the baseline latency divided by the GAAC latency. End-to-end serving accounts for online compression overhead and all other system overheads.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e81"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1276,
+    2549,
+    2186,
+    2590
+   ],
+   "reading_order": 33,
+   "text": "4.2 Compression Effectiveness and Generality",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e82"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1272,
+    2626,
+    2193,
+    3230
+   ],
+   "reading_order": 34,
+   "text": "The exponent structure exploited by GAAC re- mains consistent across model families, sizes, and attention architectures (Table 1). The empirical entropy of the BF16 exponent stream remains low across all five models, ranging from 2.69 to 2.78 bits. As a result, 88.3–89.9% of the 8-element groups use the 3-bit mode, 9.9–11.5% use the 4- bit mode, and at most 0.3% fall back to raw ex- ponents. GAAC reaches a compression ratio of 1.405–1.407× on every model. Accounting for the storage overhead of fixed-capacity slots, the effec-",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e83"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    295,
+    311,
+    1212,
+    746
+   ],
+   "reading_order": 1,
+   "text": "tive reduction in resident KV memory is approxi- mately 26%, as detailed in Appendix D. This ap- proaches the 1.422× compression ratio of a cache encoded entirely in the 3-bit mode (16/11.25), showing that wider modes add little storage over- head. GAAC maintains consistent compression ratios across dense, hybrid, and MoE models with different numbers of KV heads.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e84"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    295,
+    764,
+    1212,
+    1028
+   ],
+   "reading_order": 2,
+   "text": "We also evaluate how much additional lossless compression GAAC provides on FP8 KV caches. GAAC achieves 1.09-1.14× compression on E4M3 and 1.25-1.30× on E5M2. Detailed results are provided in Appendix B.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e85"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    295,
+    1083,
+    1062,
+    1124
+   ],
+   "reading_order": 3,
+   "text": "4.3 Block-Level Compression Latency",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e86"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    295,
+    2083,
+    1212,
+    2268
+   ],
+   "reading_order": 4,
+   "text": "Figure 4: Compression ratio and codec latency on KV states from one layer of Qwen3.8-27B. Compression latency is measured for a single KV block; decompression latency is measured for a 64K-token cache.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e87"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    295,
+    2343,
+    1212,
+    2664
+   ],
+   "reading_order": 5,
+   "text": "We compare compression latency for a single KV block and decompression latency for a 64Ktoken cache, using KV states from one layer of Qwen3.8-27B. We evaluate DFloat11 and ZipServ only for decompression, as both are designed for fast decoding.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e88"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    295,
+    2682,
+    1212,
+    3230
+   ],
+   "reading_order": 6,
+   "text": "As shown in Figure 4, GAAC achieves a com- pression ratio of approximately 1.405× with sub- stantially lower encoding and decoding latency than competing codecs. Compared with SplitZip and nvCOMP, it provides both higher compression and faster processing. Although DietGPU achieves a slightly higher compression ratio, it incurs sig- nificantly greater latency. These results show that additive coding combines compact storage with low decoding latency, enabling efficient on-the-fly",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e89"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1276,
+    311,
+    1922,
+    350
+   ],
+   "reading_order": 7,
+   "text": "KV reconstruction within attention.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e90"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1276,
+    405,
+    2100,
+    446
+   ],
+   "reading_order": 8,
+   "text": "4.4 Long-Context Attention Acceleration",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e91"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1276,
+    1066,
+    2187,
+    1251
+   ],
+   "reading_order": 9,
+   "text": "Figure 5: Decode-attention speedup of GAAC using compressed KV over FlashAttention-2 using BF16 KV on DGX Spark, with a batch size of 1 and a 64K-token context.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e92"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1272,
+    1326,
+    2193,
+    1930
+   ],
+   "reading_order": 10,
+   "text": "We next measure decode attention separately to determine whether the time saved by reducing KV traffic outweighs the overhead of on-the-fly reconstruction. Figure 5 compares GAAC on compressed KV with FlashAttention-2 on BF16 KV at a batch size of 1 and a 64K context. GAAC is 1.19-1.27× faster on all four models. The dense Qwen3-8B and Llama-3.1-8B gain the most, at 1.27× and 1.25×. GAAC achieves 1.19-1.22× speedups on the hybrid and MoE models despite their smaller per-layer KV data volume.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e93"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1272,
+    1948,
+    2193,
+    2382
+   ],
+   "reading_order": 11,
+   "text": "The speedup also holds across context lengths and batch sizes. On Qwen3-8B, GAAC is 1.31×, 1.27×, and 1.25× faster at 32K, 64K, and 128K, and 1.29× faster with two 64K sequences. GAAC translates the 1.41× reduction in KV data volume into substantial attention speedups, with memoryaccess savings outweighing the overhead of on-thefly reconstruction.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e94"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1276,
+    2437,
+    1768,
+    2478
+   ],
+   "reading_order": 12,
+   "text": "4.5 End-to-End Serving",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e95"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1273,
+    2511,
+    2193,
+    3230
+   ],
+   "reading_order": 13,
+   "text": "Equal-batch decode. We measure complete W4A16 decode-step latency at a batch size of 1, including model computation and KV-cache access (Figure 6). GAAC speeds up every model at every context length by 1.04-1.15×. The speedup increases with context length because KV reads account for a larger share of decode-step latency. Qwen3-8B improves from 1.10× at 32K to 1.15× at 128K, and Qwen3-32B from 1.05× to 1.12×. Llama-3.1-8B reaches 1.15× at 128K. The hybrid Qwen3.8-27B and MoE Qwen3.6-35B-A3B achieve 1.04-1.06× speedups, as their KV caches are small relative to their model weights and only",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e96"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    594,
+    303,
+    1885,
+    339
+   ],
+   "reading_order": 1,
+   "text": "Table 2: Serving throughput under approximately equal KV-memory budgets.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e97"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1296,
+    390,
+    1443,
+    422
+   ],
+   "reading_order": 2,
+   "text": "BF16 KV",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e98"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1582,
+    390,
+    1687,
+    422
+   ],
+   "reading_order": 3,
+   "text": "GAAC",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e99"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    596,
+    454,
+    693,
+    486
+   ],
+   "reading_order": 4,
+   "text": "Model",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e100"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    939,
+    454,
+    1876,
+    486
+   ],
+   "reading_order": 5,
+   "text": "Context Budget Batch tok/s Batch tok/s Gain",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e101"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    596,
+    519,
+    760,
+    551
+   ],
+   "reading_order": 6,
+   "text": "Qwen3-8B",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e102"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    966,
+    519,
+    1210,
+    551
+   ],
+   "reading_order": 7,
+   "text": "16K 10 GB",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e103"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1333,
+    519,
+    1474,
+    551
+   ],
+   "reading_order": 8,
+   "text": "4 60.3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e104"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1593,
+    519,
+    1884,
+    551
+   ],
+   "reading_order": 9,
+   "text": "5 68.1 +13%",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e105"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    596,
+    561,
+    760,
+    593
+   ],
+   "reading_order": 10,
+   "text": "Qwen3-8B",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e106"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    966,
+    561,
+    1210,
+    593
+   ],
+   "reading_order": 11,
+   "text": "64K 20 GB",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e107"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1333,
+    561,
+    1474,
+    593
+   ],
+   "reading_order": 12,
+   "text": "2 19.0",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e108"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1593,
+    561,
+    1884,
+    593
+   ],
+   "reading_order": 13,
+   "text": "3 22.8 +20%",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e109"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    596,
+    602,
+    778,
+    634
+   ],
+   "reading_order": 14,
+   "text": "Qwen3-32B",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e110"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    966,
+    602,
+    1210,
+    634
+   ],
+   "reading_order": 15,
+   "text": "64K 35 GB",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e111"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1333,
+    602,
+    1474,
+    634
+   ],
+   "reading_order": 16,
+   "text": "2 8.47",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e112"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1593,
+    602,
+    1884,
+    634
+   ],
+   "reading_order": 17,
+   "text": "3 10.51 +24%",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e113"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    596,
+    644,
+    806,
+    676
+   ],
+   "reading_order": 18,
+   "text": "Llama-3.1-8B",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e114"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    966,
+    644,
+    1210,
+    676
+   ],
+   "reading_order": 19,
+   "text": "64K 18 GB",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e115"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1333,
+    644,
+    1474,
+    676
+   ],
+   "reading_order": 20,
+   "text": "2 20.0",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e116"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1593,
+    644,
+    1884,
+    676
+   ],
+   "reading_order": 21,
+   "text": "3 24.9 +25%",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e117"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    596,
+    685,
+    806,
+    717
+   ],
+   "reading_order": 22,
+   "text": "Qwen3.8-27B",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e118"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    966,
+    685,
+    1210,
+    717
+   ],
+   "reading_order": 23,
+   "text": "64K 14 GB",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e119"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1333,
+    685,
+    1474,
+    717
+   ],
+   "reading_order": 24,
+   "text": "3 23.3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e120"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1593,
+    685,
+    1884,
+    717
+   ],
+   "reading_order": 25,
+   "text": "4 29.6 +27%",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e121"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    596,
+    727,
+    1201,
+    759
+   ],
+   "reading_order": 26,
+   "text": "Qwen3.6-35B-A3B 64K 5 GB",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e122"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1333,
+    727,
+    1474,
+    759
+   ],
+   "reading_order": 27,
+   "text": "3 62.9",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e123"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1593,
+    727,
+    1884,
+    759
+   ],
+   "reading_order": 28,
+   "text": "4 81.3 +29%",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e124"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    295,
+    1545,
+    1205,
+    1681
+   ],
+   "reading_order": 29,
+   "text": "Figure 6: End-to-end W4A16 decode-step speedup of GAAC over the BF16-KV baseline on DGX Spark at a batch size of 1.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e125"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    295,
+    1790,
+    1205,
+    1998
+   ],
+   "reading_order": 30,
+   "text": "25% of their layers use full attention. In all cases GAAC also cuts resident KV memory by about 26%, for example from 19.3 GB to 14.2 GB for Qwen3-8B at 128K.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e126"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    294,
+    2052,
+    1212,
+    2883
+   ],
+   "reading_order": 31,
+   "text": "Equal-memory throughput. By reducing KV storage, GAAC also allows more sequences to be served concurrently within the same memory budget. We fix the KV-memory budget and increase the number of concurrent long-context sequences to the maximum each system can accommodate (Table 2). Under the same budget, GAAC fits one more sequence for every model, and aggregate throughput rises by 13-29%. The largest gains appear on the hybrid Qwen3.8-27B (+27%) and the MoE Qwen3.6-35B-A3B (+29%), even though their equal-batch speedups are the smallest. For these models, the main serving benefit comes from using the saved KV memory to support more concurrent sequences.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e127"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    295,
+    2943,
+    655,
+    2983
+   ],
+   "reading_order": 32,
+   "text": "4.6 Apple Silicon",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e128"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    294,
+    3021,
+    1212,
+    3230
+   ],
+   "reading_order": 33,
+   "text": "To test portability beyond NVIDIA GPUs, we implement the same compressed-KV attention path in Metal. On an Apple M4, we compare it with a BF16-KV kernel of the same structure, using KV",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e129"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1276,
+    874,
+    2193,
+    1647
+   ],
+   "reading_order": 34,
+   "text": "states generated by Qwen3-8B. Figure 7 shows that the GAAC attention kernel is 1.02-1.25× faster than the BF16-KV baseline across all ten configurations. The speedup grows with both context length and batch size. With 8 sequences it rises from 1.09× at 4K to 1.25× at 64K, and with 4 sequences from 1.09× to 1.19×. For a single sequence, GAAC achieves speedups of 1.02× at 8K and 1.10× at 64K. At short contexts, speedups are smaller than on DGX Spark because reconstruction accounts for a larger share of execution time on the M4 GPU. Longer contexts and larger batches require each kernel to read more KV data, increasing the benefit of reduced memory traffic.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e130"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1276,
+    2293,
+    2185,
+    2379
+   ],
+   "reading_order": 35,
+   "text": "Figure 7: Decode-attention speedup of GAAC's Metal implementation over a BF16-KV kernel on Apple M4.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e131"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1276,
+    2485,
+    1672,
+    2526
+   ],
+   "reading_order": 36,
+   "text": "4.7 Ablation Study",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e132"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1276,
+    2558,
+    2094,
+    2598
+   ],
+   "reading_order": 37,
+   "text": "4.7.1 Calibration Dataset Generalization",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e133"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1273,
+    2626,
+    2193,
+    3004
+   ],
+   "reading_order": 38,
+   "text": "We test whether exponent windows calibrated on one dataset generalize to other tasks. Let A denote the WikiText-2 training data used for calibration. For each target task B, we compare cross-task calibration A → B with oracle calibration B → B, reporting the proportions of groups in 3-bit, 4-bit, and raw modes and the resulting compression ratio.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e134"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1273,
+    3021,
+    2193,
+    3230
+   ],
+   "reading_order": 39,
+   "text": "Table 3 shows that windows calibrated once on WikiText-2 transfer well to code, math, knowledge, and language-modeling tasks. Cross-task calibra- tion reduces the proportion of 3-bit groups by at",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e135"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    294,
+    901,
+    1212,
+    1223
+   ],
+   "reading_order": 1,
+   "text": "most 1.7 percentage points, while raw groups re- main at or below 0.35%. The compression ratio drops by at most 0.004× relative to oracle calibra- tion, from 1.406× to 1.402× on HumanEval. A single offline calibration pass is sufficient for most workloads.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e136"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    294,
+    302,
+    2185,
+    389
+   ],
+   "reading_order": 2,
+   "text": "Table 3: Cross-task calibration generalization. Paired columns compare calibration on WikiText-2 (A→B) with oracle calibration on the target task (B→B). The lengths of the calibration prompts are consistent.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e137"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    916,
+    458,
+    1153,
+    490
+   ],
+   "reading_order": 3,
+   "text": "3-bit groups(%)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e138"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1231,
+    458,
+    1782,
+    490
+   ],
+   "reading_order": 4,
+   "text": "4-bit groups(%) Raw groups(%)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e139"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1912,
+    457,
+    2047,
+    490
+   ],
+   "reading_order": 5,
+   "text": "Ratio(×)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e140"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    368,
+    521,
+    637,
+    555
+   ],
+   "reading_order": 6,
+   "text": "Evaluation task B",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e141"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    902,
+    521,
+    2110,
+    554
+   ],
+   "reading_order": 7,
+   "text": "A→B B→B A→B B→B A→B B→B A→B B→B",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e142"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    368,
+    588,
+    988,
+    620
+   ],
+   "reading_order": 8,
+   "text": "WikiText-2 / language modeling 88.3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e143"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1080,
+    588,
+    1145,
+    620
+   ],
+   "reading_order": 9,
+   "text": "88.3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e144"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1238,
+    588,
+    1303,
+    620
+   ],
+   "reading_order": 10,
+   "text": "11.5",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e145"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1395,
+    588,
+    1461,
+    620
+   ],
+   "reading_order": 11,
+   "text": "11.5",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e146"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1553,
+    588,
+    1618,
+    620
+   ],
+   "reading_order": 12,
+   "text": "0.20",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e147"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1710,
+    588,
+    1776,
+    620
+   ],
+   "reading_order": 13,
+   "text": "0.20",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e148"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1858,
+    588,
+    2100,
+    620
+   ],
+   "reading_order": 14,
+   "text": "1.405 1.405",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e149"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    368,
+    629,
+    645,
+    661
+   ],
+   "reading_order": 15,
+   "text": "HumanEval / code",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e150"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    923,
+    629,
+    988,
+    661
+   ],
+   "reading_order": 16,
+   "text": "87.1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e151"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1080,
+    629,
+    1145,
+    661
+   ],
+   "reading_order": 17,
+   "text": "88.8",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e152"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1238,
+    629,
+    1303,
+    661
+   ],
+   "reading_order": 18,
+   "text": "12.6",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e153"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1395,
+    629,
+    1461,
+    661
+   ],
+   "reading_order": 19,
+   "text": "11.0",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e154"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1553,
+    629,
+    1618,
+    661
+   ],
+   "reading_order": 20,
+   "text": "0.35",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e155"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1710,
+    629,
+    1776,
+    661
+   ],
+   "reading_order": 21,
+   "text": "0.16",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e156"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1858,
+    629,
+    2100,
+    661
+   ],
+   "reading_order": 22,
+   "text": "1.402 1.406",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e157"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    368,
+    671,
+    598,
+    703
+   ],
+   "reading_order": 23,
+   "text": "GSM8K / math",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e158"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    923,
+    671,
+    988,
+    703
+   ],
+   "reading_order": 24,
+   "text": "87.5",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e159"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1080,
+    671,
+    1145,
+    703
+   ],
+   "reading_order": 25,
+   "text": "89.0",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e160"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1238,
+    671,
+    1303,
+    703
+   ],
+   "reading_order": 26,
+   "text": "12.3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e161"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1395,
+    671,
+    1461,
+    703
+   ],
+   "reading_order": 27,
+   "text": "10.9",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e162"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1553,
+    671,
+    1618,
+    703
+   ],
+   "reading_order": 28,
+   "text": "0.24",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e163"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1710,
+    671,
+    1776,
+    703
+   ],
+   "reading_order": 29,
+   "text": "0.14",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e164"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1858,
+    671,
+    2100,
+    703
+   ],
+   "reading_order": 30,
+   "text": "1.404 1.406",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e165"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    368,
+    712,
+    676,
+    744
+   ],
+   "reading_order": 31,
+   "text": "MMLU / knowledge",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e166"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    923,
+    712,
+    988,
+    744
+   ],
+   "reading_order": 32,
+   "text": "87.5",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e167"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1080,
+    712,
+    1145,
+    744
+   ],
+   "reading_order": 33,
+   "text": "87.8",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e168"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1238,
+    712,
+    1303,
+    744
+   ],
+   "reading_order": 34,
+   "text": "12.2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e169"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1395,
+    712,
+    1461,
+    744
+   ],
+   "reading_order": 35,
+   "text": "11.9",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e170"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1553,
+    712,
+    1618,
+    744
+   ],
+   "reading_order": 36,
+   "text": "0.28",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e171"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1710,
+    712,
+    1776,
+    744
+   ],
+   "reading_order": 37,
+   "text": "0.28",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e172"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1858,
+    712,
+    2100,
+    744
+   ],
+   "reading_order": 38,
+   "text": "1.403 1.404",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e173"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    368,
+    754,
+    751,
+    786
+   ],
+   "reading_order": 39,
+   "text": "PTB / language modeling",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e174"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    923,
+    754,
+    988,
+    786
+   ],
+   "reading_order": 40,
+   "text": "88.3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e175"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1080,
+    754,
+    1145,
+    786
+   ],
+   "reading_order": 41,
+   "text": "88.9",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e176"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1238,
+    754,
+    1303,
+    786
+   ],
+   "reading_order": 42,
+   "text": "11.5",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e177"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1395,
+    754,
+    1461,
+    786
+   ],
+   "reading_order": 43,
+   "text": "11.0",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e178"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1553,
+    754,
+    1618,
+    786
+   ],
+   "reading_order": 44,
+   "text": "0.23",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e179"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1710,
+    754,
+    1776,
+    786
+   ],
+   "reading_order": 45,
+   "text": "0.14",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e180"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1858,
+    754,
+    2100,
+    786
+   ],
+   "reading_order": 46,
+   "text": "1.405 1.406",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e181"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    295,
+    1268,
+    893,
+    1308
+   ],
+   "reading_order": 47,
+   "text": "4.7.2 Nested PrecisionModes",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e182"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    293,
+    1336,
+    1212,
+    1657
+   ],
+   "reading_order": 48,
+   "text": "We compare different precision-mode configurations to understand the tradeoff between compression efficiency and decoding overhead. We measure compression latency for a 16-token block and decoding latency for a 64K-token cache, excluding transmission latency.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e183"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    294,
+    1675,
+    1213,
+    2278
+   ],
+   "reading_order": 49,
+   "text": "GAAC uses a 2-bit mode tag to select among 3-bit, 4-bit, and raw encoding. The unused tag value could support a fourth mode with 2-bit codes. However, adding this mode improves the compression ratio by only 2.3% while increasing decoding latency to 2.8 times that of the 3+4+raw design (Table 4). Removing the 3-bit mode reduces decoding latency but lowers the compression ratio by 7.3%. The 3+4+raw design retains most of the compression benefit of the four-mode scheme at substantially lower decoding latency.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e184"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    320,
+    2334,
+    1178,
+    2369
+   ],
+   "reading_order": 50,
+   "text": "Table 4: Precision-mode ablation on Qwen3.8-27B.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e185"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    335,
+    2439,
+    454,
+    2471
+   ],
+   "reading_order": 51,
+   "text": "Scheme",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e186"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    627,
+    2437,
+    1165,
+    2471
+   ],
+   "reading_order": 52,
+   "text": "Ratio Compress (µs) Decode (µs)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e187"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    335,
+    2503,
+    708,
+    2536
+   ],
+   "reading_order": 53,
+   "text": "2+3+4+raw 1.439×",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e188"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    888,
+    2504,
+    954,
+    2536
+   ],
+   "reading_order": 54,
+   "text": "42.6",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e189"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1081,
+    2504,
+    1165,
+    2536
+   ],
+   "reading_order": 55,
+   "text": "526.7",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e190"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    335,
+    2544,
+    708,
+    2578
+   ],
+   "reading_order": 56,
+   "text": "3+4+raw (ours) 1.406×",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e191"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    888,
+    2545,
+    954,
+    2578
+   ],
+   "reading_order": 57,
+   "text": "42.1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e192"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1081,
+    2545,
+    1165,
+    2578
+   ],
+   "reading_order": 58,
+   "text": "187.1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e193"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    335,
+    2587,
+    430,
+    2619
+   ],
+   "reading_order": 59,
+   "text": "4+raw",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e194"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    594,
+    2586,
+    708,
+    2619
+   ],
+   "reading_order": 60,
+   "text": "1.304×",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e195"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    888,
+    2587,
+    954,
+    2619
+   ],
+   "reading_order": 61,
+   "text": "36.7",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e196"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1081,
+    2587,
+    1165,
+    2619
+   ],
+   "reading_order": 62,
+   "text": "158.9",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e197"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    295,
+    2727,
+    962,
+    2768
+   ],
+   "reading_order": 63,
+   "text": "4.7.3 Attention Time Breakdown",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e198"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    294,
+    2795,
+    1212,
+    3004
+   ],
+   "reading_order": 64,
+   "text": "To identify the source of GAAC's attention speedup, we separately measure the time spent on KV loading and computation during decode attention over a 64K-token context.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e199"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    295,
+    3021,
+    1213,
+    3230
+   ],
+   "reading_order": 65,
+   "text": "Table 5 shows that GAAC reduces KV loading time by 294.3 µs while adding 49.2 µs of computation. Total attention latency therefore decreases from 1.36 ms to 1.11 ms, yielding a 1.22× speedup.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e200"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1274,
+    901,
+    2193,
+    997
+   ],
+   "reading_order": 66,
+   "text": "The time saved on KV loading outweighs the overhead of on-the-fly reconstruction.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e201"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1276,
+    1015,
+    2193,
+    1393
+   ],
+   "reading_order": 67,
+   "text": "Decompressing the cache before attention adds the cost of reading and decompressing the compressed KV data while retaining the full KV loading and computation costs of standard attention. Fusing reconstruction with attention avoids this separate decompression step and reduces KV loading time.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e202"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1274,
+    1451,
+    2192,
+    1587
+   ],
+   "reading_order": 68,
+   "text": "Table 5: Decode-attention time breakdown over a 64Ktoken context. Times are in µs. Decomp.-first decompresses the cache before running attention.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e203"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1304,
+    1656,
+    1478,
+    1688
+   ],
+   "reading_order": 69,
+   "text": "Component",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e204"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1682,
+    1656,
+    2157,
+    1688
+   ],
+   "reading_order": 70,
+   "text": "FA2 Decomp.-first GAAC",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e205"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1304,
+    1721,
+    1479,
+    1754
+   ],
+   "reading_order": 71,
+   "text": "KV loading",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e206"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1643,
+    1721,
+    1746,
+    1754
+   ],
+   "reading_order": 72,
+   "text": "1117.8",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e207"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1900,
+    1721,
+    2157,
+    1754
+   ],
+   "reading_order": 73,
+   "text": "1117.8 823.5",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e208"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1304,
+    1763,
+    1594,
+    1795
+   ],
+   "reading_order": 74,
+   "text": "Exponent decoding",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e209"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1734,
+    1763,
+    1746,
+    1795
+   ],
+   "reading_order": 75,
+   "text": "-",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e210"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1918,
+    1763,
+    2002,
+    1795
+   ],
+   "reading_order": 76,
+   "text": "930.8",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e211"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2144,
+    1763,
+    2157,
+    1795
+   ],
+   "reading_order": 77,
+   "text": "-",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e212"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1304,
+    1805,
+    1499,
+    1837
+   ],
+   "reading_order": 78,
+   "text": "Computation",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e213"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1662,
+    1805,
+    1746,
+    1837
+   ],
+   "reading_order": 79,
+   "text": "241.5",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e214"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1918,
+    1805,
+    2157,
+    1837
+   ],
+   "reading_order": 80,
+   "text": "241.5 290.7",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e215"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1304,
+    1870,
+    1527,
+    1902
+   ],
+   "reading_order": 81,
+   "text": "Measured total",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e216"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1643,
+    1870,
+    1746,
+    1902
+   ],
+   "reading_order": 82,
+   "text": "1359.3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e217"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1900,
+    1870,
+    2157,
+    1902
+   ],
+   "reading_order": 83,
+   "text": "2290.1 1114.2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e218"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1276,
+    2025,
+    1588,
+    2070
+   ],
+   "reading_order": 84,
+   "text": "5 Conclusion",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e219"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1272,
+    2118,
+    2193,
+    3230
+   ],
+   "reading_order": 85,
+   "text": "We presented Group-Adaptive Additive Codec, a lossless KV compression system that reduces both the memory footprint and the memory traffic of long-context LLM inference on bandwidthconstrained devices. By exploiting the concentration of BF16 exponents in contiguous ranges, GAAC preserves the original KV bit patterns while enabling lightweight on-the-fly reconstruction within attention. Combined with fill-thenfinalize compression and paged management of compressed and raw blocks, this representation translates storage savings into lower decoding latency and higher serving throughput. Across the evaluated models, GAAC reduces KV storage by approximately 26%, accelerates long-context attention by up to 1.27×, and increases equal-memory serving throughput by up to 29%. GAAC accelerates decode attention on both Apple M4 (1.021.25×) and NVIDIA DGX Spark (1.19-1.27×), demonstrating portability across architectures.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e220"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    295,
+    307,
+    542,
+    351
+   ],
+   "reading_order": 1,
+   "text": "Limitations",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e221"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    294,
+    398,
+    1213,
+    1002
+   ],
+   "reading_order": 2,
+   "text": "The effectiveness of GAAC depends on redundancy in the exponent fields of the stored KV format. GAAC provides less additional lossless compression on FP8 KV caches, particularly E4M3, than on BF16 KV caches. Exponent windows are calibrated offline and transfer well across the evaluated tasks. However, RoPE-rotated keys can exhibit positional drift when calibration contexts are shorter than deployment contexts. The codec remains lossless under such shifts, but wider encoding modes and raw fallbacks reduce compression efficiency.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e222"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    295,
+    1019,
+    1212,
+    1623
+   ],
+   "reading_order": 3,
+   "text": "The serving design also trades some space efficiency for predictable allocation. Performance gains depend on the workload: on-the-fly reconstruction is most beneficial when KV memory reads dominate attention latency, whereas shorter contexts and models with fewer full-attention layers benefit less. Our fused kernel accelerates decoding; prefill uses standard attention and does not receive the same direct acceleration. Our evaluation covers selected LLMs on DGX Spark and Apple M4 and does not include power or energy measurements.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e223"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    295,
+    1678,
+    781,
+    1723
+   ],
+   "reading_order": 4,
+   "text": "Ethical Considerations",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e224"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    294,
+    1770,
+    1212,
+    2373
+   ],
+   "reading_order": 5,
+   "text": "GAAC is an inference-efficiency method and does not alter model weights, training data, or the reconstructed BF16 KV values. It therefore introduces no additional approximation at the KV representation level, but it does not address the safety, privacy, bias, or reliability risks of the underlying language model and its application. Efficiency improvements may also increase overall deployment volume, so lower per-request resource use should not be interpreted as a demonstrated reduction in aggregate environmental impact.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e225"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    295,
+    2481,
+    527,
+    2526
+   ],
+   "reading_order": 6,
+   "text": "References",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e226"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    295,
+    2562,
+    1212,
+    2918
+   ],
+   "reading_order": 7,
+   "text": "Mark Chen, Jerry Tworek, Heewoo Jun, Qiming Yuan, Henrique Pondé de Oliveira Pinto, Jared Kaplan, Harri Edwards, Yuri Burda, Nicholas Joseph, Greg Brockman, Alex Ray, Raul Puri, Gretchen Krueger, Michael Petrov, Heidy Khlaaf, Girish Sastry, Pamela Mishkin, Brooke Chan, Scott Gray, and 39 others. 2021. Evaluating large language models trained on code. CoRR, abs/2107.03374.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e227"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    295,
+    2965,
+    1212,
+    3229
+   ],
+   "reading_order": 8,
+   "text": "Karl Cobbe, Vineet Kosaraju, Mohammad Bavarian, Mark Chen, Heewoo Jun, Lukasz Kaiser, Matthias Plappert, Jerry Tworek, Jacob Hilton, Reiichiro Nakano, Christopher Hesse, and John Schulman. 2021. Training verifiers to solve math word problems. CoRR, abs/2110.14168.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e228"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1276,
+    314,
+    2192,
+    578
+   ],
+   "reading_order": 9,
+   "text": "Guohao Dai, Ke Hong, Qiuli Mao, Xiuhong Li, Jiaming Xu, Haofeng Huang, Hongtu Xia, Xuefei Ning, Shengen Yan, Yun Liang, and YuWang. 2025. FlashDecoding++Next: High Throughput LLM Inference With Latency and Memory Optimization . IEEE Transactions on Computers, 74(10):3263-3276.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e229"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1276,
+    624,
+    2192,
+    842
+   ],
+   "reading_order": 10,
+   "text": "Tri Dao. 2024. FlashAttention-2: Faster attention with better parallelism and work partitioning. In The Twelfth International Conference on Learning Representations, ICLR 2024, Vienna, Austria, May 7-11, 2024. OpenReview.net.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e230"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1276,
+    888,
+    2192,
+    1197
+   ],
+   "reading_order": 11,
+   "text": "Tri Dao, Daniel Y. Fu, Stefano Ermon, Atri Rudra, and Christopher Ré. 2022. FlashAttention: fast and memory-efficient exact attention with IO-awareness. In Advances in Neural Information Processing Systems 35: Annual Conference on Neural Information Processing Systems 2022, NeurIPS 2022, New Orleans, LA, USA, November 28 - December 9, 2022.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e231"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1276,
+    1243,
+    2192,
+    1644
+   ],
+   "reading_order": 12,
+   "text": "Ruibo Fan, Xiangrui Yu, Xinglin Pan, Zeyu Li, Weile Luo, Qiang Wang, Wei Wang, and Xiaowen Chu. 2026. ZipServ: fast and memory-efficient LLM inference with hardware-aware lossless compression. In Proceedings of the 31st ACM International Conference on Architectural Support for Programming Languages and Operating Systems, Volume 2, ASPLOS 2026, Pittsburgh, PA, USA, March 22-26, 2026, pages 2264-2280. ACM.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e232"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1276,
+    1690,
+    2192,
+    1863
+   ],
+   "reading_order": 13,
+   "text": "Elias Frantar, Saleh Ashkboos, Torsten Hoefler, and Dan Alistarh. 2022. GPTQ: accurate post-training quantization for generative pre-trained transformers. CoRR, abs/2210.17323.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e233"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1276,
+    1908,
+    2191,
+    2081
+   ],
+   "reading_order": 14,
+   "text": "Yipin Guo, Arun M. George, Jie Fu, Tareq Mahmoud, Sixue Xing, and Siddharth Joshi. 2026. QTEA: ternary LLMs with sparse residual salient weight and by-column optimization. CoRR, abs/2609.00224.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e234"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1276,
+    2127,
+    2185,
+    2254
+   ],
+   "reading_order": 15,
+   "text": "Yipin Guo and Siddharth Joshi. 2026. SplitZip: ultra fast lossless KV compression for disaggregated LLM serving. CoRR, abs/2605.01708.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e235"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1276,
+    2300,
+    2192,
+    2609
+   ],
+   "reading_order": 16,
+   "text": "Yipin Guo, Yilin Lang, and Qinyuan Ren. 2024. GPTQT: quantize large language models twice to push the efficiency. In IEEE International Conference on Cybernetics and Intelligent Systems, CIS 2024, and IEEE International Conference on Robotics, Automation and Mechatronics, RAM 2024, Hangzhou, China, August 8-11, 2024, pages 368-373. IEEE.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e236"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1276,
+    2655,
+    2192,
+    2919
+   ],
+   "reading_order": 17,
+   "text": "Dan Hendrycks, Collin Burns, Steven Basart, Andy Zou, Mantas Mazeika, Dawn Song, and Jacob Steinhardt. 2021. Measuring massive multitask language understanding. In 9th International Conference on Learning Representations, ICLR 2021, Virtual Event, Austria, May 3-7, 2021. OpenReview.net.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e237"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1276,
+    2965,
+    2192,
+    3228
+   ],
+   "reading_order": 18,
+   "text": "Moshik Hershcovitch, Andrew Wood, Leshem Choshen, Guy Girmonsky, Roy Leibovitz, Or Ozeri, Ilias Ennmouri, Michal Malka, Sang (Peter) Chin, Swaminathan Sundararaman, and Danny Harnik. 2025. ZipNN: lossless compression for AI models. In 18th IEEE International Conference on Cloud Computing,",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e238"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    339,
+    313,
+    1210,
+    395
+   ],
+   "reading_order": 1,
+   "text": "CLOUD 2025, Helsinki, Finland, July 7-12, 2025, pages 186-198. IEEE.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e239"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    295,
+    440,
+    1212,
+    841
+   ],
+   "reading_order": 2,
+   "text": "Coleman Hooper, Sehoon Kim, Hiva Mohammadzadeh, Michael W. Mahoney, Yakun Sophia Shao, Kurt Keutzer, and Amir Gholami. 2024. KVQuant: towards 10 million context length LLM inference with KV cache quantization. In Advances in Neural Information Processing Systems 37: Annual Conference on Neural Information Processing Systems 2024, NeurIPS 2024, Vancouver, BC, Canada, December 10 - 15, 2024.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e240"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    295,
+    885,
+    1212,
+    967
+   ],
+   "reading_order": 3,
+   "text": "Jeff Johnson. 2022. DietGPU: GPU-based lossless compression for numerical data. GitHub repository.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e241"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    295,
+    1011,
+    1212,
+    1366
+   ],
+   "reading_order": 4,
+   "text": "Woosuk Kwon, Zhuohan Li, Siyuan Zhuang, Ying Sheng, Lianmin Zheng, Cody Hao Yu, Joseph Gonzalez, Hao Zhang, and Ion Stoica. 2023. Efficient memory management for large language model serving with PagedAttention. In Proceedings of the 29th Symposium on Operating Systems Principles, SOSP 2023, Koblenz, Germany, October 23-26, 2023, pages 611626. ACM.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e242"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    295,
+    1411,
+    1212,
+    1766
+   ],
+   "reading_order": 5,
+   "text": "Yuhong Li, Yingbing Huang, Bowen Yang, Bharat Venkitesh, Acyr Locatelli, Hanchen Ye, Tianle Cai, Patrick Lewis, and Deming Chen. 2024. SnapKV: LLM knows what you are looking for before generation. In Advances in Neural Information Processing Systems 37: Annual Conference on Neural Information Processing Systems 2024, NeurIPS 2024, Vancouver, BC, Canada, December 10 - 15, 2024.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e243"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    295,
+    1811,
+    1212,
+    2029
+   ],
+   "reading_order": 6,
+   "text": "Zheng Li, Weiyan Wang, Ruiyuan Li, Chao Chen, Xianlei Long, Linjiang Zheng, Quanqing Xu, and Chuanhui Yang. 2025. A high-throughput GPU framework for adaptive lossless compression of floating-point data. CoRR, abs/2511.04140.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e244"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    295,
+    2074,
+    1212,
+    2429
+   ],
+   "reading_order": 7,
+   "text": "Ji Lin, Jiaming Tang, Haotian Tang, Shang Yang, WeiMing Chen, Wei-Chen Wang, Guangxuan Xiao, Xingyu Dang, Chuang Gan, and Song Han. 2024. AWQ: activation-aware weight quantization for ondevice LLM compression and acceleration. In Proceedings of the Seventh Annual Conference on Machine Learning and Systems, MLSys 2024, Santa Clara, CA, USA, May 13-16, 2024. mlsys.org.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e245"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    295,
+    2474,
+    1212,
+    2783
+   ],
+   "reading_order": 8,
+   "text": "Wenxiang Lin, Xinglin Pan, Ruibo Fan, Shaohuai Shi, and Xiaowen Chu. 2026. ZipCCL: efficient lossless data compression of communication collectives for accelerating LLM training. In Proceedings of the ACM SIGCOMM 2026 Conference, SIGCOMM 2026, Colorado Convention Center, Denver, CO, USA, August 17-21, 2026, pages 207-221. ACM.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e246"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    295,
+    2828,
+    1212,
+    3229
+   ],
+   "reading_order": 9,
+   "text": "Zirui Liu, Jiayi Yuan, Hongye Jin, Shaochen (Henry) Zhong, Zhaozhuo Xu, Vladimir Braverman, Beidi Chen, and Xia Hu. 2024. KIVI: A tuning-free asymmetric 2bit quantization for KV cache. In Fortyfirst International Conference on Machine Learning, ICML 2024, Vienna, Austria, July 21-27, 2024, volume 235 of Proceedings of Machine Learning Research, pages 32332-32344. PMLR / OpenReview.net.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e247"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1276,
+    313,
+    2190,
+    395
+   ],
+   "reading_order": 10,
+   "text": "Llama Team. 2024. The Llama 3 herd of models. CoRR, abs/2407.21783.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e248"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1276,
+    443,
+    2192,
+    615
+   ],
+   "reading_order": 11,
+   "text": "Mitchell P. Marcus, Beatrice Santorini, and Mary Ann Marcinkiewicz. 1993. Building a large annotated corpus of English: The Penn Treebank. Comput. Linguistics, 19(2):313-330.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e249"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1276,
+    663,
+    2192,
+    927
+   ],
+   "reading_order": 12,
+   "text": "Stephen Merity, Caiming Xiong, James Bradbury, and Richard Socher. 2017. Pointer sentinel mixture models. In 5th International Conference on Learning Representations, ICLR 2017, Toulon, France, April 24-26, 2017, Conference Track Proceedings. OpenReview.net.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e250"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1276,
+    974,
+    2192,
+    1055
+   ],
+   "reading_order": 13,
+   "text": "NVIDIA. 2026. nvCOMP. GPU compression library. Accessed October 4, 2026.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e251"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1276,
+    1102,
+    2190,
+    1184
+   ],
+   "reading_order": 14,
+   "text": "Qwen Team. 2024. Qwen2.5 technical report. CoRR, abs/2412.15115.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e252"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1276,
+    1231,
+    2190,
+    1313
+   ],
+   "reading_order": 15,
+   "text": "Qwen Team. 2025. Qwen3 technical report. CoRR, abs/2505.09388.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e253"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1276,
+    1360,
+    2192,
+    1533
+   ],
+   "reading_order": 16,
+   "text": "vLLM Team. 2026. vLLM: a fast and easy-to-use library for LLM inference and serving. https:// github.com/vllm-project/vllm. GitHub repository.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e254"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1276,
+    1580,
+    2192,
+    1981
+   ],
+   "reading_order": 17,
+   "text": "Haoran You, Yipin Guo, Yichao Fu, Wei Zhou, Huihong Shi, Xiaofan Zhang, Souvik Kundu, Amir Yazdanbakhsh, and Yingyan (Celine) Lin. 2024. ShiftAddLLM: accelerating pretrained LLMs via posttraining multiplication-less reparameterization. In Advances in Neural Information Processing Systems 37: Annual Conference on Neural Information Processing Systems 2024, NeurIPS 2024, Vancouver, BC, Canada, December 10 - 15, 2024.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e255"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1276,
+    2028,
+    2192,
+    2475
+   ],
+   "reading_order": 18,
+   "text": "Tianyi Zhang, Mohsen Hariri, Shaochen (Henry) Zhong, Vipin Chaudhary, Yang Sui, Xia Hu, and Anshumali Shrivastava. 2025. 70% size, 100% accuracy: Lossless LLM compression for efficient GPU inference via dynamic-length float (DFloat11). In Advances in Neural Information Processing Systems 38: Annual Conference on Neural Information Processing Systems 2025, NeurIPS 2025, San Diego, CA, USA, December 2-7, 2025 / Mexico City, Mexico, November 30 - December 5, 2025.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e256"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1276,
+    2522,
+    2192,
+    2969
+   ],
+   "reading_order": 19,
+   "text": "Zhenyu Zhang, Ying Sheng, Tianyi Zhou, Tianlong Chen, Lianmin Zheng, Ruisi Cai, Zhao Song, Yuandong Tian, Christopher Ré, Clark W. Barrett, Zhangyang Wang, and Beidi Chen. 2023. H2O: heavy-hitter oracle for efficient generative inference of large language models. In Advances in Neural Information Processing Systems 36: Annual Conference on Neural Information Processing Systems 2023, NeurIPS 2023, New Orleans, LA, USA, December 10 - 16, 2023.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e257"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    294,
+    303,
+    2186,
+    389
+   ],
+   "reading_order": 1,
+   "text": "Table 6: Qwen3.8-27B performance under different weight and activation precisions, with GAAC results for comparison.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e258"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    432,
+    458,
+    2048,
+    490
+   ],
+   "reading_order": 2,
+   "text": "Benchmark Metric W4A16 W4AFP8 W4A4 W4-GAAC W3A16 W3AFP8 W3-GAAC",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e259"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    432,
+    523,
+    559,
+    555
+   ],
+   "reading_order": 3,
+   "text": "GSM8K",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e260"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    702,
+    523,
+    839,
+    555
+   ],
+   "reading_order": 4,
+   "text": "Acc. (%)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e261"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    941,
+    523,
+    1006,
+    555
+   ],
+   "reading_order": 5,
+   "text": "96.1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e262"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1099,
+    523,
+    1165,
+    555
+   ],
+   "reading_order": 6,
+   "text": "96.0",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e263"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1249,
+    523,
+    1314,
+    555
+   ],
+   "reading_order": 7,
+   "text": "95.4",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e264"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1413,
+    523,
+    1478,
+    555
+   ],
+   "reading_order": 8,
+   "text": "96.1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e265"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1587,
+    523,
+    1652,
+    555
+   ],
+   "reading_order": 9,
+   "text": "95.8",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e266"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1745,
+    523,
+    1811,
+    555
+   ],
+   "reading_order": 10,
+   "text": "94.5",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e267"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1930,
+    523,
+    1996,
+    555
+   ],
+   "reading_order": 11,
+   "text": "95.8",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e268"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    432,
+    565,
+    839,
+    597
+   ],
+   "reading_order": 12,
+   "text": "MATH-500 Acc. (%)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e269"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    941,
+    565,
+    1006,
+    597
+   ],
+   "reading_order": 13,
+   "text": "84.0",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e270"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1099,
+    565,
+    1165,
+    597
+   ],
+   "reading_order": 14,
+   "text": "83.4",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e271"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1249,
+    565,
+    1314,
+    597
+   ],
+   "reading_order": 15,
+   "text": "83.2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e272"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1413,
+    565,
+    1478,
+    597
+   ],
+   "reading_order": 16,
+   "text": "84.0",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e273"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1587,
+    565,
+    1652,
+    597
+   ],
+   "reading_order": 17,
+   "text": "78.8",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e274"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1745,
+    565,
+    1811,
+    597
+   ],
+   "reading_order": 18,
+   "text": "77.8",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e275"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1930,
+    565,
+    1996,
+    597
+   ],
+   "reading_order": 19,
+   "text": "78.8",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e276"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    432,
+    606,
+    839,
+    638
+   ],
+   "reading_order": 20,
+   "text": "AIME 2024 Acc. (%)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e277"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    941,
+    606,
+    1006,
+    638
+   ],
+   "reading_order": 21,
+   "text": "80.0",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e278"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1099,
+    606,
+    1165,
+    638
+   ],
+   "reading_order": 22,
+   "text": "76.7",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e279"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1249,
+    606,
+    1314,
+    638
+   ],
+   "reading_order": 23,
+   "text": "76.7",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e280"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1413,
+    606,
+    1478,
+    638
+   ],
+   "reading_order": 24,
+   "text": "80.0",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e281"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1587,
+    606,
+    1652,
+    638
+   ],
+   "reading_order": 25,
+   "text": "56.7",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e282"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1745,
+    606,
+    1811,
+    638
+   ],
+   "reading_order": 26,
+   "text": "50.8",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e283"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1930,
+    606,
+    1996,
+    638
+   ],
+   "reading_order": 27,
+   "text": "56.7",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e284"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    432,
+    648,
+    609,
+    680
+   ],
+   "reading_order": 28,
+   "text": "HumanEval",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e285"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    702,
+    648,
+    1006,
+    680
+   ],
+   "reading_order": 29,
+   "text": "pass@1 (%) 97.0",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e286"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1099,
+    648,
+    1165,
+    680
+   ],
+   "reading_order": 30,
+   "text": "95.1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e287"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1249,
+    648,
+    1314,
+    680
+   ],
+   "reading_order": 31,
+   "text": "93.9",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e288"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1413,
+    648,
+    1478,
+    680
+   ],
+   "reading_order": 32,
+   "text": "97.0",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e289"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1587,
+    648,
+    1652,
+    680
+   ],
+   "reading_order": 33,
+   "text": "90.8",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e290"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1745,
+    648,
+    1811,
+    680
+   ],
+   "reading_order": 34,
+   "text": "88.6",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e291"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1930,
+    648,
+    1996,
+    680
+   ],
+   "reading_order": 35,
+   "text": "90.8",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e292"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    432,
+    689,
+    532,
+    721
+   ],
+   "reading_order": 36,
+   "text": "MBPP",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e293"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    702,
+    689,
+    1006,
+    721
+   ],
+   "reading_order": 37,
+   "text": "pass@1 (%) 78.8",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e294"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1099,
+    689,
+    1165,
+    721
+   ],
+   "reading_order": 38,
+   "text": "78.6",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e295"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1249,
+    689,
+    1314,
+    721
+   ],
+   "reading_order": 39,
+   "text": "77.4",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e296"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1413,
+    689,
+    1478,
+    721
+   ],
+   "reading_order": 40,
+   "text": "78.8",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e297"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1587,
+    689,
+    1652,
+    721
+   ],
+   "reading_order": 41,
+   "text": "74.8",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e298"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1745,
+    689,
+    1811,
+    721
+   ],
+   "reading_order": 42,
+   "text": "73.6",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e299"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1930,
+    689,
+    1996,
+    721
+   ],
+   "reading_order": 43,
+   "text": "74.8",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e300"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    432,
+    731,
+    1006,
+    763
+   ],
+   "reading_order": 44,
+   "text": "LiveCodeBench pass@1 (%) 37.0",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e301"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1099,
+    731,
+    1165,
+    763
+   ],
+   "reading_order": 45,
+   "text": "36.4",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e302"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1249,
+    731,
+    1314,
+    763
+   ],
+   "reading_order": 46,
+   "text": "34.9",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e303"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1413,
+    731,
+    1478,
+    763
+   ],
+   "reading_order": 47,
+   "text": "37.0",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e304"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1587,
+    731,
+    1652,
+    763
+   ],
+   "reading_order": 48,
+   "text": "37.8",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e305"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1745,
+    731,
+    1811,
+    763
+   ],
+   "reading_order": 49,
+   "text": "35.8",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e306"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1930,
+    731,
+    1996,
+    763
+   ],
+   "reading_order": 50,
+   "text": "37.8",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e307"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    295,
+    840,
+    1062,
+    943
+   ],
+   "reading_order": 51,
+   "text": "A Model Quality under Activation Quantization",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e308"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    293,
+    1000,
+    1212,
+    1660
+   ],
+   "reading_order": 52,
+   "text": "Our target deployment uses aggressive weight quantization to reduce memory traffic from weight reads while retaining higher-precision activations whenever possible. To measure the additional quality loss from activation quantization, we evaluate Qwen3.8-27B on mathematical reasoning and codegeneration benchmarks using W4A16, W4AFP8, W4A4, W3A16, and W3AFP8. W4-GAAC and W3-GAAC denote the use of activations compressed via GAAC. All variants use the same prompt template, decoding configuration, and evaluation harness.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e309"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    293,
+    1682,
+    1213,
+    2737
+   ],
+   "reading_order": 53,
+   "text": "Table 6 shows that reducing activation precision introduces additional quality degradation, particularly on challenging reasoning and coding tasks. Under 4-bit weights, W4AFP8 achieves 76.7% on AIME 2024 and 95.1% on HumanEval, compared with 80.0% and 97.0% for W4A16. More aggressive W4A4 quantization further reduces HumanEval accuracy to 93.9% and LiveCodeBench pass@1 from 37.0% to 34.9%. The degradation becomes more pronounced with 3-bit weights: W3AFP8 drops AIME 2024 accuracy from 56.7% to 50.8% relative to W3A16. In contrast, W4GAAC and W3-GAAC preserve the benchmark results of their respective A16 baselines while losslessly reducing KV storage to approximately 11.8 bits per element. These results motivate combining aggressive weight quantization with lossless KV compression to reduce memory traffic without introducing additional numerical approximation.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e310"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    295,
+    2806,
+    798,
+    2851
+   ],
+   "reading_order": 54,
+   "text": "B Relation to FP8 KV",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e311"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    295,
+    2908,
+    1212,
+    3230
+   ],
+   "reading_order": 55,
+   "text": "FP8 KV quantization reduces the storage cost of each element, while GAAC can further compress the quantized cache without introducing additional numerical error. We evaluate lossless exponent coding on model-generated KV states converted to FP8 (Table 7). GAAC achieves an additional 1.09-",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e312"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1274,
+    837,
+    2192,
+    922
+   ],
+   "reading_order": 56,
+   "text": "Table 7: Lossless compressibility after FP8 KV quantization.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e313"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1359,
+    992,
+    2102,
+    1024
+   ],
+   "reading_order": 57,
+   "text": "KV Format Additional Ratio Total vs. BF16",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e314"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1359,
+    1057,
+    1442,
+    1089
+   ],
+   "reading_order": 58,
+   "text": "BF16",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e315"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1596,
+    1056,
+    2099,
+    1089
+   ],
+   "reading_order": 59,
+   "text": "1.405-1.406× 1.405-1.406×",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e316"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1359,
+    1099,
+    1522,
+    1131
+   ],
+   "reading_order": 60,
+   "text": "FP8 E4M3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e317"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1615,
+    1097,
+    2080,
+    1131
+   ],
+   "reading_order": 61,
+   "text": "1.09-1.14× 2.18-2.28×",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e318"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1359,
+    1140,
+    1522,
+    1172
+   ],
+   "reading_order": 62,
+   "text": "FP8 E5M2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e319"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1615,
+    1139,
+    2080,
+    1172
+   ],
+   "reading_order": 63,
+   "text": "1.25-1.30× 2.50-2.60×",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e320"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1272,
+    1285,
+    2193,
+    1664
+   ],
+   "reading_order": 64,
+   "text": "1.14× compression on E4M3 and 1.25-1.30× on E5M2, corresponding to total compression ratios of 2.18-2.28× and 2.50-2.60× relative to BF16, respectively. These results demonstrate that lossless KV compression complements FP8 quantization, providing further memory savings without any approximation beyond the initial FP8 conversion.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e321"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1276,
+    1719,
+    1825,
+    1764
+   ],
+   "reading_order": 65,
+   "text": "C RoPE Positional Drift",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e322"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1274,
+    1842,
+    2186,
+    2077
+   ],
+   "reading_order": 66,
+   "text": "Table 8: Overflow storage in layer 5 of Qwen3-8B over a 32K-token prompt. For each successive 4K-token segment, we report the maximum across heads of the mean overflow bytes per block. Parentheses indicate calibration prompt lengths.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e323"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1391,
+    2145,
+    2070,
+    2178
+   ],
+   "reading_order": 67,
+   "text": "Segment K (≤8K) K (32K) V (≤8K)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e324"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1391,
+    2211,
+    1474,
+    2243
+   ],
+   "reading_order": 68,
+   "text": "0-4K",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e325"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1670,
+    2211,
+    1708,
+    2243
+   ],
+   "reading_order": 69,
+   "text": "38",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e326"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1846,
+    2211,
+    1883,
+    2243
+   ],
+   "reading_order": 70,
+   "text": "40",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e327"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2032,
+    2211,
+    2070,
+    2243
+   ],
+   "reading_order": 71,
+   "text": "39",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e328"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1391,
+    2253,
+    1474,
+    2285
+   ],
+   "reading_order": 72,
+   "text": "4-8K",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e329"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1670,
+    2253,
+    1708,
+    2285
+   ],
+   "reading_order": 73,
+   "text": "37",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e330"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1846,
+    2253,
+    1883,
+    2285
+   ],
+   "reading_order": 74,
+   "text": "37",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e331"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2032,
+    2253,
+    2070,
+    2285
+   ],
+   "reading_order": 75,
+   "text": "38",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e332"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1391,
+    2294,
+    1493,
+    2326
+   ],
+   "reading_order": 76,
+   "text": "8-12K",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e333"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1670,
+    2294,
+    1708,
+    2326
+   ],
+   "reading_order": 77,
+   "text": "52",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e334"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1846,
+    2294,
+    1883,
+    2326
+   ],
+   "reading_order": 78,
+   "text": "37",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e335"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2032,
+    2294,
+    2070,
+    2326
+   ],
+   "reading_order": 79,
+   "text": "39",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e336"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1391,
+    2336,
+    1511,
+    2368
+   ],
+   "reading_order": 80,
+   "text": "12-16K",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e337"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1652,
+    2336,
+    1708,
+    2368
+   ],
+   "reading_order": 81,
+   "text": "117",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e338"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1846,
+    2336,
+    1883,
+    2368
+   ],
+   "reading_order": 82,
+   "text": "37",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e339"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2032,
+    2336,
+    2070,
+    2368
+   ],
+   "reading_order": 83,
+   "text": "41",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e340"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1391,
+    2377,
+    1511,
+    2409
+   ],
+   "reading_order": 84,
+   "text": "16-20K",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e341"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1652,
+    2377,
+    1708,
+    2409
+   ],
+   "reading_order": 85,
+   "text": "177",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e342"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1846,
+    2377,
+    1883,
+    2409
+   ],
+   "reading_order": 86,
+   "text": "38",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e343"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2032,
+    2377,
+    2070,
+    2409
+   ],
+   "reading_order": 87,
+   "text": "38",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e344"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1391,
+    2419,
+    1511,
+    2451
+   ],
+   "reading_order": 88,
+   "text": "20-24K",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e345"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1652,
+    2419,
+    1708,
+    2451
+   ],
+   "reading_order": 89,
+   "text": "183",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e346"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1846,
+    2419,
+    1883,
+    2451
+   ],
+   "reading_order": 90,
+   "text": "37",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e347"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2032,
+    2419,
+    2070,
+    2451
+   ],
+   "reading_order": 91,
+   "text": "40",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e348"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1391,
+    2460,
+    1511,
+    2493
+   ],
+   "reading_order": 92,
+   "text": "24-28K",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e349"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1652,
+    2460,
+    1708,
+    2493
+   ],
+   "reading_order": 93,
+   "text": "185",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e350"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1846,
+    2460,
+    1883,
+    2493
+   ],
+   "reading_order": 94,
+   "text": "37",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e351"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2032,
+    2460,
+    2070,
+    2493
+   ],
+   "reading_order": 95,
+   "text": "40",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e352"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1391,
+    2502,
+    1511,
+    2534
+   ],
+   "reading_order": 96,
+   "text": "28-32K",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e353"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1652,
+    2502,
+    1708,
+    2534
+   ],
+   "reading_order": 97,
+   "text": "190",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e354"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1846,
+    2502,
+    1883,
+    2534
+   ],
+   "reading_order": 98,
+   "text": "39",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e355"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2032,
+    2502,
+    2070,
+    2534
+   ],
+   "reading_order": 99,
+   "text": "40",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e356"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1274,
+    2626,
+    2193,
+    3230
+   ],
+   "reading_order": 100,
+   "text": "We isolate positional distribution shift by ap- plying windows calibrated on short prompts to a 32K prompt. Table 8 shows that K overflow grows with position when the windows are calibrated on prompts of at most 8K tokens. Mean overflow per tile stays at 37–38 bytes up to 8K, then rises to 117 bytes at 12–16K and 190 bytes at 28–32K, about five times the short-context level. RoPE applies position-dependent rotations to keys, causing their exponents to shift outside windows calibrated on short prompts. Values are not rotated, and their",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e357"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    295,
+    311,
+    1206,
+    576
+   ],
+   "reading_order": 1,
+   "text": "overflow remains at 38–41 bytes throughout the prompt. Calibrating on 32K prompts removes the drift: K overflow then stays at 37–40 bytes in every segment. We therefore calibrate on prompts as long as the deployment context.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e358"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    295,
+    631,
+    544,
+    676
+   ],
+   "reading_order": 2,
+   "text": "D Storage",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e359"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    294,
+    764,
+    1212,
+    899
+   ],
+   "reading_order": 3,
+   "text": "Table 9: Storage breakdown for a compressed 16token tile covering 128 head dimensions, measured on Qwen3.8-27B.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e360"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    377,
+    969,
+    454,
+    1001
+   ],
+   "reading_order": 4,
+   "text": "Field",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e361"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    816,
+    969,
+    1123,
+    1001
+   ],
+   "reading_order": 5,
+   "text": "Bytes Bits / elem.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e362"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    377,
+    1034,
+    649,
+    1066
+   ],
+   "reading_order": 6,
+   "text": "Sign and mantissa",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e363"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    827,
+    1034,
+    901,
+    1066
+   ],
+   "reading_order": 7,
+   "text": "2048",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e364"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1038,
+    1034,
+    1123,
+    1066
+   ],
+   "reading_order": 8,
+   "text": "8.000",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e365"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    377,
+    1076,
+    688,
+    1108
+   ],
+   "reading_order": 9,
+   "text": "3-bit exponent codes",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e366"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    845,
+    1076,
+    901,
+    1108
+   ],
+   "reading_order": 10,
+   "text": "768",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e367"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1038,
+    1076,
+    1123,
+    1108
+   ],
+   "reading_order": 11,
+   "text": "3.000",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e368"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    377,
+    1117,
+    767,
+    1149
+   ],
+   "reading_order": 12,
+   "text": "Mode tags (2 bits / group)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e369"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    864,
+    1117,
+    901,
+    1149
+   ],
+   "reading_order": 13,
+   "text": "64",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e370"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1038,
+    1117,
+    1123,
+    1149
+   ],
+   "reading_order": 14,
+   "text": "0.250",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e371"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    377,
+    1159,
+    687,
+    1191
+   ],
+   "reading_order": 15,
+   "text": "Escape bytes (mean)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e372"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    864,
+    1159,
+    901,
+    1191
+   ],
+   "reading_order": 16,
+   "text": "32",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e373"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1038,
+    1159,
+    1123,
+    1191
+   ],
+   "reading_order": 17,
+   "text": "0.125",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e374"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    377,
+    1200,
+    638,
+    1232
+   ],
+   "reading_order": 18,
+   "text": "Block-table entry",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e375"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    883,
+    1200,
+    901,
+    1232
+   ],
+   "reading_order": 19,
+   "text": "4",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e376"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1038,
+    1200,
+    1123,
+    1232
+   ],
+   "reading_order": 20,
+   "text": "0.016",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e377"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    377,
+    1242,
+    664,
+    1274
+   ],
+   "reading_order": 21,
+   "text": "Unused escape slot",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e378"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    864,
+    1242,
+    901,
+    1274
+   ],
+   "reading_order": 22,
+   "text": "96",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e379"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1038,
+    1242,
+    1123,
+    1274
+   ],
+   "reading_order": 23,
+   "text": "0.375",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e380"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    377,
+    1283,
+    642,
+    1315
+   ],
+   "reading_order": 24,
+   "text": "Fallback raw tiles",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e381"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    855,
+    1283,
+    901,
+    1315
+   ],
+   "reading_order": 25,
+   "text": "4.4",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e382"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1038,
+    1283,
+    1123,
+    1315
+   ],
+   "reading_order": 26,
+   "text": "0.017",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e383"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    377,
+    1325,
+    726,
+    1357
+   ],
+   "reading_order": 27,
+   "text": "Exponent bases (mean)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e384"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    836,
+    1325,
+    901,
+    1357
+   ],
+   "reading_order": 28,
+   "text": "0.06",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e385"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1038,
+    1325,
+    1123,
+    1357
+   ],
+   "reading_order": 29,
+   "text": "0.000",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e386"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    377,
+    1390,
+    453,
+    1422
+   ],
+   "reading_order": 30,
+   "text": "Total",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e387"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    827,
+    1390,
+    901,
+    1422
+   ],
+   "reading_order": 31,
+   "text": "3016",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e388"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1020,
+    1390,
+    1123,
+    1422
+   ],
+   "reading_order": 32,
+   "text": "11.783",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e389"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    294,
+    1505,
+    1212,
+    2109
+   ],
+   "reading_order": 33,
+   "text": "Table 9 details the storage layout of a compressed 16-token tile, with a 256-dimensional head represented as two 128-dimensional half-heads. Beyond the unchanged sign and mantissa bits, each tile stores 3-bit exponent codes, 2-bit mode tags, and escape bytes for 4-bit and raw groups. Additional overhead comes from fixed-capacity escape slots, block-table entries, and occasional raw fallbacks. Including these costs, the average storage requirement is 3,016 bytes per tile, corresponding to 11.783 bits per element.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e390"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    295,
+    2164,
+    973,
+    2209
+   ],
+   "reading_order": 34,
+   "text": "E Attention Baseline Selection",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e391"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    293,
+    2256,
+    1213,
+    3029
+   ],
+   "reading_order": 35,
+   "text": "We compare GAAC with FA2 and FlashInfer in the 64K decode-attention setting of Section 4.4 (Table 10). All methods are measured in the same process. We report the mean and standard deviation of the median per-call latency across five runs. FlashInfer achieves similar latency to FA2 on DGX Spark, and GAAC is at least 1.20× faster than either. FA3 and FA4 are not supported on DGX Spark. Its GB10 GPU (compute capability 12.1) lacks the Hopper warpgroup MMA and TMA paths used by FA3, as well as the tcgen05 tensor-core instructions and tensor memory required by FA4 on data-center Blackwell. We therefore use FA2 as the FlashAttention baseline on this device.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e392"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1274,
+    1519,
+    2185,
+    1655
+   ],
+   "reading_order": 36,
+   "text": "Table 10: Decode-attention baseline comparison over a 64K-token context on one Qwen3.8-27B layer. Speedup is the baseline latency divided by GAAC latency.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e393"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1358,
+    1724,
+    1475,
+    1756
+   ],
+   "reading_order": 37,
+   "text": "Method",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e394"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1732,
+    1723,
+    2102,
+    1756
+   ],
+   "reading_order": 38,
+   "text": "Latency (µs) Speedup",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e395"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1358,
+    1789,
+    1605,
+    1821
+   ],
+   "reading_order": 39,
+   "text": "FA2 (block 256)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e396"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1735,
+    1788,
+    1924,
+    1821
+   ],
+   "reading_order": 40,
+   "text": "1359.3 ±0.8",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e397"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2007,
+    1788,
+    2102,
+    1821
+   ],
+   "reading_order": 41,
+   "text": "1.22×",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e398"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1358,
+    1831,
+    1664,
+    1863
+   ],
+   "reading_order": 42,
+   "text": "FlashInfer (page 16)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e399"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1744,
+    1830,
+    1924,
+    1863
+   ],
+   "reading_order": 43,
+   "text": "1343.4±0.5",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e400"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2007,
+    1830,
+    2102,
+    1863
+   ],
+   "reading_order": 44,
+   "text": "1.21×",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e401"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1358,
+    1871,
+    1924,
+    1904
+   ],
+   "reading_order": 45,
+   "text": "FlashInfer (page 256) 1339.8±0.8",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e402"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2007,
+    1871,
+    2102,
+    1904
+   ],
+   "reading_order": 46,
+   "text": "1.20×",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e403"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1358,
+    1914,
+    1504,
+    1946
+   ],
+   "reading_order": 47,
+   "text": "FA3, FA4",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e404"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1742,
+    1914,
+    2092,
+    1946
+   ],
+   "reading_order": 48,
+   "text": "not supported on GB10",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e405"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1358,
+    1955,
+    1463,
+    1987
+   ],
+   "reading_order": 49,
+   "text": "GAAC",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e406"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1744,
+    1954,
+    1924,
+    1987
+   ],
+   "reading_order": 50,
+   "text": "1114.2±2.1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e407"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2083,
+    1955,
+    2102,
+    1987
+   ],
+   "reading_order": 51,
+   "text": "-",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e408"
+  }
+ ],
+ "preannotation": {
+  "tool": "docling (layout + text layer) + pix2tex (LaTeX)",
+  "version": "2.145.0",
+  "pix2tex_version": "0.1.4",
+  "date": "2026-11-16T02:59:29+00:00",
+  "options": {
+   "do_ocr": false,
+   "do_table_structure": false,
+   "do_formula_enrichment": false
+  },
+  "dpi": 300,
+  "pages_total": 12,
+  "pages_kept": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "max_pages": 0,
+  "dropped_labels": {
+   "picture": 7,
+   "table": 10
+  },
+  "suspect_equations": [
+   "e38"
+  ],
+  "status": "needs_human_correction"
+ }
+}

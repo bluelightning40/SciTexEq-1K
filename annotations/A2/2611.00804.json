@@ -1,0 +1,2507 @@
+{
+ "arxiv_id": "2611.00804",
+ "metadata": {
+  "title": "Training-free Conditional Object Composition for Multi-object Image Generation with Diffusion Models",
+  "category": "cs.CV",
+  "queried_category": "cs",
+  "date": "2026-10-31T10:30:32+00:00",
+  "link": "https://arxiv.org/abs/2611.00804"
+ },
+ "split": "test",
+ "pages": [
+  {
+   "page_num": 1,
+   "image": "2611.00804_page_1.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 2,
+   "image": "2611.00804_page_2.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 3,
+   "image": "2611.00804_page_3.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 4,
+   "image": "2611.00804_page_4.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 5,
+   "image": "2611.00804_page_5.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 6,
+   "image": "2611.00804_page_6.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 7,
+   "image": "2611.00804_page_7.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 8,
+   "image": "2611.00804_page_8.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 9,
+   "image": "2611.00804_page_9.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 10,
+   "image": "2611.00804_page_10.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 11,
+   "image": "2611.00804_page_11.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 12,
+   "image": "2611.00804_page_12.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 13,
+   "image": "2611.00804_page_13.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 14,
+   "image": "2611.00804_page_14.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 15,
+   "image": "2611.00804_page_15.png",
+   "width": 2550,
+   "height": 3300
+  }
+ ],
+ "entities": [
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    566,
+    483,
+    1998,
+    685
+   ],
+   "reading_order": 1,
+   "text": "Training-free Conditional Object Composition for Multi-object Image Generation with Diffusion Models",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e1"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    946,
+    789,
+    1618,
+    826
+   ],
+   "reading_order": 2,
+   "text": "Hsuan-Fu Wang and Hsuan-Tien Lin",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e2"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    617,
+    879,
+    1947,
+    959
+   ],
+   "reading_order": 3,
+   "text": "Graduate Institute of Networking and Multimedia, National Taiwan University {r11944074,htlin}@csie.ntu.edu.tw",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e3"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    680,
+    1094,
+    1900,
+    2132
+   ],
+   "reading_order": 4,
+   "text": "Abstract. Multi-object image generation in text-to-image diffusion models remains challenging, as existing approaches struggle to reliably generate all objects specified in a prompt. Compositional approaches that generate objects independently often fail to capture the interactions among them, whereas joint generation methods tend to suffer from inter-object interference. In this work, we propose a training-free framework, termed conditional object composition, that relaxes joint generation methods by taking one step back toward compositional approaches. Our framework decomposes the generation of N objects into two stages: it first generates a subset of N - 1 objects and then composes the remaining object conditioned on the generated content. To enable effective composition, we adopt an inpainting-based formulation with layout guidance to preserve existing regions and encourage spatially coherent placement. To address the challenge of selecting which objects to generate separately, we introduce an attention-based scoring mechanism based on cross-attention maps and further explore the use of off-the-shelf object detectors. We evaluate our method on multi-object image generation using the widely adopted MS COCO dataset. Experimental results show that our approach achieves competitive or improved performance compared to existing methods, particularly as the number of objects increases. Further studies highlight the importance of the proposed design choices. The source code is available at https://github.com/ ShampooWang/condComp_imageGen/tree/main",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e4"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    562,
+    2230,
+    954,
+    2274
+   ],
+   "reading_order": 5,
+   "text": "1 Introduction",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e5"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    562,
+    2335,
+    2002,
+    2770
+   ],
+   "reading_order": 6,
+   "text": "Recent advances in text-to-image diffusion models [21,22,19,6,23] have significantly improved the realism and diversity of generated images. However, generating images that contain all the objects specified in the text prompt remains a challenging problem [25]. In particular, when the number of objects increases, current models often fail to faithfully generate all required objects, as shown in Figure 1(a). This suggests that multi-object image generation poses challenges beyond those addressed by standard text-to-image generation. To better understand this limitation, we conduct a pilot study on the widely adopted multi-label dataset, MS COCO dataset [13], as shown in Figure 2(a).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e6"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    562,
+    1775,
+    2002,
+    1961
+   ],
+   "reading_order": 1,
+   "text": "Prompts are constructed using ground-truth object labels, and a generation is deemed successful only if all specified object categories appear in the image. By varying the number of objects in each prompt, we observe that the success rate drops substantially as the number of categories increases.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e10"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    562,
+    1201,
+    1264,
+    1279
+   ],
+   "reading_order": 2,
+   "text": "(a) SDXL [21] misses the required object \"cat\"",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e7"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1300,
+    1201,
+    2002,
+    1325
+   ],
+   "reading_order": 3,
+   "text": "(b) Our method: adding the dog conditioned on generated objects (person, apple, and cat).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e8"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    562,
+    1393,
+    2002,
+    1655
+   ],
+   "reading_order": 4,
+   "text": "Fig. 1. Comparison of multi-object image generation with required objects: person, apple, cat, and dog. The base diffusion model fails to generate all specified objects, while our method improves completeness by composing objects conditioned on previously generated content. In this example, the model first generates a subset of objects (person, apple, and cat) and then adds the remaining object (dog) in a subsequent composition step.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e9"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    562,
+    1980,
+    2002,
+    2415
+   ],
+   "reading_order": 5,
+   "text": "Multi-object image generation can be addressed by either training-based or training-free approaches. Training-based methods learn additional models or require fine-tuning on multi-label datasets, e.g., MS COCO [13], which can improve controllability but may require additional annotation processes [25] and incur extra training costs, and limit applicability to existing systems. In contrast, training-free approaches operate directly on pretrained diffusion models during inference, offering a more practical and flexible alternative. In this work, we focus on training-free approaches that operate on pretrained diffusion models without additional training.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e11"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    562,
+    2435,
+    2002,
+    2770
+   ],
+   "reading_order": 6,
+   "text": "Existing approaches [7,4,3] primarily address this problem within a joint generation framework, where all objects are generated jointly in a single diffu- sion process by introducing refined cross-attention control or latent refinement techniques to improve object-level fidelity. For example, Structure Guidance [7] parses prompts using syntactic trees and applies additional cross-attention to the parsed components. Layout Guidance [4] encourages cross-attention maps to focus within predefined bounding boxes through latent refinement. Attend-and-",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e12"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    562,
+    496,
+    2002,
+    582
+   ],
+   "reading_order": 1,
+   "text": "Excite [3] enhances object presence by increasing the minimum cross-attention saliency across objects, also via latent refinement.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e13"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    562,
+    644,
+    2002,
+    1029
+   ],
+   "reading_order": 2,
+   "text": "However, despite these improvements, they remain fundamentally joint generation methods, which can lead to inter-object competition, where attention maps of different objects interfere with each other, making them increasingly difficult to reliably generate all objects as the number of objects grows. On the other hand, compositional methods [16] generate all objects individually to alleviate such competition. While this strategy circumvents disentanglement, it often fails to capture non-trivial interactions, e.g., spatial relationships between objects, leading to inconsistent or implausible compositions between objects.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e14"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    562,
+    1092,
+    2002,
+    1626
+   ],
+   "reading_order": 3,
+   "text": "To address these limitations, we adopt a strategy that relaxes joint generation methods by taking one step back toward compositional methods: instead of generating all N objects jointly, we first generate N - 1 objects and then compose the remaining object conditioned on the existing content. This formulation alleviates the difficulty of controlling multiple objects within a single generation process while allowing the model to leverage information from previously generated objects to capture interactions between objects. We refer to this framework as conditional object composition. Such an approach transforms the original multi-object generation problem into two components: (1) composition, which integrates new objects into an existing scene, and (2) decomposition, which determines which objects should be generated separately rather than jointly.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e15"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    562,
+    1688,
+    2002,
+    2373
+   ],
+   "reading_order": 4,
+   "text": "However, this formulation introduces several challenges. First, object composition conditioned on previously generated content is non-trivial, as general image editting method [18] tend to reuse or overwrite existing regions, as shown in Figure 2(b), leading to object overlap or spatial conflicts. To address this, we perform composition in an inpainting-like manner [17] by constructing a binary mask from cross-attention saliency, which preserves previously generated regions while encouraging new objects to occupy the remaining free space. Second, selecting an appropriate decomposition is challenging, as it requires identifying objects that are difficult to generate jointly. We observe that the salient regions of cross-attention maps capture spatial correspondences between text tokens and image regions, consistent with observations in prior works [24,14]. We leverage the spatial distribution of cross-attention values to guide the selection of objects for decomposition, and further explore the use of off-the-shelf object detectors as an alternative estimation mechanism.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e16"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    562,
+    2435,
+    2002,
+    2770
+   ],
+   "reading_order": 5,
+   "text": "We evaluate the proposed method on multi-object image generation using the widely adopted MS COCO dataset [13]. Experimental results demonstrate competitive or superior performance over existing methods. Ablation studies show that effective decomposition is essential, while simply enforcing free-space composition during joint generation is ineffective. They further highlight the importance of considering both joint generation and subsequent composition during decomposition.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e17"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    562,
+    890,
+    1264,
+    1014
+   ],
+   "reading_order": 1,
+   "text": "(a) Success rate of multi-object image generation on MS COCO with varying numbers of objects.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e18"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1303,
+    890,
+    2002,
+    968
+   ],
+   "reading_order": 2,
+   "text": "(b) Failure cases of image editing with increasing editing strength.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e19"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    562,
+    1083,
+    2002,
+    1344
+   ],
+   "reading_order": 3,
+   "text": "Fig. 2. (a) Success rate on MS COCO as the number of target objects increases. Our method consistently outperforms the base diffusion model, particularly in challenging multi-object scenarios. Success requires all specified object categories to be generated. (b) Failure cases of general image editing for object composition. Increasing the editing strength shifts the behavior from under-editing (missing the target object) to overediting (modifying previously generated content).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e20"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    562,
+    1440,
+    987,
+    1484
+   ],
+   "reading_order": 4,
+   "text": "2 Related Work",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e21"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    562,
+    1538,
+    2002,
+    2471
+   ],
+   "reading_order": 5,
+   "text": "Finer control of text-to-image diffusion models. Recent works have focused on achieving finer control over off-the-shelf text-to-image diffusion models [21,22,19,6,23] by refining cross-attention during inference. Methods such as Structure Guidance [7] parse input prompts using syntactic trees and apply additional cross-attention computations to the parsed components. Meanwhile, Layout Guidance [4] and Attend-and-Excite [3] introduce latent refinement techniques to manipulate cross-attention maps. In particular, Layout Guidance [4] enforces spatial constraints by encouraging attention maps to align with predefined bounding boxes, while Attend-and-Excite [3] enhances object presence by maximizing the minimum attention weight across target objects. Although these methods provide control at the object or token level, they operate within a joint generation framework, where cross-attention is computed and normalized over all objects simultaneously. As the number of objects increases, this shared attention mechanism introduces inter-object interference and competition for attention, which can limit the effectiveness of control. In contrast, our proposed method adopts a decomposed generation strategy, where objects are generated in different stages. By preserving previously generated regions (e.g., via masking), subsequent object generation is guided to occupy the remaining space, thereby reducing interference with existing content.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e22"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    562,
+    2485,
+    2002,
+    2770
+   ],
+   "reading_order": 6,
+   "text": "An alternative line of work decomposes multi-object generation into indepen- dent subproblems. Early works are based on energy-based models [5,15,20] and require additional training. Compositional Generation [16] extends this idea to text-to-image diffusion models by factorizing the generation process, modeling each object separately, and combining their conditional predictions via direct summation. While this strategy alleviates interference among objects, it often",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e23"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    562,
+    496,
+    2002,
+    682
+   ],
+   "reading_order": 1,
+   "text": "neglects their interactions, which may lead to inconsistent or implausible com- positions when objects exhibit strong spatial or semantic dependencies [3]. In contrast, our formulation considers interactions by generating a subset of ob- jects first and composing the remaining objects conditioned on them.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e24"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    562,
+    696,
+    2002,
+    832
+   ],
+   "reading_order": 2,
+   "text": "We note that some works [25,8] achieve finer control by training on additional datasets. However, these approaches fall outside the scope of this work, as we specifically focus on training-free methods.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e25"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    562,
+    902,
+    2002,
+    1337
+   ],
+   "reading_order": 3,
+   "text": "Image Editing and Inpainting. Image editing methods provide a complementary perspective for object composition by modifying or extending existing images while preserving their structure. Representative approaches for text-toimage diffusion models, such as SDEdit [18], introduce perturbations to an input image and perform the diffusion process conditioned on the editing target. Prompt-to-Prompt [9] preserves image structure by reusing cross-attention maps during generation. However, general editing methods may struggle to precisely preserve object-level structure, as modifications can affect previously generated regions, as shown in Figure 2(b).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e26"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    562,
+    1351,
+    2002,
+    1737
+   ],
+   "reading_order": 4,
+   "text": "To achieve more controlled preservation, we adopt an inpainting-based formulation [17], which uses spatial masks to specify regions to be preserved or modified during generation. This enables object composition while preserving previously generated content. However, we find that inpainting alone is insufficient, as newly added objects may be only partially generated or overlap with existing content. To better encourage objects to occupy available space, we incorporate the spatial control mechanism from layout guidance [4] into the inpainting framework.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e27"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    562,
+    1834,
+    1079,
+    1878
+   ],
+   "reading_order": 5,
+   "text": "3 Proposed method",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e28"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    562,
+    1945,
+    1046,
+    1982
+   ],
+   "reading_order": 6,
+   "text": "3.1 Problem overview",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e29"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    562,
+    2035,
+    2002,
+    2420
+   ],
+   "reading_order": 7,
+   "text": "Given a text prompt that specifies a set of object categories O = {o1, o2, . . . , oN}, the goal is to generate an image that contains all objects in O. Existing methods primarily adopt two strategies within a single-stage denoising process. [7,4,3] perform joint generation with refined attention control, where all objects O are generated simultaneously based on a single conditional noise prediction. In contrast, compositional approaches [16] generate objects o1, o2, . . . , oN by computing object-specific noise predictions separately and combining them via direct summation without explicitly modeling interactions between all objects [3].",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e30"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    562,
+    2435,
+    2002,
+    2770
+   ],
+   "reading_order": 8,
+   "text": "In this work, we consider an alternative formulation that decomposes the generation process into two stages. Specifically, we first generate an image conditioned on a subset of objects O′ ⊂ O, and then compose the remaining object or ∈ O\\O′ conditioned on the generated image. This reformulation alleviates the difficulty of jointly generating all objects while still enabling the model to capture interactions among them. It separates the problem into two components: (1) composition, which integrates new objects into an existing scene, and (2)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e31"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    562,
+    496,
+    2002,
+    582
+   ],
+   "reading_order": 1,
+   "text": "decomposition, which determines which objects should be generated separately rather than jointly.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e32"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    562,
+    595,
+    2002,
+    1080
+   ],
+   "reading_order": 2,
+   "text": "This formulation introduces two key challenges. First, object composition requires integrating a new object into an existing image while preserving previously generated regions. Second, the choice of decomposition, i.e., selecting which object to generate separately, affects the overall generation quality. To describe our method, let A ∈ RH×W×M denote the aggregated cross-attention map, where M is the number of text tokens, and let A:,:,j ∈ RH×W denote the attention map associated with token j. Unless otherwise specified, A is aggregated over the selected cross-attention layers and diffusion timesteps. We focus on attention maps corresponding to object tokens. We next describe our approach to composition and decomposition.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e33"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    562,
+    1154,
+    934,
+    1191
+   ],
+   "reading_order": 3,
+   "text": "3.2 Composition",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e34"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    562,
+    1210,
+    2002,
+    1463
+   ],
+   "reading_order": 4,
+   "text": "Given an image xO′ generated from a subset of objects O′ in the first stage, our goal is to compose an additional object or into the existing scene while preserving previously generated content in the second stage. To acheive this, we perform composition in an inpainting-like manner [17], where the generation of the new object or is conditioned on a partially preserved image.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e35"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    562,
+    1502,
+    2002,
+    1894
+   ],
+   "reading_order": 5,
+   "text": "Mask Construction. To preserve previously generated objects O′ during composition, we construct a spatial mask M ∈ {0, 1}H×W , where M = 0 denotes preserved regions and M = 1 denotes regions available for generating the new object or. We observe that cross-attention saliency provides a useful signal for spatial correspondences between text tokens and image regions, which is also suggested by prior works [14,24]. Motivated by this observation, we construct the mask to preserve generated objects based on cross-attention maps during the generation of O′ .",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e36"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    562,
+    1901,
+    2002,
+    2043
+   ],
+   "reading_order": 6,
+   "text": "For each object oi ∈ O′ , let A:,:,j ∈ RH×W denote the cross-attention map corresponding to its associated token index j. We first apply min-max normalization to each map:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e37"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    984,
+    2072,
+    1577,
+    2170
+   ],
+   "reading_order": 7,
+   "text": null,
+   "latex": "A^{\\prime}_{:,:,j}=\\frac{A_{:,:,j}-\\min(A_{:,:,j})}{\\max(A_{:,:,j})-\\min(A_{:,:,j})}.",
+   "eq_number": "(1)",
+   "page_num": 6,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e38"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    624,
+    2199,
+    1689,
+    2236
+   ],
+   "reading_order": 8,
+   "text": "We then aggregate the normalized maps across all objects:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e39"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1094,
+    2264,
+    1467,
+    2372
+   ],
+   "reading_order": 9,
+   "text": null,
+   "latex": "A^{\\prime}=\\frac{1}{|\\mathcal{O}^{\\prime}|}\\sum_{o_{i}\\in\\mathcal{O}^{\\prime}}A^{\\prime}_{:,:,j}.",
+   "eq_number": "(2)",
+   "page_num": 6,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e40"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    562,
+    2406,
+    2002,
+    2592
+   ],
+   "reading_order": 10,
+   "text": "Finally, we obtain a binary mask M by thresholding the aggregated attention map A′ , where salient regions are assumed to correspond to object locations. Let u ∈ {1, 2, . . . ,H}×{1, 2, . . . ,W} denote a spatial location. The mask is defined as",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e41"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1078,
+    2587,
+    1479,
+    2711
+   ],
+   "reading_order": 11,
+   "text": null,
+   "latex": "M_{u}=\\begin{cases}0, & \\text{if } A^{\\prime}_{u}\\geq\\tau,\\\\ 1, & \\text{otherwise,}\\end{cases}",
+   "eq_number": "(3)",
+   "page_num": 6,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e42"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    624,
+    2727,
+    1798,
+    2770
+   ],
+   "reading_order": 12,
+   "text": "where τ is a threshold corresponding to the top-k% values of A′ .",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e43"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    562,
+    496,
+    2002,
+    785
+   ],
+   "reading_order": 1,
+   "text": "Inpainting-based Composition with Layout Guidance. Given the mask M, we compose the remaining object or into the generated image using an inpainting-based formulation [17] combined with Layout Guidance [4]. The mask M ∈ {0, 1}H×W defines preserved and editable regions, where M = 0 denotes preserved regions and M = 1 denotes regions available for generating the new object or.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e44"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    562,
+    795,
+    2002,
+    1130
+   ],
+   "reading_order": 2,
+   "text": "At each denoising timestep t from T to 0, we first apply layout guidance to encourage the new object to occupy available space and avoid overlapping with existing content. Following [4], we define an energy function based on crossattention maps that penalizes placing the target object in regions already occupied by existing objects. Specifically, given the cross-attention map A, the mask M, and the token indices j ′ corresponding to the object or, the energy function is defined as",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e45"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    952,
+    1127,
+    1609,
+    1236
+   ],
+   "reading_order": 3,
+   "text": null,
+   "latex": "E(A,M,j^{\\prime})=\\left(1-\\frac{\\sum_{u}A_{u j^{\\prime}}\\,M_{u}}{\\sum_{u}A_{u j^{\\prime}}}\\right)^{2}.",
+   "eq_number": "(4)",
+   "page_num": 7,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e46"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    624,
+    1267,
+    1773,
+    1303
+   ],
+   "reading_order": 4,
+   "text": "The latent is then updated via gradient descent on this energy:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e47"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1039,
+    1354,
+    1523,
+    1396
+   ],
+   "reading_order": 5,
+   "text": null,
+   "latex": "z_{t}\\leftarrow z_{t}-\\eta\\nabla_{z_{t}}E(A,M,j^{\\prime}),",
+   "eq_number": "(5)",
+   "page_num": 7,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e48"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    562,
+    1450,
+    1109,
+    1487
+   ],
+   "reading_order": 6,
+   "text": "where η controls the step size.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e49"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    562,
+    1500,
+    2002,
+    1786
+   ],
+   "reading_order": 7,
+   "text": "After the latent update, we perform inpainting to integrate the new object or while preserving existing content. The preserved region (defined by M = 0) is diffused from the latent of the previously generated image xO′ , denoted by zO′ , while the editable region (defined by M = 1) is updated using the diffusion model. The resulting latent at timestep t is obtained by combining the two regions:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e50"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1013,
+    1787,
+    1549,
+    1838
+   ],
+   "reading_order": 8,
+   "text": null,
+   "latex": "z_{t}=M\\odot z_{t}+(1-M)\\odot z_{t}^{\\mathcal{O}^{\\prime}},",
+   "eq_number": "(6)",
+   "page_num": 7,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e51"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    562,
+    1875,
+    1385,
+    1912
+   ],
+   "reading_order": 9,
+   "text": "where ⊙ denotes element-wise multiplication.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e52"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    562,
+    1926,
+    2002,
+    2112
+   ],
+   "reading_order": 10,
+   "text": "This process preserves previously generated objects while allowing the new object to be synthesized in the remaining regions. We then proceed with the standard denoising update, and repeat Eqs. (5) and (6) at each timestep t from T to 0.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e53"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    562,
+    2201,
+    980,
+    2237
+   ],
+   "reading_order": 11,
+   "text": "3.3 Decomposition",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e54"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    562,
+    2285,
+    2002,
+    2471
+   ],
+   "reading_order": 12,
+   "text": "A key component of our framework is to determine which object should be generated separately. Intuitively, objects that are difficult to generate jointly often exhibit strong interference with other objects, which can be reflected in their cross-attention distributions.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e55"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    562,
+    2485,
+    2002,
+    2779
+   ],
+   "reading_order": 13,
+   "text": "To quantify this effect, we define an attention-based scoring function that measures the degree of interference between objects. Let A:,:,i ∈RH×W denote the cross-attention map corresponding to object oi. We use the cross-attention maps at diffusion timesteps tjoint and tcomp for the joint generation and compo- sition stages, respectively. The attention map is then normalized using min-max normalization to obtain A′ :,:,i in Eq. 1. To suppress noisy responses, we further",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e56"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    562,
+    489,
+    2002,
+    590
+   ],
+   "reading_order": 1,
+   "text": "apply a threshold τ ′ and set normalized attention values below τ ′ to zero. We denote the resulting attention value at spatial location u as A′ ui.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e57"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    624,
+    589,
+    1832,
+    636
+   ],
+   "reading_order": 2,
+   "text": "For a given subset O′ , we compute a score for each object oi ∈ O′ :",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e58"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    911,
+    678,
+    1651,
+    809
+   ],
+   "reading_order": 3,
+   "text": null,
+   "latex": "s_{i}=\\frac{\\sum_{u}\\left(A^{\\prime}_{ui}-\\frac{1}{|\\mathcal{O}^{\\prime}|-1}\\sum_{o_{j}\\in\\mathcal{O}^{\\prime},\\,j\\neq i}A^{\\prime}_{uj}\\right)}{\\sum_{u}A^{\\prime}_{ui}}.",
+   "eq_number": "(7)",
+   "page_num": 8,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e59"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    562,
+    856,
+    2002,
+    1042
+   ],
+   "reading_order": 4,
+   "text": "This score si measures how well the attention of object oi is separated from that of other objects. A lower score indicates that the attention of oi overlaps significantly with other objects, suggesting that it is more difficult to generate jointly.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e60"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    562,
+    1049,
+    2002,
+    1142
+   ],
+   "reading_order": 5,
+   "text": "To obtain a global measure of the joint generation difficulty of the subset O′ , we take the minimum score across all objects:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e61"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1152,
+    1198,
+    1410,
+    1251
+   ],
+   "reading_order": 6,
+   "text": null,
+   "latex": "s_{\\mathrm{joint}}=\\operatorname*{min}_{i}s_{i},",
+   "eq_number": "(8)",
+   "page_num": 8,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e62"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    562,
+    1298,
+    2002,
+    1441
+   ],
+   "reading_order": 7,
+   "text": "After generating the subset O′ , we further evaluate whether the newly added object or is placed in appropriate regions. Let Aur denote the attention map of the added object. We define a composition score as",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e63"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1072,
+    1487,
+    1490,
+    1587
+   ],
+   "reading_order": 8,
+   "text": null,
+   "latex": "s_{\\mathrm{comp}}=\\frac{\\sum_{u}A_{u r}\\,M(u)}{\\sum_{u}A_{u r}},",
+   "eq_number": "(9)",
+   "page_num": 8,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e64"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    562,
+    1634,
+    2002,
+    1720
+   ],
+   "reading_order": 9,
+   "text": "which measures the proportion of attention mass located in the editable region defined by the mask M.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e65"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    624,
+    1734,
+    1906,
+    1774
+   ],
+   "reading_order": 10,
+   "text": "Finally, for each candidate object or ∈ O, we define an overall score as",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e66"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1115,
+    1836,
+    1446,
+    1865
+   ],
+   "reading_order": 11,
+   "text": null,
+   "latex": "s_{o_{r}}=s_{\\mathrm{joint}}\\cdot s_{\\mathrm{comp}}.",
+   "eq_number": "(10)",
+   "page_num": 8,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e67"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    562,
+    1917,
+    2002,
+    2203
+   ],
+   "reading_order": 12,
+   "text": "We select the object or with the highest score sor for decomposition. While our main formulation relies on attention-based estimates, the decomposition strategy is not restricted to this choice. One may also incorporate external object detection models [11,12,2,26] to guide the selection of or, for example, by estimating object presence or localization confidence. We explore such a variant in the experiments.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e68"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    562,
+    2294,
+    954,
+    2338
+   ],
+   "reading_order": 13,
+   "text": "4 Experiments",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e69"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    562,
+    2401,
+    1087,
+    2437
+   ],
+   "reading_order": 14,
+   "text": "4.1 Experimental Setup",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e70"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    562,
+    2484,
+    2002,
+    2770
+   ],
+   "reading_order": 15,
+   "text": "Evaluation Setup. We evaluate our method on multi-object image generation using the SDXL base model [21]. Prompts are constructed from ground-truth ob- ject categories in the MS COCO dataset [13]. Specifically, we sample object sets O = {o1, o2, . . . , oN} from COCO images, ensuring that all objects in O co-occur in the same image, rather than forming arbitrary combinations of categories. For each set O, we construct prompts of the form: “A photo with realistic lighting,",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e71"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    562,
+    1152,
+    2002,
+    1388
+   ],
+   "reading_order": 1,
+   "text": "showing a o1, o2, . . . , oN”. Evaluation is conducted across varying numbers of objects per prompt to study scalability. For each setting, we generate 100 sam- ples per seed across 5 random seeds. All methods are evaluated under the same sampling configuration for a fair comparison. Additional configuration details are provided in the Appendix A.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e72"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    562,
+    485,
+    2002,
+    564
+   ],
+   "reading_order": 2,
+   "text": "Table 1. Success rate (%) of multi-object image generation on MS COCO with varying number N of objects. Results are reported as mean ± standard deviation over 5 seeds.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e73"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    562,
+    1458,
+    2002,
+    1744
+   ],
+   "reading_order": 3,
+   "text": "Evaluation Metric. We measure performance using success rate, defined as the percentage of generated images that contain all specified object categories in the input prompt. To automatically determine object presence, we employ a pre-trained object detector, YOLOv11-L [11], to detect objects in the generated images. A generation is considered successful if all target object categories are detected.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e89"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    562,
+    1814,
+    2002,
+    2150
+   ],
+   "reading_order": 4,
+   "text": "Baselines. We compare our method against representative approaches from two categories. (1) Joint generation methods with finer control, including Structure Guidance [7], Layout Guidance [4], and Attend-and-Excite [3], which generate all objects with refined attention control. (2) Compositional methods, such as Compositional Generation [16], which decompose each object independently and compose them without spatial control. All baselines are implemented using the same underlying diffusion model, SDXL [21].",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e90"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    562,
+    2245,
+    1429,
+    2281
+   ],
+   "reading_order": 5,
+   "text": "4.2 Results on Multi-Object Generation",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e91"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    562,
+    2335,
+    2002,
+    2770
+   ],
+   "reading_order": 6,
+   "text": "Comparison with Existing Methods. Table 1 reports the success rates of different methods on multi-object generation using MS COCO across varying numbers of objects. As the number of objects increases, all methods exhibit a noticeable decline in performance, reflecting the increasing difficulty of generat- ing multiple objects. Among the baselines, Compositional Generation performs substantially worse than other baselines across all settings, highlighting the limi- tations of independently combining object-specific predictions without modeling interactions, particularly in more challenging scenarios with larger numbers of objects and complex real-world categories. We note that prior Compositional",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e92"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    562,
+    1669,
+    2002,
+    1756
+   ],
+   "reading_order": 1,
+   "text": "Generation was primarily evaluated on simpler settings, such as two to three objects or toy object categories (e.g., spheres and cubes).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e93"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    562,
+    1386,
+    2002,
+    1556
+   ],
+   "reading_order": 2,
+   "text": "Fig. 3. Trade-off between success rate and realism measured by KID. Higher success rate and lower KID correspond to better performance. We interpolate between Attendand-Excite [3] and our method by randomly switching to it with probability p. Lower p corresponds to using conditional composition more frequently.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e94"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    562,
+    1771,
+    2002,
+    2306
+   ],
+   "reading_order": 3,
+   "text": "We further compare two variants of our method: condComp (attnScore), which relies on attention-based estimation (Eq. 10) for decomposition, and condComp (objDetect), which uses an external object detector. For the latter, we adopt Faster R-CNN [12] to simulate a moderately accurate detector in practical scenarios. The attnScore variant achieves competitive performance when the number of objects is medium (e.g., 4 objects), and demonstrates clearer improvements as the number of objects increases. This trend suggests that decomposing the generation process and performing composition in a staged manner can be beneficial in more challenging multi-object settings. The objDetect variant consistently achieves higher success rates, indicating that a more accurate estimation for decomposition can further improve performance.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e95"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    562,
+    2322,
+    2002,
+    2458
+   ],
+   "reading_order": 4,
+   "text": "Overall, these results show that our approach provides a competitive or improved alternative to existing methods, particularly in settings with a larger number of objects where joint generation becomes more challenging.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e96"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    562,
+    2534,
+    2002,
+    2770
+   ],
+   "reading_order": 5,
+   "text": "Trade-off Between Success Rate and Realism. We further analyze the trade-off between object completeness and image realism. Since the number of reference multi-object images is limited, we adopt Kernel Inception Dis- tance (KID) [1], which is more suitable for small-sample evaluation than widely adopted FID [10]. Figure 3 reports the success rate and KID under different",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e97"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    562,
+    1422,
+    2002,
+    1857
+   ],
+   "reading_order": 1,
+   "text": "probabilities of switching to joint generation using Attend-and-Excite [3]. Specif- ically, at each generation, we perform conditional composition (objDetect) with probability 1 −p and joint generation with probability p. As the probability of conditional composition increases (smaller p), the success rate consistently improves, while the KID score gradually degrades. Notably, in several interme- diate settings, such a hybrid strategy achieves substantially higher success rates while maintaining KID scores comparable to Attend-and-Excite. This suggests that conditional composition can improve object completeness without severely sacrificing image realism in some cases.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e98"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    562,
+    483,
+    2002,
+    607
+   ],
+   "reading_order": 2,
+   "text": "Table 2. Effect of applying the composition objective within joint generation frameworks. Results are reported as success rate (%) (mean ± standard deviation over 5 seeds).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e99"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    562,
+    1004,
+    2002,
+    1082
+   ],
+   "reading_order": 3,
+   "text": "Table 3. Effect of decomposition strategy. Results are reported as success rate (%) (mean ± standard deviation over 5 seeds).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e109"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    562,
+    1871,
+    2002,
+    2107
+   ],
+   "reading_order": 4,
+   "text": "The transition between different probabilities is relatively smooth, indicating that hybrid generation provides a controllable trade-off between realism and object completeness. These results further suggest that conditional composition and joint generation provide complementary advantages for multi-object generation.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e114"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    562,
+    2199,
+    1576,
+    2235
+   ],
+   "reading_order": 5,
+   "text": "4.3 Composition Objective in Joint Generation",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e115"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    562,
+    2285,
+    2002,
+    2770
+   ],
+   "reading_order": 6,
+   "text": "As joint generation methods with finer control, such as Attend-and-Excite [3], are strong baselines, we first investigate whether the composition objective—i.e., placing an object in free space suggested by other N −1 objects—can be achieved within a joint generation framework with similar mechanisms. Specifically, at each timestep of joint generation, we apply the same layout guidance objective (Eq. 5) to the object with the lowest composition score (Eq. 9). The mask M is constructed using the attention maps of the other objects. We incorporate this objective into baseline models, including the SDXL [21] and Attend-and-Excite. As shown in Table 2, adding the composition objective consistently degrades performance across different numbers of objects. This suggests that directly en-",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e116"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    562,
+    1017,
+    2002,
+    1203
+   ],
+   "reading_order": 1,
+   "text": "forcing spatial placement constraints within a joint generation process is chal- lenging. One possible reason is that the notion of free space is not well-defined during joint generation, as attention maps of different objects may interfere with each other and evolve throughout the denoising process.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e117"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    562,
+    483,
+    2002,
+    561
+   ],
+   "reading_order": 2,
+   "text": "Table 4. Effect of using Attend-and-Excite in the joint generation stage for N = 6. Results are reported as mean ± standard deviation over 5 seeds.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e118"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    562,
+    1311,
+    1019,
+    1348
+   ],
+   "reading_order": 3,
+   "text": "4.4 Ablation Studies",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e130"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    562,
+    1414,
+    2002,
+    1899
+   ],
+   "reading_order": 4,
+   "text": "Effect of Decomposition Strategy. We next examine the importance of selecting an appropriate object for decomposition. To this end, we compare our method with a variant, denoted as condComp (random) in Table 3, which randomly selects the object to be generated in the second stage. The results show that random decomposition leads to noticeably worse performance, in some cases even below the base model. This indicates that the choice of decomposition plays a critical role, and that not all objects are equally suitable to be generated separately. In contrast, our attention-based scoring method provides a more reliable way to identify objects that are difficult to generate jointly, leading to improved performance.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e131"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    562,
+    1982,
+    2002,
+    2418
+   ],
+   "reading_order": 5,
+   "text": "Effect of Joint Generation Strategy. We further investigate whether replacing the joint generation stage with Attend-and-Excite [3] can be improved. Table 4 compares using the base diffusion model and Attend-and-Excite for the initial joint generation stage of N -1 objects. Incorporating Attend-and-Excite improves the KID score, while slightly reducing the overall success rate. This observation is consistent with the trade-off between realism and object completeness discussed in paragraph 4.2, suggesting that stronger joint generation method can improve image quality but may interfere with subsequent composition",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e132"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    562,
+    2435,
+    2002,
+    2770
+   ],
+   "reading_order": 6,
+   "text": "To better understand where failures occur in the proposed framework, we separately analyze the success rates of the joint generation and composition stages in Table 4. Replacing the joint generation stage with Attend-and-Excite leads to only a minor reduction in the joint generation success rate (-0.89%), while the degradation is more pronounced in the composition stage (-3.51%). This suggests that, in our proposed method, jointly generating the initial N -1 objects should also account for the subsequent object-composition stage.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "manual",
+   "annotator_id": "A2",
+   "entity_id": "e133"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    562,
+    490,
+    914,
+    534
+   ],
+   "reading_order": 1,
+   "text": "5 Conclusion",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e134"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    562,
+    591,
+    2002,
+    1475
+   ],
+   "reading_order": 2,
+   "text": "In this work, we study multi-object image generation in text-to-image diffusion models from a training-free perspective. Existing compositional approaches that generate objects independently often fail to capture interactions among objects, while joint generation methods tend to suffer from inter-object interference. To address these limitations, we propose conditional object composition, a framework that relaxes joint generation by taking one step toward compositional generation. Specifically, the proposed framework decomposes the generation of N objects into two stages: it first jointly generates N-1 objects and then composes the remaining object conditioned on the generated content. To enable effective composition, we adopt an inpainting-based formulation with layout guidance to preserve existing regions and encourage spatially coherent placement of newly added objects. To address the challenge of selecting suitable objects for decomposition, we further introduce an attention-based scoring mechanism based on cross-attention maps and explore the use of off-the-shelf object detectors. Experiments on MS COCO demonstrate that our method achieves competitive or improved performance compared to existing methods, particularly as the number of objects increases. Further studies highlight the importance of the proposed design choices.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e135"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    562,
+    1561,
+    925,
+    1605
+   ],
+   "reading_order": 3,
+   "text": "6 Limitations",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e136"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    562,
+    1662,
+    2002,
+    2048
+   ],
+   "reading_order": 4,
+   "text": "Our method introduces additional computational overhead due to its sequential formulation. In practice, it requires approximately 3×-6× longer inference time than single-stage methods such as Attend-and-Excite [3] in our experiments. In addition, the quality of composition is not always ideal: newly added objects may appear partially generated, and their placement can be spatially unnatural in some cases. Future work may explore more efficient generation strategies and improved composition mechanisms to produce more coherent and natural results.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e137"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    562,
+    2134,
+    899,
+    2178
+   ],
+   "reading_order": 5,
+   "text": "A Appendix",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e138"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    562,
+    2235,
+    2002,
+    2422
+   ],
+   "reading_order": 6,
+   "text": "Hyper-parameters in Experiments We use T = 50 diffusion timesteps for all methods. For the proposed method, each generation stage also uses T = 50 timesteps. The classifier-free guidance scale is set to the default value of 5 for all methods.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e139"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    562,
+    2435,
+    2002,
+    2770
+   ],
+   "reading_order": 7,
+   "text": "For methods based on latent refinement, including Layout Guidance [4], Attend-and-Excite [3], and the proposed method, we optimize cross-attention layers during the denoising process. Following Layout Guidance [4], we optimize the cross-attention layers in the middle and up blocks for Layout Guidance and the proposed method. In Eq. 5, we set the guidance scale η to 50 for the pro- posed method, while for Layout Guidance and Attend-and-Excite we tuned the refinement scale factor to η = 30. All experiments are conducted on a machine",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e140"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    562,
+    496,
+    2002,
+    731
+   ],
+   "reading_order": 1,
+   "text": "equipped with four NVIDIA V100 GPUs, each with 32GB of memory. We found that optimizing both the middle and up blocks for Attend-and-Excite frequently resulted in out-of-memory errors under this setting. Therefore, for Attend-and- Excite, we optimize only cross-attention layers 70–81, which yielded the best performance in our preliminary experiments.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e141"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    562,
+    747,
+    2002,
+    933
+   ],
+   "reading_order": 2,
+   "text": "For decomposition, we use the cross-attention maps at diffusion timestep tjoint = 20 for the joint generation stage and tcomp = 50 = T for the composition stage. After min-max normalization, we apply a threshold τ ′ = 0.6 and set attention values below the threshold to zero.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e142"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    562,
+    1036,
+    824,
+    1080
+   ],
+   "reading_order": 3,
+   "text": "References",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e143"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    581,
+    1153,
+    2002,
+    1232
+   ],
+   "reading_order": 4,
+   "text": "Bińkowski, M., Sutherland, D.J., Arbel, M., Gretton, A.: Demystifying MMD GANs. In: Int. Conf. Learn. Represent. (2018)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e144"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    581,
+    1247,
+    2002,
+    1371
+   ],
+   "reading_order": 5,
+   "text": "Carion, N., Massa, F., Synnaeve, G., Usunier, N., Kirillov, A., Zagoruyko, S.: Endto-End Object Detection with Transformers. In: Eur. Conf. Comput. Vis. pp. 213229 (2020)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e145"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    581,
+    1387,
+    2002,
+    1511
+   ],
+   "reading_order": 6,
+   "text": "Chefer, H., Alaluf, Y., Vinker, Y., Wolf, L., Cohen-Or, D.: Attend-and-Excite: Attention-Based Semantic Guidance for Text-to-Image Diffusion Models. ACM Trans. Graph. 42(4), 1-10 (2023)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e146"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    581,
+    1526,
+    2002,
+    1651
+   ],
+   "reading_order": 7,
+   "text": "Chen, M., Laina, I., Vedaldi, A.: Training-Free Layout Control with CrossAttention Guidance. In: Proc. IEEE/CVF Winter Conf. Appl. Comput. Vis. pp. 5343-5353 (2024)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e147"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    581,
+    1666,
+    2002,
+    1790
+   ],
+   "reading_order": 8,
+   "text": "Du, Y., Li, S., Sharma, Y., Tenenbaum, J., Mordatch, I.: Unsupervised Learning of Compositional Energy Concepts. Adv. Neural Inf. Process. Syst. 34, 15608-15620 (2021)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e148"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    581,
+    1805,
+    2002,
+    1930
+   ],
+   "reading_order": 9,
+   "text": "Esser, P., Kulal, S., Blattmann, A., Entezari, R., Müller, J., Saini, H., Levi, Y., Lorenz, D., Sauer, A., Boesel, F., et al.: Scaling Rectified Flow Transformers for High-Resolution Image Synthesis. In: 41st Int. Conf. Mach. Learn. (2024)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e149"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    581,
+    1945,
+    2002,
+    2069
+   ],
+   "reading_order": 10,
+   "text": "Feng, W., He, X., Fu, T.J., Jampani, V., Akula, A.R., Narayana, P., Basu, S., Wang, X.E., Wang, W.Y.: Training-Free Structured Diffusion Guidance for Compositional Text-to-Image Synthesis. In: 11th Int. Conf. Learn. Represent. (2023)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e150"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    581,
+    2084,
+    2002,
+    2163
+   ],
+   "reading_order": 11,
+   "text": "Gaudi, S., Sreekumar, G., Boddeti, V.: CoInD: Enabling Logical Compositions in Diffusion Models. In: 13th Int. Conf. Learn. Represent. (2025)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e151"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    581,
+    2178,
+    2002,
+    2303
+   ],
+   "reading_order": 12,
+   "text": "Hertz, A., Mokady, R., Tenenbaum, J., Aberman, K., Pritch, Y., Cohen-Or, D.: Prompt-to-Prompt Image Editing with Cross-Attention Control. In: 11th Int. Conf. Learn. Represent. (2023)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e152"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    562,
+    2318,
+    2002,
+    2442
+   ],
+   "reading_order": 13,
+   "text": "Heusel, M., Ramsauer, H., Unterthiner, T., Nessler, B., Hochreiter, S.: GANs Trained by a Two Time-Scale Update Rule Converge to a Local Nash Equilibrium. Adv. Neural Inf. Process. Syst. 30 (2017)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e153"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    562,
+    2457,
+    2002,
+    2536
+   ],
+   "reading_order": 14,
+   "text": "Khanam, R., Hussain, M.: YOLOv11: An Overview of the Key Architectural Enhancements. arXiv (2024)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e154"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    562,
+    2551,
+    2002,
+    2630
+   ],
+   "reading_order": 15,
+   "text": "Li, Y., Xie, S., Chen, X., Dollar, P., He, K., Girshick, R.: Benchmarking Detection Transfer Learning with Vision Transformers. arXiv (2021)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e155"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    562,
+    2645,
+    2002,
+    2769
+   ],
+   "reading_order": 16,
+   "text": "Lin, T.Y., Maire, M., Belongie, S., Hays, J., Perona, P., Ramanan, D., Dollár, P., Zitnick, C.L.: Microsoft COCO: Common Objects in Context. In: Eur. Conf. Comput. Vis. pp. 740-755 (2014)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e156"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    562,
+    498,
+    2002,
+    623
+   ],
+   "reading_order": 1,
+   "text": "Liu, B., Wang, C., Cao, T., Jia, K., Huang, J.: Towards Understanding Cross and Self-Attention in Stable Diffusion for Text-Guided Image Editing. In: Proc. IEEE/CVF Conf. Comput. Vis. Pattern Recognit. pp. 7817-7826 (2024)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e157"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    562,
+    635,
+    2002,
+    714
+   ],
+   "reading_order": 2,
+   "text": "Liu, N., Li, S., Du, Y., Tenenbaum, J., Torralba, A.: Learning to Compose Visual Relations. Adv. Neural Inf. Process. Syst. 34, 23166-23178 (2021)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e158"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    562,
+    727,
+    2002,
+    851
+   ],
+   "reading_order": 3,
+   "text": "Liu, N., Li, S., Du, Y., Torralba, A., Tenenbaum, J.B.: Compositional Visual Generation with Composable Diffusion Models. In: Eur. Conf. Comput. Vis. pp. 423-439 (2022)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e159"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    562,
+    864,
+    2002,
+    988
+   ],
+   "reading_order": 4,
+   "text": "Lugmayr, A., Danelljan, M., Romero, A., Yu, F., Timofte, R., Van Gool, L.: RePaint: Inpainting Using Denoising Diffusion Probabilistic Models. In: Proc. IEEE/CVF Conf. Comput. Vis. Pattern Recognit. pp. 11461-11471 (2022)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e160"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    562,
+    1001,
+    2002,
+    1125
+   ],
+   "reading_order": 5,
+   "text": "Meng, C., He, Y., Song, Y., Song, J., Wu, J., Zhu, J.Y., Ermon, S.: SDEdit: Guided Image Synthesis and Editing with Stochastic Differential Equations. In: Int. Conf. Learn. Represent. (2022)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e161"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    562,
+    1138,
+    2002,
+    1308
+   ],
+   "reading_order": 6,
+   "text": "Nichol, A.Q., Dhariwal, P., Ramesh, A., Shyam, P., Mishkin, P., Mcgrew, B., Sutskever, I., Chen, M.: GLIDE: Towards Photorealistic Image Generation and Editing with Text-Guided Diffusion Models. In: Int. Conf. Mach. Learn. pp. 1678416804. PMLR (2022)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e162"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    562,
+    1320,
+    2002,
+    1445
+   ],
+   "reading_order": 7,
+   "text": "Nie, W., Vahdat, A., Anandkumar, A.: Controllable and Compositional Generation with Latent-Space Energy-Based Models. Adv. Neural Inf. Process. Syst. 34, 13497-13510 (2021)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e163"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    562,
+    1457,
+    2002,
+    1582
+   ],
+   "reading_order": 8,
+   "text": "Podell, D., English, Z., Lacey, K., Blattmann, A., Dockhorn, T., Müller, J., Penna, J., Rombach, R.: SDXL: Improving Latent Diffusion Models for High-Resolution Image Synthesis. In: 12th Int. Conf. Learn. Represent. (2024)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e164"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    562,
+    1594,
+    2002,
+    1719
+   ],
+   "reading_order": 9,
+   "text": "Rombach, R., Blattmann, A., Lorenz, D., Esser, P., Ommer, B.: High-Resolution Image Synthesis with Latent Diffusion Models. In: Proc. IEEE/CVF Conf. Comput. Vis. Pattern Recognit. (2022)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e165"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    562,
+    1731,
+    2002,
+    1901
+   ],
+   "reading_order": 10,
+   "text": "Saharia, C., Chan, W., Saxena, S., Li, L., Whang, J., Denton, E.L., Ghasemipour, K., Gontijo Lopes, R., Karagol Ayan, B., Salimans, T., et al.: Photorealistic Textto-Image Diffusion Models with Deep Language Understanding. Adv. Neural Inf. Process. Syst. 35, 36479-36494 (2022)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e166"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    562,
+    1914,
+    2002,
+    2038
+   ],
+   "reading_order": 11,
+   "text": "Tang, R., Liu, L., Pandey, A., Jiang, Z., Yang, G., Kumar, K., Stenetorp, P., Lin, J., Türe, F.: What the DAAM: Interpreting Stable Diffusion Using Cross Attention. In: Proc. 61st Annu. Meet. Assoc. Comput. Linguist. pp. 5644-5659 (2023)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e167"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    562,
+    2051,
+    2002,
+    2175
+   ],
+   "reading_order": 12,
+   "text": "Wang, Z., Sha, Z., Ding, Z., Wang, Y., Tu, Z.: TokenCompose: Text-to-Image Diffusion with Token-Level Supervision. In: Proc. IEEE/CVF Conf. Comput. Vis. Pattern Recognit. pp. 8553-8564 (2024)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e168"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    562,
+    2188,
+    2002,
+    2312
+   ],
+   "reading_order": 13,
+   "text": "Zhao, Y., Lv, W., Xu, S., Wei, J., Wang, G., Dang, Q., Liu, Y., Chen, J.: DETRs Beat YOLOs on Real-Time Object Detection. In: Proc. IEEE/CVF Conf. Comput. Vis. Pattern Recognit. pp. 16965-16974 (2024)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e169"
+  }
+ ],
+ "preannotation": {
+  "tool": "docling (layout + text layer) + pix2tex (LaTeX)",
+  "version": "2.145.0",
+  "pix2tex_version": "0.1.4",
+  "date": "2026-11-16T04:30:27+00:00",
+  "options": {
+   "do_ocr": false,
+   "do_table_structure": false,
+   "do_formula_enrichment": false
+  },
+  "dpi": 300,
+  "pages_total": 15,
+  "pages_kept": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15
+  ],
+  "max_pages": 0,
+  "dropped_labels": {
+   "picture": 5,
+   "table": 4
+  },
+  "suspect_equations": [
+   "e42"
+  ],
+  "status": "needs_human_correction"
+ },
+ "anotasi": {
+  "role": "A2",
+  "rev": 58,
+  "status": "selesai",
+  "pages_done": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15
+  ],
+  "updated": "2026-11-24T22:51:57+07:00"
+  }
+}

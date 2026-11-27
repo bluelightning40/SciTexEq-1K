@@ -1,0 +1,4123 @@
+{
+ "arxiv_id": "2611.00676",
+ "metadata": {
+  "title": "Smooth bounding box for object detection",
+  "category": "cs.CV",
+  "queried_category": "cs",
+  "date": "2026-10-31T06:14:37+00:00",
+  "link": "https://arxiv.org/abs/2611.00676"
+ },
+ "split": "test",
+ "pages": [
+  {
+   "page_num": 1,
+   "image": "2611.00676_page_1.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 2,
+   "image": "2611.00676_page_2.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 3,
+   "image": "2611.00676_page_3.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 4,
+   "image": "2611.00676_page_4.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 5,
+   "image": "2611.00676_page_5.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 6,
+   "image": "2611.00676_page_6.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 7,
+   "image": "2611.00676_page_7.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 8,
+   "image": "2611.00676_page_8.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 9,
+   "image": "2611.00676_page_9.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 10,
+   "image": "2611.00676_page_10.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 11,
+   "image": "2611.00676_page_11.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 12,
+   "image": "2611.00676_page_12.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 13,
+   "image": "2611.00676_page_13.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 14,
+   "image": "2611.00676_page_14.png",
+   "width": 2550,
+   "height": 3300
+  }
+ ],
+ "entities": [
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    624,
+    254,
+    1926,
+    318
+   ],
+   "reading_order": 1,
+   "text": "Smooth bounding box for object detection",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e1"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    577,
+    370,
+    1909,
+    409
+   ],
+   "reading_order": 2,
+   "text": "Chao Zhou, Shenghua He, Fengchuang Xing, Han Yang, Qiangguo Yu",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e2"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    591,
+    1250,
+    1746
+   ],
+   "reading_order": 3,
+   "text": "Abstract-Deep learning-based object detection models are highly dependent on the quality of annotated training data. However, large-scale datasets often contain inevitable label noise, with bounding box localization errors being a prevalent and impactful form in object detection. While label noise handling techniques are well-studied for image classification, their adaptation to the more complex problem of bounding box errors remains underexplored. To address this, we propose a novel Smooth Bounding Box (SBB) strategy to mitigate the adverse effects of bounding box annotation inaccuracies. Our key insight is that annotation errors are often linked to annotator factors rather than specific image content, allowing for a statistical correction approach. Based on object size distribution within datasets, we implement the SBB strategy through two methods: 1) Global Scaling Correction (GSC), which applies a uniform scaling factor to estimate and correct a global average error; and 2) Interval Scaling Correction (ISC), which categorizes objects by size into intervals and estimates a dedicated correction factor for each, enabling more precise, fine-grained calibration. For efficient optimization of multiple parameters in ISC, we design a tailored model fine-tuning strategy. Furthermore, we introduce a Normalized Residual Fluctuation (NRF) metric to quantitatively assess the smoothing effect and training stability. Extensive experiments on multiple benchmarks demonstrate that our method consistently enhances detection accuracy across various model architectures. Both GSC and ISC achieve significant performance improvements over strong baselines, including the latest YOLOv11n, without adding inference overhead.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e3"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1777,
+    1250,
+    1852
+   ],
+   "reading_order": 4,
+   "text": "Index Terms-Object detection, Smooth bounding box, Global scaling correction, Interval scaling correction",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e4"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    565,
+    1931,
+    889,
+    1966
+   ],
+   "reading_order": 5,
+   "text": "I. INTRODUCTION",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e5"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1991,
+    1250,
+    2627
+   ],
+   "reading_order": 6,
+   "text": "NOWADAYS, deep neural networks (DNNs) have achieved great success in various computer vision tasks, such as object detection [1]-[4]. However, the performance of supervised deep learning methods heavily depend on the datasets. When the data volume is comparable, the quality of the dataset often becomes the decisive factor. Therefore, collecting large-scale, well-annotated datasets is crucial for the successful application of deep learning [5]. The use of crowdsourcing or machine-generated labels has become a widely adopted practice [6], and these methods inevitably introduce noise. Compared to image classification datasets, label noise in object detection datasets exhibits more complex and diverse forms, primarily including class labeling errors,",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e6"
+  },
+  {
+   "type": "text_block",
+   "subtype": "footnote",
+   "bbox": [
+    204,
+    2675,
+    1250,
+    2778
+   ],
+   "reading_order": 7,
+   "text": "Chao Zhou and Qiangguo Yu are with the School of Electronic Information, Huzhou College, Huzhou, 313000, China (e-mail: zhouchaodzkd@e.gzhu.edu.cn; yuqg@zjhzu.edu.cn).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e7"
+  },
+  {
+   "type": "text_block",
+   "subtype": "footnote",
+   "bbox": [
+    204,
+    2787,
+    1250,
+    2891
+   ],
+   "reading_order": 8,
+   "text": "Shenghua He is with the School of Electronic Science and Engineering, South China Normal University, Foshan, 528225, China (e-mail: acuicuiemail@163.com).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e8"
+  },
+  {
+   "type": "text_block",
+   "subtype": "footnote",
+   "bbox": [
+    204,
+    2899,
+    1250,
+    3003
+   ],
+   "reading_order": 9,
+   "text": "Fengchuang Xing is with the School of Physics and Information Engineering, Guangdong University of Education, Guangzhou, 510303, China (e-mail: xfchuang@e.gzhu.edu.cn).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e9"
+  },
+  {
+   "type": "text_block",
+   "subtype": "footnote",
+   "bbox": [
+    204,
+    3012,
+    1250,
+    3077
+   ],
+   "reading_order": 10,
+   "text": "Han Yang is an independent researcher, Lijiang, 674200, China (e-mail: 15812244636@163.com).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e10"
+  },
+  {
+   "type": "text_block",
+   "subtype": "footnote",
+   "bbox": [
+    237,
+    3086,
+    1150,
+    3115
+   ],
+   "reading_order": 11,
+   "text": "Shenghua He and Chao Zhou are equally contributed to this work.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e11"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    590,
+    2346,
+    676
+   ],
+   "reading_order": 12,
+   "text": "bounding box localization deviations, missing annotations, and false positive bounding boxes [7].",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e12"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    690,
+    2346,
+    1921
+   ],
+   "reading_order": 13,
+   "text": "To reduce the influence of label errors in the field of image classification, various techniques have been developed. For example, Label Smoothing (LS) [8], [9] introduces uncertainty directly into the labels, while Learning with Noisy Labels (LNL) [10], [11] focuses on designing robust algorithms that are immune to label noise. However, these techniques are less explored in the context of object detection. This work focuses on the problem of bounding box errors in object detection datasets. How does the bounding box error term happen? We attribute this phenomenon to annotator fatigue, which means that the occurrence of bounding box errors is directly linked to the individual annotator and not to the individual image. Thus, the error values of the bounding box labels depend on the person who annotate them, and we have no need to care about every bouding box error. There exists an average error value that can reflects the fatigue level of the annotators. Additionally, by investigating the distribution of bounding boxes in the dataset from both global and classspecific perspectives, we find that objects in the dataset are not uniformly distributed: small objects constitute the majority, while large objects are relatively scarce. Therefore, based on the distribution of the dataset, we can categorize objects in the images (e.g., by bounding box size) and then estimate a separate average error value for each category to achieve a more precise bounding box label calibration.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e13"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1935,
+    2346,
+    3116
+   ],
+   "reading_order": 14,
+   "text": "Inspired by these observations, this paper proposes a novel smooth bounding box (SBB) strategy to mitigate the degra- dation in object detection accuracy resulting from dataset errors, specifically bounding box annotation inaccuracies. The proposed strategy includes two distinct implementation ap- proaches. On the one hand, we propose to implement our SBB strategy through a global scaling correction method, named GSC, which reformulates the challenging problem of dataset error correction into a more tractable task of estimating an average error value. Firstly, the width and height values of the objects’ bounding box labels are expanded or contracted by a constant value of α pixels. Secondly, we compute the maximum Intersection over Unio (IoU) among three values: the IoU between the predicted bounding box and the original label, the expanded label, and the contracted label. In this way, GSC decreases the reliance on manual labels during the training process, thereby reducing the occurrence of large loss values caused by label errors. Figure 1 demonstrates how our method increases the IoU value during anchor box regression by introducing uncertainty to the bounding box labels. On the other hand, we propose to implement our SBB strategy through an interval scaling correction method, named ISC, which assigns a smooth factor to objects whose bounding boxes are located within different intervals. The smoothing",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e14"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1507,
+    1250,
+    1742
+   ],
+   "reading_order": 1,
+   "text": "operation for each object is the same with method GSC. To solve the problem of finding the optimal smooth factor combination in high dimensional space, we design a model fine-tuning strategy. To sum up, the major contributions of this study are articulated in the following points:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e15"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    204,
+    1266,
+    2346,
+    1401
+   ],
+   "reading_order": 2,
+   "text": "Fig. 1: Illustration of anchor box calibration during training. Uncertainty is introduced to the bounding box label through smooth expansion and contraction operations (indicated by orange boxes). For each predicted box, we calculate its IoU with the original ground truth and the two smoothed variants, then select the highest IoU value to calibrate the regression target.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e16"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    246,
+    1786,
+    1250,
+    2220
+   ],
+   "reading_order": 3,
+   "text": "We propose a SBB strategy to mitigate the decline in detection accuracy caused by dataset errors. To this end, we popose a global scaling correction method (i.e., GSC), to evaluate the average value of bounding box annotation errors, and transform it into a optimal parameter search problem. Our method is directly applied to the bounding box loss, enabling higher detection accuracy for the model without the need for an additional head or modules that would compromise detection speed.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e17"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    246,
+    2234,
+    1250,
+    2668
+   ],
+   "reading_order": 4,
+   "text": "We propose a SBB method based on interval scaling (i.e., ISC), which partitions objects into non-overlapping intervals according to their relative sizes and computes an average error value for bounding boxes within each interval individually. Additionally, we design a model fine-tuning strategy that significantly reduces parameter search cost. As a result, ISC achieves more precise and accurate detection results compared to global error estimation methods.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e18"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    246,
+    2682,
+    1250,
+    2967
+   ],
+   "reading_order": 5,
+   "text": "Our SBB strategy improves the model's robustness to bounding box errors and stabilizes the loss values during training. To quantitatively evaluate the degree of smoothness, we introduce a metric called Normalized Residual Fluctuation (NRF), which is based on a sliding window residual calculation mechanism.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e19"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    246,
+    2981,
+    1250,
+    3116
+   ],
+   "reading_order": 6,
+   "text": "We evaluate our proposed method on three established baseline models. Experimental results demonstrate that across various system configurations, both our proposed",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e20"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1383,
+    1507,
+    2346,
+    1643
+   ],
+   "reading_order": 7,
+   "text": "components, GSC and ISC, consistently achieve significant improvements in detection accuracy over current state of the art methods, including YOLOv11n.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e21"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1671,
+    2346,
+    2056
+   ],
+   "reading_order": 8,
+   "text": "The remainder of this paper is structured as follows. Section II reviews mainstream existing methods in object detection. Section III provides a detailed description of the proposed approach, including both GSC and ISC. Experimental results and corresponding analyses are presented in Section IV. Finally, Section V concludes the paper by summarizing our contributions and suggesting potential directions for future research.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e22"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1619,
+    2151,
+    2026,
+    2186
+   ],
+   "reading_order": 9,
+   "text": "II. RELATED WORK",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e23"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2231,
+    2346,
+    2416
+   ],
+   "reading_order": 10,
+   "text": "With the advances of CNNs, object detection algorithms have made a breakthrough. According to the implementation process, object detection can be mainly divided into two categories: two-stage methods and one-stage methods.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e24"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2433,
+    2346,
+    3116
+   ],
+   "reading_order": 11,
+   "text": "Two-stage methods, known for their high accuracy, trace their origins to R-CNN [12]. Subsequently, SPP-Net [13] and Fast R-CNN [14] improved efficiency by proposing RoI Pool- ing. Thereafter, Mask R-CNN [15] extended Faster R-CNN with an additional instance segmentation branch and proposed RoI Align. Meanwhile, FPN [16] enhanced small-object per- formance through multi-scale feature fusion.Numerous vari- ants have followed, such as Libra R-CNN [17] for addressing sample imbalance, DetectoRS [18] for strengthening feature representation, PETDet [19] for optimizing fine-grained de- tection, and AFPN [20] for improving the efficiency of non- adjacent layer feature fusion. Overall, two-stage detection methods, owing to their accuracy advantages, have long main- tained leading performance on benchmark datasets such as",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e25"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    241,
+    1250,
+    327
+   ],
+   "reading_order": 1,
+   "text": "VOC and COCO, constituting one of the mainstream technical routes in the field of object detection.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e26"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    340,
+    1250,
+    1023
+   ],
+   "reading_order": 2,
+   "text": "In parallel, one-stage detectors pursued simplicity and speed by directly predicting objects in a single pass. Starting with You Only Look Once (YOLO) [21]. Subsequent variants addressed different issues, such as the introduction of anchor boxes and multi-scale training in YOLOv2 [22] and SSD [23], the use of FPN to improve small-object detection in YOLOv3 [24], systematic engineering optimization and communitydriven design in YOLOv4 [25], and loss rebalancing in RetinaNet [26]. Later versions further enhanced accuracy and lightweight design [27], [28], while YOLOv10 [29], eliminating the need for non-maximum suppression (NMS), marked the beginning of a fully end-to-end YOLO framework. TOOD [30] further refined the scoring mechanism by integrating class confidence with regression quality.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e27"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1036,
+    1250,
+    1370
+   ],
+   "reading_order": 3,
+   "text": "Beyond architectural differences, both paradigms have benefited from improvements in localization accuracy and prediction head design. A series of IoU-based regression losses-GIoU [31], DIoU [32], CIoU [33], and EIoU [34].Meanwhile, auxiliary prediction heads, such as IoU-aware heads [35], centerness head [36], density estimation head [37] and explicitly modeling object relations within the head [38].",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e28"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1383,
+    1250,
+    2066
+   ],
+   "reading_order": 4,
+   "text": "While architectural and regression improvements have significantly advanced detection performance, the reliability of training labels has emerged as a critical bottleneck-especially in large-scale or crowdsourced datasets where annotation errors are prevalent.In the denoising area, where annotation errors and label noise have become increasingly critical issues, various solutions have emerged. Crowdsourcing [39], [40] and multi-stage validation tasks for relabeling bounding boxes [41], [42] are driven by human beings. Cleaning frameworks [43] prioritize samples for relabeling by comparing the estimated correctness of labels with task difficulty. These include CROWDLAB [44], CrowdBA [45] and Crowd R-CNN [46], or a more direct approach is the release of new \"cleaned\" datasets like COCO [47] and PASCAL+ [48].",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e29"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2079,
+    1250,
+    2513
+   ],
+   "reading_order": 5,
+   "text": "To reduce dependence on manual correction, recent approaches aim to enhance model robustness through data augmentation or self-supervision. One promising direction injects synthetic noise during training-such as bounding-box localization noise [49], Gaussian perturbations applied to object positions [50], and geometric transformations of bounding boxes (e.g., scaling, rotation, and translation). Additionally, cross-domain transfer learning has been investigated in noisy existing environments [51].",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e30"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2526,
+    1250,
+    2860
+   ],
+   "reading_order": 6,
+   "text": "Another line of work adapts label smoothing-originally developed for classification [8], [9] to the detection setting. For example, teacher-student frameworks use softened pseudolabels from a teacher network to guide student training [52], [53],softening the contribution of RoIs [54].A few recent approaches attempt to simulate soft labels from single-class annotations using deep learning techniques [55]-[57].",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e31"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    474,
+    2908,
+    980,
+    2944
+   ],
+   "reading_order": 7,
+   "text": "III. PROPOSED METHOD",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e32"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    204,
+    2969,
+    497,
+    3005
+   ],
+   "reading_order": 8,
+   "text": "A. Dataset Error",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e33"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    3031,
+    1250,
+    3116
+   ],
+   "reading_order": 9,
+   "text": "In object detection datasets, annotation errors frequently occur due to the inherent challenges associated with manual",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e34"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    241,
+    2346,
+    676
+   ],
+   "reading_order": 10,
+   "text": "labeling. Factors such as variations in object sizes, occlusion, and complex backgrounds complicate the task of accurately drawing bounding boxes. Small or overlapping objects are especially susceptible to inaccurate localization. Furthermore, as human annotators may experience fatigue or develop sub- jective biases over time, this can result in inconsistent or noisy labels. Therefore, this paper focuses on mitigating the decline in detection accuracy caused by annotation errors in the dataset.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e35"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1341,
+    689,
+    1802,
+    730
+   ],
+   "reading_order": 11,
+   "text": "Defind the dataset as Draw:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e36"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1328,
+    759,
+    2315,
+    863
+   ],
+   "reading_order": 12,
+   "text": null,
+   "latex": "\\begin{aligned}\\mathcal{D}_{\\mathrm{raw}}&=\\left\\{\\left(\\mathbf{Img}_{i},(C_{i1},\\boldsymbol{b}_{i1}),(C_{i2},\\boldsymbol{b}_{i2}),...,(C_{im},\\boldsymbol{b}_{im})\\right)\\right\\}_{i=1}^{n},\\\\ &\\qquad\\text{s.t. }\\boldsymbol{b}_{ij}=(x,y,w,h),\\ j=1,...,m,\\end{aligned}",
+   "eq_number": "(1)",
+   "page_num": 3,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e37"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    948,
+    2346,
+    1838
+   ],
+   "reading_order": 13,
+   "text": "where Imgi is the ith input image; m is the number of objects in the Imgi and Cij is the classification category of the j th object; bij is the j th bounding box label (annotated ground truth, the green bounding box in Figure 2) with an error in the Imgi, which includes the coordinates (x, y) of the upperleft corner, as well as the width w and height h of the bounding box, respectively; n is the number of images in the dataset. Since our research focuses on the bounding box, we igore the class labels. Actually, identifying errors for all the bounding box labels is impractical. How does the error term happen? We attribute this phenomenon to annotator fatigue, suggesting that the occurrence of bounding box errors is directly linked to the individual annotator and not to the individual image. Based on this, we have no need to care about each bounding box error, and there exists an average error value that can reflect the fatigue level of the annotators. We can use this average value to decrease most of the errors, and improve the overall quality of the supervision signal.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e38"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1840,
+    2346,
+    2237
+   ],
+   "reading_order": 14,
+   "text": "Denoting the ideal bounding box label as ˜bij (i.e., a label with completely correct annotations and no errors), we calculate εij with εij ← (˜bij - bij), an expression that represents the average of the sum of the bounding box's errors in all four directions (top, bottom, left, and right), as shown in the left subfigure of Figure 2. Therefore, the error of the bounding box label for Imgi, denoted as εi, can be calculated by Formula (2):",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e39"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1716,
+    2270,
+    1926,
+    2389
+   ],
+   "reading_order": 15,
+   "text": null,
+   "latex": "\\varepsilon_{i}=\\sum_{j=1}^{m}\\varepsilon_{ij}.",
+   "eq_number": "(2)",
+   "page_num": 3,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e40"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2424,
+    2346,
+    2561
+   ],
+   "reading_order": 16,
+   "text": "That means summing the errors of all the m bounding boxes. The average error value of the dataset, denoted as εv, is obtained by averaging across all images, as follows:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e41"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1677,
+    2596,
+    1965,
+    2709
+   ],
+   "reading_order": 17,
+   "text": null,
+   "latex": "\\varepsilon_{v}=\\frac{1}{n}\\frac{1}{m}\\sum_{i=1}^{n}\\varepsilon_{i}.",
+   "eq_number": "(3)",
+   "page_num": 3,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e42"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2746,
+    2346,
+    2884
+   ],
+   "reading_order": 18,
+   "text": "Thus, the objective of our SBB strategy is to identify an average error value εv that shifts the annotated bounding boxes closer to their corresponding ideal labels ˜bij.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e43"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1300,
+    2965,
+    1736,
+    3001
+   ],
+   "reading_order": 19,
+   "text": "B. Smooth Bounding Box",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e44"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    3031,
+    2346,
+    3116
+   ],
+   "reading_order": 20,
+   "text": "In actual model training task, hard labels, i.e., the onehot vector, can cause the model to overfit the training set.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e45"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    204,
+    713,
+    1250,
+    948
+   ],
+   "reading_order": 1,
+   "text": "Fig. 2: Schematic of the dataset error and the proposed SBB strategy. The annotated ground truth is smoothed in two ways: expansion and contraction (indicated by the orange bounding boxes), which brings the expanded bounding box closer to the ideal bounding box, effectively minimizing annotation errors.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e46"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1027,
+    1250,
+    1262
+   ],
+   "reading_order": 2,
+   "text": "According to the definition of smooth labels [8], [9] in classification task, the label smoothing method modifies the hard label by distributing a small portion of the confidence uniformly across all classes. The process can be described as follows:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e47"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    414,
+    1284,
+    1037,
+    1358
+   ],
+   "reading_order": 3,
+   "text": null,
+   "latex": "y_{i}^{LS}=y_{i}(1-\\alpha)+\\frac{\\alpha}{K},\\ i=1,...,K,",
+   "eq_number": "(4)",
+   "page_num": 4,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e48"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1385,
+    1250,
+    1578
+   ],
+   "reading_order": 4,
+   "text": "where yi and yLS i are the ith true class label and the corresponding smooth label, respectively; α is a smooth factor that usually set to 0.1; K is the number of classification categories. This formula can also be expressed as follows:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e49"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    403,
+    1605,
+    1023,
+    1704
+   ],
+   "reading_order": 5,
+   "text": null,
+   "latex": "y_{i}^{LS}=\\begin{cases}1-\\alpha,&\\text{if }i==\\text{true class},\\\\ \\frac{\\alpha}{K},&\\text{others}.\\end{cases}",
+   "eq_number": "(5)",
+   "page_num": 4,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e50"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1733,
+    1250,
+    2079
+   ],
+   "reading_order": 6,
+   "text": "The key idea behind label smoothing is to reduce the certainty of hard labels by introducing a smoothing factor. This is done by assigning a small amount of probability to other classes, effectively turning absolute \"yes\" or \"no\" into softer \"probably yes\" or \"probably no.\" For instance, if α = 0.1, the true class label will be adjusted to 0.9, while the other classes are smoothed to 0.1 K .",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e51"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2081,
+    1250,
+    2867
+   ],
+   "reading_order": 7,
+   "text": "Since the bounding box labels contain annotation errors as described in Section III-A, blindly trusting these errorcontaining labels will cause the model training to deviate from the true data distribution. Therefore, to mitigate the impact of bounding box annotation errors (εv), we propose implementing label smoothing on the bounding box labels. Specifically, we propose to transform the dataset through a mapping function f(bij, α) : bij → bsij , which makes εij = bsij - ˜bij approach 0, thereby ensuring εv also approaches 0. Here, bsij denotes the smoothed bounding box label, where α ∈ (0, 1) controls the degree of smoothing. Unlike classification labels that permit unidirectional smoothing only, bounding box labels allow for bidirectional smoothing, meaning expansion and contraction transformations can be applied simultaneously. Therefore, the bounding box smooth operation defines a region, denoted as Nα(bij ):",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e52"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    443,
+    2900,
+    1006,
+    2943
+   ],
+   "reading_order": 8,
+   "text": null,
+   "latex": "\\mathcal{N}_{\\alpha}(\\boldsymbol{b}_{ij})\\in[(\\boldsymbol{b}_{ij}-\\alpha),(\\boldsymbol{b}_{ij}+\\alpha)],",
+   "eq_number": "(6)",
+   "page_num": 4,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e53"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2980,
+    1250,
+    3125
+   ],
+   "reading_order": 9,
+   "text": "where ±α indicates that the bounding box bij is expanded or contracted by α pixels. If the predicted bounding box values bpre ij ∈Nα(bij), it can be considered that the detection is",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e54"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    229,
+    2346,
+    330
+   ],
+   "reading_order": 10,
+   "text": "correct, i.e bpre ij == ˜bij. So, the actual function of the mapping function f(bij, α) is to obtain suitable a smooth region.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e55"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    340,
+    2346,
+    577
+   ],
+   "reading_order": 11,
+   "text": "With regard to the issue of the average error εv, we can use the SBB region Nα(·), where · denotes the bounding box label, to encompass it. Therefore, the error minimization problem is transformed into a region rule design and parameter α search problem.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e56"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1300,
+    661,
+    1808,
+    696
+   ],
+   "reading_order": 12,
+   "text": "C. Global Scaling Correction",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e57"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    727,
+    2346,
+    862
+   ],
+   "reading_order": 13,
+   "text": "Based on the proposed SBB strategy, we first investigate the GSC scheme. Specifically, we defined the mapping function as:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e58"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1326,
+    884,
+    2292,
+    983
+   ],
+   "reading_order": 14,
+   "text": null,
+   "latex": "f(\\cdot,\\alpha)=\\begin{cases}(x,y,w-\\alpha,h-\\alpha),&\\text{contraction operation,}\\\\ (x,y,w+\\alpha,h+\\alpha),&\\text{expansion operation.}\\end{cases}",
+   "eq_number": "(7)",
+   "page_num": 4,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e59"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1066,
+    2346,
+    1400
+   ],
+   "reading_order": 15,
+   "text": "As shown in Equation 7, the width and height values of the objects' bounding box labels are expanded or contracted by a constant value of α pixels. Therefore, we need to adjust the loss function of object detection models, based on the smoothed bounding boxes, where the loss for the bounding box (denote as Lbox) is defined by IoU. The bounding box loss is formulated as follows:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e60"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1681,
+    1444,
+    1962,
+    1478
+   ],
+   "reading_order": 16,
+   "text": null,
+   "latex": "L_{box}=1-IoU.",
+   "eq_number": "(8)",
+   "page_num": 4,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e61"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1526,
+    1819,
+    1562
+   ],
+   "reading_order": 17,
+   "text": "The IoU value is calculate by:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e62"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1641,
+    1593,
+    2002,
+    1690
+   ],
+   "reading_order": 18,
+   "text": null,
+   "latex": "IoU(\\boldsymbol{a},\\boldsymbol{b})=\\frac{|\\boldsymbol{a}\\cap\\boldsymbol{b}|}{|\\boldsymbol{a}\\cup\\boldsymbol{b}|},",
+   "eq_number": "(9)",
+   "page_num": 4,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e63"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1722,
+    2346,
+    2011
+   ],
+   "reading_order": 19,
+   "text": "where a represents the predicted bounding box and b represents the labeled bounding box, respectively. Since the bounding box label is smoothed in two directions, the calculation of IoU should be adjusted to account for this feature. The adjusted value is referred to as smooth IoU (denoted as (IoUs)).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e64"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2023,
+    2346,
+    2756
+   ],
+   "reading_order": 20,
+   "text": "According to the analysis in Section III-B, it can be concluded that smooth labels introduce uncertainty by assigning values such as 'maybe yes' or 'maybe no'. The purpose of this is to decrease the reliance on manual labels during the training process, thereby reducing the occurrence of large loss values caused by label errors. Therefore, we propose calculating the maximum IoU, which involves determining the IoU value between the predicted bounding box and the original label (denoted as (IoU0)), the IoU value between the predicted bounding box and the expanded bounding box label (denoted as (IoU-α)), and the IoU value between the predicted bounding box and the contracted bounding box label (denoted as (IoU+α)). The final smooth IoU value (i.e. IoUs) is then taken as the maximum of these values. Therefore, IoUs can be formulated as:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e65"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1511,
+    2797,
+    2132,
+    2837
+   ],
+   "reading_order": 21,
+   "text": null,
+   "latex": "IoU_{s}=\\mathrm{Max}(IoU_{0},IoU_{-\\alpha},IoU_{+\\alpha}).",
+   "eq_number": "(10)",
+   "page_num": 4,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e66"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2882,
+    2346,
+    3116
+   ],
+   "reading_order": 22,
+   "text": "Since the IoU metric is smoothed using the maximum IoU value, the computation of the bounding box regression loss Lbox = 1 - IoUs becomes more robust to label noise, effectively mitigating the impact of labeling errors that would otherwise lead to excessively large loss values. Figure 2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e67"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    241,
+    1250,
+    526
+   ],
+   "reading_order": 1,
+   "text": "illustrates the proposed SBB strategy. It can be seen from Figure 2 that by using two smooth operations, expansion and contraction (indicated by orange bounding boxes), the expanded bounding box in this example is brought closer to the ideal bounding box, effectively minimizing the annotation errors.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e68"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    540,
+    1250,
+    924
+   ],
+   "reading_order": 2,
+   "text": "In summary, our approach processes dataset errors through SBB operations rather than direct data correction. This method essentially functions as an information filter to minimize the influence of annotation noise. Through this approach, we effectively reformulate the challenging dataset error correction problem into a more tractable hyperparameter optimization task, specifically focused on identifying the optimal smoothing parameter α.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e69"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    204,
+    997,
+    731,
+    1032
+   ],
+   "reading_order": 3,
+   "text": "D. Interval Scaling Correction",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e70"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1060,
+    1250,
+    1544
+   ],
+   "reading_order": 4,
+   "text": "In Section III-A, we have defined the single bounding box error εij and the average error εv for specific datasets. Actually, the difference lies in the range: one pertains to a single cell of the dataset, while the other represents the entire dataset. To avoid dealing with a large number of εij, we aim to find an average value εv. However, due to the non-uniform distribution of object sizes in the dataset and the variation in errors introduced when annotating objects of different sizes, it is crucial to apply distinct scaling factors for SBB of varying sizes, within the constraints of computational resources.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e71"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    204,
+    2437,
+    1250,
+    2921
+   ],
+   "reading_order": 5,
+   "text": "Fig. 3: Diagram of the object size distribution in the PASCAL VOC dataset, using both coarse and fine interval divisions to represent the dataset distribution. The fine interval divisions split the object into 100 intervals, each with a relative size of 0.01 (represented by the orange bars), while the coarse interval divisions divide the object into 5 intervals, each with a relative size of 0.2 (represented by the blue bars). The horizontal axis represents the relative size β; the orange bars correspond to the left vertical axis, while the light blue bars correspond to the right vertical axis.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e72"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2980,
+    1250,
+    3116
+   ],
+   "reading_order": 6,
+   "text": "1) Dataset Error Distribution: There are differences in image and object sizes across different datasets, or even within the same dataset. Considering that IoU is a ratio that calculates",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e73"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    241,
+    2346,
+    476
+   ],
+   "reading_order": 7,
+   "text": "relative size, and that varying bounding box sizes cannot be standardized across images, we define this problem using the proportion of bounding box size to image size to represent relative sizes, which can be denoted as β and formulated as follows:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e74"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1730,
+    511,
+    1913,
+    607
+   ],
+   "reading_order": 8,
+   "text": null,
+   "latex": "\\beta={\\frac{S_{\\mathrm{bbox}}}{S_{\\mathrm{img}}}},",
+   "eq_number": "(11)",
+   "page_num": 5,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e75"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    655,
+    2346,
+    1738
+   ],
+   "reading_order": 9,
+   "text": "where β ∈ [0, 1], Sbbox is the size of the object and Simg is the size of image. From the SBB experiments, we discover that objects of different sizes exhibit varying effects when the parameter α is changed, indicating that the distribution of the datasets also influences the distribution of the errors. In Figure 3, we apply interval partitioning with two scales (0.01 and 0.2 relative sizes as intervals) to statistically analyze the object size distribution of the PASCAL VOC dataset. As shown, the majority of objects are small-scale, with more than half falling within the range β ∈ [0, 0.2]. The proportion of large-scale objects is minimal, for example, objects with β ∈ [0.8, 1.0] account for only 4.16%. Additionally, we analyze the relative size distribution across multiple classes (Figure 4). As an illustrative example, we present statistics for nine categories, including bottle, bicycle, cow, and others. As reflected in the comprehensive dataset distribution, Figure 4 clearly illustrates that object relative sizes follow an uneven distribution, with most objects concentrated within the narrow [0, 0.1] range, exhibiting a pronounced unimodal peak. These findings indicate that adopting a size-aware approach, specifically by addressing localization errors within the small-scale interval ([0, 0.1]), may significantly improve the method's performance.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e76"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1755,
+    2346,
+    1943
+   ],
+   "reading_order": 10,
+   "text": "According to the relative size, the entire dataset consists of objects whose bounding box sizes fall within the range of B ∈ [0, 1]. Therefore, we can split the objects to o nonoverlapping intervals, denoted as B = {B1, B2, ..., Bo}, where",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e77"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1537,
+    1993,
+    2148,
+    2036
+   ],
+   "reading_order": 11,
+   "text": null,
+   "latex": "B_{i}\\cap B_{j}=\\emptyset,\\ i\\neq j\\mathrm{~and~}\\{i,j\\}\\leq o.",
+   "eq_number": "(12)",
+   "page_num": 5,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e78"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2089,
+    2346,
+    2176
+   ],
+   "reading_order": 12,
+   "text": "Similarly, the overall dataset average error εv defined in Equation 3 can be partitioned into o parts:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e79"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1622,
+    2229,
+    2021,
+    2269
+   ],
+   "reading_order": 13,
+   "text": null,
+   "latex": "\\varepsilon_{v}=\\{\\varepsilon_{v1},\\varepsilon_{v2},...,\\varepsilon_{vo}\\},",
+   "eq_number": "(13)",
+   "page_num": 5,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e80"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2324,
+    2346,
+    2464
+   ],
+   "reading_order": 14,
+   "text": "where εvj, j = 1, 2, .., o denotes the average error of the bounding boxes whose relative sizes fall within the interval Bj. In this way, the average error εv can be calculated by",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e81"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1692,
+    2511,
+    1951,
+    2630
+   ],
+   "reading_order": 15,
+   "text": null,
+   "latex": "\\varepsilon_{v}=\\frac{1}{o}\\sum_{j=1}^{o}\\varepsilon_{vj}.",
+   "eq_number": "(14)",
+   "page_num": 5,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e82"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2682,
+    2346,
+    3116
+   ],
+   "reading_order": 16,
+   "text": "Inspired by this, we propose determining an average error value, denoted as εvj, for the bounding boxes in each interval individually, and refer to this approach as SBB via Interval Scaling Correction (ISC). This method effectively brings most of the bounding boxes closer to the ideal label. By estimating bounding box errors separately for different intervals based on the distribution of bounding boxes in the dataset, ISC can provide more precise and accurate results compared to a global error estimation.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e83"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    204,
+    2557,
+    2346,
+    2892
+   ],
+   "reading_order": 1,
+   "text": "Fig. 4: The relative size distribution across multiple classes in the PASCAL VOC dataset, including nine categories namely bottle, bicycle, cow, pottedplant, train, sheep, TV, cat and dog. The fine interval divisions split the object into 100 intervals, each with a relative size of 0.01 (represented by the orange bars), while the coarse interval divisions divide the object into 10 intervals, each with a relative size of 0.1 (represented by the blue bars). The horizontal axis represents the relative size β; the orange bars correspond to the left vertical axis, while the light blue bars correspond to the right vertical axis. The object relative sizes follow an uneven distribution, with most objects concentrated within the narrow [0, 0.1] range, exhibiting a pronounced unimodal peak.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e84"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    204,
+    1397,
+    2346,
+    1532
+   ],
+   "reading_order": 1,
+   "text": "Fig. 5: Diagram of the proposed SBB strategy. The left portion shows the global error estimation pipeline for the complete dataset, while the right portion displays the size-stratified local estimation approach. The interval count (hyperparameter αo) can be tuned based on available computing resources during deployment.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e85"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1638,
+    1250,
+    1774
+   ],
+   "reading_order": 2,
+   "text": "2) SBB via Interval Scaling Correction: Due to the segmentation of the dataset based on the size of the bounding boxes, we need to restate our SBB theory.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e86"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1785,
+    1250,
+    1872
+   ],
+   "reading_order": 3,
+   "text": "On the one hand, the mapping function f(·, α) should be redefined as:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e87"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    567,
+    1905,
+    885,
+    1945
+   ],
+   "reading_order": 4,
+   "text": null,
+   "latex": "f(\\cdot,\\alpha_{1},\\alpha_{2},...,\\alpha_{o}),",
+   "eq_number": "(15)",
+   "page_num": 7,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e88"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1980,
+    1250,
+    2415
+   ],
+   "reading_order": 5,
+   "text": "where α1, α2, ..., αo are the smooth factors corresponding to classification objects whose relative sizes fall into the oth predefined intervals. This implies setting a smooth factor for each interval during model training: Objects with relative size in interval Bi are smoothed using the corresponding smooth factor αi, and the smoothing operation can be referred to Formula 7. On the other hand, the calculation of smooth IoU also needs to be segmented. Using IoU ′s to represent the new smoothed IoU and it can be calculated by follows:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e89"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    368,
+    2442,
+    1083,
+    2555
+   ],
+   "reading_order": 6,
+   "text": null,
+   "latex": "I o U_{s}^{\\prime}=\\sum_{i=1}^{o}{\\mathrm{Max}}(I o U_{0},I o U_{-\\alpha_{i}},I o U_{+\\alpha_{i}}),",
+   "eq_number": "(16)",
+   "page_num": 7,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e90"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2583,
+    1250,
+    2876
+   ],
+   "reading_order": 7,
+   "text": "Here, the smoothing factor is set to αi where the relative bounding box size β belongs to interval Bi. By processing all bounding box labels with their respective smoothing factors to compute individual losses and then summing these values, we obtain the smoothed loss IoU ′s . At this point, the loss for the bounding box can be calculated by Lbox = 1 - IoU ′s .",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e91"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2882,
+    1250,
+    3116
+   ],
+   "reading_order": 8,
+   "text": "Figure 5 shows the overall framework of the proposed SBB strategy. In summary, we propose two distinct analytical frameworks: a global error estimation method for the complete dataset, i.e., GSC, and a localized estimation approach strat- ified by objects’ relative size intervals, i.e., ISC,. In practical",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e92"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1638,
+    2346,
+    1774
+   ],
+   "reading_order": 9,
+   "text": "applications, users can adjust the number of intervals (i.e., the count of hyperparameter α1, α2, ..., αo) according to available computational resources.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e93"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1300,
+    1859,
+    1918,
+    1895
+   ],
+   "reading_order": 10,
+   "text": "E. Normalized Residual Fluctuation",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e94"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1925,
+    2346,
+    2459
+   ],
+   "reading_order": 11,
+   "text": "As explained in Section III-C, our SBB strategy smooths the IoU value, which directly influences the computation of the bounding box regression loss Lbox = 1 - IoUs. As a result, our strategy enhances the model's robustness to bounding box errors, effectively mitigating the impact of labeling inaccuracies that would otherwise lead to excessively large loss values. To capture meaningful information about training stability and learning dynamics without the influence of epoch effects, we extend the classical rolling standard deviation by introducing a task-dependent normalization strategy and propose the Normalized Residual Fluctuation (NRF).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e95"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2472,
+    2346,
+    2609
+   ],
+   "reading_order": 12,
+   "text": "Let the original sequence be L = {l1, l2, ..., lN}, and divide it into T non-overlapping windows. Assuming the length of each window is S, the subsequence of the tth window is:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e96"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1507,
+    2646,
+    2136,
+    2695
+   ],
+   "reading_order": 13,
+   "text": null,
+   "latex": "\\boldsymbol{L}_{t}=\\left(l_{(t-1)S+1},l_{(t-1)S+2},\\ldots,l_{tS}\\right).",
+   "eq_number": "(17)",
+   "page_num": 7,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e97"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2730,
+    2346,
+    2897
+   ],
+   "reading_order": 14,
+   "text": "Define the local trend ˆ Lt (S) as the smoothed estimate of Lt within a centered window of size S. Then, the residual sequence between Lt and ˆ Lt (S) can be computed as:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e98"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1676,
+    2926,
+    1967,
+    2984
+   ],
+   "reading_order": 15,
+   "text": null,
+   "latex": "\\boldsymbol{r}_{t}=\\boldsymbol{L}_{t}-\\hat{\\boldsymbol{L}}_{t}^{(S)},",
+   "eq_number": "(18)",
+   "page_num": 7,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e99"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    3031,
+    2346,
+    3116
+   ],
+   "reading_order": 16,
+   "text": "which captures the short-term deviations from the expected learning behavior.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e100"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    241,
+    1250,
+    626
+   ],
+   "reading_order": 1,
+   "text": "In practical settings, many training metrics, such as mAP, precision, and recall, naturally fall within the range [0, 1]. However, others, such as loss values, may span an unbounded or arbitrary interval. To ensure comparability and scale invariance in our fluctuation measure, we apply optional value-range normalization for metrics whose domain does not lie within [0, 1]. Specifically, for a subsequence Lt that lies outside this range, it can be normalized as follows:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e101"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    265,
+    653,
+    1117,
+    750
+   ],
+   "reading_order": 2,
+   "text": null,
+   "latex": "\\boldsymbol{L}_{t}^{(\\mathrm{norm})}[s]=\\frac{\\boldsymbol{L}_{t}[s]-\\min(\\boldsymbol{L}_{t})}{\\max(\\boldsymbol{L}_{t})-\\min(\\boldsymbol{L}_{t})},\\ s=1,2,...,S.",
+   "eq_number": "(19)",
+   "page_num": 8,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e102"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    779,
+    1250,
+    1064
+   ],
+   "reading_order": 3,
+   "text": "These residuals exhibit greater fluctuations during unstable learning phases and smaller fluctuations during stable convergence. To quantify this behavior, we calculate the local standard deviation of the residuals equence rt, denoted as σt. Based on this, the NRF value during the entire model training phase can be expressed as:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e103"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    349,
+    1095,
+    1097,
+    1343
+   ],
+   "reading_order": 4,
+   "text": null,
+   "latex": "\\mathrm{NRF}=\\begin{cases}\\frac{1}{|T|}\\sum_{t=1}^{T}2\\cdot\\sigma_{t},&\\text{if }\\boldsymbol{L}\\in[0,1],\\\\ \\frac{1}{|T|}\\sum_{t=1}^{T}2\\cdot\\sigma_{t}^{(\\mathrm{norm})},&\\text{if }\\boldsymbol{L}\\notin[0,1],\\end{cases}",
+   "eq_number": "(20)",
+   "page_num": 8,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e104"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1374,
+    1250,
+    1514
+   ],
+   "reading_order": 5,
+   "text": "where σt is computed using the raw residual sequence, and σ(norm) t is computed using the residual equence after valuerange normalization.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e105"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1527,
+    1250,
+    2260
+   ],
+   "reading_order": 6,
+   "text": "This approach yields a normalized measure of instability along the model's learning through two complementary normalization strategies. On the one hand, if the metric values do not naturally lie within the [0,1] interval (e.g., loss function values), range normalization is employed to standardize their scales, thereby mitigating biases arising from disparities in magnitude or initial value ranges. On the other hand, residual fluctuations around the local trend are quantified using a moving-window standard deviation (σt), providing a scaleinvariant measure of training stability across iterations. The envelope defined by ±σt (corresponding to approximately 95% confidence intervals under normality assumptions) characterizes the typical fluctuation range, offering both visual and quantitative insights into the smoothness of the training trajectory.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e106"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2274,
+    1250,
+    2559
+   ],
+   "reading_order": 7,
+   "text": "To sum up, the NRF metric exhibits higher values during periods of rapid, irregular optimization dynamics and lower values as training stabilizes and converges. This property makes NRF particularly valuable for comparing the smoothness of learning trajectories across different training configurations, even when they vary in total epochs or value ranges.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e107"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    464,
+    2624,
+    990,
+    2660
+   ],
+   "reading_order": 8,
+   "text": "IV. EXPERIMENTAL RESULTS",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e108"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    204,
+    2686,
+    591,
+    2722
+   ],
+   "reading_order": 9,
+   "text": "A. Experimental Setup",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e109"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2750,
+    1250,
+    3034
+   ],
+   "reading_order": 10,
+   "text": "We have evaluated our algorithm on three different object detection models, which are the smallest model of YOLO11 (i.e., YOLO11n1) [58], [59], YOLOv8 [60] and YOLOv5 [61]. In terms of the dataset, we used the classic object detec- tion dataset PASCAL VOC. Since our approach essentially converts bounding boxes into smooth loss formulations, we",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e110"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    959,
+    2346,
+    1742
+   ],
+   "reading_order": 11,
+   "text": "trained the models from scratch to properly establish this relationship, rather than relying on fine-tuning, which might preserve undesirable pre-trained features. To ensure a fair com- parison, we maintained identical hyperparameter optimization settings (budget and mechanism) across all baselines and our method. The only exception is the epoch parameter, which we set to 1500 instead of the standard 600 to allow for more thorough training. However, we also allowed extended training for the baselines while using early stopping (with 100-epoch patience) to avoid overfitting and ensure efficiency. Additionally, due to limitations in experimental equipment, we were unable to conduct tests across different GPU models (e.g., RTX 4090 and RTX 4090D). To ensure transparency, we report all results alongside their corresponding control group baselines, presenting our findings as relative improvements over these baselines.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e111"
+  },
+  {
+   "type": "text_block",
+   "subtype": "footnote",
+   "bbox": [
+    237,
+    3080,
+    868,
+    3115
+   ],
+   "reading_order": 12,
+   "text": "1 https://docs.ultralytics.com/zh/models/yolo11/",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e112"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1300,
+    227,
+    2346,
+    561
+   ],
+   "reading_order": 13,
+   "text": "TABLE I: Experimental results of GSC. We employe YOLO11n, YOLOv8 and YOLOv5 as our baseline models and conducted comprehensive retraining experiments across varying values of the smooth factor α, respectively. We compare two important performance metrics for object detection, mAP@50-95 and mAP@50-95, with the best-performing configuration highlighted in bold.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e113"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1300,
+    1821,
+    1854,
+    1857
+   ],
+   "reading_order": 14,
+   "text": "B. Experimental Results of GSC",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e114"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1884,
+    2346,
+    2768
+   ],
+   "reading_order": 15,
+   "text": "1) Comparison of Detection Accuracy: As detailed in Section III-C, the constant-scaled SBB strategy aims to find an average error value (εv) that brings most bounding boxes closer to the ideal bounding box label. By adopting this approach, we reformulate the challenging dataset error correction problem as a more tractable hyperparameter optimization task focused on determining the optimal smooth factor α. We employ YOLO11n, YOLOv8 and YOLOv5 as our baseline models and conducted comprehensive retraining experiments across varying values of the smooth factor α, respectively. We compare two important performance metrics for object detection, mAP@50-95 and mAP@50-95, the best results are shown in Table I. The results demonstrate that our SBB strategy achieves higher detection accuracy in most cases. Specifically, compared to the baseline methods YOLO11n, YOLOv8, and YOLOv5, mAP@50-95 improved by 0.889%, 0.343%, and -0.006%, respectively, while mAP@50 improved by 0.448%, 0.760%, and 0.005%, respectively.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e115"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2782,
+    2346,
+    3116
+   ],
+   "reading_order": 16,
+   "text": "To provide a more intuitive demonstration of how the smooth factor affects detection accuracy, Figure 6 shows the variation trends of both mAP@50-95 scores (subfigure a) and their corresponding percentage improvements (subfigure b) across different smooth factor values, with YOLO11n as the baseline method. The search range for α spans from 0 to 16.5. As presented in Figure 6, an optimal smooth",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e116"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2475,
+    1250,
+    2859
+   ],
+   "reading_order": 1,
+   "text": "factor value can positively impact detection results, while an inappropriate value can have a negative effect. Specifically, when the smooth factor α = 13.80, the retrained model achieves an mAP@50-95 value of 0.6249 on the test set, reflecting a 0.5871% improvement over the baseline which does not use the smoothing operation. Therefore, our proposed SBB strategy can effectively alleviate the impact of dataset errors and improve detection accuracy.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e117"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    204,
+    1090,
+    1261,
+    1166
+   ],
+   "reading_order": 2,
+   "text": "(a) Variation in mAP@50-95 scores with respect to different smooth factor values",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e118"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    204,
+    2121,
+    1261,
+    2197
+   ],
+   "reading_order": 3,
+   "text": "(b) Relative performance gains (%) in mAP@50-95 compared to the baseline model over the range of smooth factors.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e119"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    204,
+    2234,
+    1250,
+    2369
+   ],
+   "reading_order": 4,
+   "text": "Fig. 6: Variation trends of both mAP@50-95 scores and their corresponding percentage improvements across different smooth factor values.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e120"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2882,
+    1250,
+    3116
+   ],
+   "reading_order": 5,
+   "text": "Furthermore, we conducted a comprehensive per-class analysis of detection accuracy and performance gains relative to the baseline, with the complete results visualized in Figure 7. Specifically, subfigure (a) presents the distribution of detection accuracy across all 20 categories in the PASCAL VOC",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e121"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1300,
+    1031,
+    2357,
+    1107
+   ],
+   "reading_order": 6,
+   "text": "(a) Distribution of detection accuracy (mAP@50-95) across all 20 categories",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e122"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1300,
+    1846,
+    2357,
+    1922
+   ],
+   "reading_order": 7,
+   "text": "(b) Relative improvement in detection accuracy achieved by our proposed approach compared to the baseline",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e123"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1300,
+    1960,
+    2346,
+    2145
+   ],
+   "reading_order": 8,
+   "text": "Fig. 7: Comparison of detection accuracy across all 20 classes in the PASCAL VOC dataset, along with the corresponding performance gains relative to the YOLO11n baseline, using a smooth factor of α = 13.80.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e124"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2232,
+    2346,
+    2866
+   ],
+   "reading_order": 9,
+   "text": "dataset, where the green and black curves respectively depict the performance of our method GSC (at α = 13.80) and the YOLO11n baseline. Subfigure (b) quantifies the relative improvement in detection accuracy achieved by our proposed approach compared to the baseline. As shown in Figure 7, although our SBB strategy, which uses global scaling to estimate a single bounding box error to approximate annotation errors across the entire dataset, primarily focuses on this approximation, it still results in significant improvements in detection accuracy for most object categories. In contrast, while some categories (e.g., bird, bottle, sheep) show a slight reduction in classification accuracy, the extent of this degradation is much smaller than the gains observed in other categories.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e125"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2882,
+    2346,
+    3116
+   ],
+   "reading_order": 10,
+   "text": "This phenomenon can be attributed to the imbalanced dis- tribution within the dataset, where small objects significantly outnumber large ones. This pattern is consistently evident both in the overall dataset composition (see Figure 3) and across individual object categories (see Figure 4). When annotating",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e126"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1225,
+    1250,
+    2407
+   ],
+   "reading_order": 1,
+   "text": "objects of varying sizes, labelers inevitably introduce scale- dependent errors. Using a single estimated error value for bounding box correction across all scales leads to compro- mised performance. For example, while optimizing for small objects, the correction fails to account for objects of different sizes, ultimately reducing detection accuracy. To validate the reliability of this conclusion, we conducted a comprehensive statistical analysis of objects across different intervals during the smooth factor optimization process. Specifically, a local optimization strategy was used to independently determine the most suitable smooth factors for each interval, without considering the overall detection performance. The results are shown in Figure 8, which reveals notable variations in the optimal parameters across different intervals. For example, objects within the relative size ranges of [0, 0.1] and [0.9, 1] achieve their optimal detection performance at smooth factors of α = 13.2 and α = 12.3, respectively. Although objects in the [0.9, 1] size range show significantly greater detection accuracy improvement than those in the [0, 0.1] range, the globally optimized smooth factor favors the [0, 0.1] range due to dataset imbalance, where small objects substantially outnumber large ones. Therefore, it is essential to treat objects in different intervals separately and optimize a distinct smooth factor for each.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e127"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    204,
+    761,
+    1250,
+    1145
+   ],
+   "reading_order": 2,
+   "text": "Fig. 8: Comprehensive statistical analysis of objects across different 10 intervals during the smooth factor optimization process. The numbers in the bottom row represent the smooth factors corresponding to the interval where the objects achieved optimal detection performance (without considering the overall detection performance). The Y-axis shows the relative improvement in mAP@50-95 achieved compared to the baseline.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e128"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2424,
+    1250,
+    2709
+   ],
+   "reading_order": 3,
+   "text": "To sum up, although our smooth bounding box strategy via constant scaling may not fully accommodate objects of all sizes simultaneously, it effectively improves overall detection accuracy on a global scale. Given the thousands of training images, estimating a single average labeling error value is highly cost-effective, making it a practical approach.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e129"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2728,
+    1250,
+    3063
+   ],
+   "reading_order": 4,
+   "text": "2) Delay the Onset of Overfitting: As established in Section III-E, our SBB formulation enhances model robustness against annotation errors by systematically mitigating the disproportionate loss values induced by bounding box inaccuracies. To prove the correctness of this conclusion, we conduct a performance comparison from the quantitative and qualitative perspectives.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e130"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    246,
+    3081,
+    1250,
+    3116
+   ],
+   "reading_order": 5,
+   "text": "From a qualitative perspective, we plotted the mAP@50-95",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e131"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1300,
+    1246,
+    2346,
+    1631
+   ],
+   "reading_order": 6,
+   "text": "Fig. 9: mAP@50-95 curves on the validation set during the model training process are shown. The black curve represents the baseline YOLO11n, while the blue curve represents the SBB method with α = 1.70 (the worst smooth factor which exhibited negative effects), and the SBB method with α = 13.80 (the best smooth factor which archived positive effects). The process of the blue curve surpassing the black curve is clearly visible in the green magnifying window.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e132"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1736,
+    2346,
+    3116
+   ],
+   "reading_order": 7,
+   "text": "curves on the validation set during the model training process, and the results are shown in Figure 9. We selected three experimental groups: (1) the baseline YOLO11n, (2) the SBB group with α = 1.70, the worst smooth factor for constant sclaing operation. (3) the SBB group with α = 13.80, the best smooth factor for constant sclaing operation. The α = 1.70 group exhibited negative effects compared to the baseline, while the α = 13.80 group showed positive effects. Figure 9 demonstrates that while the smooth factor's effect may vary in direction (positive/negative), it consistently delays overfitting onset. Specifically, the baseline consistently outperformed the SBB groups during the early stages of training. However, when the number of epochs reached between 150 and 250, their performance became comparable. Beyond this point, the group with α = 13.80 surpassed the baseline. In the final stages of training, the group with α = 1.70 delayed the onset of overfitting by approximately 100 epochs, while the group with α = 13.80 delayed overfitting onset by around 150 epochs. Additionly, since our method directly optimizes the bounding box loss and inherently introduces loss smoothing, we further analyze the initial training behavior by evaluating the bounding box loss at epoch=1 across different values of α. The results are presented in Figure 10. The figure shows that when an appropriate smooth factor is selected, such as α = 13.80, the initial bounding box error of the model training is not significantly reduced. Therefore, even with our SBB strategy, the model training efficiency will not be substantially compromised, as demonstrated in Figure 9.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e133"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    204,
+    1146,
+    1250,
+    1281
+   ],
+   "reading_order": 1,
+   "text": "Fig. 10: Variation of our method's first-epoch bounding box loss across different α values. The dashed line indicates the baseline's first-epoch loss.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e134"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    204,
+    1339,
+    1250,
+    1474
+   ],
+   "reading_order": 2,
+   "text": "TABLE II: NRF values evaluated across multiple metrics, including mAP@50-95, training loss, and validation loss throughout the model training process.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e135"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1799,
+    1250,
+    2632
+   ],
+   "reading_order": 3,
+   "text": "From a quantitative perspective, we use the NRF metric to evaluate the smoothness of the model training process. Specifically, NRF is employed to evaluate both the stability of the mAP@50-95 metric and the loss values (including training loss and validation loss) throughout the model training process. The results are shown in Table II. It can be observed that the baseline achieves a higher NRF value (0.002869) for mAP@50-95 compared to our SBB strategy with global scaling (α = 1.7 and α = 13.8), which means a more unstable training process. In terms of the NRF values of the losses, we observe that our method with the best parameter α = 13.8 outperforms the baseline on both the training loss and validation loss. However, although the NRF of the control group (α = 1.7) shows an improvement in training loss compared to the baseline, it does not offer an advantage in validation loss. This explains why the detection performance of our method with this α value is not as good as the baseline.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e136"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2646,
+    1250,
+    2881
+   ],
+   "reading_order": 4,
+   "text": "To sum up, our proposed method achieves the best NRF values across various metrics when the smooth factor is set to an appropriate value. Therefore, we have demonstrated that our method enhances model robustness against annotation errors from both quantitative and qualitative perspectives.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e137"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    204,
+    2965,
+    745,
+    3001
+   ],
+   "reading_order": 5,
+   "text": "C. Experimental Results of ISC",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e138"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    3030,
+    1250,
+    3116
+   ],
+   "reading_order": 6,
+   "text": "1) Parameters Selection: Since object detection networks typically employ an end-to-end training strategy that combines",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e139"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    241,
+    2346,
+    1124
+   ],
+   "reading_order": 7,
+   "text": "classification losses and anchor box regression losses for all objects before performing unified gradient backpropagation, the annotation errors of different objects can influence one another. Therefore, although we have analyzed the optimal smooth factors for objects of different relative sizes across various intervals in the experiments of GSC, simply applying the parameters listed in Figure 8 to the interval scaling cor- rection strategy cannot yield good detection performance for the models. However, simultaneously searching for a smooth factor for each interval creates a high-dimensional optimiza- tion problem, posing significant computational challenges. For example, when objects are divided into m intervals, each with n candidate smoothing factors, the total search space grows exponentially to nm. Therefore, we employed a fine- tuning approach that prioritizes processing the interval with the highest number of objects (i.e., the interval of [0, 0.1]), and then optimizes the smooth factors for other intervals through fine-tuning.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e140"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1138,
+    2346,
+    2319
+   ],
+   "reading_order": 8,
+   "text": "To identify the optimal training approach for the interval scaling correction method, determine the initial model training starting point, and find the best smooth factor for the first interval, we explored three distinct methodologies: training from scratch (TFS), where the model is trained entirely from the beginning; fine-tuning (FT), which adjusts parameters based on pre-trained models; and resume training (RT), where training continues from a specific checkpoint. Specifically, for TFS, we trained the model using nearly the same settings as the baseline, but incorporated our smoothing bounding box method for objects with relative sizes within the [0, 0.1] interval. For FT, we performed fine-tuning on objects within this same size range, based on the baseline model. In other words, we retrained these objects using nine smooth factors (ranging from 1 to 9), while leaving other objects unaffected by the smoothing operation. For RT, two starting points were used to resume model training: the TFS model with the smoothing method and the baseline model. The process is similar to FT, where early stopping controls the training, and the best weights are selected for further training. The key difference between FT and TFS lies in checkpoint initialization. In FT, the model fully inherits all hyperparameters from the checkpoint, preserving the exact model state (including epoch count) at the moment training was stopped.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e141"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2334,
+    2346,
+    3116
+   ],
+   "reading_order": 9,
+   "text": "The mAP@50-95 values on the PASCAL VOC validation set. obtained by three training methods across various smooth factors, are summarized in Table III. Table III presents two key findings: First, the TFS method significantly outperforms both FT and RT in terms of mAP@50-95 when the smooth factor is appropriately chosen. Second, the RT method demonstrates greater stability, consistently maintaining positive performance gains across all α values in the range [1, 9]. While RT’s accuracy does not match that of TFS, it remains competitive. Based on these experimental observations, we adopted the following optimization strategy: First, the TFS method is used to fine-tuning the objects within the [0, 0.1] interval to identify the optimal value of α. Next, leveraging the training results obtained with this optimal α in the [0, 0.1] interval, we iteratively apply the RT method to determine the best α values for the remaining intervals, progressively refining the model",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e142"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1641,
+    1250,
+    1726
+   ],
+   "reading_order": 1,
+   "text": "from smaller to larger intervals, ultimately yielding the final optimized model.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e143"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    204,
+    227,
+    2346,
+    316
+   ],
+   "reading_order": 2,
+   "text": "TABLE III: mAPval@50-95 results for the three training methods (TFS, FT, RT) with smooth factors ranging from 1 to 9 on dataset PASCAL VOC. The mAPval@50-95 for the baseline YOLO11n is 61.911.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e144"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    204,
+    608,
+    2346,
+    843
+   ],
+   "reading_order": 3,
+   "text": "TABLE IV: mAPval@50-95 results obtained by retraining and fine-tuning the models (include YOLO11n, YOLOv8, YOLOv5) using different smooth factors within the range [1, 9]. The results in the gray region (i.e., the interval [0, 0.1]) were obtained using the TFS training method, while the other results were obtained using the RT method. The data in the [0.1, 0.3] interval were fine-tuned based on the optimal results already achieved in [0, 0.1], and the interval [0.3, 0.5] was fine-tuned based on the optimal results in [0.1, 0.3]. The same approach was applied to the other intervals.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e145"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1763,
+    1250,
+    2745
+   ],
+   "reading_order": 4,
+   "text": "We retrained and fine-tuned the model on the PASCAL VOC validation set using different smooth factor values. The resulting detection performance is presented in Table IV. Specifically, considering the non-uniform distribution of the dataset, we divided objects into five uneven intervals based on relative size: [0, 0.1], [0.1, 0.3], [0.3, 0.5], [0.5, 0.7], and [0.7, 1]. For the smooth factor parameter, we conducted a comprehensive grid search across all integer values in the discrete set {1, 2, ..., 9} to evaluate their respective impacts. As shown in Table IV, our model training approach can effectively improve the detection accuracy and efficiently identify the optimal value of the smooth factors for objects of different size intervals. If we directly search for the optimal parameter combination for objects in all five intervals simultaneously, the dimensionality of the search space would be 9 5 = 59049, which is significantly larger than the current 5 ∗ 9 = 45. Furthermore, refining either the interval partitioning granularity or the smooth factor search range would induce an exponential increase in dimensionality for the direct search method, while our method only grows in a multiplicative manner.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e146"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2782,
+    1250,
+    3116
+   ],
+   "reading_order": 5,
+   "text": "Based on the aforementioned training approach, Table V presents the optimal smooth factor values for different ob- ject intervals, as obtained by the three baseline methods on the PASCAL VOC dataset. A value of 0 indicates that no smoothing operation was applied. Due to the varying image features focused on by different models, the resulting loss differs, and as a result, the corresponding smooth factor values",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e147"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2174,
+    2346,
+    2608
+   ],
+   "reading_order": 6,
+   "text": "for each interval also vary. The observations from Table V and Table IV reveal a deeper issue: In intervals with sparse data distribution, the limited computational resources that constrain the search space will make it challenging for our method to achieve a balanced solution across all objects. Additionally, the end-to-end training paradigm hinders the full capture of the causal mechanism. Thus, in practical applications with ample computational resources, we recommend using denser objects interval partitions for more precise control.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e148"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1300,
+    1626,
+    2346,
+    1811
+   ],
+   "reading_order": 7,
+   "text": "TABLE V: The optimal smooth factor value for each interval on dataset PASCAL VOC. A value of 0 presents that the objects in the corresponding interval do not use the SBB operation.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e149"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2632,
+    2346,
+    3116
+   ],
+   "reading_order": 8,
+   "text": "2) Comparison of Detection Accuracy: Table VI presents the experimental results of our ISC method (with optimal smoothing factors) against the baselines. Similar to the ex- periment in the GSC method, we also compared the met- rics of mAP@50-95 and mAP@50-95. The results indicate that the proposed SBB strategy yields superior detection accuracy. Specifically, it outperforms the baseline models (YOLOv5, YOLOv8, and YOLO11n), achieving improve- ments of [3.690%, 2.254%, 2.415%] in mAP@50–95 and [1.897%, 0.940%, 1.039%] in mAP@50, respectively. Further-",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e150"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2018,
+    1250,
+    2302
+   ],
+   "reading_order": 1,
+   "text": "more, the effectiveness of our method was further validated by experimental results from testing the ISC method on the COCO dataset. In comparison between GSC and ISC, results from Tables I and VI indicate that the ISC method achieves significant improvement over GSC. This demonstrates the practical effectiveness of our proposed SBB strategy.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e151"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    204,
+    227,
+    1250,
+    561
+   ],
+   "reading_order": 2,
+   "text": "TABLE VI: Experimental results of ISC on the PASCAL VOC and COCO datasets. We employ YOLO11n, YOLOv8, and YOLOv5 as our baseline models and conducted comprehensive retraining experiments across various values of the smooth factor. We compare two important performance metrics for object detection, mAP@50 and mAP@50-95, with the bestperforming ones highlighted in bold.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e152"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    204,
+    1713,
+    1250,
+    1948
+   ],
+   "reading_order": 3,
+   "text": "Fig. 11: The detection accuracy (mAP@50-95) on the PASCAL VOC dataset across different intervals is shown below. The dark blue, green, and light blue bars correspond to the results of the baseline, YOLOv11n+ISC (with parameters from Table V), and the GSC method, respectively.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e153"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2316,
+    1250,
+    2900
+   ],
+   "reading_order": 4,
+   "text": "Furthermore, we analyze the performance of our method from a partitioning perspective. Specifically, objects are divided into five intervals ([0,0.1], [0.1,0.3], [0.3,0.5], [0.5,0.7], [0.7,1]) based on their relative sizes. The detection accuracy for objects within each interval was evaluated separately. The results for the PASCAL VOC dataset are presented in Figure 11. As shown in Figure 11, while maintaining the detection accuracy for small objects that constitute the majority of the dataset, the ISC method achieves significant improvement over GSC in detecting objects across the other four intervals. Therefore, treat the objects in different intervals separately and optimize a distinct smooth factor for each is meaningful.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e154"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    578,
+    2968,
+    876,
+    3004
+   ],
+   "reading_order": 5,
+   "text": "V. CONCLUSION",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e155"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    3031,
+    1250,
+    3116
+   ],
+   "reading_order": 6,
+   "text": "This paper proposed a novel SBB strategy to mitigate detection accuracy degradation caused by annotation inaccura-",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e156"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    241,
+    2346,
+    875
+   ],
+   "reading_order": 7,
+   "text": "cies. We developed two implementation approaches: GSC for dataset-wide error estimation, and ISC for size-adaptive refine- ment. Both methods transform error correction into parameter optimization problems without increasing inference complex- ity. Experimental results demonstrate that our approach consis- tently improves detection accuracy across multiple baselines on PASCAL VOC and COCO datasets. The method also enhances training stability, as verified by our proposed Nor- malized Residual Fluctuation metric. Future work may explore automated smooth factor learning and extension to other vision tasks affected by label noise. The proposed strategy offers an effective solution for developing more robust object detection systems.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e157"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1707,
+    980,
+    1939,
+    1016
+   ],
+   "reading_order": 8,
+   "text": "REFERENCES",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e158"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1317,
+    1072,
+    2346,
+    1212
+   ],
+   "reading_order": 9,
+   "text": "Y. Hu, Z. Li, Y. Chen, Y. Cheng, Z. Cao, and J. Liu, \"Content-aware adaptive device-cloud collaborative inference for object detection,\" IEEE Internet of Things Journal, vol. 10, no. 21, pp. 19087-19101, 2023.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e159"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1317,
+    1224,
+    2346,
+    1364
+   ],
+   "reading_order": 10,
+   "text": "Q. Wang, J. Gu, H. Huang, Y. Zhao, and M. Guizani, \"A resourceefficient online target detection system with autonomous drone-assisted iot,\" IEEE Internet of Things Journal, vol. 9, no. 15, pp. 13755-13766, 2022.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e160"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1317,
+    1375,
+    2346,
+    1516
+   ],
+   "reading_order": 11,
+   "text": "Y. Chen, Y. Wang, Z. Zou, and W. Dan, \"Gms-yolo: A lightweight real-time object detection algorithm for pedestrians and vehicles under foggy conditions,\" IEEE Internet of Things Journal, vol. 12, no. 13, pp. 23879-23890, 2025.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e161"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1317,
+    1527,
+    2346,
+    1668
+   ],
+   "reading_order": 12,
+   "text": "J. Wu, R. Zheng, J. Jiang, Z. Tian, W. Chen, Z. Wang, F. R. Yu, and V. C. M. Leung, \"A lightweight small object detection method based on multilayer coordination federated intelligence for coal mine iovt,\" IEEE Internet of Things Journal, vol. 11, no. 11, pp. 20072-20087, 2024.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e162"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1317,
+    1679,
+    2346,
+    1782
+   ],
+   "reading_order": 13,
+   "text": "A. Krizhevsky, I. Sutskever, and G. E. Hinton, \"Imagenet classification with deep convolutional neural networks,\" Advances in Neural Information Processing Systems, vol. 25, 2012.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e163"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1317,
+    1793,
+    2346,
+    1859
+   ],
+   "reading_order": 14,
+   "text": "H. Su, J. Deng, and L. Fei-Fei, \"Crowdsourcing annotations for visual object detection.\" HCOMP@ AAAI, vol. 1, 2012.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e164"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1317,
+    1870,
+    2346,
+    1973
+   ],
+   "reading_order": 15,
+   "text": "K. Ryoo, Y. Jo, S. Lee, M. Kim, A. Jo, S. H. Kim, S. Kim, and S. Lee, \"Universal noise annotation: Unveiling the impact of noisy annotation on object detection,\" arXiv preprint arXiv:2312.13822, 2023.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e165"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1317,
+    1984,
+    2346,
+    2088
+   ],
+   "reading_order": 16,
+   "text": "R. Müller, S. Kornblith, and G. E. Hinton, \"When does label smoothing help?\" Advances in Neural Information Processing Systems, vol. 32, 2019.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e166"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1317,
+    2099,
+    2346,
+    2239
+   ],
+   "reading_order": 17,
+   "text": "C. Szegedy, V. Vanhoucke, S. Ioffe, J. Shlens, and Z. Wojna, \"Rethinking the inception architecture for computer vision,\" in Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, 2016, pp. 2818-2826.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e167"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    2251,
+    2346,
+    2354
+   ],
+   "reading_order": 18,
+   "text": "K. Nishi, Y. Ding, A. Rich, and T. Hollerer, \"Augmentation strategies for learning with noisy labels,\" in Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, 2021, pp. 8022-8031.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e168"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    2365,
+    2346,
+    2468
+   ],
+   "reading_order": 19,
+   "text": "S. Li, X. Xia, S. Ge, and T. Liu, \"Selective-supervised contrastive learning with noisy labels,\" in Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, 2022, pp. 316-325.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e169"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    2479,
+    2346,
+    2620
+   ],
+   "reading_order": 20,
+   "text": "R. Girshick, J. Donahue, T. Darrell, and J. Malik, \"Region-based convolutional networks for accurate object detection and segmentation,\" IEEE Transactions on Pattern Analysis and Machine Intelligence, vol. 38, no. 1, pp. 142-158, 2015.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e170"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    2631,
+    2346,
+    2772
+   ],
+   "reading_order": 21,
+   "text": "K. He, X. Zhang, S. Ren, and J. Sun, \"Spatial pyramid pooling in deep convolutional networks for visual recognition,\" IEEE Transactions on Pattern Analysis and Machine Intelligence, vol. 37, no. 9, pp. 19041916, 2015.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e171"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    2782,
+    2346,
+    2849
+   ],
+   "reading_order": 22,
+   "text": "R. Girshick, \"Fast r-cnn,\" in Proceedings of the IEEE International Conference on Computer Vision, 2015, pp. 1440-1448.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e172"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    2860,
+    2346,
+    2963
+   ],
+   "reading_order": 23,
+   "text": "K. He, G. Gkioxari, P. Dollár, and R. Girshick, \"Mask r-cnn,\" in Proceedings of the IEEE International Conference on Computer Vision, 2017, pp. 2961-2969.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e173"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    2974,
+    2346,
+    3115
+   ],
+   "reading_order": 24,
+   "text": "T.-Y. Lin, P. Dollár, R. Girshick, K. He, B. Hariharan, and S. Belongie, \"Feature pyramid networks for object detection,\" in Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, 2017, pp. 2117-2125.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e174"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    204,
+    247,
+    1250,
+    387
+   ],
+   "reading_order": 1,
+   "text": "J. Pang, K. Chen, J. Shi, H. Feng, W. Ouyang, and D. Lin, \"Libra rcnn: Towards balanced learning for object detection,\" in Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, 2019, pp. 821-830.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e175"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    204,
+    396,
+    1250,
+    537
+   ],
+   "reading_order": 2,
+   "text": "S. Qiao, L.-C. Chen, and A. Yuille, \"Detectors: Detecting objects with recursive feature pyramid and switchable atrous convolution,\" in Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, 2021, pp. 10213-10224.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e176"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    204,
+    546,
+    1250,
+    649
+   ],
+   "reading_order": 3,
+   "text": "W. Li, D. Zhao, B. Yuan, Y. Gao, and Z. Shi, \"Petdet: Proposal enhancement for two-stage fine-grained object detection,\" IEEE Transactions on Geoscience and Remote Sensing, vol. 62, pp. 1-14, 2023.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e177"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    204,
+    658,
+    1250,
+    798
+   ],
+   "reading_order": 4,
+   "text": "G. Yang, J. Lei, Z. Zhu, S. Cheng, Z. Feng, and R. Liang, \"Afpn: Asymptotic feature pyramid network for object detection,\" in Proceedings of the International Conference on Systems, Man, and Cybernetics, 2023, pp. 2184-2189.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e178"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    204,
+    807,
+    1250,
+    948
+   ],
+   "reading_order": 5,
+   "text": "J. Redmon, S. Divvala, R. Girshick, and A. Farhadi, \"You only look once: Unified, real-time object detection,\" in Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, 2016, pp. 779-788.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e179"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    204,
+    957,
+    1250,
+    1060
+   ],
+   "reading_order": 6,
+   "text": "J. Redmon and A. Farhadi, \"Yolo9000: better, faster, stronger,\" in Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, 2017, pp. 7263-7271.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e180"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    204,
+    1069,
+    1250,
+    1172
+   ],
+   "reading_order": 7,
+   "text": "W. Liu, D. Anguelov, D. Erhan, C. Szegedy, S. Reed, C.-Y. Fu, and A. C. Berg, \"Ssd: Single shot multibox detector,\" in Proceedings of the European Conference on Computer Vision, 2016, pp. 21-37.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e181"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    204,
+    1181,
+    1250,
+    1247
+   ],
+   "reading_order": 8,
+   "text": "J. Redmon and A. Farhadi, \"Yolov3: An incremental improvement,\" arXiv preprint arXiv:1804.02767, 2018.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e182"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    204,
+    1256,
+    1250,
+    1359
+   ],
+   "reading_order": 9,
+   "text": "A. Bochkovskiy, C.-Y. Wang, and H.-Y. M. Liao, \"Yolov4: Optimal speed and accuracy of object detection,\" arXiv preprint arXiv:2004.10934, 2020.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e183"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    204,
+    1368,
+    1250,
+    1471
+   ],
+   "reading_order": 10,
+   "text": "T.-Y. Lin, P. Goyal, R. Girshick, K. He, and P. Dollár, \"Focal loss for dense object detection,\" in Proceedings of the IEEE International Conference on Computer Vision, 2017, pp. 2980-2988.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e184"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    204,
+    1480,
+    1250,
+    1620
+   ],
+   "reading_order": 11,
+   "text": "C.-Y. Wang, A. Bochkovskiy, and H.-Y. M. Liao, \"Yolov7: Trainable bag-of-freebies sets new state-of-the-art for real-time object detectors,\" in Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, 2023, pp. 7464-7475.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e185"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    204,
+    1629,
+    1250,
+    1770
+   ],
+   "reading_order": 12,
+   "text": "C.-Y. Wang, I.-H. Yeh, and H.-Y. Mark Liao, \"Yolov9: Learning what you want to learn using programmable gradient information,\" in Proceedings of the European Conference on Computer Vision. Springer, 2024, pp. 1-21.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e186"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    204,
+    1778,
+    1250,
+    1882
+   ],
+   "reading_order": 13,
+   "text": "A. Wang, H. Chen, L. Liu, K. Chen, Z. Lin, J. Han et al., \"Yolov10: Real-time end-to-end object detection,\" Advances in Neural Information Processing Systems, vol. 37, pp. 107984-108011, 2024.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e187"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    204,
+    1891,
+    1250,
+    1994
+   ],
+   "reading_order": 14,
+   "text": "C. Feng, Y. Zhong, Y. Gao, M. R. Scott, and W. Huang, \"Tood: Taskaligned one-stage object detection,\" in Proceedings of the IEEE/CVF International Conference on Computer Vision, 2021, pp. 3490-3499.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e188"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    204,
+    2003,
+    1250,
+    2143
+   ],
+   "reading_order": 15,
+   "text": "H. Rezatofighi, N. Tsoi, J. Gwak, A. Sadeghian, I. Reid, and S. Savarese, \"Generalized intersection over union: A metric and a loss for bounding box regression,\" in Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, 2019, pp. 658-666.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e189"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    204,
+    2152,
+    1250,
+    2293
+   ],
+   "reading_order": 16,
+   "text": "Z. Zheng, P. Wang, W. Liu, J. Li, R. Ye, and D. Ren, \"Distance-iou loss: Faster and better learning for bounding box regression,\" in Proceedings of the AAAI Conference on Artificial Intelligence, vol. 34, no. 07, 2020, pp. 12993-13000.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e190"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    204,
+    2302,
+    1250,
+    2442
+   ],
+   "reading_order": 17,
+   "text": "Z. Zheng, P. Wang, D. Ren, W. Liu, R. Ye, Q. Hu, and W. Zuo, \"Enhancing geometric factors in model learning and inference for object detection and instance segmentation,\" IEEE Transactions on Cybernetics, vol. 52, no. 8, pp. 8574-8586, 2021.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e191"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    204,
+    2451,
+    1250,
+    2554
+   ],
+   "reading_order": 18,
+   "text": "Y.-F. Zhang, W. Ren, Z. Zhang, Z. Jia, L. Wang, and T. Tan, \"Focal and efficient iou loss for accurate bounding box regression,\" Neurocomputing, vol. 506, pp. 146-157, 2022.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e192"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    204,
+    2563,
+    1250,
+    2666
+   ],
+   "reading_order": 19,
+   "text": "B. Jiang, R. Luo, J. Mao, T. Xiao, and Y. Jiang, \"Acquisition of localization confidence for accurate object detection,\" in Proceedings of the European Conference on Computer Vision, 2018, pp. 784-799.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e193"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    204,
+    2675,
+    1250,
+    2778
+   ],
+   "reading_order": 20,
+   "text": "Z. Tian, C. Shen, H. Chen, and T. He, \"Fcos: Fully convolutional onestage object detection,\" in Proceedings of the IEEE/CVF International Conference on Computer Vision, 2019, pp. 9627-9636.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e194"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    204,
+    2787,
+    1250,
+    2891
+   ],
+   "reading_order": 21,
+   "text": "X. Chu, A. Zheng, X. Zhang, and J. Sun, \"Detection in crowded scenes: One proposal, multiple predictions,\" in Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, June 2020.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e195"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    204,
+    2899,
+    1250,
+    3040
+   ],
+   "reading_order": 22,
+   "text": "Y. Zhuang, L. Tao, F. Yang, C. Ma, Z. Zhang, H. Jia, and X. Xie, \"Relationnet: Learning deep-aligned representation for semantic image segmentation,\" in Proceedings of the International Conference on Pattern Recognition, 2018, pp. 1506-1511.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e196"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    204,
+    3049,
+    1250,
+    3115
+   ],
+   "reading_order": 23,
+   "text": "R. A. Krishna, K. Hata, S. Chen, J. Kravitz, D. A. Shamma, L. Fei-Fei, and M. S. Bernstein, \"Embracing error to enable rapid crowdsourcing,\"",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e197"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1376,
+    246,
+    2346,
+    313
+   ],
+   "reading_order": 24,
+   "text": "in Proceedings of the 2016 CHI Conference on Human Factors in Computing Systems, 2016, pp. 3167-3179.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e198"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    322,
+    2346,
+    425
+   ],
+   "reading_order": 25,
+   "text": "S. Anjum, A. Verma, B. Dang, and D. Gurari, \"Exploring the use of deep learning with crowdsourcing to annotate images,\" Human Computation, vol. 8, no. 2, pp. 76-106, 2021.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e199"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    434,
+    2346,
+    574
+   ],
+   "reading_order": 26,
+   "text": "S. Penquitt, J. Klees, R. Cakaj, D. Kondermann, M. Rottmann, and L. Schmarje, \"From label error detection to correction: A modular framework and benchmark for object detection datasets,\" arXiv preprint arXiv:2508.06556, 2025.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e200"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    583,
+    2346,
+    724
+   ],
+   "reading_order": 27,
+   "text": "Y. Hu, Z. Ou, X. Xu, and M. Song, \"A crowdsourcing repeated annotations system for visual object detection,\" in Proceedings of the International Conference on Vision, Image and Signal Processing, 2019, pp. 1-6.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e201"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    733,
+    2346,
+    873
+   ],
+   "reading_order": 28,
+   "text": "M. Bernhardt, D. C. Castro, R. Tanno, A. Schwaighofer, K. C. Tezcan, M. Monteiro, S. Bannur, M. P. Lungren, A. Nori, B. Glocker et al., \"Active label cleaning for improved dataset quality under resource constraints,\" Nature communications, vol. 13, no. 1, p. 1161, 2022.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e202"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    882,
+    2346,
+    985
+   ],
+   "reading_order": 29,
+   "text": "H. W. Goh, U. Tkachenko, and J. Mueller, \"Crowdlab: Supervised learning to infer consensus labels and quality scores for data with multiple annotators,\" arXiv preprint arXiv:2210.06812, 2022.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e203"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    994,
+    2346,
+    1097
+   ],
+   "reading_order": 30,
+   "text": "R. Guo, S. Liao, and J. Zhu, \"Crowdba: A low-cost quality-driven crowdsourcing architecture for bounding box annotation based on blockchain,\" Electronics, vol. 14, no. 2, p. 345, 2025.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e204"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    1106,
+    2346,
+    1209
+   ],
+   "reading_order": 31,
+   "text": "Y. Hu and M. Song, \"Crowd r-cnn: An object detection model utilizing crowdsourced labels,\" in Proceedings of the International Conference on Vision, Image and Signal Processing, 2019, pp. 1-7.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e205"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    1218,
+    2346,
+    1359
+   ],
+   "reading_order": 32,
+   "text": "T.-Y. Lin, M. Maire, S. Belongie, J. Hays, P. Perona, D. Ramanan, P. Dollr, and C. L. Zitnick, \"Microsoft coco: Common objects in context,\" in Proceedings of the European Conference on Computer Vision, 2014, pp. 740-755.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e206"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    1368,
+    2346,
+    1471
+   ],
+   "reading_order": 33,
+   "text": "H. Kim, S. Hwang, S. Kwak, and J. Ok, \"Active label correction for semantic segmentation with foundation models,\" arXiv preprint arXiv:2403.10820, 2024.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e207"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    1480,
+    2346,
+    1620
+   ],
+   "reading_order": 34,
+   "text": "X. Liu, W. Li, Q. Yang, B. Li, and Y. Yuan, \"Towards robust adaptive object detection under noisy annotations,\" in Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, 2022, pp. 14207-14216.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e208"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    1629,
+    2346,
+    1732
+   ],
+   "reading_order": 35,
+   "text": "M. Bernhard and M. Schubert, \"Correcting imprecise object locations for training object detectors in remote sensing applications,\" Remote Sensing, vol. 13, no. 24, p. 4962, 2021.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e209"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    1741,
+    2346,
+    1882
+   ],
+   "reading_order": 36,
+   "text": "Y.-H. Liao, D. Acuna, R. Mahmood, J. Lucas, V. U. Prabhu, and S. Fidler, \"Transferring labels to solve annotation mismatches across object detection datasets,\" in Proceedings of the International Conference on Learning Representations, 2024.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e210"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    1891,
+    2346,
+    2031
+   ],
+   "reading_order": 37,
+   "text": "M. Xu, Z. Zhang, H. Hu, J. Wang, L. Wang, F. Wei, X. Bai, and Z. Liu, \"End-to-end semi-supervised object detection with soft teacher,\" in Proceedings of the IEEE/CVF International Conference on Computer Vision, 2021, pp. 3060-3069.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e211"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    2040,
+    2346,
+    2181
+   ],
+   "reading_order": 38,
+   "text": "Y. Tang, W. Chen, Y. Luo, and Y. Zhang, \"Humble teachers teach better students for semi-supervised object detection,\" in Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, 2021, pp. 3132-3141.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e212"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    2190,
+    2346,
+    2293
+   ],
+   "reading_order": 39,
+   "text": "Z. Wu, N. Bodla, B. Singh, M. Najibi, R. Chellappa, and L. S. Davis, \"Soft sampling for robust object detection,\" in Proceedings of the British Machine Vision Conference, 2020.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e213"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    2302,
+    2346,
+    2405
+   ],
+   "reading_order": 40,
+   "text": "Y. Li, S. Ma, X. Jiang, Y. Luan, and Z. Jiang, \"Probability based dynamic soft label assignment for object detection,\" Image and Vision Computing, vol. 150, p. 105240, 2024.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e214"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    2414,
+    2346,
+    2554
+   ],
+   "reading_order": 41,
+   "text": "Y. Gao, Y. Zhang, Z. Huang, N. Liu, and D. Huang, \"Ps-ttl: Prototypebased soft-labels and test-time learning for few-shot object detection,\" in Proceedings of the ACM International Conference on Multimedia, 2024, pp. 8691-8700.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e215"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    2563,
+    2346,
+    2704
+   ],
+   "reading_order": 42,
+   "text": "C. H. Nguyen, T. C. Nguyen, T. N. Tang, and N. L. Phan, \"Improving object detection by label assignment distillation,\" in Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision, 2022, pp. 1005-1014.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e216"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    2713,
+    2346,
+    2778
+   ],
+   "reading_order": 43,
+   "text": "R. Khanam and M. Hussain, \"Yolov11: An overview of the key architectural enhancements,\" arXiv preprint arXiv:2410.17725, 2024.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e217"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    2787,
+    2346,
+    2853
+   ],
+   "reading_order": 44,
+   "text": "G. Jocher and J. Qiu, \"Ultralytics yolo11,\" 2024. [Online]. Available: https://github.com/ultralytics/ultralytics",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e218"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    2862,
+    2346,
+    2928
+   ],
+   "reading_order": 45,
+   "text": "G. Jocher, A. Chaurasia, and J. Qiu, \"Ultralytics yolov8,\" 2023. [Online]. Available: https://github.com/ultralytics/ultralytics",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e219"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    2937,
+    2346,
+    3003
+   ],
+   "reading_order": 46,
+   "text": "G. Jocher, \"Ultralytics yolov5,\" 2020. [Online]. Available: https: //github.com/ultralytics/yolov5",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e220"
+  }
+ ],
+ "preannotation": {
+  "tool": "docling (layout + text layer) + pix2tex (LaTeX)",
+  "version": "2.145.0",
+  "pix2tex_version": "0.1.4",
+  "date": "2026-11-16T03:23:49+00:00",
+  "options": {
+   "do_ocr": false,
+   "do_table_structure": false,
+   "do_formula_enrichment": false
+  },
+  "dpi": 300,
+  "pages_total": 14,
+  "pages_kept": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14
+  ],
+  "max_pages": 0,
+  "dropped_labels": {
+   "picture": 13,
+   "table": 6
+  },
+  "suspect_equations": [
+   "e42",
+   "e50",
+   "e59",
+   "e82",
+   "e107"
+  ],
+  "status": "adjudicated_gold"
+ },
+ "anotasi": {
+  "status": "gold",
+  "finalized": "2026-11-25T21:05:18+0700",
+  "sumber": {
+   "A1": 6,
+   "A2": 58
+  },
+  "agreement": {
+   "pairs": 211,
+   "agree": 190,
+   "conflict_pairs": 21,
+   "only_a1": 193,
+   "only_a2": 9
+  },
+  "pilihan": {
+   "A1": 0,
+   "A2": 30,
+   "A1=A2": 190,
+   "dibuang": 193
+  },
+  "page_order": {}
+ }
+}

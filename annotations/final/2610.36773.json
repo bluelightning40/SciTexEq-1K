@@ -1,0 +1,1936 @@
+{
+ "arxiv_id": "2610.36773",
+ "metadata": {
+  "title": "Verifying Control Invariance of H-Polytopes is coNP-Complete",
+  "category": "math.OC",
+  "queried_category": "math",
+  "date": "2026-10-27T07:40:49Z",
+  "link": "https://arxiv.org/abs/2610.36773"
+ },
+ "split": "test",
+ "pages": [
+  {
+   "page_num": 1,
+   "image": "2610.36773_page_1.png",
+   "width": 2480,
+   "height": 3508
+  },
+  {
+   "page_num": 2,
+   "image": "2610.36773_page_2.png",
+   "width": 2480,
+   "height": 3508
+  },
+  {
+   "page_num": 3,
+   "image": "2610.36773_page_3.png",
+   "width": 2480,
+   "height": 3508
+  },
+  {
+   "page_num": 4,
+   "image": "2610.36773_page_4.png",
+   "width": 2480,
+   "height": 3508
+  },
+  {
+   "page_num": 5,
+   "image": "2610.36773_page_5.png",
+   "width": 2480,
+   "height": 3508
+  },
+  {
+   "page_num": 6,
+   "image": "2610.36773_page_6.png",
+   "width": 2480,
+   "height": 3508
+  }
+ ],
+ "entities": [
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    420,
+    360,
+    2061,
+    514
+   ],
+   "reading_order": 1,
+   "text": "Verifying Control Invariance of H-Polytopes is coNP-Complete",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e1"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    769,
+    580,
+    1709,
+    630
+   ],
+   "reading_order": 2,
+   "text": "Mario Eduardo Villanuevaa , Boris Houskab,a",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e2"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    842,
+    675,
+    1638,
+    761
+   ],
+   "reading_order": 3,
+   "text": "a IMT School for Advanced Studies Lucca, Italy b ShanghaiTech University, China",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e3"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    728,
+    794,
+    1752,
+    828
+   ],
+   "reading_order": 4,
+   "text": "me.villanueva@imtlucca.it, borish@shanghaitech.edu.cn",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e4"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1156,
+    916,
+    1325,
+    949
+   ],
+   "reading_order": 5,
+   "text": "Abstract",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e5"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    351,
+    981,
+    2129,
+    1196
+   ],
+   "reading_order": 6,
+   "text": "We prove that verifying whether an H-polytope is control invariant for a discrete-time linear system with polytopic input constraints is coNP-complete. This establishes a fundamental computational complexity barrier for set-theoretic control. As an immediate consequence, the exact computation of maximal control invariant subsets of H-polytopes is coNP-hard. These hardness results hold regardless of whether the input constraint set is given in H- or V-representation.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e6"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    351,
+    1244,
+    1556,
+    1277
+   ],
+   "reading_order": 7,
+   "text": "Keywords: Linear Systems, Control Theory, Computational Complexity",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e7"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    194,
+    1387,
+    665,
+    1439
+   ],
+   "reading_order": 8,
+   "text": "1 Introduction",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e8"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    194,
+    1490,
+    2286,
+    1676
+   ],
+   "reading_order": 9,
+   "text": "A set is control invariant if, starting from every state in it, some admissible control input keeps the successor state inside the set. The notion originated in the theory of control invariant subspaces [2, 16]. Control invariant sets are the foundation for a wide variety of set-theoretic methods in control, as surveyed in [3, 4, 7]. For example, in model predictive control, they serve as terminal regions to guarantee recursive feasibility and stability [10, 12].",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e9"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    194,
+    1689,
+    2286,
+    1875
+   ],
+   "reading_order": 10,
+   "text": "Note that this paper makes no attempt to survey the extensive literature on computing control invariant sets. This is because we ask a much more fundamental question: Given the system matrices A and B of a linear discretetime system, a polytopic input constraint U, and a candidate polytope X, Can we decide in polynomial time whether X is control invariant?",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e10"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    194,
+    1889,
+    2286,
+    2174
+   ],
+   "reading_order": 11,
+   "text": "When the candidate X is a V-polytope-that is, given by its vertices-verification is easy. Namely, Gutman and Cwikel [6] showed that it suffices to check the control invariance conditions at the vertices of the given candidate polytope, reducing the problem to a set of linear programs [9]. For H-polytopes-specified by halfspace inequalitiestheir approach is, however, not viable. This is because a polytope in halfspace representation may have exponentially many vertices [11]. Therefore, the question of whether verification of control invariance of H-polytopes is tractable has remained wide open.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e11"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    194,
+    2248,
+    511,
+    2292
+   ],
+   "reading_order": 12,
+   "text": "Contribution",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e12"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    194,
+    2331,
+    2286,
+    2516
+   ],
+   "reading_order": 13,
+   "text": "In this paper, we settle the above open question by proving that verifying control invariance of an H-polytope is coNP-complete, see Theorem 2. Consequently, unless P = NP, no polynomial-time verification procedure exists for the general problem. The hardness result extends immediately to exact computation of maximal control invariant subsets of given H-polytopes, see Corollary 1.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e13"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    194,
+    2605,
+    685,
+    2657
+   ],
+   "reading_order": 14,
+   "text": "2 Preliminaries",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e14"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    194,
+    2708,
+    2213,
+    2744
+   ],
+   "reading_order": 15,
+   "text": "This section briefly reviews complexity classes, polytope representations, and the concept of control invariance.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e15"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    194,
+    2819,
+    798,
+    2862
+   ],
+   "reading_order": 16,
+   "text": "2.1 Complexity Classes",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e16"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    194,
+    2901,
+    2286,
+    3087
+   ],
+   "reading_order": 17,
+   "text": "A decision problem is in coNP if its \"no\" instances have polynomial-time verifiable certificates; equivalently, its complement is in NP [1]. To compare the difficulty of problems, we rely on polynomial-time reductions. Intuitively, if problem L can be reduced to problem K in polynomial time, then L is no harder than K: a solver for K can be used to solve L after a suitable input transformation.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e17"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    256,
+    3100,
+    2286,
+    3137
+   ],
+   "reading_order": 18,
+   "text": "Let L be our target problem and K a known coNP-complete problem. We define the relevant notions as follows:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e18"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    256,
+    372,
+    2286,
+    508
+   ],
+   "reading_order": 1,
+   "text": "L is coNP-hard if every problem in coNP can be reduced to L. In practice, it suffices to establish a polynomialtime reduction from K to L; hardness for the entire class then follows by transitivity, since every problem in coNP already reduces to K.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e19"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    256,
+    555,
+    1539,
+    591
+   ],
+   "reading_order": 2,
+   "text": "L is coNP-complete if it is both coNP-hard and belongs to coNP.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e20"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    194,
+    638,
+    2286,
+    774
+   ],
+   "reading_order": 3,
+   "text": "Note that while \"no\" instances in coNP admit easily verifiable certificates, this does not imply that these problems are easy to solve; the intrinsic difficulty lies in discovering such a certificate or proving its absence. This is why both coNP-complete and coNP-hard problems are widely believed to be intractable.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e21"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    194,
+    848,
+    950,
+    891
+   ],
+   "reading_order": 4,
+   "text": "2.2 Polytope Representations",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e22"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    194,
+    924,
+    1218,
+    966
+   ],
+   "reading_order": 5,
+   "text": "A polytope P ⊆ Rn can be represented in two ways [17]:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e23"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    245,
+    1021,
+    1631,
+    1058
+   ],
+   "reading_order": 6,
+   "text": "The halfspace representation, also known as H-representation, is given by",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e24"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1037,
+    1102,
+    1558,
+    1152
+   ],
+   "reading_order": 7,
+   "text": null,
+   "latex": "P = \\{ x \\in \\mathbb{R}^n \\mid Hx \\le h \\},",
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e25"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    298,
+    1197,
+    2286,
+    1290
+   ],
+   "reading_order": 8,
+   "text": "where H ∈ R f×n denotes a matrix and h ∈ R f a vector. In general, P is a polyhedron, but if we additionally require that Hx ≤ 0 implies x = 0, the set P is bounded and, hence, a polytope.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e26"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    245,
+    1336,
+    1578,
+    1373
+   ],
+   "reading_order": 9,
+   "text": "The vertex representation, also known as V-representation, is given by",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e27"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    964,
+    1427,
+    1620,
+    1468
+   ],
+   "reading_order": 10,
+   "text": null,
+   "latex": "P = \\mathrm{conv}\\{v_1,\\ldots,v_{\\mathsf{v}}\\} = \\mathrm{conv}(V),",
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e28"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    298,
+    1512,
+    2286,
+    1608
+   ],
+   "reading_order": 11,
+   "text": "the convex hull of a finite set of given points v1, . . . , vv ∈ Rn . These points are often stored as columns of the matrix V = [v1, . . . , vv].",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e29"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    194,
+    1659,
+    2286,
+    1746
+   ],
+   "reading_order": 12,
+   "text": "The polytope containment problem asks whether one polytope is contained in another. Of particular interest is the H-in-V containment problem: given an H-polytope P and a V-polytope Q, with rational data,",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e30"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    967,
+    1791,
+    1513,
+    1837
+   ],
+   "reading_order": 13,
+   "text": null,
+   "latex": "(H,h,V) \\in \\mathbb{Q}^{\\mathsf{f}\\times n}\\times\\mathbb{Q}^{\\mathsf{f}}\\times\\mathbb{Q}^{n\\times\\mathsf{v}},",
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e31"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    194,
+    1891,
+    612,
+    1928
+   ],
+   "reading_order": 14,
+   "text": "decide whether P ⊆ Q.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e32"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    194,
+    1982,
+    2287,
+    2069
+   ],
+   "reading_order": 15,
+   "text": "Theorem 1 (Freund and Orlin, 1985) The H-in-V polytope containment problem is coNP-complete. This hardness remains even when P is restricted to be a standard cube.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e33"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    194,
+    2124,
+    2286,
+    2210
+   ],
+   "reading_order": 16,
+   "text": "Note that the statement of the above theorem is an immediate consequence of [5, Thm. 1]. The case that P is restricted to a standard cube can be found in [8].",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e34"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    194,
+    2284,
+    778,
+    2327
+   ],
+   "reading_order": 17,
+   "text": "2.3 Control Invariance",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e35"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    194,
+    2366,
+    1041,
+    2402
+   ],
+   "reading_order": 18,
+   "text": "Let us consider the discrete-time linear system",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e36"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1098,
+    2447,
+    1380,
+    2497
+   ],
+   "reading_order": 19,
+   "text": null,
+   "latex": "x^+ = Ax + Bu,",
+   "eq_number": "(1)",
+   "page_num": 2,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e37"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    194,
+    2542,
+    1654,
+    2585
+   ],
+   "reading_order": 20,
+   "text": "with state x ∈ Rn , control u ∈ Rm, and polytopic control constraint set U ⊆ Rm.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e38"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    194,
+    2633,
+    1397,
+    2676
+   ],
+   "reading_order": 21,
+   "text": "Definition 1 A set X ⊆ Rn is control invariant for System (1) if",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e39"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    925,
+    2731,
+    1550,
+    2767
+   ],
+   "reading_order": 22,
+   "text": null,
+   "latex": "\\forall x\\in X,\\quad \\exists u\\in\\mathbb{U}:\\ Ax+Bu\\in X.",
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e40"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    256,
+    2822,
+    1646,
+    2858
+   ],
+   "reading_order": 23,
+   "text": "Throughout this paper, we introduce the following standard convention [13].",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e41"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    194,
+    2913,
+    2286,
+    3148
+   ],
+   "reading_order": 24,
+   "text": "Assumption 1 (Input Data) Following the standard convention in computational complexity, we assume that all input data-the matrices A and B, the halfspace representation (H, h) of the candidate polytope X, and the polytopic input constraint U (in either H- or V-representation)-have rational entries. This is a technical requirement that allows the formal definition of input size and polynomial-time reductions. The geometric results, however, naturally extend to real-valued data.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e42"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    194,
+    372,
+    2286,
+    558
+   ],
+   "reading_order": 1,
+   "text": "Given the above convention, the classical result by Gutman and Cwikel [6] states that deciding whether a Vpolytope is control invariant can be done in polynomial time. Namely, the V-polytope P = conv(V ) is control invariant if and only if there exists a matrix U = [U1, . . . ,Uv] ∈ U× . . . ×U and a non-negative matrix Λ ∈ Rv×v + with",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e43"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    732,
+    566,
+    1748,
+    608
+   ],
+   "reading_order": 2,
+   "text": null,
+   "latex": "AV + BU = V\\Lambda \\ \\text{and}\\ \\Lambda^{\\mathsf{T}}\\mathbf{1} = \\mathbf{1} \\ \\text{with}\\ \\mathbf{1} = (1,\\ldots,1)^{\\mathsf{T}}.",
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e44"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    194,
+    646,
+    2286,
+    732
+   ],
+   "reading_order": 3,
+   "text": "Hence, as long as the control constraint set U is a given polytope and all data is rational, the above condition can be checked in polynomial time by using an LP solver [9]; see also [4, 7].",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e45"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    194,
+    821,
+    1279,
+    873
+   ],
+   "reading_order": 4,
+   "text": "3 Verification of Control Invariance",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e46"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    194,
+    924,
+    2286,
+    1010
+   ],
+   "reading_order": 5,
+   "text": "This section establishes the main complexity-theoretic result of the paper, which relies on the input data convention from Assumption 1.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e47"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    194,
+    1065,
+    2286,
+    1201
+   ],
+   "reading_order": 6,
+   "text": "Theorem 2 The problem of verifying whether an H-polytope is control invariant for a discrete-time linear system with polytopic input constraints is coNP-complete. The hardness result holds regardless of whether the input constraint set U is specified in H- or V-representation.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e48"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    194,
+    1256,
+    2286,
+    1392
+   ],
+   "reading_order": 7,
+   "text": "The proof proceeds in two steps. We first establish coNP-hardness by a polynomial-time reduction from the H-in-V polytope containment problem. We then show membership in coNP by providing a succinct certificate for \"no\" instances.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e49"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    194,
+    1466,
+    548,
+    1510
+   ],
+   "reading_order": 8,
+   "text": "3.1 Hardness",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e50"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    194,
+    1542,
+    2286,
+    1635
+   ],
+   "reading_order": 9,
+   "text": "In order to construct a reduction from the H-in-V polytope containment problem, we set P = [-1, 1]n to be the unit cube, and we set Q = conv(V ) to be an arbitrary V-polytope. We consider System (1) with",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e51"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    984,
+    1678,
+    1594,
+    1834
+   ],
+   "reading_order": 10,
+   "text": null,
+   "latex": "A = \\begin{pmatrix}0&0\\\\ I&0\\end{pmatrix},\\quad B=\\begin{pmatrix}0\\\\ -V\\end{pmatrix},",
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e52"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    891,
+    1862,
+    1512,
+    1915
+   ],
+   "reading_order": 11,
+   "text": null,
+   "latex": "\\text{and}\\quad \\mathbb{U} = \\{u\\in\\mathbb{R}^m_+ \\mid \\mathbf{1}^{\\mathsf{T}}u = 1\\}.",
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e53"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    194,
+    1962,
+    2286,
+    2048
+   ],
+   "reading_order": 12,
+   "text": "Now, we claim that the H-polytope X = P × {0} is control invariant if and only if P ⊆ Q. In order to prove this, we start with any p ∈ P and set x = (p⊺ , 0)⊺ ∈ X. The successor is",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e54"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1050,
+    2089,
+    1424,
+    2242
+   ],
+   "reading_order": 13,
+   "text": null,
+   "latex": "x^+ = \\begin{pmatrix}0\\\\ p-Vu\\end{pmatrix}.",
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e55"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    194,
+    2290,
+    2286,
+    2432
+   ],
+   "reading_order": 14,
+   "text": "We claim that X is control invariant if and only if P ⊆ Q. Now, we have x+ ∈ X if and only if p -V u = 0, where u must be an element of the unit simplex U. But this means that p = V u is a convex combination of the columns of V . Hence,",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e56"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    966,
+    2446,
+    1514,
+    2482
+   ],
+   "reading_order": 15,
+   "text": null,
+   "latex": "\\exists u\\in\\mathbb{U}:\\ p=Vu \\iff p\\in Q.",
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e57"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    194,
+    2520,
+    2286,
+    2606
+   ],
+   "reading_order": 16,
+   "text": "In other words, for every p ∈ P, we must have p ∈ Q, which is exactly P ⊆ Q. This proves our claim that the H-polytope X is control invariant if and only if P ⊆ Q.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e58"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    194,
+    2620,
+    2286,
+    2905
+   ],
+   "reading_order": 17,
+   "text": "Thus, a polynomial-time algorithm for verifying control invariance of H-polytopes would imply a polynomial-time algorithm for the H-in-V containment problem, which is coNP-hard. Moreover, the input constraint set U used in this reduction is a simplex, which has both a compact H-representation with m+ 2 inequalities and a compact Vrepresentation with m vertices. Hence, the reduction can be carried out in polynomial time regardless of whether the input constraint set is specified in H- or V-representation. This establishes coNP-hardness of the control invariance verification problem.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e59"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    194,
+    2960,
+    2286,
+    3096
+   ],
+   "reading_order": 18,
+   "text": "Remark 1 The above reduction may allow more inputs than states (m > 2n). This limitation is immaterial: one can append decoupled zero-state dimensions to A and B until the state dimension exceeds the input dimension, leaving the dynamics unchanged. Hence, the coNP-hardness result holds even under the restriction m≤ n.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e60"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    194,
+    372,
+    2286,
+    458
+   ],
+   "reading_order": 1,
+   "text": "Remark 2 The above reduction may produce a non-controllable system and a lower-dimensional candidate set. Neither restriction is essential. Standard perturbation arguments for rational polyhedra imply that the slice",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e61"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1121,
+    513,
+    1359,
+    550
+   ],
+   "reading_order": 2,
+   "text": null,
+   "latex": "X=P\\times\\{0\\}",
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e62"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1072,
+    687,
+    1409,
+    736
+   ],
+   "reading_order": 3,
+   "text": null,
+   "latex": "X_\\varepsilon = P\\times[-\\varepsilon,\\varepsilon]^n,",
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e63"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    194,
+    787,
+    2286,
+    973
+   ],
+   "reading_order": 4,
+   "text": "where ε > 0 is a sufficiently small rational number, without changing the outcome of the reduction [13]. Likewise, since controllability is an open and dense property of linear systems [14], the pair (A,B) may be perturbed by an arbitrarily small rational amount to obtain a controllable system while preserving the reduction. Hence, the coNPhardness result remains valid even under the additional assumptions of controllability and full-dimensionality.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e64"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    194,
+    1047,
+    657,
+    1091
+   ],
+   "reading_order": 5,
+   "text": "3.2 Completeness",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e65"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    194,
+    1130,
+    2286,
+    1315
+   ],
+   "reading_order": 6,
+   "text": "It remains to show that the problem lies in coNP. For a \"no\" instance, a succinct certificate consists of a state x ∈ X and a proof that no admissible input u ∈ U satisfies Ax+Bu ∈ X. This state x may be chosen to be a vertex of X, because the set of states in X admitting a feasible successor is convex, so if all vertices of X admit such a successor, then every point of X would. Now suppose that X is given in the form",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e66"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1004,
+    1362,
+    1477,
+    1407
+   ],
+   "reading_order": 7,
+   "text": null,
+   "latex": "X = \\{x\\in\\mathbb{R}^n\\mid Hx\\le h\\}.",
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e67"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    194,
+    1462,
+    1821,
+    1498
+   ],
+   "reading_order": 8,
+   "text": "Then, the condition \"no u ∈ U satisfies Ax+Bu ∈ X\" is equivalent to the infeasibility of",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e68"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    996,
+    1553,
+    1484,
+    1589
+   ],
+   "reading_order": 9,
+   "text": null,
+   "latex": "H(Ax+Bu)\\le h,\\quad u\\in\\mathbb{U}.",
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A2",
+   "entity_id": "e69"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    194,
+    1644,
+    2286,
+    1731
+   ],
+   "reading_order": 10,
+   "text": "By Farkas' lemma, infeasibility of this system has a dual certificate λ (a vector of nonnegative multipliers) of size polynomial in the input data. But a deterministic verifier can check in polynomial time that",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e70"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    245,
+    1777,
+    885,
+    1814
+   ],
+   "reading_order": 11,
+   "text": "x ∈ X by verifying Hx ≤ h; and",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e71"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    245,
+    1860,
+    2059,
+    1897
+   ],
+   "reading_order": 12,
+   "text": "the Farkas certificate λ ≥ 0 proves that the system H(Ax+Bu) ≤ h, u ∈ U has no solution [13].",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e72"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    194,
+    1943,
+    2286,
+    2029
+   ],
+   "reading_order": 13,
+   "text": "This is because both checks consist of linear algebra operations (matrix-vector multiplications and comparisons) and are therefore polynomial-time computable.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e73"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    194,
+    2043,
+    2286,
+    2179
+   ],
+   "reading_order": 14,
+   "text": "Hence, every \"no\" instance admits a polynomial-size certificate that can be verified in polynomial time. Therefore, the control invariance verification problem is in coNP. Together with the hardness result from the previous subsection, this completes the proof of Theorem 2.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e74"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    194,
+    2234,
+    2286,
+    2469
+   ],
+   "reading_order": 15,
+   "text": "Remark 3 The above coNP membership proof relies on the standard assumption that the certificate (x, λ) have polynomial bit-length. This follows from well-known results on rational polyhedra: if the system H(Ax + Bu) ≤ h, u ∈ U is infeasible and x is chosen as a rational vertex of X, then both x and the Farkas certificate λ have numerators and denominators bounded by determinants of submatrices of the input data [13]. Hence, the certificate size is polynomial in the input size.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e75"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    194,
+    2558,
+    914,
+    2610
+   ],
+   "reading_order": 16,
+   "text": "4 Practical Implication",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e76"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    194,
+    2661,
+    2286,
+    2847
+   ],
+   "reading_order": 17,
+   "text": "The complexity result of Theorem 2 has immediate implications for the computation of maximal control invariant sets. In particular, the hardness of verifying control invariance transfers directly to any exact procedure for computing the maximal control invariant subset of a prescribed admissible polytope, under polynomial-time Turing reductions [1, 15].",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e77"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    194,
+    2896,
+    2286,
+    3088
+   ],
+   "reading_order": 18,
+   "text": "Corollary 1 Suppose that the assumptions of Theorem 2 hold, and let X ⊆ Rn be an admissible polytope given by a rational H-representation. The function problem of computing the maximal control invariant subset of X is coNP-hard under polynomial-time Turing reductions, for any exact output representation in which equality with a rational H-polytope can be decided in polynomial time.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e78"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    194,
+    605,
+    1065,
+    641
+   ],
+   "reading_order": 19,
+   "text": "may be replaced by the full-dimensional polytope",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e79"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    194,
+    367,
+    817,
+    410
+   ],
+   "reading_order": 1,
+   "text": "4.1 Proof of Corollary 1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e80"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    194,
+    449,
+    2286,
+    585
+   ],
+   "reading_order": 2,
+   "text": "Let C(X) denote the maximal control invariant subset of X. By definition, X is control invariant if and only if C(X) = X. If X is control invariant, then its maximal control invariant subset must be X itself. Conversely, if C(X) =X, then X is control invariant because C(X) is control invariant.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e81"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    194,
+    598,
+    2286,
+    884
+   ],
+   "reading_order": 3,
+   "text": "Suppose that an algorithm computes C(X) exactly, for every instance in the problem class considered in Theorem 2, in time polynomial in the input size. If its output representation permits equality with X to be tested in polynomial time, then control invariance of X can be verified by first computing C(X) and then checking whether C(X) = X. This gives a polynomial-time Turing reduction from the coNP-hard control-invariance verification problem to the exact computation of the maximal control invariant subset. Hence, the latter function problem is coNP-hard under polynomial-time reductions.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e82"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    194,
+    972,
+    617,
+    1024
+   ],
+   "reading_order": 4,
+   "text": "5 Conclusion",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e83"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    194,
+    1075,
+    2286,
+    1360
+   ],
+   "reading_order": 5,
+   "text": "We have proven that verifying control invariance of an H-polytope is coNP-complete. This result delineates a sharp complexity boundary between the tractable V-polytope case and the intractable H-polytope case. In model predictive control, where terminal sets are commonly specified in H-representation and constructed using a precomputed stabilizing control law, our result implies that any general verification procedure for such sets is inherently hard. Moreover, Corollary 1 implies that computing maximal control invariant terminal regions is coNP-hard. This establishes a fundamental limit on what can be achieved without additional structural assumptions.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e84"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    194,
+    1448,
+    509,
+    1501
+   ],
+   "reading_order": 6,
+   "text": "References",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e85"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    215,
+    1552,
+    2286,
+    1638
+   ],
+   "reading_order": 7,
+   "text": "S. Arora and B. Barak. Computational Complexity: A Modern Approach. Cambridge University Press, New York, 2009.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e86"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    215,
+    1683,
+    2286,
+    1769
+   ],
+   "reading_order": 8,
+   "text": "G. Basile and G. Marro. Controlled and conditioned invariant subspaces in linear system theory. Journal of Optimization Theory and Applications, 3(5):306-315, 1969.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e87"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    215,
+    1815,
+    1671,
+    1851
+   ],
+   "reading_order": 9,
+   "text": "F. Blanchini. Set invariance in control. Automatica, 35(11):1747-1767, 1999.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e88"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    215,
+    1897,
+    2286,
+    1983
+   ],
+   "reading_order": 10,
+   "text": "F. Blanchini and S. Miani. Set-theoretic methods in control. Systems & Control: Foundations & Applications. Birkh¨auser Boston, Inc., Boston, MA, 2015.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e89"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    215,
+    2028,
+    2286,
+    2114
+   ],
+   "reading_order": 11,
+   "text": "R.M. Freund and J.B. Orlin. On the complexity of four polyhedral set containment problems. Mathematical Programming, 33(2):139-145, 1985.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e90"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    215,
+    2160,
+    2286,
+    2246
+   ],
+   "reading_order": 12,
+   "text": "P.O. Gutman and M. Cwikel. Admissible sets and feedback control for discrete-time linear dynamical systems with bounded controls and states. IEEE Transactions on Automatic Control, 31(4):373-376, 1986.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e91"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    215,
+    2291,
+    2286,
+    2377
+   ],
+   "reading_order": 13,
+   "text": "B. Houska, M.A. M¨uller, and M.E. Villanueva. Polyhedral control design: Theory and methods. Annual Reviews in Control, 60:100992, 2025.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e92"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    215,
+    2423,
+    2286,
+    2509
+   ],
+   "reading_order": 14,
+   "text": "K. Kellner and T. Theobald. Sum of squares certificates for containment of H-polytopes in V-polytopes. SIAM Journal on Discrete Mathematics, 30(2):763-776, 2016.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e93"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    215,
+    2554,
+    2286,
+    2640
+   ],
+   "reading_order": 15,
+   "text": "L.G. Khachiyan. A polynomial algorithm in linear programming. Doklady Akademii Nauk SSSR, 244(5):10931096, 1979.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e94"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    194,
+    2686,
+    2286,
+    2772
+   ],
+   "reading_order": 16,
+   "text": "D.Q. Mayne, J.B. Rawlings, C.V. Rao, and P.O.M. Scokaert. Constrained model predictive control: Stability and optimality. Automatica, 36(6):789-814, 2000.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e95"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    194,
+    2817,
+    2120,
+    2853
+   ],
+   "reading_order": 17,
+   "text": "P. McMullen. The maximum numbers of faces of a convex polytope. Mathematika, 17:179-184, 1971.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e96"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    194,
+    2899,
+    2286,
+    2985
+   ],
+   "reading_order": 18,
+   "text": "J.B. Rawlings, D.Q. Mayne, and M.M. Diehl. Model Predictive Control: Theory and Design. Madison, WI: Nob Hill Publishing, 2015.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e97"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    194,
+    3030,
+    2028,
+    3067
+   ],
+   "reading_order": 19,
+   "text": "A. Schrijver. Theory of Linear and Integer Programming. John Wiley & Sons, Chichester, 1986.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e98"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    194,
+    3112,
+    2086,
+    3148
+   ],
+   "reading_order": 20,
+   "text": "K. Tcho´n. On generic properties of linear systems: An overview. Kybernetika, 19(6):467-474, 1983.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e99"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    194,
+    372,
+    2286,
+    458
+   ],
+   "reading_order": 1,
+   "text": "A.M. Turing. Systems of logic based on ordinals. Proceedings of the London Mathematical Society, 45(1):161228, 1939.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e100"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    194,
+    505,
+    2286,
+    591
+   ],
+   "reading_order": 2,
+   "text": "W.M. Wonham and A.S. Morse. Decoupling and pole assignment in linear multivariable systems: A geometric approach. SIAM Journal on Control, 8(1):1-18, 1970.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e101"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    194,
+    638,
+    1234,
+    674
+   ],
+   "reading_order": 3,
+   "text": "G.M. Ziegler. Lectures on Polytopes. Springer, 1995.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "adjudicated",
+   "annotator_id": "ADJ:A1=A2",
+   "entity_id": "e102"
+  }
+ ],
+ "preannotation": {
+  "tool": "docling (layout + text layer) + pix2tex (LaTeX)",
+  "version": "2.145.0",
+  "pix2tex_version": "0.1.4",
+  "date": "2026-11-16T01:43:46+00:00",
+  "options": {
+   "do_ocr": false,
+   "do_table_structure": false,
+   "do_formula_enrichment": false
+  },
+  "dpi": 300,
+  "pages_total": 6,
+  "pages_kept": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "max_pages": 0,
+  "dropped_labels": {},
+  "suspect_equations": [
+   "e53"
+  ],
+  "status": "adjudicated_gold"
+ },
+ "anotasi": {
+  "status": "gold",
+  "finalized": "2026-11-25T21:01:13+0700",
+  "sumber": {
+   "A1": 5,
+   "A2": 6
+  },
+  "agreement": {
+   "pairs": 102,
+   "agree": 89,
+   "conflict_pairs": 13,
+   "only_a1": 0,
+   "only_a2": 0
+  },
+  "pilihan": {
+   "A1": 0,
+   "A2": 13,
+   "A1=A2": 89,
+   "dibuang": 0
+  },
+  "page_order": {}
+ }
+}

@@ -1,0 +1,2659 @@
+{
+ "arxiv_id": "2611.00409",
+ "metadata": {
+  "title": "Route-Aware EM Surrogate for Automated LC Matching Network Optimization",
+  "category": "cs.AR",
+  "queried_category": "cs",
+  "date": "2026-10-30T21:56:56+00:00",
+  "link": "https://arxiv.org/abs/2611.00409"
+ },
+ "split": "test",
+ "pages": [
+  {
+   "page_num": 1,
+   "image": "2611.00409_page_1.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 2,
+   "image": "2611.00409_page_2.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 3,
+   "image": "2611.00409_page_3.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 4,
+   "image": "2611.00409_page_4.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 5,
+   "image": "2611.00409_page_5.png",
+   "width": 2550,
+   "height": 3300
+  }
+ ],
+ "entities": [
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    394,
+    232,
+    2156,
+    434
+   ],
+   "reading_order": 1,
+   "text": "Route-Aware EM Surrogate for Automated LC Matching Network Optimization",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e1"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    529,
+    514,
+    2021,
+    553
+   ],
+   "reading_order": 2,
+   "text": "Subhadip Ghosh, Surya Srikar Peri, Ramesh Harjani, and Sachin S. Sapatnekar",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e2"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    395,
+    569,
+    2155,
+    604
+   ],
+   "reading_order": 3,
+   "text": "Department of Electrical and Computer Engineering, University of Minnesota, Minneapolis, MN, USA",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e3"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    718,
+    1250,
+    1333
+   ],
+   "reading_order": 4,
+   "text": "Abstract-This paper proposes an open-source automated LC matching network optimization framework that combines schematic-level design optimization with electromagnetic (EM)- aware post-layout refinement. An ML-based surrogate predicts the frequency-dependent complex admittance of individual routes, enabling reuse across matching network topologies and physical layouts for the same technology node without retraining. These route models guide post-layout passive retuning to recover matching performance while preserving the layout footprint. Evaluated in a commercial 65nm CMOS technology, the surrogate achieves 1.94-4.91% mean absolute percentage error with respect to a full-wave electromagnetic solver, with no detected passivity violations. Across nine LC matching networks operating at 5-95GHz, our framework recovers S11 from -6.37dB, for schematic-level optimization after post-layout degradation, to",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e4"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1340,
+    1250,
+    1457
+   ],
+   "reading_order": 5,
+   "text": "-22.27dB after EM-aware post-layout refinement. All designs meet matching targets under full-layout EM verification in optimization runtimes below 70 s.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e5"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    565,
+    1500,
+    889,
+    1536
+   ],
+   "reading_order": 6,
+   "text": "I. INTRODUCTION",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e6"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1563,
+    1250,
+    2097
+   ],
+   "reading_order": 7,
+   "text": "Modern wireless communication systems increasingly operate at radio-frequency (RF) and millimeter-wave (mm-wave) frequencies to support high data rates and wide bandwidths. At these frequencies, impedance matching is essential to reduce reflections and maximize power transfer between circuit blocks with different source (Zs) and load (Zl) impedances [1], [2]. Inductance-capacitance (LC) matching networks are widely used to realize this at a target operating frequency. Their design commonly begins with schematic-level optimization, which selects the topology and passive values to meet matching targets under ideal, lossless interconnect assumptions.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e7"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2111,
+    1250,
+    2745
+   ],
+   "reading_order": 8,
+   "text": "Prior work has explored schematic-level topology search and passive-value optimization [3], [4]. To improve physical design accuracy, space mapping and surrogate-assisted EM optimization [5]-[7], automated passive synthesis and layout generation [8], and Gaussian-process/Bayesian optimization of matching network layouts [9] have been investigated. Learned EM surrogates have also been developed for passive structures and matching networks [10]-[16]. While these methods improve the design of passive and matching network modules, they do not explicitly account for the impact of the external routing interconnects connecting these modules to the rest of the system. Perfect matching at the schematic stage may translate to significant losses in a placed and routed design.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e8"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2759,
+    1250,
+    2994
+   ],
+   "reading_order": 9,
+   "text": "Fig. 1 illustrates this limitation using a schematic-level optimized matching network. After layout generation using COmPOSER [8], unmodeled routing parasitics degrade in- put/output reflection (S11/S22) and transmission (S21), violat- ing matching targets. Recovering these targets requires post-",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e9"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1212,
+    2346,
+    1596
+   ],
+   "reading_order": 10,
+   "text": "layout passive retuning, which can alter passive dimensions, terminal locations, and routing responses. Evaluating these changes requires costly EM simulations [17], [18], potentially repeated across retuning iterations. Efficient retuning therefore requires a generalizable EM model that captures varying route geometries and terminal connectivities (e.g., point-to-point (P2P) routes (NET1) and branched multiport routes (NET2), as shown in Fig. 1) without repeated full EM simulations.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e10"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1300,
+    1073,
+    2346,
+    1158
+   ],
+   "reading_order": 11,
+   "text": "Figure 1: Performance degradation due to layout-oblivious matching network design and unmodeled routing EM effects.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e11"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1613,
+    2346,
+    2994
+   ],
+   "reading_order": 12,
+   "text": "To address these requirements, this work proposes an automated matching network optimization framework using a route-level EM surrogate model. We train a multilayer perceptron (MLP) surrogate to predict the frequency-dependent complex admittance of P2P routes from their geometries. Passivityaware training enforces passivity of the predicted admittances at the sampled frequency [19], [20]. Unlike complete-network models, the route-level surrogate can be reused across matching topologies and layouts within its trained geometry, metalstack, and technology domain. Starting from the matching requirements, we use differential evolution (DE) [21] to optimize passive values across candidate LC topologies to build the matching network at the schematic level, followed by physical layout generation using the open-source netlist-to-GDSII tool COmPOSER [8]. We decompose branched multiport routes into P2P segments and reconstruct their admittances at the original terminals using the Kron reduction [22]. These reconstructed route models guide post-layout passive retuning that updates the LC values in the matching network based on routing parasitics, preserving the selected topology and layout footprint to ensure convergence. We then generate the updated layout and verify its performance using full EM simulation. We evaluate the proposed framework across nine LC matching network designs with varying operating frequencies and bandwidths up to 100GHz in commercial 65nm CMOS technology. Post-layout retuning achieves up to 83.2% power transfer and S11 as low as -27.5 dB within 70 s, with all nine designs meeting matching targets under full EM verification.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e12"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    263,
+    380,
+    1192,
+    416
+   ],
+   "reading_order": 1,
+   "text": "Figure 2: Proposed LC matching network design flow.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e13"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    476,
+    466,
+    978,
+    502
+   ],
+   "reading_order": 2,
+   "text": "II. PROPOSED FRAMEWORK",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e14"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    204,
+    529,
+    1013,
+    565
+   ],
+   "reading_order": 3,
+   "text": "A. Schematic-level sizing of matching networks",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e15"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    593,
+    1250,
+    1127
+   ],
+   "reading_order": 4,
+   "text": "The proposed flow (Fig. 2) begins with schematic-level sizing of candidate LC matching networks. Inputs include the matching requirements (as illustrated by the targets in Fig. 1): Zs(f), Zl(f), f0, LC topology library, and technology. Fig. 3(a) illustrates the source-to-load matching problem. Maximum power transfer ideally requires conjugate matching, Zin(f) = Z ∗ s (f) and Zout(f) = Z ∗ l (f), through optimized LC values. Fig. 3(b) shows the desired S-parameter response over the target band, with S11 and S22 below the dotted specification line to minimize reflected power. Meanwhile, S21 should be maximized to improve source-to-load power delivery.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e16"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1141,
+    1250,
+    1529
+   ],
+   "reading_order": 5,
+   "text": "For each topology, we employ a DE [21]-based approach to optimize LC values using population-based candidate generation and cost-based selection. Each candidate is evaluated by stamping ideal passive admittances, yL = 1/(j2πfL) and yC = j2πfC, into a nodal matrix. Two nodal solves, one for an excitation at each port, provide the power-wave Sparameters referenced to Zs(f) and Zl(f). The matching cost, Fc, is evaluated over Nf frequency samples as",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e17"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    204,
+    1545,
+    1250,
+    1713
+   ],
+   "reading_order": 6,
+   "text": null,
+   "latex": "F_{c}=\\frac{1}{N_{f}}\\sum_{k=1}^{N_{f}}\\bigl[|S_{11}(f_{k})|^{2}+\\mathrm{max}(0,1-|S_{21}(f_{k})|^{2})+|S_{22}(f_{k})|^{2}\\bigr]",
+   "eq_number": "(1)",
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e18"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1727,
+    1250,
+    2062
+   ],
+   "reading_order": 7,
+   "text": "These terms penalize input reflection, undelivered available power, and output reflection, respectively. For single-frequency matching, Nf = 1 at f0; otherwise, samples span the target band (Fig. 3(b)). Prescribed S-parameter limits must be obeyed at all sampled frequencies. The optimized topologies are ranked by cost, with fewer components preferred for ties. The selected design then proceeds to initial layout generation.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e19"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    204,
+    2104,
+    674,
+    2140
+   ],
+   "reading_order": 8,
+   "text": "B. Initial layout generation",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e20"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2168,
+    1250,
+    2553
+   ],
+   "reading_order": 9,
+   "text": "As shown in Fig. 2, the selected topology and optimized LC values are passed to COmPOSER [8], [23]. COmPOSER maps passive values to PDK-realizable layouts, optimized for high quality factor and low loss, and performs placement and routing within the available layout region while maintaining fixed source/load interfaces. The resulting GDSII provides the interconnect geometries, passive footprints, and terminal locations for subsequent extraction and route-aware retuning.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e21"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    204,
+    2595,
+    1097,
+    2631
+   ],
+   "reading_order": 10,
+   "text": "C. ML surrogate-based EM estimation and retuning",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e22"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2659,
+    1250,
+    2994
+   ],
+   "reading_order": 11,
+   "text": "Accurate estimation of interconnect parasitics is essential for layout-aware matching network optimization, but repeated EM simulations during retuning are computationally expensive. We therefore employ an MLP-based surrogate to predict the frequency-dependent admittance of routed interconnects from their geometry. Depending on their connectivity, interconnects may connect two or more terminals (Fig. 1). P2P routes are",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e23"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    707,
+    2346,
+    942
+   ],
+   "reading_order": 12,
+   "text": "modeled directly as 2-port networks, while multiport routes are decomposed into P2P segments whose predicted admittances are assembled and reconstructed using Kron reduction. This allows the same surrogate to model different terminal counts and routing configurations.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e24"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1300,
+    560,
+    2346,
+    645
+   ],
+   "reading_order": 13,
+   "text": "Figure 3: (a) LC matching problem and (b) desired Sparameter response over the target band.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e25"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    965,
+    2346,
+    1700
+   ],
+   "reading_order": 14,
+   "text": "Point-to-point routes. The surrogate is trained on 50,000 EMX-characterized, PDK-valid multilayer Manhattan P2P routes, generated in about 6hours. In a commercial 65nm CMOS, the upper metal layers (M8-M9) are used due to their low resistance and suitability for RF/mm-wave design. This choice is technology-specific; other technologies require appropriate low-resistivity layer selection and retraining. The training routes contain 0-3 bends and segment lengths of up to 100µm: such lengths are observed even in compact matching network layouts within LNA/PA designs, even though COmPOSER optimizes routes to favor short interconnects. Each route uses 594 features describing terminal locations, metal polygons, segment dimensions, bends, and vias. Hyperparameter tuning selects a 3-hidden-layer MLP (128/256/128 neurons) to predict the complex 2-port admittance matrix",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e26"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1646,
+    1713,
+    2346,
+    1830
+   ],
+   "reading_order": 15,
+   "text": null,
+   "latex": "\\widehat{Y}(f)=\\left[\\widetilde{Y}_{11}\\quad\\widehat{Y}_{12}\\right]",
+   "eq_number": "(2)",
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e27"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1851,
+    2346,
+    1936
+   ],
+   "reading_order": 16,
+   "text": "at 200 frequency samples up to 100GHz, yielding 1600 outputs from the real/imaginary parts of four admittance entries.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e28"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1961,
+    2346,
+    2296
+   ],
+   "reading_order": 17,
+   "text": "Non-passive surrogate predictions can introduce spurious power generation and physically invalid retuning solutions. We ensure passivity at each sampled frequency through passivityaware training, followed by correction of remaining violations before optimization. For the Hermitian part H = (̂ Y +̂ Y H )/2, passivity requires H ⪰ 0, i.e., all eigenvalues {λk} of H must be nonnegative [19], [20]. The training loss includes a penalty:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e29"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1466,
+    2308,
+    2346,
+    2477
+   ],
+   "reading_order": 18,
+   "text": null,
+   "latex": "\\left.\\begin{array}{l l}{{\\mathcal{L}_{\\mathrm{pass}}=\\operatorname*{mean}\\left[\\frac{\\operatorname*{max}(0,-\\lambda_{k}(H)-\\epsilon)}{s_{f}}\\right]^{2},}}\\\\ {{\\mathcal{L}_{\\mathrm{train}}=\\mathcal{L}_{\\mathrm{MSE}}+\\alpha\\mathcal{L}_{\\mathrm{pass}},}}\\end{array}\\right.",
+   "eq_number": "(3)",
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e30"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2491,
+    2346,
+    2784
+   ],
+   "reading_order": 19,
+   "text": "where ϵ = 10-6 S, sf scales the penalty, and α = 10 after a five-epoch warmup. This regularization reduces passivity violations in the ML model from 51.07% to 0.26% and MAE from 15.39mS to 4.23mS. Remaining violations are corrected by interpolating between adjacent passive frequency samples. Thus, all admittances are guaranteed to satisfy passivity.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e31"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2807,
+    2346,
+    2994
+   ],
+   "reading_order": 20,
+   "text": "Multiport routes. For multiport routes such as NET2 in Fig. 1, the P2P surrogate is extended through decomposition and reconstruction. Fig. 4 illustrates decomposition of a branched route into P2P segments at internal junctions and reconstruc-",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e32"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    803,
+    1250,
+    1436
+   ],
+   "reading_order": 1,
+   "text": "tion using Kron reduction. In the three-terminal example, the route connecting A, B, and C through junction X is decomposed into A–X, X–B, and X–C. Each segment is evaluated using the same MLP surrogate, and its predicted 2- port admittance is stamped into a common nodal admittance matrix according to the connectivity [24]. With external nodes e = {A,B,C} and internal node i = {X}, the assembled admittance matrix is partitioned into external (Yee), internal (Yii), and cross-coupling (Yei, Yie) blocks. Kron reduction [22] eliminates the internal junction, yielding the reconstructed admittance: Yext(f) = Yee(f) −Yei(f)Y −1 ii (f)Yie(f), at the original terminals. This avoids training separate surrogate models for different port count/branched interconnects.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e33"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    204,
+    667,
+    1250,
+    753
+   ],
+   "reading_order": 2,
+   "text": "Figure 4: Point-to-point decomposition and Kron reconstruction of a branched multiport interconnect.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e34"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1449,
+    1250,
+    2084
+   ],
+   "reading_order": 3,
+   "text": "Interconnect-aware retuning. With the interconnect admittance models, the next stage incorporates these models into the matching network to compensate for the routing-induced performance degradation illustrated in Fig. 1. The objective is to recover the optimized schematic-level response by adjusting the LC values while preserving the selected topology. The target admittance Yt(f) is obtained by assembling the optimized schematic-level passive admittances into a nodal matrix and eliminating internal nodes to obtain the two-port response at the source/load terminals. During retuning, Yt(f) remains fixed, while the routed network response Y (f, x) is evaluated using current passive values x and reconstructed interconnect models. The deviation from the target is expressed as",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e35"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    432,
+    2097,
+    1250,
+    2193
+   ],
+   "reading_order": 4,
+   "text": null,
+   "latex": "\\mathrm{{e}}({\\bf x},f)=\\left[\\ \\!\\otimes\\!\\{{\\cal Y}(f,{\\bf x})-{\\cal Y}_{t}(f)\\}\\right],",
+   "eq_number": "(4)",
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e36"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2209,
+    1250,
+    2745
+   ],
+   "reading_order": 5,
+   "text": "stacking the real (ℜ) and imaginary (ℑ) errors at frequency f. To avoid repeating global optimization, a first-order Taylor expansion approximates the error variation with passive values. The Jacobian J captures the sensitivity of the error to each LC value, giving e(x + ∆x) ≈ e(x) + J∆x. A bounded least-squares step determines the adjustments ∆x that bring the routed response closer to Yt(f). The empirically chosen bounds 0.75x0 ≤ x ≤ 1.25x0 limit passive-value changes to ±25% of the schematic solution x0 to help preserve the initial layout footprint and routing, avoiding repeated interconnect model updates due to changes in placement and routing.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e37"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2759,
+    1250,
+    2997
+   ],
+   "reading_order": 6,
+   "text": "Algorithm 1 summarizes this iterative procedure. Retuning is initialized with the route models, target response, and schematic LC values (Lines 1-2). Each iteration evaluates the routed response Y (f, x) (Line 4) and its error (Line 5). Finite-difference perturbations of each xk estimate the Jaco-",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e38"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1300,
+    207,
+    2059,
+    245
+   ],
+   "reading_order": 7,
+   "text": "Algorithm 1 Route-Aware Passive Retuning",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e39"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    1314,
+    272,
+    2225,
+    304
+   ],
+   "reading_order": 8,
+   "text": "1: Input: route models Yr(f), target Yt(f), initial LC values x0",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e40"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    1300,
+    309,
+    2333,
+    750
+   ],
+   "reading_order": 9,
+   "text": "2: x←x0 3: while not converged do 4: Stamp current LC values and Yr(f) to obtain Y (f, x) 5: Compute e(x, f) using Eq. 4 6: for each passive value xk do 7: Perturb xk by ∆xk and compute the resulting error epert 8: J:,k ← [epert -e(x, f)]/∆xk 9: end for 10: ∆x← argmin∥e(x, f)+J∆x∥22 s.t. 0.75x0 ≤ x+∆x ≤ 1.25x0 11: x←x+∆x 12: end while 13: return retuned LC values x",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e41"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1300,
+    811,
+    2346,
+    846
+   ],
+   "reading_order": 10,
+   "text": "Table I: 2-port EM surrogate accuracy over 5,000 test routes.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e42"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1557,
+    881,
+    1608,
+    910
+   ],
+   "reading_order": 11,
+   "text": "Y11",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e43"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1777,
+    881,
+    1828,
+    910
+   ],
+   "reading_order": 12,
+   "text": "Y12",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e44"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1996,
+    881,
+    2047,
+    910
+   ],
+   "reading_order": 13,
+   "text": "Y21",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e45"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2216,
+    881,
+    2267,
+    910
+   ],
+   "reading_order": 14,
+   "text": "Y22",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e46"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1318,
+    899,
+    1407,
+    927
+   ],
+   "reading_order": 15,
+   "text": "Metric",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e47"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1498,
+    914,
+    2328,
+    942
+   ],
+   "reading_order": 16,
+   "text": "Real Imag. Real Imag. Real Imag. Real Imag.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e48"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1318,
+    949,
+    2317,
+    975
+   ],
+   "reading_order": 17,
+   "text": "MAE (mS) 3.69 4.74 3.76 4.72 3.71 4.70 3.70 4.79",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e49"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1318,
+    981,
+    2317,
+    1007
+   ],
+   "reading_order": 18,
+   "text": "MAPE (%) 3.09 2.07 2.99 1.94 2.99 1.94 3.14 2.09",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e50"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1055,
+    2346,
+    1191
+   ],
+   "reading_order": 19,
+   "text": "bian columns J:,k (Lines 7-8). Bounded least-squares updates of passive values continue until convergence (Lines 10-11), yielding the retuned passive values (Line 13).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e51"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1206,
+    2346,
+    1490
+   ],
+   "reading_order": 20,
+   "text": "The returned values are mapped to realizable devices while preserving the existing layout footprint and source/load interfaces. Unchanged routes reuse surrogate predictions, while modified routes are regenerated and reevaluated. COmPOSER generates the updated layout, followed by full EMX verification of the complete matching network (Fig. 2).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e52"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1450,
+    1535,
+    2196,
+    1570
+   ],
+   "reading_order": 21,
+   "text": "III. EXPERIMENTAL SETUP AND RESULTS",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e53"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1598,
+    1756,
+    1634
+   ],
+   "reading_order": 22,
+   "text": "A. EM surrogate accuracy",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e54"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1661,
+    2346,
+    2100
+   ],
+   "reading_order": 23,
+   "text": "P2P models. We first evaluate the 2-port EM surrogate using 5,000 unseen routes (10% of the dataset). The surrogate is trained for 50 epochs using AdamW with an adaptive learning rate initialized at 10-4 . Table I reports mean absolute and percentage error (MAE and MAPE) for the real and imaginary parts of all four admittance parameters, averaged over test routes and frequency samples. The average MAE is 4.23mS across all eight outputs, with comparable accuracy for the transfer (Y12, Y21) and self-admittance (Y11, Y22) terms.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e55"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2109,
+    2346,
+    2645
+   ],
+   "reading_order": 24,
+   "text": "Multiport route model. Next, we evaluate multiport reconstruction using the 2-port surrogate and Kron reduction (Section II-C). We evaluate 50 unseen layouts each for threeto five-port nets, covering the maximum port count in our testcases. Full EMX simulation of each intact multiport net serves as the reference. Each net is reconstructed twice using the same Kron-reduction procedure: first from individually simulated EMX P2P segments and then from surrogatepredicted segments. The EMX-segment path isolates decomposition errors, primarily from neglected mutual EM coupling, while the surrogate path evaluates the complete reconstruction.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e56"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2659,
+    2346,
+    2994
+   ],
+   "reading_order": 25,
+   "text": "Table II reports complex-admittance MAE and MAPE against EMX, averaged over layouts, admittance entries, and frequencies. Both reconstruction approaches exhibit comparable errors, with MAPE ranging from 3.45% to 4.78% for EMX segments and 4.13% to 4.91% for surrogate segments. The lower surrogate MAE for the 4-port case results from partial cancellation of prediction and decomposition errors.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e57"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    204,
+    203,
+    1250,
+    239
+   ],
+   "reading_order": 1,
+   "text": "Table II: Multiport reconstruction accuracy compared to EMX.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e58"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    576,
+    249,
+    641,
+    271
+   ],
+   "reading_order": 2,
+   "text": "3-port",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e59"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    835,
+    249,
+    899,
+    271
+   ],
+   "reading_order": 3,
+   "text": "4-port",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e60"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1093,
+    249,
+    1158,
+    271
+   ],
+   "reading_order": 4,
+   "text": "5-port",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e61"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    207,
+    274,
+    364,
+    295
+   ],
+   "reading_order": 5,
+   "text": "Reconstruction",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e62"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    487,
+    274,
+    1247,
+    295
+   ],
+   "reading_order": 6,
+   "text": "MAE (mS) MAPE (%) MAE (mS) MAPE (%) MAE (mS) MAPE (%)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e63"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    207,
+    301,
+    439,
+    322
+   ],
+   "reading_order": 7,
+   "text": "EMX segments + Kron",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e64"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    518,
+    301,
+    572,
+    322
+   ],
+   "reading_order": 8,
+   "text": "12.43",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e65"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    648,
+    301,
+    690,
+    322
+   ],
+   "reading_order": 9,
+   "text": "3.45",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e66"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    776,
+    301,
+    831,
+    322
+   ],
+   "reading_order": 10,
+   "text": "19.73",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e67"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    907,
+    301,
+    949,
+    322
+   ],
+   "reading_order": 11,
+   "text": "4.06",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e68"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1035,
+    301,
+    1089,
+    322
+   ],
+   "reading_order": 12,
+   "text": "21.15",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e69"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1165,
+    301,
+    1208,
+    322
+   ],
+   "reading_order": 13,
+   "text": "4.78",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e70"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    207,
+    326,
+    572,
+    346
+   ],
+   "reading_order": 14,
+   "text": "Surrogate segments + Kron 13.01",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e71"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    648,
+    326,
+    690,
+    346
+   ],
+   "reading_order": 15,
+   "text": "4.83",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e72"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    776,
+    326,
+    831,
+    346
+   ],
+   "reading_order": 16,
+   "text": "18.92",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e73"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    907,
+    326,
+    949,
+    346
+   ],
+   "reading_order": 17,
+   "text": "4.13",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e74"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1035,
+    326,
+    1089,
+    346
+   ],
+   "reading_order": 18,
+   "text": "22.03",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e75"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1165,
+    326,
+    1208,
+    346
+   ],
+   "reading_order": 19,
+   "text": "4.91",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e76"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    204,
+    971,
+    1250,
+    1056
+   ],
+   "reading_order": 20,
+   "text": "Figure 5: Full EMX vs. surrogate-based Kron-reconstructed admittance response for the 3-port route in Fig. 4.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e77"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1081,
+    1250,
+    1366
+   ],
+   "reading_order": 21,
+   "text": "Comparing the two reconstructed admittances helps isolate the additional error from surrogate substitution. Fig. 5 further illustrates that the surrogate-based reconstruction closely tracks the EMX responses up to 100GHz across the 3 × 3 admittance matrix. These results support surrogate-based multiport reconstruction for route-aware retuning.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e78"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    204,
+    1402,
+    1119,
+    1438
+   ],
+   "reading_order": 22,
+   "text": "B. End-to-end EM-aware matching network synthesis",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e79"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1465,
+    1250,
+    1949
+   ],
+   "reading_order": 23,
+   "text": "We evaluate the complete flow on nine matching problems: three single-frequency and six banded cases with bandwidths of 2-13GHz (Table III). The framework and testcases are open-sourced at [25] and cover operating frequencies of 595GHz, varying complex source/load impedances (Zs, Zl), and networks with 2-7 passive elements. Single-frequency cases use compact L- and π-type networks at target frequencies, while banded cases employ π-, T-, and higher-order LC networks with additional tunable passive values to maintain matching across frequency bands.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e80"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1963,
+    1250,
+    2447
+   ],
+   "reading_order": 24,
+   "text": "For each test case, the matching-performance targets are S11, S22 ≤ -15dB and S21 ≥ -1.5dB. The reflection limits correspond to at most 3.2% reflected power at either port. The percent forward power transfer GT = 100×10S21(dB)/10 [1], [26], with the S21 target requiring at least 70% transfer. The achieved center frequency, fc, is also tracked against the single target frequency, f0, or the band midpoint. Single-frequency designs are evaluated at f0; for banded designs, worst-case S11 and S22, and minimum S21 and GT are reported over the target band, with final design compliance confirmed by EMX.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e81"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2460,
+    1250,
+    2994
+   ],
+   "reading_order": 25,
+   "text": "Table III focuses on the performance recovered through route-aware retuning relative to the degraded initial physical layout, since schematic-level DE optimization ideally targets zero reflection and 100% power transfer (Section II-A). Each A/B entry for fc, S11, S21, S22, and GT denotes the surrogate-estimated initial-layout / full-EMX-verified postretuning final-layout performance. Thus, A captures the degradation after physical realization, while B shows the recovery achieved through route-aware retuning and layout regeneration. In the table, Np and Time denote the passive-element count and optimization runtime, respectively.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e82"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1300,
+    203,
+    2346,
+    289
+   ],
+   "reading_order": 26,
+   "text": "Table III: Evaluated testcases and their performance metrics before and after route-aware retuning.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e83"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1304,
+    323,
+    1690,
+    350
+   ],
+   "reading_order": 27,
+   "text": "Topology Np f0 ZS Zl",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e84"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1760,
+    323,
+    1788,
+    349
+   ],
+   "reading_order": 28,
+   "text": "fc",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e85"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1865,
+    323,
+    2342,
+    349
+   ],
+   "reading_order": 29,
+   "text": "S11 S21 S22 GT Time",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e86"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1469,
+    351,
+    1811,
+    376
+   ],
+   "reading_order": 30,
+   "text": "(GHz) (Ohm) (Ohm) (GHz)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e87"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1863,
+    351,
+    1914,
+    376
+   ],
+   "reading_order": 31,
+   "text": "(dB)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e88"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1973,
+    351,
+    2024,
+    376
+   ],
+   "reading_order": 32,
+   "text": "(dB)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e89"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2082,
+    351,
+    2133,
+    376
+   ],
+   "reading_order": 33,
+   "text": "(dB)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e90"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2199,
+    351,
+    2244,
+    376
+   ],
+   "reading_order": 34,
+   "text": "(%)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e91"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2298,
+    351,
+    2327,
+    376
+   ],
+   "reading_order": 35,
+   "text": "(s)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e92"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1614,
+    382,
+    2032,
+    406
+   ],
+   "reading_order": 36,
+   "text": "Single-frequency matching networks",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e93"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1304,
+    413,
+    1364,
+    436
+   ],
+   "reading_order": 37,
+   "text": "HP-L",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e94"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1433,
+    412,
+    2336,
+    436
+   ],
+   "reading_order": 38,
+   "text": "2 15 40+j10 60-j15 14.0/15.0 -7.1/-21.7 -3.0/-0.9 -2.1/-20.6 50.1/81.2 32.0",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e95"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1304,
+    441,
+    1361,
+    464
+   ],
+   "reading_order": 39,
+   "text": "LP-L",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e96"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1433,
+    440,
+    2336,
+    465
+   ],
+   "reading_order": 40,
+   "text": "2 40 45-j10 65+j15 35.7/40.0 -2.5/-22.2 -4.7/-0.8 -3.6/-20.2 33.9/83.2 33.5",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e97"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1304,
+    469,
+    2336,
+    493
+   ],
+   "reading_order": 41,
+   "text": "LP-π 3 65 35+j10 70-j15 54.9/65.0 -6.7/-19.7 -3.1/-1.1 -8.8/-18.9 48.9/77.6 36.9",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e98"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1639,
+    499,
+    2007,
+    523
+   ],
+   "reading_order": 42,
+   "text": "Narrowband matching networks",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e99"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1304,
+    529,
+    2336,
+    553
+   ],
+   "reading_order": 43,
+   "text": "HP-π 3 5-7 40+j10 60-j10 6.0/6.0 -6.0/-19.9 -5.1/-1.0 -7.1/-23.8 30.9/79.4 41.1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e100"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1304,
+    558,
+    1363,
+    582
+   ],
+   "reading_order": 44,
+   "text": "BP-T",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e101"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1433,
+    557,
+    2336,
+    582
+   ],
+   "reading_order": 45,
+   "text": "6 38-42 45-j10 65+j10 36.5/40.0 -9.1/-24.5 -5.8/-1.2 -7.4/-24.1 26.3/75.8 51.8",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e102"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1304,
+    586,
+    2336,
+    610
+   ],
+   "reading_order": 46,
+   "text": "BP-π 6 89-95 35+j10 70-j15 79.0/91.0 -7.1/-27.5 -4.8/-0.9 -9.1/-24.6 33.1/81.3 61.4",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e103"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1654,
+    616,
+    1992,
+    640
+   ],
+   "reading_order": 47,
+   "text": "Wideband matching networks",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e104"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1304,
+    647,
+    1358,
+    670
+   ],
+   "reading_order": 48,
+   "text": "LP-5",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e105"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1433,
+    646,
+    2336,
+    670
+   ],
+   "reading_order": 49,
+   "text": "5 35-42 40+j15 70-j10 34.0/38.5 -4.0/-21.4 -7.8/-1.1 -2.8/-20.9 16.5/77.6 55.7",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e106"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1304,
+    676,
+    1361,
+    699
+   ],
+   "reading_order": 50,
+   "text": "HP-5",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e107"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1433,
+    674,
+    2336,
+    699
+   ],
+   "reading_order": 51,
+   "text": "5 67-80 35-j10 60+j15 68.0/73.5 -9.1/-22.0 -5.5/-0.9 -7.6/-20.7 28.1/81.2 64.1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e108"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1304,
+    704,
+    1358,
+    727
+   ],
+   "reading_order": 52,
+   "text": "LP-7",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e109"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1433,
+    703,
+    2336,
+    727
+   ],
+   "reading_order": 53,
+   "text": "7 80-92 45+j10 65-j10 74.0/86.0 -5.7/-21.5 -4.6/-1.3 -4.2/-19.8 34.6/74.1 68.9",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e110"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    732,
+    2346,
+    836
+   ],
+   "reading_order": 54,
+   "text": "Notation: HP/LP/BP: high-/low-/band-pass; L, T, π: network configurations; Np: passive-element count. A/B: surrogate-estimated initial-layout / fullEMX-verified post-retuning final-layout performance.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e111"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    884,
+    2346,
+    1318
+   ],
+   "reading_order": 55,
+   "text": "The initial layouts based on schematic optimization exhibit substantial matching degradation due to routing parasitics. Across nine cases, GT falls to 16.5-50.1% (S21: -7.8 to -3.0dB), while S11 and S22 degrade to -9.1 to -2.5dB and -9.1 to -2.1dB, respectively. No initial design satisfies the prescribed reflection or transmission targets; routing parasitics also shift fc from the target. The degradation is consistent with conductor losses and distributed EM effects of interconnect routes, ignored in the ideal schematic representation.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e112"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1333,
+    2346,
+    1817
+   ],
+   "reading_order": 56,
+   "text": "Route-aware retuning recovers the required performance in all nine cases, pulling the shifted center frequency fc back to its target value. Full-EMX verification of the regenerated layouts yields S11 from -27.5 to -19.7dB, S22 from -24.6 to -18.9 dB, and S21 from -1.3 to -0.8 dB, corresponding to GT of 74.1-83.2%. Even the worst final designs retain margins of 4.7dB for S11, 3.9dB for S22, and 0.2dB for S21, while even the minimum GT exceeds the 70.8% requirement by 3.3 percentage points. For banded cases, these values represent worst-case performance across the entire frequency interval.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e113"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1831,
+    2346,
+    2365
+   ],
+   "reading_order": 57,
+   "text": "The optimization runtime of 32.0-68.9 s includes schematiclevel DE optimization, COmPOSER layout generation, and route-aware post-layout retuning. On average, schematic-level DE optimization accounts for 3.5% of the execution time, COmPOSER layout generation consumes 64.4%, and routeaware post-layout retuning takes the remaining 32.1%. Offline surrogate training and final EMX verification are excluded from this runtime (Section II-C). Overall, surrogate-guided retuning recovers the required matching performance across the evaluated topologies and operating frequencies, with final compliance independently verified using full-layout EMX.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e114"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1666,
+    2407,
+    1980,
+    2442
+   ],
+   "reading_order": 58,
+   "text": "IV. CONCLUSION",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e115"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2470,
+    2346,
+    2954
+   ],
+   "reading_order": 59,
+   "text": "We present a route-aware LC matching network optimization framework using EM surrogates to model frequencydependent interconnect parasitics. Post-layout retuning recovers matching performance lost during schematic-to-layout translation. The surrogate achieves 2.53% average MAPE. Across nine matching network topologies spanning frequencies and bandwidths, retuning improves average power transfer by 45.4 percentage points and S11 by 15.9dB, achieving 83.2% power transfer and S11 as low as -27.5 dB within 70 s. All meet targets under full-layout EM verification.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e116"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    611,
+    218,
+    843,
+    254
+   ],
+   "reading_order": 1,
+   "text": "REFERENCES",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e117"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    221,
+    281,
+    1250,
+    348
+   ],
+   "reading_order": 2,
+   "text": "D. M. Pozar, Microwave Engineering, 4th ed. New Jersey, USA: John Wiley & Sons, 2011.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e118"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    221,
+    356,
+    1250,
+    422
+   ],
+   "reading_order": 3,
+   "text": "B. Razavi, RF Microelectronics, 2nd ed. New Jersey, USA: Prentice Hall Press, 2011.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e119"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    221,
+    431,
+    1250,
+    572
+   ],
+   "reading_order": 4,
+   "text": "A. Chen, T. Jiang, Z. Chen, and Y. Zhang, \"A genetic and simulated annealing combined algorithm for optimization of wideband antenna matching networks,\" International Journal of Antennas and Propagation, vol. 2012, no. 1, Apr 2012, 6 pages.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e120"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    221,
+    581,
+    1250,
+    721
+   ],
+   "reading_order": 5,
+   "text": "B. S. Yarman, M. Sengul, and A. Kilinc, \"Design of practical matching networks with lumped elements via modeling,\" IEEE Transactions on Circuits and Systems I: Regular Papers, vol. 54, no. 8, pp. 1829-1837, 2007.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e121"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    221,
+    730,
+    1250,
+    871
+   ],
+   "reading_order": 6,
+   "text": "J. W. Bandler, R. M. Biernacki, S. H. Chen, P. A. Grobelny, and R. H. Hemmers, \"Space mapping technique for electromagnetic optimization,\" IEEE Transactions on Microwave Theory and Techniques, vol. 42, no. 12, pp. 2536-2544, Dec. 1994.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e122"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    221,
+    880,
+    1250,
+    1057
+   ],
+   "reading_order": 7,
+   "text": "B. Liu, D. Zhao, P. Reynaert, and G. G. E. Gielen, \"GASPAD: A general and efficient mm-wave integrated circuit synthesis method based on surrogate model assisted evolutionary algorithm,\" IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems, vol. 33, no. 2, pp. 169-182, Jan. 2014.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e123"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    221,
+    1066,
+    1250,
+    1244
+   ],
+   "reading_order": 8,
+   "text": "B. Liu, L. Xue, H. Fan, Y. Ding, M. Imran, and T. Wu, \"An efficient and general automated power amplifier design method based on surrogate model assisted hybrid optimization technique,\" IEEE Transactions on Microwave Theory and Techniques, vol. 73, no. 2, pp. 926-937, Feb. 2025.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e124"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    221,
+    1253,
+    1250,
+    1431
+   ],
+   "reading_order": 9,
+   "text": "S. Ghosh, S. S. Peri, S. A. Berhan, E. Y. Gebru, R. Harjani, and S. S. Sapatnekar, \"COmPOSER: Circuit optimization of mm-wave/RF circuits with performance-oriented synthesis for efficient realizations,\" in Proceedings of the ACM/IEEE Design Automation Conference, Jul. 2026, 7 pages.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e125"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    221,
+    1440,
+    1250,
+    1618
+   ],
+   "reading_order": 10,
+   "text": "G. Chen, Y. Wang, Y. Song, H. Liu, Q. Wu, G. Lu, W. Hong, and H. Wang, \"Fully automated schematic and layout synthesis of broadband LC matching networks with flexible topologies for RFIC designs,\" IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems, Sep. 2026, 14 pages.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e126"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    204,
+    1627,
+    1250,
+    1805
+   ],
+   "reading_order": 11,
+   "text": "F. Passos, N. Lourenc¸o, E. Roca, R. Martins, R. Castro-L´opez, N. Horta, and F. V. Fern´andez, \"PACOSYT: A passive component synthesis tool based on machine learning and tailored modeling strategies towards optimal RF and mm-wave circuit designs,\" IEEE Journal of Microwaves, vol. 3, no. 2, pp. 599-613, Apr. 2023.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e127"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    204,
+    1814,
+    1250,
+    1991
+   ],
+   "reading_order": 12,
+   "text": "S. Er, E. Liu, M. Chen, Y. Li, Y. Liu, T. Zhao, and H. Wang, \"Deep learning assisted end-to-end synthesis of mm-wave passive networks with 3D EM structures: A study on a transformer-based matching network,\" in Proceedings of the IEEE MTT-S International Microwave Symposium, Jun 2021, pp. 66-69.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e128"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    204,
+    2000,
+    1250,
+    2141
+   ],
+   "reading_order": 13,
+   "text": "D. Lee, G. Shin, S. Lee, K. Kim, T.-H. Oh, and H.-J. Song, \"Neuralnetwork-based automated synthesis of transformer matching circuits for RF amplifier design,\" IEEE Transactions on Microwave Theory and Techniques, vol. 70, no. 11, pp. 4726-4739, Nov. 2022.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e129"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    224,
+    2346,
+    402
+   ],
+   "reading_order": 14,
+   "text": "H. He, Y. Xu, L. Xia, Y. Hu, F. Cai, and T. Chi, \"MOTIF-RF: Multitemplate on-chip transformer synthesis incorporating frequency-domain self-transfer learning for RFIC design automation,\" in Proceedings of the Asia-South Pacific Design Automation Conference, Jan. 2026, pp. 1138-1144.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e130"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    411,
+    2346,
+    514
+   ],
+   "reading_order": 15,
+   "text": "E. A. Karahan, Z. Liu, and K. Sengupta, \"Deep-learning-based inversedesigned millimeter-wave passives and power amplifiers,\" IEEE Journal of Solid-State Circuits, vol. 58, no. 11, pp. 3074-3088, Nov. 2023.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e131"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    523,
+    2346,
+    663
+   ],
+   "reading_order": 16,
+   "text": "H. Chae, H. Yu, S. Li, and D. Z. Pan, \"PulseRF: Physics-augmented ML modeling and synthesis for high-frequency RFIC design,\" in Proceedings of the IEEE/ACM International Conference on Computer-Aided Design, Aug. 2024, 9 pages.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e132"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    672,
+    2346,
+    775
+   ],
+   "reading_order": 17,
+   "text": "X. Tian, Z. Li, J. Leng, and S. Gan, \"An efficient RF circuit optimization method based on pixelated microstrip matching networks,\" Microelectronics Journal, vol. 175, Jun. 2026.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e133"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    784,
+    2346,
+    887
+   ],
+   "reading_order": 18,
+   "text": "Q. Xia, D. Li, J. Huang, J. Li, H. Chang, B. Sun, and H. Liu, \"A 28 GHz linear power amplifier based on CPW matching networks with seriesconnected DC-blocking capacitors,\" Electronics, vol. 9, no. 4, Apr. 2020.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e134"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    896,
+    2346,
+    1037
+   ],
+   "reading_order": 19,
+   "text": "J. P. Aikio, A. Sethi, M. Hietanen, J. Rusanen, T. Rahkonen, and A. P¨arssinen, \"Ka-band stacked power amplifier supporting 3GPP new radio FR2 band n258 implemented using 45 nm CMOS SOI,\" Applied Sciences, vol. 11, no. 15, Jul. 2021.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e135"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    1041,
+    2346,
+    1144
+   ],
+   "reading_order": 20,
+   "text": "B. Gustavsen and A. Semlyen, \"Enforcing passivity for admittance matrices approximated by rational functions,\" IEEE Transactions on Power Systems, vol. 16, no. 1, pp. 97-104, Feb. 2001.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e136"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    1153,
+    2346,
+    1294
+   ],
+   "reading_order": 21,
+   "text": "P. Triverio, S. Grivet-Talocia, M. S. Nakhla, F. G. Canavero, and R. Achar, \"Stability, causality, and passivity in electrical interconnect models,\" IEEE Transactions on Advanced Packaging, vol. 30, no. 4, pp. 795-808, Nov. 2007.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e137"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    1303,
+    2346,
+    1406
+   ],
+   "reading_order": 22,
+   "text": "R. Storn and K. Price, \"Differential evolution - a simple and efficient heuristic for global optimization over continuous spaces,\" Journal of Global Optimization, vol. 11, no. 4, pp. 341-359, 1997.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e138"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    1415,
+    2346,
+    1518
+   ],
+   "reading_order": 23,
+   "text": "F. D¨orfler and F. Bullo, \"Kron reduction of graphs with applications to electrical networks,\" IEEE Transactions on Circuits and Systems I: Regular Papers, vol. 60, no. 1, pp. 150-163, Jan. 2013.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e139"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    1527,
+    2346,
+    1705
+   ],
+   "reading_order": 24,
+   "text": "S. Ghosh, S. S. Peri, S. A. Berhan, E. Y. Gebru, R. Harjani, and S. S. Sapatnekar, \"COmPOSER: Circuit Optimization of mm-wave/RF circuits with Performance-Oriented Synthesis for Efficient Realizations,\" https://github.com/UMN-EDA/COmPOSER, 2026, accessed on Aug. 28, 2026.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e140"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    1714,
+    2346,
+    1817
+   ],
+   "reading_order": 25,
+   "text": "C.-W. Ho, A. E. Ruehli, and P. A. Brennan, \"The modified nodal approach to network analysis,\" IEEE Transactions on Circuits and Systems, vol. 22, no. 6, pp. 504-509, Jun. 1975.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e141"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    1826,
+    2346,
+    1966
+   ],
+   "reading_order": 26,
+   "text": "S. Ghosh, S. S. Peri, R. Harjani, and S. S. Sapatnekar, \"Routeaware EM surrogate for automated LC matching network optimization,\" https://github.com/UMN-EDA/COmPOSER/tree/main/MN synthesis, 2026, accessed on Oct. 1, 2026.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e142"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    1974,
+    2346,
+    2078
+   ],
+   "reading_order": 27,
+   "text": "K. Kurokawa, \"Power waves and the scattering matrix,\" IEEE Transactions on Microwave Theory and Techniques, vol. 13, no. 2, pp. 194-202, Mar. 1965.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e143"
+  }
+ ],
+ "preannotation": {
+  "tool": "docling (layout + text layer) + pix2tex (LaTeX)",
+  "version": "2.145.0",
+  "pix2tex_version": "0.1.4",
+  "date": "2026-11-16T01:42:54+00:00",
+  "options": {
+   "do_ocr": false,
+   "do_table_structure": false,
+   "do_formula_enrichment": false
+  },
+  "dpi": 300,
+  "pages_total": 5,
+  "pages_kept": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "max_pages": 0,
+  "dropped_labels": {
+   "picture": 5,
+   "table": 3
+  },
+  "suspect_equations": [],
+  "status": "needs_human_correction"
+ },
+ "anotasi": {
+  "role": "A1",
+  "rev": 5,
+  "status": "selesai",
+  "pages_done": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "updated": "2026-11-24T00:49:08+0700"
+ }
+}

@@ -1,0 +1,1796 @@
+{
+ "arxiv_id": "2610.37798",
+ "metadata": {
+  "title": "End-to-end Particle Reconstruction with Transformers in High-Granularity Calorimeters",
+  "category": "physics.ins-det",
+  "queried_category": "physics",
+  "date": "2026-10-27T18:17:23Z",
+  "link": "https://arxiv.org/abs/2610.37798"
+ },
+ "split": "train",
+ "pages": [
+  {
+   "page_num": 1,
+   "image": "2610.37798_page_1.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 2,
+   "image": "2610.37798_page_2.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 3,
+   "image": "2610.37798_page_3.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 4,
+   "image": "2610.37798_page_4.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 5,
+   "image": "2610.37798_page_5.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 6,
+   "image": "2610.37798_page_6.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 7,
+   "image": "2610.37798_page_7.png",
+   "width": 2550,
+   "height": 3300
+  }
+ ],
+ "entities": [
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    450,
+    422,
+    2100,
+    569
+   ],
+   "reading_order": 1,
+   "text": "End-to-end Particle Reconstruction with Transformers in High-Granularity Calorimeters",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e1"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    611,
+    751,
+    1949,
+    795
+   ],
+   "reading_order": 2,
+   "text": "Qiming Bao∗ , Haotian Bi∗ , Benedikt Maier, Alexander Tapper, Lauri Laatu",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e2"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    915,
+    846,
+    1635,
+    927
+   ],
+   "reading_order": 3,
+   "text": "Imperial College London, United Kingdom ∗Equal contribution",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e3"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1182,
+    1056,
+    1368,
+    1101
+   ],
+   "reading_order": 4,
+   "text": "Abstract",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e4"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    598,
+    1163,
+    1957,
+    1699
+   ],
+   "reading_order": 5,
+   "text": "The High-Luminosity upgrade of the Large Hadron Collider (HL-LHC) will drastically increase the number of simultaneously interacting particles, posing a severe challenge to current particle reconstruction methods. While next-generation highly granular calorimeters offer unprecedented 3D measurement capabilities, reconstructing particles from heavily overlapping energy showers remains computationally difficult. This study investigates how raw detector hits can be accurately reconstructed using end-to-end transformer based methods on a simulated calorimeter dataset. We evaluate and compare three distinct machine learning frameworks, focusing on two generative architectures: diffusion and flow matching as well as query-based set prediction. Our results demonstrate that these advanced methods provide highly effective and scalable alternatives for resolving complex overlapping particle showers in conditions encountered in future calorimeters.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e5"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    450,
+    1799,
+    795,
+    1844
+   ],
+   "reading_order": 6,
+   "text": "1 Introduction",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e6"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    449,
+    1904,
+    2107,
+    2530
+   ],
+   "reading_order": 7,
+   "text": "As machine learning continues to advance rapidly, adapting cutting-edge architectures offers promising new pathways to solve complex data challenges in high-energy physics. We explore this potential in the context of particle reconstruction for the High Granularity Calorimeter (HGCAL) [1], currently under construction for the Compact Muon Solenoid (CMS) [2] experiment at CERN. Designed for the High-Luminosity Large Hadron Collider (HL-LHC) upgrade, the HGCAL will be able to record particle showers with 48 detecting layers per endcap and contains a total of around 5 million independent detection channels. The detector output is represented as a point cloud of sparse, unordered 3D hits. Reconstructing the identities and properties of the particles that generated these hits is highly non-trivial: the exact number of incident particles is unknown, numerous collisions occur simultaneously, and their resulting energy showers heavily overlap. An example of overlapping particles showers can be seen in figure 1a. We introduce new machine learning based methods that reconstruct particles directly from hits and are able to effectively deal with overlapping particle showers in cases where traditional clustering methods fail. Previous work on neural network based reconstruction has been done in [3-10].",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e7"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    450,
+    2608,
+    710,
+    2653
+   ],
+   "reading_order": 8,
+   "text": "2 Methods",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e8"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    448,
+    2713,
+    2107,
+    2976
+   ],
+   "reading_order": 9,
+   "text": "We present three transformer [11] based end-to-end methods for particle reconstruction with similar parameter count, the architectures can be seen in figure 1b. All models' input are individual calorimeter hits of position x, y, z (converted to η, sin(ϕ), cos(ϕ), z) and energy while the output contains up to 15 particles with energy, position (represented as η and ϕ), and class (particle ID). The dataset contains 100,000 Geant4 events [12] where the cell energies are true Geant4 energy deposits integrated per cell corresponding to an ideal detector response. Each original event contains",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e9"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    475,
+    1010,
+    1067,
+    1042
+   ],
+   "reading_order": 1,
+   "text": "(a) Calorimeter showers of 10 particles.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e10"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1424,
+    1010,
+    1784,
+    1042
+   ],
+   "reading_order": 2,
+   "text": "(b) Model architectures.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e11"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    447,
+    1136,
+    2105,
+    1543
+   ],
+   "reading_order": 3,
+   "text": "1-10 particles with energies of 20-200 GeV, emitted within a cone of 1◦ half-angle so that they hit a local region of radius ≈21 cm (≈0.14 m2 ) on the detector front face. The events therefore represent local regions of the detector rather than full HL-LHC events: with 10 particles the local particle density (≈70 m-2 ) is comparable to that expected from 200 pile-up interactions at |η| ≈ 1.5-2, whereas the total detector occupancy is far below that of a full HL-LHC event and the particles are considerably more energetic than typical pile-up particles. The full dataset uses train-val-test split of 80%-10%-10%. After filtering out events that contain only muons, these sets contain 78,047, 9,742 and 9,749 events. The neural networks learn to reconstruct electrons, photons, pions and kaons while ignoring the deposits by muons.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e12"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    450,
+    1608,
+    772,
+    1645
+   ],
+   "reading_order": 4,
+   "text": "2.1 QueryDETR",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e13"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    449,
+    1693,
+    2107,
+    2092
+   ],
+   "reading_order": 5,
+   "text": "QueryDETR adapts the Detection Transformer [13] to directly predict particle states from a set of learned queries. Up to 12 000 hits are first reduced to a 128 long representation using a Perciever [14] encoder. Each query consists of a latent representation that stores learned features and a reference state that contains initial energy and directional coordinates. These queries pass through 6 blocks where each block contains both self-attention which allows them to interact and preventing duplicate reconstructions, and cross-attention which extracts relevant shower data from the calorimeter hits. After gathering this information, each block iteratively refines the energy and trajectory of the particle candidates. During training, a Hungarian matching [15] pairs the predictions of the model with the true particles.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e14"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    450,
+    2157,
+    700,
+    2195
+   ],
+   "reading_order": 6,
+   "text": "2.2 DiffReco",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e15"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    450,
+    2242,
+    2101,
+    2732
+   ],
+   "reading_order": 7,
+   "text": "DiffReco treats particle reconstruction as a denoising process inspired by object detection diffusion model DiffusionDet [16]. During training, the model organizes events into 15 candidate slots comprising both real particles and background, which are then corrupted with different levels of Gaussian noise based on a cosine schedule [17]. The neural network learns to reverse this corruption by predicting a target that combines the clean particle state and the added noise state [18], using encoded detector memory and noise-level data integrated through Feature-wise Linear Modulation [19] to adapt to different stages of noisiness. During inference, the model starts with completely noisy candidates and employs an iterative sampling procedure to progressively denoise step-by-step until the clean particle states are fully recovered [20]. Once the denoising is complete, output heads evaluate each candidate to determine whether it is a real particle with energy, position and class or should not be reconstructed.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e16"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    450,
+    2797,
+    718,
+    2834
+   ],
+   "reading_order": 8,
+   "text": "2.3 FlowReco",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e17"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    450,
+    2882,
+    2107,
+    3009
+   ],
+   "reading_order": 9,
+   "text": "FlowReco uses flow matching [21, 22] to transform initial random noise candidates into real particles. During the training phase, the model learns a continuous and straight-line path between these random starting points and their assigned true targets by predicting the flow velocity or vector field, which",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e18"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    450,
+    314,
+    2101,
+    668
+   ],
+   "reading_order": 1,
+   "text": "consists of the direction and rate of change, at various intermediate steps, all guided by Perciever encoded representation. When applied during inference, where the actual targets are unknown, the model begins with random noise and gradually evolves the particle candidates coordinates by solving an ordinary differential equation (ODE). To do this accurately, it employs Heun’s method [23], a 2-step solver that evaluates the network’s predicted direction at the current position, estimates the candidate’s next position, and evaluates the direction at this provisional state again, averaging the 2 predictions to precisely guide the candidates to their final reconstructed states. The classification head works the same way as DiffReco.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e19"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    450,
+    733,
+    781,
+    771
+   ],
+   "reading_order": 2,
+   "text": "2.4 CLUEstering",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e20"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    448,
+    818,
+    2107,
+    1127
+   ],
+   "reading_order": 3,
+   "text": "CLUEstering is the baseline reconstruction model used in this project. It is based on CLUstering by Energy (CLUE) algorithm, which was developed for the fast clustering of hits in high-granularity calorimeters [24, 25]. CLUE begins by calculating a local energy density for every calorimeter hit. With the local density and the nearest-higher distance, the hits will be divided by 3 groups: cluster seeds with a high density and far from other high density hits, outliers with low density and far from a denser region and followers which are the remaining hits. In this work the input for CLUEstering is the 3D position of the hits x, y, z and energy. For more details see Ref. [24].",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e21"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    450,
+    1202,
+    680,
+    1247
+   ],
+   "reading_order": 4,
+   "text": "3 Results",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e22"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    450,
+    1306,
+    2107,
+    1531
+   ],
+   "reading_order": 5,
+   "text": "Figure 2 compares the true and predicted particle multiplicities for QueryDETR, DiffReco, FlowReco and the CLUEstering baseline. A successfully reconstructed particle must be within ∆R ≤ 0.1 computed as distance in the coordinate space √∆η2 +∆ϕ2 . All three neural network architectures exhibit a strong concentration along the diagonal (equal predicted and true particle counts), significantly outperforming CLUEstering.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e23"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    449,
+    1558,
+    2107,
+    1826
+   ],
+   "reading_order": 6,
+   "text": "Figure 3a presents the energy resolution, Epred -Etrue, for correctly reconstructed particles. The neural networks all demonstrate a sharp peak near zero, with residual standard deviations of 12.69 ± 0.37 GeV for QueryDETR, 14.30 ± 0.49 GeV for DiffReco and 13.09 ± 0.39 GeV for FlowReco. These results show similar energy-reconstruction performance, with QueryDETR giving the smallest width. CLUEstering has a substantially broader distribution, with a standard deviation of 44.53 GeV and a pronounced negative tail, indicating underestimated particle energies.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e24"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    449,
+    1859,
+    2107,
+    2076
+   ],
+   "reading_order": 7,
+   "text": "The effect of overlapping showers is shown in Figure 3b. The energy-residual width is plotted against the angular distance to the nearest other truth particle. For the closest particles, the neural network standard deviations are 41-43 GeV. They decrease to around 9-12 GeV at separations near ∆R = 1. All three models follow the same general trend: energy assignment becomes more precise as the showers become more separated. CLUEstering has broader residuals throughout the displayed range.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e25"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    450,
+    2104,
+    2107,
+    2281
+   ],
+   "reading_order": 8,
+   "text": "Figure 3c shows the relative energy resolution, (Epred -Etrue)/Etrue, as a function of true particle energy. The neural networks tend to overestimate the energy at the lower end of the range, with this bias decreasing as the energy increases and becoming slightly negative near the upper end. CLUEstering shows a larger negative bias across the range.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e26"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    449,
+    2314,
+    2107,
+    2668
+   ],
+   "reading_order": 9,
+   "text": "Table 1 brings together particle recovery, classification, energy and directional reconstruction, computational cost and throughput. The three neural networks recover 96% of truth particles, compared with 87.20% for CLUEstering. For particle recovery we only consider fully missed particles as not recovered and duplicates in the same region are not penalized. QueryDETR and FlowReco have nearly identical recovery rates, while, QueryDETR gives the smallest energy-residual width and the lowest R95(∆R) among accepted matches. Combined accuracy groups the predictions into electromagnetic, hadronic and background categories gives combined accuracies above 97% for all three models since the data does not include any tracking information.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e27"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    450,
+    2700,
+    2103,
+    3009
+   ],
+   "reading_order": 10,
+   "text": "Inference throughput is measured on an A100-SXM4-80GB, timing the full test set from normalized hits in host RAM to final particle outputs. Neural network inference uses JAX just-in-time (JIT) compiled models (compile time is excluded from the timing) with pipelined data transfer and mixed precision, using FP16 for dense and attention operations and FP32 for softmax and layer normalization. The selected neural network batch sizes are 256 for QueryDETR and 512 for DiffReco and FlowReco. CLUEstering uses C++/CUDA implementation at batch size 1024. Both exceed the measured CLUEstering throughput of 10145 events per second. QueryDETR and FlowReco",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e28"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    450,
+    314,
+    2101,
+    532
+   ],
+   "reading_order": 1,
+   "text": "also achieve similar throughput speeds for the inference, processing 12725 and 12042 events per second, respectively. DiffReco processes 7455 events per second due to the required high number of 16 denoising updates. FlowReco obtains its reconstruction results using two Heun updates, each requiring two network evaluations. These measurements show that the number of repeated evaluations is important for inference cost, alongside the model architecture and execution configuration.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e29"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    450,
+    1726,
+    2107,
+    1944
+   ],
+   "reading_order": 1,
+   "text": "Figure 2: Particle-multiplicity matrices for (a) QueryDETR, (b) DiffReco, (c) FlowReco and (d) CLUEstering. All valid predictions are counted, including unmatched and duplicate predictions. Rows are normalized to 100%, and dashed boxes mark equal predicted and true counts. Neural network entries show the mean ± standard deviation across five seeds. QueryDETR has the strongest diagonal in most rows. CLUEstering shows a broader distribution.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e30"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    449,
+    2519,
+    2100,
+    2593
+   ],
+   "reading_order": 2,
+   "text": "(a) Energy resolution for reconstructed particles. (b) Energy resolution vs proximity. (c) Relative error as a function of true particle energy.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e31"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    450,
+    2626,
+    2107,
+    2940
+   ],
+   "reading_order": 3,
+   "text": "Figure 3: Energy reconstruction for particles matched within ∆R ≤ 0.1: (a) normalized energyresidual distributions; (b) residual standard deviation versus distance to the nearest other truth particle; and (c) mean relative error in 10GeV true-energy bins. Neural network error bars in (a,b) show the mean and standard deviation across five seeds. Panel (b) uses events with at least two true particles. Each neural network in (c) uses its seed with the lowest test-set energy-resolution standard deviation. Bars in (c) show the standard deviation of relative energy resolution in each bin. QueryDETR has the narrowest distribution in (a). All methods have poorer energy resolution for nearby particles.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e32"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    449,
+    587,
+    2101,
+    881
+   ],
+   "reading_order": 2,
+   "text": "Table 1: Computational cost, reconstruction performance and throughput. Particle recovery is the fraction of truth particles matched within ∆R ≤ 0.1. Combined accuracy groups predictions into electromagnetic, hadronic and background, including correctly unused background slots and penalising missed and duplicate predictions. σ(∆E) is the standard deviation of energy resolution among accepted matches; R95(∆R) is the 95th percentile of their angular distances. Neural network results with uncertainties show mean ± standard deviation across five seeds.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e33"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    469,
+    930,
+    562,
+    955
+   ],
+   "reading_order": 3,
+   "text": "Method",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e34"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    655,
+    930,
+    1023,
+    955
+   ],
+   "reading_order": 4,
+   "text": "GFLOP/ev Steps Params.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e35"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1101,
+    901,
+    1194,
+    926
+   ],
+   "reading_order": 5,
+   "text": "Particle",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e36"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1068,
+    930,
+    1228,
+    955
+   ],
+   "reading_order": 6,
+   "text": "Recovery [%]",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e37"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1299,
+    901,
+    1424,
+    926
+   ],
+   "reading_order": 7,
+   "text": "Combined",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e38"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1280,
+    930,
+    1862,
+    956
+   ],
+   "reading_order": 8,
+   "text": "Accuracy [%] σ(∆E) [GeV] R95(∆R)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e39"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1929,
+    895,
+    2074,
+    921
+   ],
+   "reading_order": 9,
+   "text": "Throughput",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e40"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1970,
+    930,
+    2033,
+    955
+   ],
+   "reading_order": 10,
+   "text": "(ev/s)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e41"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    469,
+    983,
+    618,
+    1007
+   ],
+   "reading_order": 11,
+   "text": "CLUEstering",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e42"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    703,
+    983,
+    737,
+    1007
+   ],
+   "reading_order": 12,
+   "text": "n/e",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e43"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    838,
+    983,
+    872,
+    1007
+   ],
+   "reading_order": 13,
+   "text": "n/a",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e44"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    956,
+    983,
+    990,
+    1007
+   ],
+   "reading_order": 14,
+   "text": "n/a",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e45"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1105,
+    983,
+    1191,
+    1007
+   ],
+   "reading_order": 15,
+   "text": "87.20%",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e46"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1344,
+    983,
+    1378,
+    1007
+   ],
+   "reading_order": 16,
+   "text": "n/a",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e47"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1544,
+    983,
+    1607,
+    1007
+   ],
+   "reading_order": 17,
+   "text": "44.53",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e48"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1758,
+    983,
+    1835,
+    1007
+   ],
+   "reading_order": 18,
+   "text": "0.0544",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e49"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1967,
+    983,
+    2037,
+    1007
+   ],
+   "reading_order": 19,
+   "text": "10145",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e50"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    469,
+    1019,
+    612,
+    1043
+   ],
+   "reading_order": 20,
+   "text": "QueryDETR",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e51"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    689,
+    1017,
+    752,
+    1043
+   ],
+   "reading_order": 21,
+   "text": "4.620",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e52"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    838,
+    1019,
+    872,
+    1043
+   ],
+   "reading_order": 22,
+   "text": "n/a",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e53"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    934,
+    1017,
+    1891,
+    1043
+   ],
+   "reading_order": 23,
+   "text": "4.71M 96.57 ± 0.19% 97.75 ± 0.12% 12.69 ± 0.37 0.0505 ± 0.0009",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e54"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1967,
+    1017,
+    2037,
+    1043
+   ],
+   "reading_order": 24,
+   "text": "12725",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e55"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    469,
+    1054,
+    572,
+    1078
+   ],
+   "reading_order": 25,
+   "text": "DiffReco",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e56"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    689,
+    1054,
+    752,
+    1078
+   ],
+   "reading_order": 26,
+   "text": "6.256",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e57"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    841,
+    1054,
+    869,
+    1078
+   ],
+   "reading_order": 27,
+   "text": "16",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e58"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    934,
+    1053,
+    1891,
+    1078
+   ],
+   "reading_order": 28,
+   "text": "3.30M 95.92 ± 0.62% 97.33 ± 0.36% 14.30 ± 0.49 0.0553 ± 0.0028",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e59"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1974,
+    1054,
+    2030,
+    1078
+   ],
+   "reading_order": 29,
+   "text": "7455",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e60"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    469,
+    1090,
+    583,
+    1114
+   ],
+   "reading_order": 30,
+   "text": "FlowReco",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e61"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    689,
+    1090,
+    752,
+    1114
+   ],
+   "reading_order": 31,
+   "text": "4.727",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e62"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    823,
+    1089,
+    1892,
+    1114
+   ],
+   "reading_order": 32,
+   "text": "2 × 2 3.29M 96.55 ± 0.18% 97.81 ± 0.15% 13.09 ± 0.39 0.0526 ± 0.0013",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e63"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1967,
+    1090,
+    2037,
+    1114
+   ],
+   "reading_order": 33,
+   "text": "12042",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e64"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    450,
+    1229,
+    763,
+    1274
+   ],
+   "reading_order": 34,
+   "text": "4 Conclusion",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e65"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    449,
+    1333,
+    2101,
+    1596
+   ],
+   "reading_order": 35,
+   "text": "This study evaluated three Transformer-based machine learning architectures for end-to-end particle reconstruction from calorimeter hits. Despite employing fundamentally different generative and query-based mechanisms, all three models are successfully able to reconstruct the particles. Our results demonstrate that learned queries, diffusion processes, and flow matching are all highly capable of mapping raw detector data into reconstructed particles while accurately estimating their kinematic properties outperforming the existing CLUEstering method in all evaluated benchmarks.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e66"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    450,
+    1628,
+    2105,
+    2118
+   ],
+   "reading_order": 36,
+   "text": "Comparing the specific architectures, QueryDETR achieved strong particle multiplicity recovery and the narrowest energy and angular error distributions. FlowReco performed competitively alongside it, achieving nearly identical particle recovery and similar energy precision with only two refinement steps. All three models obtained similar combined accuracy. Although resolving highly overlapping showers remains challenging, as shown by the poorer energy precision at small angular separations, the neural networks outperformed the evaluated CLUEstering baseline in both particle recovery and energy resolution. QueryDETR and FlowReco achieved similar inference throughput, processing approximately 12725 and 12042 events per second, respectively, compared with approximately 10145 for CLUEstering in the tested configurations. Ultimately, these findings suggest that end-to-end machine-learning-based reconstruction is a promising approach for the HL-LHC era and beyond, motivating further evaluation with larger datasets and more realistic detector conditions.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e67"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    450,
+    2194,
+    840,
+    2238
+   ],
+   "reading_order": 37,
+   "text": "Acknowledgments",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e68"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    448,
+    2297,
+    2103,
+    2424
+   ],
+   "reading_order": 38,
+   "text": "Work done by Imperial College is funded by the Science and Technology Facilities Council (STFC) grant ST/W000636/1. We thank Max Marriott-Clarke for developing and providing the Geant4 simulation of the calorimeter used to produce the dataset in this work, and for helpful discussions.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e69"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    450,
+    307,
+    681,
+    352
+   ],
+   "reading_order": 1,
+   "text": "References",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e70"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    471,
+    387,
+    2106,
+    513
+   ],
+   "reading_order": 2,
+   "text": "CMS Collaboration, \"The Phase-2 upgrade of the CMS endcap calorimeter,\" CERN, Geneva, Switzerland, Tech. Rep. CERN-LHCC-2017-023, CMS-TDR-019, 2017, doi: 10.17181/CERN.IV8M.1JY2.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e71"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    471,
+    554,
+    2101,
+    635
+   ],
+   "reading_order": 3,
+   "text": "S. Chatrchyan et al. [CMS Collaboration], \"The CMS Experiment at the CERN LHC,\" JINST 3, S08004 (2008), doi:10.1088/1748-0221/3/08/S08004.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e72"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    471,
+    675,
+    2107,
+    803
+   ],
+   "reading_order": 4,
+   "text": "S. R. Qasim et al., \"End-to-end multi-particle reconstruction in high occupancy imaging calorimeters with graph neural networks,\" Eur. Phys. J. C, vol. 82, Art. no. 753, 2022. [Online]. Available: https://arxiv.org/abs/2204.01681",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e73"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    471,
+    843,
+    2105,
+    1016
+   ],
+   "reading_order": 5,
+   "text": "M. Marriott-Clarke, L. Novakovic, E. Ratzer, R. J. Bainbridge, L. Gouskos, and B. Maier, \"Contrastive metric learning for point cloud segmentation in highly granular detectors,\" PRX Intelligence, vol. 1, Art. no. 013004, 2026. [Online]. Available: https://arxiv.org/abs/ 2603.23356",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e74"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    471,
+    1056,
+    2107,
+    1183
+   ],
+   "reading_order": 6,
+   "text": "Y. Maidannyk, F. Couderc, J. Malclès, and M. Ö. Sahin, \"Reconstruction of overlapping electromagnetic showers in calorimeters using Transformers,\" arXiv:2603.18172, 2026. [Online]. Available: https://arxiv.org/abs/2603.18172",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e75"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    471,
+    1223,
+    2107,
+    1351
+   ],
+   "reading_order": 7,
+   "text": "M. Melennec and F. Magniette, \"Using graph neural networks for the segmentation of overlapping objects in high granularity calorimeters,\" arXiv:2609.34500, 2026. [Online]. Available: https://arxiv.org/abs/2609.34500",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e76"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    471,
+    1390,
+    2107,
+    1472
+   ],
+   "reading_order": 8,
+   "text": "X. Ju et al., \"Graph neural networks for particle reconstruction in high energy physics detectors,\" arXiv:2003.11603, 2020. [Online]. Available: https://arxiv.org/abs/2003.11603v2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e77"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    471,
+    1512,
+    2115,
+    1640
+   ],
+   "reading_order": 9,
+   "text": "S. Bhattacharya et al., \"GNN-based end-to-end reconstruction in the CMS Phase 2 HighGranularity Calorimeter,\" arXiv:2203.01189, 2022. [Online]. Available: https://arxiv. org/abs/2203.01189",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e78"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    471,
+    1680,
+    2105,
+    1807
+   ],
+   "reading_order": 10,
+   "text": "V. De Bortoli, E. Mathieu, M. Hutchinson, J. Thornton, Y. W. Teh, and A. Doucet, \"Riemannian score-based generative modelling,\" in Advances in Neural Information Processing Systems 35, 2022. [Online]. Available: https://arxiv.org/abs/2202.02763",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e79"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    450,
+    1847,
+    2107,
+    1929
+   ],
+   "reading_order": 11,
+   "text": "R. T. Q. Chen and Y. Lipman, \"Flow matching on general geometries,\" in Proc. Int. Conf. Learn. Representations, 2024. [Online]. Available: https://arxiv.org/abs/2302.03660",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e80"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    450,
+    1969,
+    2105,
+    2096
+   ],
+   "reading_order": 12,
+   "text": "A. Vaswani, N. Shazeer, N. Parmar, J. Uszkoreit, L. Jones, A. N. Gomez, L. Kaiser, and I. Polosukhin, \"Attention Is All You Need,\" arXiv:1706.03762 [cs.CL] (2023), url:https://arxiv.org/abs/1706.03762.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e81"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    450,
+    2136,
+    2107,
+    2218
+   ],
+   "reading_order": 13,
+   "text": "S. Agostinelli et al., \"Geant4-A simulation toolkit,\" Nucl. Instrum. Methods Phys. Res., Sect. A, vol. 506, no. 3, pp. 250-303, 2003, doi: 10.1016/S0168-9002(03)01368-8.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e82"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    450,
+    2258,
+    2107,
+    2385
+   ],
+   "reading_order": 14,
+   "text": "N. Carion, F. Massa, G. Synnaeve, N. Usunier, A. Kirillov, and S. Zagoruyko, \"End-to-end object detection with transformers,\" in Computer Vision-ECCV 2020, 2020, pp. 213-229. [Online]. Available: https://arxiv.org/abs/2005.12872",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e83"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    450,
+    2426,
+    2107,
+    2553
+   ],
+   "reading_order": 15,
+   "text": "A. Jaegle, F. Gimeno, A. Brock, A. Zisserman, O. Vinyals, and J. Carreira, \"Perceiver: General perception with iterative attention,\" in Proc. 38th Int. Conf. Mach. Learn., vol. 139, 2021, pp. 4651-4664. [Online]. Available: https://arxiv.org/abs/2103.03206",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e84"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    450,
+    2592,
+    2105,
+    2674
+   ],
+   "reading_order": 16,
+   "text": "H. W. Kuhn, \"The Hungarian method for the assignment problem,\" Naval Res. Logistics Quart., vol. 2, nos. 1-2, pp. 83-97, 1955, doi: 10.1002/nav.3800020109.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e85"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    450,
+    2715,
+    2107,
+    2842
+   ],
+   "reading_order": 17,
+   "text": "S. Chen, P. Sun, Y. Song, and P. Luo, \"DiffusionDet: Diffusion model for object detection,\" in Proc. IEEE/CVF Int. Conf. Comput. Vis., 2023, pp. 19830-19843. [Online]. Available: https://arxiv.org/abs/2211.09788",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e86"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    450,
+    2881,
+    2111,
+    3009
+   ],
+   "reading_order": 18,
+   "text": "J. Ho, A. Jain, and P. Abbeel, \"Denoising diffusion probabilistic models,\" in Advances in Neural Information Processing Systems 33, 2020, pp. 6840-6851. [Online]. Available: https: //arxiv.org/abs/2006.11239",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e87"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    450,
+    314,
+    2104,
+    442
+   ],
+   "reading_order": 1,
+   "text": "T. Salimans and J. Ho, \"Progressive distillation for fast sampling of diffusion models,\" in Proc. Int. Conf. Learn. Representations, 2022. [Online]. Available: https://arxiv.org/ abs/2202.00512",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e88"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    450,
+    484,
+    2105,
+    611
+   ],
+   "reading_order": 2,
+   "text": "E. Perez, F. Strub, H. de Vries, V. Dumoulin, and A. Courville, \"FiLM: Visual reasoning with a general conditioning layer,\" in Proc. AAAI Conf. Artif. Intell., vol. 32, no. 1, pp. 3942-3951, 2018. [Online]. Available: https://arxiv.org/abs/1709.07871",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e89"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    450,
+    653,
+    2107,
+    735
+   ],
+   "reading_order": 3,
+   "text": "J. Song, C. Meng, and S. Ermon, \"Denoising diffusion implicit models,\" in Proc. Int. Conf. Learn. Representations, 2021. [Online]. Available: https://arxiv.org/abs/2010.02502",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e90"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    450,
+    778,
+    2111,
+    905
+   ],
+   "reading_order": 4,
+   "text": "Y. Lipman, R. T. Q. Chen, H. Ben-Hamu, M. Nickel, and M. Le, \"Flow matching for generative modeling,\" in Proc. Int. Conf. Learn. Representations, 2023. [Online]. Available: https: //arxiv.org/abs/2210.02747",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e91"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    450,
+    947,
+    2106,
+    1029
+   ],
+   "reading_order": 5,
+   "text": "Y. Lipman et al., \"Flow matching guide and code,\" arXiv:2412.06264, 2024. [Online]. Available: https://arxiv.org/abs/2412.06264",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e92"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    450,
+    1071,
+    2100,
+    1153
+   ],
+   "reading_order": 6,
+   "text": "E. Hairer, S. P. Nørsett, and G. Wanner, Solving Ordinary Differential Equations I: Nonstiff Problems, 2nd ed. Berlin, Germany: Springer, 1993, doi: 10.1007/978-3-540-78862-1.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e93"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    450,
+    1196,
+    2105,
+    1322
+   ],
+   "reading_order": 7,
+   "text": "M. Rovere, Z. Chen, A. Di Pilato, F. Pantaleo, and C. Seez, \"CLUE: A fast parallel clustering algorithm for high-granularity calorimeters in high-energy physics,\" Front. Big Data, vol. 3, Art. no. 591315, 2020, doi: 10.3389/fdata.2020.591315.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e94"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    450,
+    1365,
+    2104,
+    1537
+   ],
+   "reading_order": 8,
+   "text": "cms-patatrack, \"CLUEstering,\" GitHub repository, commit b8a8bd692270903df674c600aaadec4048f6385a. [Online]. Available: https://github.com/ cms-patatrack/CLUEstering/tree/b8a8bd692270903df674c600aaadec4048f6385a [Accessed: Sep. 4, 2026].",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e95"
+  }
+ ],
+ "preannotation": {
+  "tool": "docling (layout + text layer) + pix2tex (LaTeX)",
+  "version": "2.145.0",
+  "pix2tex_version": "0.1.4",
+  "date": "2026-11-16T01:47:02+00:00",
+  "options": {
+   "do_ocr": false,
+   "do_table_structure": false,
+   "do_formula_enrichment": false
+  },
+  "dpi": 300,
+  "pages_total": 7,
+  "pages_kept": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "max_pages": 0,
+  "dropped_labels": {
+   "picture": 3,
+   "table": 1
+  },
+  "suspect_equations": [],
+  "status": "needs_human_correction"
+ }
+}
