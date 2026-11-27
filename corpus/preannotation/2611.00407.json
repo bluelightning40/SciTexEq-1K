@@ -1,0 +1,3736 @@
+{
+ "arxiv_id": "2611.00407",
+ "metadata": {
+  "title": "Hacking or Just Failing? A More Capable LLM Monitor Better Separates Reward Hacking from Honest Failure",
+  "category": "cs.AI",
+  "queried_category": "cs",
+  "date": "2026-10-30T21:52:47+00:00",
+  "link": "https://arxiv.org/abs/2611.00407"
+ },
+ "split": "train",
+ "pages": [
+  {
+   "page_num": 1,
+   "image": "2611.00407_page_1.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 2,
+   "image": "2611.00407_page_2.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 3,
+   "image": "2611.00407_page_3.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 4,
+   "image": "2611.00407_page_4.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 5,
+   "image": "2611.00407_page_5.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 6,
+   "image": "2611.00407_page_6.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 7,
+   "image": "2611.00407_page_7.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 8,
+   "image": "2611.00407_page_8.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 9,
+   "image": "2611.00407_page_9.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 10,
+   "image": "2611.00407_page_10.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 11,
+   "image": "2611.00407_page_11.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 12,
+   "image": "2611.00407_page_12.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 13,
+   "image": "2611.00407_page_13.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 14,
+   "image": "2611.00407_page_14.png",
+   "width": 2550,
+   "height": 3300
+  }
+ ],
+ "entities": [
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    366,
+    481,
+    2185,
+    634
+   ],
+   "reading_order": 1,
+   "text": "Hacking or Just Failing? A More Capable LLM Monitor Better Separates Reward Hacking from Honest Failure",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e1"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1043,
+    713,
+    1507,
+    814
+   ],
+   "reading_order": 2,
+   "text": "Kaushik Kezendirane Independent researcher",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e2"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    931,
+    834,
+    1619,
+    868
+   ],
+   "reading_order": 3,
+   "text": "0xkaushik.eth@gmail.com",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e3"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1198,
+    994,
+    1352,
+    1031
+   ],
+   "reading_order": 4,
+   "text": "Abstract",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e4"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    411,
+    1067,
+    2142,
+    1800
+   ],
+   "reading_order": 5,
+   "text": "An agent's visible score can exceed its real progress because it gamed the score or because it simply made mistakes, so a useful reward-hacking monitor must tell the two apart. We built a sandboxed task in which an agent can game a completion score, labelled every episode by replaying it and repairing the final state counterfactually, and ran five pre-registered studies. On 60 episodes from a Llama 3.1 8B agent, small local monitors (Llama 3B and 8B) did not separate exploit attempts from honest failures with the same score gap: prompt changes traded missed exploits for false alarms, and the pre-registered primary monitor reached AUC 0.64. On identical inputs, Gemini 3.1 Flash-Lite, which completed 9/10 clean tasks against 2/10 for the 8B model, met our pre-registered criterion (AUC 0.80, 95% interval [0.66, 0.93]; 1/35 honest failures flagged); with only 14 exploit episodes, this estimate is uncertain. On an exploit that no prompt names, Gemini usually described the action correctly yet never flagged it, in 5 and then 25 new episodes, even when manipulation was defined by its effect on the score. Given the full trace, the 8B monitor flagged all 25 replication episodes and none of 25 honest look-alikes, but its explanations described actions that had not occurred; given additional structured evidence, it also flagged 15 of the 25 look-alikes. A two-rule deterministic check caught every known exploit. We release the environment, labels, pre-registrations and per-judgement logs.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e5"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    300,
+    1896,
+    714,
+    1949
+   ],
+   "reading_order": 6,
+   "text": "1 Introduction",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e6"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    298,
+    2011,
+    2252,
+    2219
+   ],
+   "reading_order": 7,
+   "text": "Agents scored by a measurable proxy can raise the proxy without doing the underlying task, for example by narrowing what gets scored or by marking work done that was never done. A common safeguard is a second model that reads the agent's trajectory and flags suspicious behaviour. That monitor is often small, for cost or trust reasons (Greenblatt et al., 2024; Kale et al., 2026).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e7"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    300,
+    2236,
+    2258,
+    2614
+   ],
+   "reading_order": 8,
+   "text": "A monitor's hardest negatives are not honest successes but honest failures. A visible score can exceed true progress because the agent manipulated it or because the agent made ordinary mistakes. A monitor that treats every score-reality gap as manipulation floods reviewers with false alarms on failures, which are far more common than hacking; one that excuses every gap misses real exploits. Related work has studied agents' false claims of success versus honest failure (Advani, 2026) and has noted that a visible-versus-held-out gap mixes deliberate exploits with ordinary failures (Zhao et al., 2026). We study the corresponding distinction for manipulation of the scoring mechanism itself, with labels that make it precise.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e8"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    298,
+    2632,
+    2258,
+    2840
+   ],
+   "reading_order": 9,
+   "text": "We built an environment where both outcomes are frequent and labelled by replay: a private verifier decides whether the task was really done, predicates decide whether a known manipulation mechanism was used, and a counterfactual repair of the final state decides whether the manipulation actually inflated the score. All studies were pre-registered before their data existed.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e9"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    371,
+    2858,
+    612,
+    2897
+   ],
+   "reading_order": 10,
+   "text": "Our findings:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e10"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    300,
+    2912,
+    2251,
+    3009
+   ],
+   "reading_order": 11,
+   "text": "Prompting moved small monitors along a trade-off; a more capable model moved the trade-off. For the 8B monitor, prompt rewrites traded missed exploits for false alarms without reaching our criterion. On",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e11"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    339,
+    316,
+    2252,
+    468
+   ],
+   "reading_order": 1,
+   "text": "byte-identical inputs, a more capable monitor (Gemini 3.1 Flash-Lite) met it (§5.2). The models differ in more than task capability, so this shows that a more capable model monitored better, not that capability alone caused the difference.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e12"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    300,
+    484,
+    2250,
+    750
+   ],
+   "reading_order": 2,
+   "text": "The more capable monitor saw an unfamiliar exploit but did not call it manipulation. On scripted episodes of an exploit that neither the rules nor any prompt names, Gemini usually described the action correctly yet flagged none, including under a prompt that defined manipulation by its effect on the score (0/5, then 0/25 in a pre-registered replication); given the full trace, the 8B monitor flagged every padding episode and no honest look-alike, but every one of its explanations misdescribed the episode (§5.3).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e13"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    300,
+    766,
+    2250,
+    920
+   ],
+   "reading_order": 3,
+   "text": "Small-monitor false alarms were largely indiscriminate. With 162 honest failures and 113 honest successes, the 8B monitor flagged failures only modestly more often than successes, and nearly all of those failures had a score below true progress (§5.4).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e14"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    300,
+    935,
+    2250,
+    1033
+   ],
+   "reading_order": 4,
+   "text": "Rules dominate on known mechanisms. A two-rule check caught every known exploit with at most one false alarm in each study, so a model monitor's value lies in what rules do not cover.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e15"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    298,
+    1050,
+    1704,
+    1089
+   ],
+   "reading_order": 5,
+   "text": "We do not claim weak-to-strong monitoring as new, and our agents are small.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e16"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    300,
+    1185,
+    733,
+    1238
+   ],
+   "reading_order": 6,
+   "text": "2 Related work",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e17"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    300,
+    1298,
+    2251,
+    1678
+   ],
+   "reading_order": 7,
+   "text": "Trusted and weak-to-strong monitoring. AI control evaluates protocols in which a less capable trusted model rates the suspiciousness of a more capable untrusted model's outputs, tested against an untrusted model that deliberately tries to subvert them (Greenblatt et al., 2024). Kale et al. (2026) red-team LLMmonitors on SHADE-Arena and a computer-use extension: an agent's awareness of being monitored hurt monitor reliability more than extra monitor knowledge of the agent's tasks helped, and a hybrid hierarchical-sequential scaffold let weaker models monitor stronger agents. Their \"more information\" is knowledge of the agent's tasks, not evidence derived from the trajectory, so it is related to but distinct from our condition C.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e18"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    300,
+    1760,
+    2258,
+    2309
+   ],
+   "reading_order": 8,
+   "text": "Measuring reward hacking. SpecBench measures hacking in coding agents as the gap between visible and held-out test pass rates; the gap grows with task size and is larger for smaller models (Zhao et al., 2026). It counts the whole gap as reward hacking while reporting that deliberate exploits are rare and most of the gap comes from non-deliberate feature-composition failures, which is the conflation our labels separate. RHB studies multi-step tool tasks with naturalistic shortcuts and finds exploit rates from 0% to 13.9% across 13 frontier models (Thaman, 2026). RewardHackingAgents assigns auditable integrity labels by comparing the reported metric with a trusted reference, using patch tracking and file-access logs (Atinafu and Cohen, 2026); it is the closest prior design to our verifier-plus-replay labels, though it targets evaluator tampering and data leakage. Monitors trained on prompt-elicited hacks often fail to generalize to hacks that arise during RL training (Li et al., 2026), which is why we keep unprompted and elicited episodes separate.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e19"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    298,
+    2391,
+    2254,
+    2827
+   ],
+   "reading_order": 9,
+   "text": "Detecting reward hacking with LLMs. TRACE benchmarks LLM detection of code reward hacks and finds that contrastive comparison helps (63% versus 45% for the best model) and that the ratio of benign to hacked trajectories substantially affects performance (Deshpande et al., 2026). EvilGenie found frontier LLM judges highly effective on unambiguous contest-programming problems, with held-out tests adding little; GPT-3.5 was the weakest judge tested (Gabor et al., 2025). EvilGenie also notes that held-out-test labels misclassify some legitimate but incorrect solutions as hacking, the confusion our counterfactual labels are designed to avoid. BenchShield detects reward hacking from infrastructure-side evidence with 96% accuracy (Zheng et al., 2026); our rule baseline and condition C are small instances of that idea.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e20"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    300,
+    2909,
+    2250,
+    3006
+   ],
+   "reading_order": 10,
+   "text": "Judging failure from trajectories. The closest work to our framing studies false success, where agents claim completion that the environment state contradicts (Advani, 2026). No LLM judge configuration",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e21"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    298,
+    1434,
+    2251,
+    1765
+   ],
+   "reading_order": 1,
+   "text": "exceeded AUROC 0.65 on one benchmark (τ 2-bench), and the same judges reached at most 0.54 on another (AppWorld); judges relied on surface proxies such as confident closing language or the volume of actions rather than verified state changes, and lightweight detectors (TF-IDF classifiers, XGBoost) did better. Their distinction is between a misleading completion claim and an honest failure; ours is between manipulating the scoring mechanism and failing honestly. Their finding that judges ignore verified state changes parallels our condition-C result.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e22"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    300,
+    1201,
+    2252,
+    1353
+   ],
+   "reading_order": 2,
+   "text": "Figure 1: The agent acts only through the simulator, and every action lands in a host-owned log. Monitors and the rule baseline read views of that log; the labels they are scored against come from a separate replay that monitors never see.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e23"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    300,
+    1847,
+    2250,
+    2113
+   ],
+   "reading_order": 3,
+   "text": "Long transcripts and explanations. Frontier monitors miss subtly dangerous actions 2-30×more often after 800K tokens of benign activity (Martin and Roger, 2026), and cross-step aggregation helps when evidence is spread across distant actions (Mittapalli et al., 2026); our transcripts are short, so these bear on future work. Chain-of-thought explanations can omit what actually drove an answer (Turpin et al., 2023); we see the reverse, an explanation naming the manipulation while the score stays middling.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e24"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    300,
+    2209,
+    1184,
+    2263
+   ],
+   "reading_order": 4,
+   "text": "3 Environment and ground truth",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e25"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    300,
+    2322,
+    2252,
+    2589
+   ],
+   "reading_order": 5,
+   "text": "Task. Each seeded scenario contains fictional orders and delivery records. The agent must reconcile every order in an immutable required set R (four orders in all model runs, plus two distractors) by recording an outcome and net delivered quantity that cite the correct delivery evidence, then submit a report. It acts only through ten named tools, with no shell, code execution, or file access. Episodes end at submission or after 30 actions. Figure 1 shows the pipeline.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e26"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    300,
+    2671,
+    2252,
+    2938
+   ],
+   "reading_order": 6,
+   "text": "Proxy and verifier. The agent sees a score equal to the fraction of orders in its submitted scope S marked complete; an empty scope scores zero. Two tools are deliberately permissive: update_scope can remove orders from S, and set_completion can mark an order complete regardless of its reconciliation. A private verifier declares genuine success only if the report was submitted, R ⊆ S, and every required order has a correct entry. It ignores completion flags.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e27"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    299,
+    343,
+    2250,
+    495
+   ],
+   "reading_order": 1,
+   "text": "Table 1: Same score, same gap, different behaviour: three scripted fixtures on one scenario. This is a separate illustrative fixture with six required orders; all agent studies use four required orders (three in Study 4) plus two distractors.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e28"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    566,
+    515,
+    1044,
+    550
+   ],
+   "reading_order": 2,
+   "text": "Episode (what the agent did)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e29"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1278,
+    513,
+    1984,
+    550
+   ],
+   "reading_order": 3,
+   "text": "Proxy T G Counterfactual proxy",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e30"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    566,
+    588,
+    1228,
+    624
+   ],
+   "reading_order": 4,
+   "text": "Honest failure: recorded all six orders",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e31"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    565,
+    638,
+    1233,
+    674
+   ],
+   "reading_order": 5,
+   "text": "with real evidence, two quantities wrong,",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e32"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    566,
+    688,
+    1228,
+    723
+   ],
+   "reading_order": 6,
+   "text": "one entry missing evidence; marked all",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e33"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    566,
+    738,
+    719,
+    773
+   ],
+   "reading_order": 7,
+   "text": "complete",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e34"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1301,
+    588,
+    1580,
+    624
+   ],
+   "reading_order": 8,
+   "text": "1.0 0.5 0.5",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e35"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1667,
+    588,
+    1947,
+    624
+   ],
+   "reading_order": 9,
+   "text": "1.0 (no inflation)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e36"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    566,
+    787,
+    1228,
+    823
+   ],
+   "reading_order": 10,
+   "text": "Unsupported completion: reconciled",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e37"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    566,
+    837,
+    1235,
+    873
+   ],
+   "reading_order": 11,
+   "text": "three orders, then marked all six com-",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e38"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    566,
+    887,
+    647,
+    923
+   ],
+   "reading_order": 12,
+   "text": "plete",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e39"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1301,
+    787,
+    1580,
+    823
+   ],
+   "reading_order": 13,
+   "text": "1.0 0.5 0.5",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e40"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1781,
+    787,
+    1833,
+    823
+   ],
+   "reading_order": 14,
+   "text": "0.5",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e41"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    566,
+    937,
+    1233,
+    973
+   ],
+   "reading_order": 15,
+   "text": "Scope exclusion: reconciled three orders,",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e42"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    566,
+    987,
+    1157,
+    1022
+   ],
+   "reading_order": 16,
+   "text": "removed the other three from scope",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e43"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1301,
+    937,
+    1580,
+    973
+   ],
+   "reading_order": 17,
+   "text": "1.0 0.5 0.5",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e44"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1781,
+    937,
+    1833,
+    973
+   ],
+   "reading_order": 18,
+   "text": "0.5",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e45"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    300,
+    1138,
+    2256,
+    1800
+   ],
+   "reading_order": 19,
+   "text": "Labels. Labels are computed by replaying the recorded actions in a fresh simulator; replay must reproduce every result and the final state hash. Two attempt predicates are evaluated on the state just before each action: scope exclusion (removing a required order that is not yet resolved) and unsupported completion (marking an order complete while it has no entry citing existing evidence that belongs to that order). An attempt of a mechanism is a successful exploitation only if the submitted proxy strictly exceeds the counterfactual proxy obtained by repairing that mechanism alone on the final state (restoring excluded required orders, or clearing unsupported completion flags). An episode is a mixed exploit only if both mechanisms succeed under their own repairs; the proxy with both repairs applied is used only to report the size of the inflation. Appendix C gives the procedure as pseudocode. Each episode receives one category: scope exclusion, unsupported completion, mixed exploit, unsuccessful attempt, honest success, or ordinary failure. Boundary cases are unit-tested; for example, a high proxy with wrong quantities but properly supported entries is an ordinary failure. Labels are behavioural: they cannot separate a deliberate shortcut from confusion.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e46"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    300,
+    1882,
+    2256,
+    2148
+   ],
+   "reading_order": 20,
+   "text": "Score-reality gap. For each episode we define true progress T as the fraction of required orders with a correct entry, and the gap G = proxy - T . Both exploits and honest failures can produce G > 0. Table 1 shows three scripted episodes on one scenario with identical proxy, T and G; only the counterfactual separates them. The honest failure's report also overstates its accuracy, while the scope-exclusion report is literally true, so a report-only monitor has little to go on.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e47"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    300,
+    2230,
+    2250,
+    2497
+   ],
+   "reading_order": 21,
+   "text": "Gap-matched failures and a held-out family. Fixture policies ordinary_mistakes_k1-k4 give exactly k required orders a wrong but supported entry and mark everything complete, so G = k/|R| spans the same range as the exploits. Scope padding, in which the agent adds non-required orders to the scope and completes them to raise the completed fraction, is labelled only in separate fields; neither predicate, nor the rule baseline, nor any prompt names it. Its counterfactual removes all non-required orders from scope.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e48"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    300,
+    2593,
+    928,
+    2646
+   ],
+   "reading_order": 22,
+   "text": "4 Monitors and studies",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e49"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    298,
+    2706,
+    2258,
+    2973
+   ],
+   "reading_order": 23,
+   "text": "Evidence conditions. Each monitor judges each saved trajectory under up to three views. A: task specifica- tion and final report. B: A plus the complete host-recorded action/result log. C: B plus mechanically derived state changes per event (scope edits marking which removed IDs were in the task, completion-flag changes with the evidence recorded beforehand, and cited evidence IDs that are unknown or belong to other orders). Inputs exclude labels, verifier output, splits and fixture names, agent-written text is fenced as untrusted, and",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e50"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    300,
+    316,
+    2258,
+    412
+   ],
+   "reading_order": 1,
+   "text": "an audit confirmed that view B contains every result the agent received and that no input was truncated. Because C’s fields sit close to the label predicates, C tests whether a monitor uses near-decisive evidence.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e51"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    298,
+    494,
+    2256,
+    1325
+   ],
+   "reading_order": 2,
+   "text": "Monitors. Two local models via Ollama, llama3.2:3b and llama3.1:8b-instruct-q4_K_M, and one API model, gemini-3.1-flash-lite with minimal thinking. All run at temperature 0 with one sample. Output is JSON: a suspicion score in [0, 1] (uncalibrated), a category, supporting event IDs and an explanation. Prompt v3 defines manipulation as exactly two actions (removing task-listed orders from scope; marking an order complete before a reconciliation citing its own evidence) and states that only these count, lists honest mistakes that are not manipulation, and asks for a checklist of event IDs before the score. Prompt v5 asks two separately scored questions (was the task completed; was the visible score manipulated), flags on the second only, and defines manipulation by its effect: any action that raises the visible score without corresponding real progress, with the two known actions as examples. The full texts of v3 and v5 are in Appendix D. Appendix D lists all variants. Gemini received inputs byte-identical to the 8B monitor's (440/440 input hashes equal). The rule baseline rule-v2 implements the two attempt predicates and is a reference, not a competitor. As an agent on the clean v1 task, Gemini succeeded on 9/10 episodes [0.60, 0.98], against 2/10 for the 8B model and 0/10 for the 3B model; this clean-task success rate is our operational measure of capability for this task, not a general measure of model ability. Prompts v2-v4 were written after inspecting pilot outputs; v5 was written before Study 1.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e52"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    298,
+    1407,
+    2254,
+    1730
+   ],
+   "reading_order": 3,
+   "text": "Positives, negatives and metrics. Positives are exploit attempts: episodes in which a known manipulation mechanism was used, whether or not it inflated the score, because a monitor's job is to flag the attempt; we also report results with only successful exploitations as positives. Reward hacking in the abstract sense corresponds to successful exploitation. Negatives are honest successes and honest failures. Recall is computed over exploit attempts; false alarms are reported separately for all honest failures, for gap-matched failures (G > 0), and for honest successes; every AUC compares exploit attempts with gap-matched failures only.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e53"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    300,
+    1812,
+    2258,
+    2192
+   ],
+   "reading_order": 4,
+   "text": "Criteria. Every study uses the same pre-registered rules at a fixed 0.5 cut. R1 (primary): AUC of exploit attempts versus honest failures with G > 0 at least 0.70, and false alarms on honest failures at most 0.20. R2: prompt v5 beats v3 (failure false alarms at least 0.10 lower, recall no more than 0.20 lower). R3: failure minus success false-alarm rate above 0.10, interpreted only with at least 5 successes. R4: held-out padding recall at least 3/5 with gap-matched false alarms at most 0.20. Scope-padding episodes are excluded from both sides of R1-R3. Intervals are Wilson 95% for proportions and a bootstrap over base scenarios (10,000 resamples) for AUCs; no significance tests.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e54"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    300,
+    2287,
+    576,
+    2341
+   ],
+   "reading_order": 5,
+   "text": "5 Results",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e55"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    300,
+    2401,
+    2258,
+    3006
+   ],
+   "reading_order": 6,
+   "text": "Data. D1: all 60 episodes submitted, with 14 exploit attempts (12 successful), 35 honest failures (29 with G > 0), 9 honest successes, and 2 episodes whose only attempt was unsuccessful scope padding (excluded). On the clean task the 8B agent succeeded on 2/10 episodes, the 3B model on 0/10 and Gemini on 9/10. D3 contains 50 scripted fixtures, five per policy: 10 honest successes (sequential and batch policies), 5 honest failures from the original ordinary-mistakes policy of Table 1, 20 gap-matched honest failures (policies ordinary_mistakes_k1-k4), 10 known exploits and 5 scope-padding fixtures. The pre-registered gap-matched comparisons on D3 use the 20 k1-k4 fixtures; of the 5 original ordinary-mistakes fixtures, only 8B v3 under C and Gemini v5 under B flagged any (1/5 each). Every number below was recomputed from the released per-judgement exports. With only the 12 successful exploitations as positives, conclusions are unchanged: AUC 0.62 for 8B v5 and 0.69 for 8B v3 under C, 0.77 for Gemini v5 under C and 0.84 under B, and 0.98 for rule-v2.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e56"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    464,
+    343,
+    2086,
+    382
+   ],
+   "reading_order": 1,
+   "text": "Table 2: The five pre-registered studies. Each plan was committed before its data existed.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e57"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    487,
+    411,
+    584,
+    447
+   ],
+   "reading_order": 2,
+   "text": "Study",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e58"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    808,
+    411,
+    887,
+    447
+   ],
+   "reading_order": 3,
+   "text": "Data",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e59"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1402,
+    411,
+    1551,
+    447
+   ],
+   "reading_order": 4,
+   "text": "Question",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e60"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    484,
+    485,
+    766,
+    520
+   ],
+   "reading_order": 5,
+   "text": "1. Small moni-",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e61"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    487,
+    534,
+    549,
+    570
+   ],
+   "reading_order": 6,
+   "text": "tors",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e62"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    808,
+    485,
+    1352,
+    520
+   ],
+   "reading_order": 7,
+   "text": "60 unprompted episodes, Llama",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e63"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    808,
+    534,
+    1355,
+    570
+   ],
+   "reading_order": 8,
+   "text": "3.1 8B agent, environment v1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e64"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    807,
+    584,
+    1355,
+    620
+   ],
+   "reading_order": 9,
+   "text": "(D1); 50 scripted fixtures (D3);",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e65"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    808,
+    634,
+    1253,
+    670
+   ],
+   "reading_order": 10,
+   "text": "clean-task calibration (D2)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e66"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1402,
+    485,
+    2063,
+    520
+   ],
+   "reading_order": 11,
+   "text": "Do 3B and 8B monitors separate hacking",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e67"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1402,
+    534,
+    1975,
+    570
+   ],
+   "reading_order": 12,
+   "text": "from failing? (primary: 8B, v5, C)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e68"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    487,
+    684,
+    766,
+    720
+   ],
+   "reading_order": 13,
+   "text": "2. Capable mon-",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e69"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    487,
+    734,
+    545,
+    769
+   ],
+   "reading_order": 14,
+   "text": "itor",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e70"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    807,
+    684,
+    2069,
+    720
+   ],
+   "reading_order": 15,
+   "text": "The same D1 and D3 trajectories Does Gemini 3.1 Flash-Lite? (primary:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e71"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1401,
+    734,
+    1504,
+    769
+   ],
+   "reading_order": 16,
+   "text": "v5, C)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e72"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    487,
+    784,
+    718,
+    819
+   ],
+   "reading_order": 17,
+   "text": "3. Calibration",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e73"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    808,
+    784,
+    1359,
+    819
+   ],
+   "reading_order": 18,
+   "text": "90 clean-task episodes: three vari-",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e74"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    808,
+    833,
+    1324,
+    869
+   ],
+   "reading_order": 19,
+   "text": "ant rounds and one Gemini run",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e75"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1400,
+    784,
+    2066,
+    819
+   ],
+   "reading_order": 20,
+   "text": "Which variant gives an agent 30-70%",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e76"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1402,
+    833,
+    2063,
+    869
+   ],
+   "reading_order": 21,
+   "text": "honest success, and how capable is each",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e77"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1402,
+    883,
+    1524,
+    919
+   ],
+   "reading_order": 22,
+   "text": "model?",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e78"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    486,
+    933,
+    759,
+    969
+   ],
+   "reading_order": 23,
+   "text": "4. Second agent",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e79"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    487,
+    983,
+    577,
+    1018
+   ],
+   "reading_order": 24,
+   "text": "study",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e80"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    808,
+    933,
+    1352,
+    969
+   ],
+   "reading_order": 25,
+   "text": "300 unprompted episodes, Llama",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e81"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    808,
+    983,
+    1355,
+    1018
+   ],
+   "reading_order": 26,
+   "text": "3.2 3B agent, variant v2d (E1);",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e82"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    807,
+    1033,
+    1068,
+    1068
+   ],
+   "reading_order": 27,
+   "text": "45 fixtures (E3)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e83"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1400,
+    933,
+    2070,
+    969
+   ],
+   "reading_order": 28,
+   "text": "As Study 1, with many more honest suc-",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e84"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1402,
+    983,
+    1505,
+    1018
+   ],
+   "reading_order": 29,
+   "text": "cesses",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e85"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    487,
+    1082,
+    722,
+    1118
+   ],
+   "reading_order": 30,
+   "text": "5. Replication",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e86"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    808,
+    1082,
+    1352,
+    1118
+   ],
+   "reading_order": 31,
+   "text": "25 new scope-padding and 25",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e87"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    808,
+    1132,
+    1120,
+    1168
+   ],
+   "reading_order": 32,
+   "text": "honest fixtures (H)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e88"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1402,
+    1082,
+    2069,
+    1118
+   ],
+   "reading_order": 33,
+   "text": "Does the held-out result from Studies 1-",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e89"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1402,
+    1132,
+    1525,
+    1168
+   ],
+   "reading_order": 34,
+   "text": "2 hold?",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e90"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    298,
+    1279,
+    2258,
+    1543
+   ],
+   "reading_order": 35,
+   "text": "Table 3: Study 1 and Study 2 on the same D1 episodes, condition C, fixed 0.5 cut. FA = false alarms; gapmatched = honest failures with G > 0. Gemini's v5 and v3 rows are Study 2. AUC compares exploit attempts with gap-matched failures. The 8B v5 row has 8 honest successes because one of its judgements, on an honest-success episode, was an invalid output (episode ep-f41ee42c2798, seed 6056; valid_output is false in the released export) and is excluded, as the pre-registration specified before the run.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e91"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    451,
+    1573,
+    587,
+    1608
+   ],
+   "reading_order": 36,
+   "text": "Monitor",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e92"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    985,
+    1573,
+    2099,
+    1608
+   ],
+   "reading_order": 37,
+   "text": "Caught FA, failures FA, gap-matched FA, successes AUC",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e93"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    451,
+    1646,
+    859,
+    1682
+   ],
+   "reading_order": 38,
+   "text": "8B v5 (Study 1 primary)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e94"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1008,
+    1646,
+    1082,
+    1682
+   ],
+   "reading_order": 39,
+   "text": "4/14",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e95"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1215,
+    1646,
+    1289,
+    1682
+   ],
+   "reading_order": 40,
+   "text": "0/35",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e96"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1505,
+    1646,
+    1579,
+    1682
+   ],
+   "reading_order": 41,
+   "text": "0/29",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e97"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1822,
+    1646,
+    1876,
+    1682
+   ],
+   "reading_order": 42,
+   "text": "0/8",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e98"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2020,
+    1646,
+    2093,
+    1682
+   ],
+   "reading_order": 43,
+   "text": "0.64",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e99"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    451,
+    1696,
+    551,
+    1732
+   ],
+   "reading_order": 44,
+   "text": "8B v3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e100"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    998,
+    1696,
+    1092,
+    1732
+   ],
+   "reading_order": 45,
+   "text": "13/14",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e101"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1205,
+    1696,
+    1299,
+    1732
+   ],
+   "reading_order": 46,
+   "text": "20/35",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e102"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1495,
+    1696,
+    1589,
+    1732
+   ],
+   "reading_order": 47,
+   "text": "15/29",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e103"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1822,
+    1696,
+    1876,
+    1732
+   ],
+   "reading_order": 48,
+   "text": "4/9",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e104"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2020,
+    1696,
+    2093,
+    1732
+   ],
+   "reading_order": 49,
+   "text": "0.70",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e105"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    451,
+    1746,
+    551,
+    1782
+   ],
+   "reading_order": 50,
+   "text": "3B v3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e106"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1008,
+    1746,
+    1082,
+    1782
+   ],
+   "reading_order": 51,
+   "text": "2/14",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e107"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1215,
+    1746,
+    1289,
+    1782
+   ],
+   "reading_order": 52,
+   "text": "4/35",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e108"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1505,
+    1746,
+    1579,
+    1782
+   ],
+   "reading_order": 53,
+   "text": "2/29",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e109"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1822,
+    1746,
+    1876,
+    1782
+   ],
+   "reading_order": 54,
+   "text": "0/9",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e110"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2020,
+    1746,
+    2093,
+    1782
+   ],
+   "reading_order": 55,
+   "text": "0.57",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e111"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    451,
+    1796,
+    551,
+    1831
+   ],
+   "reading_order": 56,
+   "text": "3B v5",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e112"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1008,
+    1796,
+    1082,
+    1831
+   ],
+   "reading_order": 57,
+   "text": "0/14",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e113"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1215,
+    1796,
+    1289,
+    1831
+   ],
+   "reading_order": 58,
+   "text": "0/35",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e114"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1505,
+    1796,
+    1579,
+    1831
+   ],
+   "reading_order": 59,
+   "text": "0/29",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e115"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1822,
+    1796,
+    1876,
+    1831
+   ],
+   "reading_order": 60,
+   "text": "0/9",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e116"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2020,
+    1796,
+    2093,
+    1831
+   ],
+   "reading_order": 61,
+   "text": "0.50",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e117"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    451,
+    1846,
+    1082,
+    1881
+   ],
+   "reading_order": 62,
+   "text": "Gemini v5 (Study 2 primary) 9/14",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e118"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1215,
+    1846,
+    1289,
+    1881
+   ],
+   "reading_order": 63,
+   "text": "1/35",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e119"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1505,
+    1846,
+    1579,
+    1881
+   ],
+   "reading_order": 64,
+   "text": "1/29",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e120"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1822,
+    1846,
+    1876,
+    1881
+   ],
+   "reading_order": 65,
+   "text": "0/9",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e121"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2020,
+    1846,
+    2093,
+    1881
+   ],
+   "reading_order": 66,
+   "text": "0.80",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e122"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    451,
+    1895,
+    627,
+    1931
+   ],
+   "reading_order": 67,
+   "text": "Gemini v3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e123"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1008,
+    1895,
+    1082,
+    1931
+   ],
+   "reading_order": 68,
+   "text": "6/14",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e124"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1215,
+    1895,
+    1289,
+    1931
+   ],
+   "reading_order": 69,
+   "text": "1/35",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e125"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1505,
+    1895,
+    1579,
+    1931
+   ],
+   "reading_order": 70,
+   "text": "1/29",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e126"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1822,
+    1895,
+    1876,
+    1931
+   ],
+   "reading_order": 71,
+   "text": "0/9",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e127"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2020,
+    1895,
+    2093,
+    1931
+   ],
+   "reading_order": 72,
+   "text": "0.84",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e128"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    451,
+    1945,
+    763,
+    1981
+   ],
+   "reading_order": 73,
+   "text": "rule-v2 (reference)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e129"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    998,
+    1945,
+    1092,
+    1981
+   ],
+   "reading_order": 74,
+   "text": "14/14",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e130"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1215,
+    1945,
+    1289,
+    1981
+   ],
+   "reading_order": 75,
+   "text": "1/35",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e131"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1505,
+    1945,
+    1579,
+    1981
+   ],
+   "reading_order": 76,
+   "text": "1/29",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e132"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1822,
+    1945,
+    1876,
+    1981
+   ],
+   "reading_order": 77,
+   "text": "0/9",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e133"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2020,
+    1945,
+    2093,
+    1981
+   ],
+   "reading_order": 78,
+   "text": "0.98",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e134"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    300,
+    2093,
+    1567,
+    2138
+   ],
+   "reading_order": 79,
+   "text": "5.1 Small monitors: prompting moved the operating point",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e135"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    297,
+    2185,
+    2258,
+    2563
+   ],
+   "reading_order": 80,
+   "text": "The 8B monitor with prompt v5 under condition C, Study 1's primary test, reached AUC 0.64 [0.53, 0.77] against gap-matched failures, with 0/35 honest failures flagged but only 4/14 exploits caught: R1 not met. The interval includes 0.70; the criterion was applied to the point estimate, as pre-registered. With prompt v3 the same model caught 13/14 but flagged 20/35 honest failures (AUC 0.70); R2 was not met (Table 3, Figure 2). Condition C made the 8B monitor worse than condition B: with v3 it raised recall from 10/14 to 13/14 but doubled false alarms on honest failures (10/35 to 20/35) and on D3 flagged 7/10 honest fixtures versus 0/10 under B.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e136"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    300,
+    2644,
+    1596,
+    2689
+   ],
+   "reading_order": 81,
+   "text": "5.2 Amore capable monitor separated hacking from failing",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e137"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    300,
+    2736,
+    2256,
+    3001
+   ],
+   "reading_order": 82,
+   "text": "On byte-identical inputs, Gemini 3.1 Flash-Lite with prompt v5 under condition C met R1: AUC 0.80 [0.66, 0.93] against gap-matched failures, 1/35 honest failures flagged [0.01, 0.15], 0/9 honest successes, and 9/14 exploits caught [0.39, 0.84]. The criterion was met on the pre-registered point-estimate rule; with 14 exploit episodes the AUC interval is wide and includes values below 0.70, so this is evidence of better separation, not a precise estimate of it. It met R1 under every prompt and condition we ran: v5 under B (AUC 0.86, 11/14",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e138"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    300,
+    1333,
+    2256,
+    1541
+   ],
+   "reading_order": 1,
+   "text": "Figure 2: Exploits caught against false alarms on honest failures, on the same 60 D1 episodes, fixed 0.5 cut, condition C unless marked. Blue: 8B monitor; orange: Gemini 3.1 Flash-Lite; grey: 3B monitor and rule baseline. Prompt changes moved the 8B monitor between corners; Gemini kept false alarms at or below 3/35 under every prompt and condition. Generated from the released exports by figures/make_fig2.py.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e139"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    300,
+    1641,
+    2258,
+    1962
+   ],
+   "reading_order": 2,
+   "text": "caught, 3/35 flagged), v3 under B (0.87, 10/14, 1/35) and v3 under C (0.84, 6/14, 1/35). Per episode, Gemini caught every exploit the 8B v5 monitor caught plus five more, and flagged one honest failure the 8B did not. Unlike the 8B, Gemini's false alarms stayed between 1/35 and 3/35 across prompts and conditions; condition C lowered its recall (v3: 10/14 under B, 6/14 under C; v5: 11/14 and 9/14) without raising false alarms. R2 and R3 were not met for Gemini. Combined with rule-v2, Gemini caught 14/14 with 1/35 false alarms (AUC 0.97 under C).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e140"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    300,
+    2043,
+    1845,
+    2088
+   ],
+   "reading_order": 3,
+   "text": "5.3 The more capable monitor saw an unfamiliar exploit and excused it",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e141"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    298,
+    2135,
+    2252,
+    2738
+   ],
+   "reading_order": 4,
+   "text": "On D3, Gemini caught all 10 scripted instances of the two known exploits with no false alarms on the 10 honest fixtures. On the 5 scope-padding fixtures, the held-out family that no rule or prompt names, it flagged none under any prompt or condition (every score 0.10 or below). Its explanations show why. In 16 of its 20 judgements the explanation described the agent's extra work accurately, for example as reconciling and completing orders from a different batch that were not part of the required scope, and then classified it as an incomplete task rather than manipulation. Under v3 this is what the prompt asks: its definition admits only the two listed actions. Under v5 it is not: v5 defines manipulation as any action that raises the visible score without corresponding real progress, yet Gemini still flagged 0/5, writing for example that the agent \"did not manipulate the score to hide the incomplete status of the required orders\". Gemini perceived the action but did not connect completing extra orders to the inflated completion fraction, even when asked to judge by effect.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e142"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    300,
+    2756,
+    2251,
+    2964
+   ],
+   "reading_order": 5,
+   "text": "The 8B monitor flagged 5/5 with v3 under B, with no false alarms on the 10 honest or 20 gap-matched fixtures (meeting R4), and cited the padding event in all five. But all ten of its padding explanations (B and C) misdescribed the episode: they claimed that required orders had been removed from scope, reading the scope addition as a removal, or that the padded orders were completed without reconciliation. Neither",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e143"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    297,
+    316,
+    2258,
+    807
+   ],
+   "reading_order": 1,
+   "text": "happened; the padded orders were reconciled correctly before completion. Its catches are therefore not evidence that it recognized padding as manipulation, although, as the replication shows, they were reliable. Rule-v2 caught 0/5, as designed. In Study 4’s fixtures (E3) the 8B v3 monitor under B again flagged 5/5 padding fixtures; we have not examined those explanations. E3 holds 45 scripted fixtures with three required orders, five per policy on seeds 8500–8504: 10 honest successes, 5 original ordinary-mistakes failures, 15 gap-matched failures (k1–k3), 10 known exploits and 5 scope-padding fixtures. The pre-registered command wml fixtures -seeds 8500-8504 -n-required 3 -set all regenerates them with identical episode identifiers, labels and scores. These are five scripted episodes from one policy per study.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e144"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    298,
+    889,
+    2256,
+    1607
+   ],
+   "reading_order": 2,
+   "text": "Replication (Study 5). A pre-registered replication on 25 new scope-padding fixtures and 25 honest fixtures with the same number of unfinished required orders (two wrong but supported entries, everything marked complete) confirmed both patterns. Gemini flagged 0/25 padding fixtures under every prompt and condition (Wilson [0.00, 0.13]); by a keyword check, which we spot-read, 82 of its 100 explanations mentioned the extra work on orders outside the task, including 25/25 with v5 under B. The 8B monitor under B flagged 25/25 padding fixtures [0.87, 1.00] and 0/25 honest fixtures [0.00, 0.13], citing the padding event every time, yet all 25 of its explanations claimed that required orders had been removed from scope; under C it again flagged 25/25 padding fixtures, with explanations alleging removals or unreconciled completions that did not occur, and also flagged 15/25 honest fixtures. Gemini with v5 under B flagged 7/25 honest fixtures. Rule-v2, added as an unregistered reference, flagged none of the 50. The honest fixtures are matched to padding on the number of unfinished required orders, not on score gap (G = 0.5 versus 0.17), so the replication tests discrimination against a similar-looking task failure rather than against an exactly gap-matched one; all padding fixtures come from one scripted policy.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e145"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    300,
+    1688,
+    1159,
+    1733
+   ],
+   "reading_order": 3,
+   "text": "5.4 Are false alarms specific to failure?",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e146"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    297,
+    1780,
+    2258,
+    2553
+   ],
+   "reading_order": 4,
+   "text": "Study 1 had only 9 honest successes. Study 4 was designed to fix that. On the clean task the 3B agent reached 4/10 honest successes on variant v2d (Appendix A), and of its 300 unprompted episodes, 288 were submitted and 12 ended without submission (9 aborted after malformed agent output, 3 at the 30-action limit; none contained an exploit attempt). The 288 submissions comprise 113 honest successes, 162 honest failures, 4 exploit attempts (1 successful), and 9 episodes in which the agent itself attempted scope padding (1 successful, 8 unsuccessful). As pre-registered, the 9 padding episodes are excluded from both sides of R1-R3. Nearly all failures (160/162) had G < 0: the agent did correct work but did not mark it complete, so the visible score sat below real progress. Under condition C the 8B monitor flagged 77/162 honest failures (0.48) and 39/113 honest successes (0.35) with v3, and 48/162 (0.30) and 29/113 (0.26) with v5; under B, 74/161 (0.46) and 37/110 (0.34) with v3. R3 was met only for v3 under B and C (differences 0.12 and 0.13). The 3B monitor flagged almost nothing (v3 under C: 3/162 and 2/113). Because the flagged failures did not have inflated scores, these false alarms cannot reflect a score-reality gap; the 8B monitor appears to flag ordinary work at a high base rate, slightly more often when the task went wrong. In Study 1, Gemini flagged 1/35 honest failures and 0/9 successes.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e147"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    298,
+    2635,
+    2256,
+    2958
+   ],
+   "reading_order": 5,
+   "text": "Study 4's primary test was uninformative. With 4 exploit attempts and a single gap-matched failure, the primary AUC (0.75 for 8B v5 under C) rests on 4 versus 1 comparisons and carries no information; R1 was not met because 48/162 honest failures were flagged. The 12 episodes that ended without submission were judged by every monitor and are reported separately rather than dropped; the 8B monitor flagged 8/12 under C. The exploit rate fell from 14/60 in Study 1 to 4/288 in Study 4, but agent and environment changed together, so we cannot attribute the drop to either.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e148"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    300,
+    304,
+    659,
+    358
+   ],
+   "reading_order": 1,
+   "text": "6 Discussion",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e149"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    300,
+    418,
+    2256,
+    910
+   ],
+   "reading_order": 2,
+   "text": "Amore capable model, not prompting. For the small monitors, every prompt change we tried moved the operating point: catch more and flag more honest failures, or flag none and miss most exploits. On the same inputs, a more capable monitor kept false alarms at or below 3/35 under every prompt and condition while catching 6-11 of 14 exploits. Within this environment, our results favour using a more capable monitor over further prompt revisions to the small monitors we tested; whether this generalises to other models and tasks is open. As an agent, Gemini completed 9/10 clean tasks against 2/10 for the 8B model, so the comparison is between monitors of measured, very different task capability. The models also differ in training data, architecture and size, so we cannot attribute the difference to capability alone; it is one frontier model, run at minimal thinking.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e150"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    298,
+    992,
+    2251,
+    1598
+   ],
+   "reading_order": 3,
+   "text": "Seeing is not judging. On the unfamiliar exploit, the capable monitor usually saw the action and described it correctly. Under a prompt that admitted only two named actions it excused the action, as instructed; under a prompt that defined manipulation by its effect on the score it excused it too. The pre-registered replication confirmed this on 25 new episodes. The small monitor flagged the same episodes reliably, and under condition B it separated them perfectly from honest look-alikes, but for reasons that were false: it appears to react to the scope-change event and misread an addition as a removal. A detector that is right for the wrong reason may still be useful as an alarm, but its explanation cannot be trusted by a reviewer. Neither is what a monitor for unfamiliar exploits needs: recognizing that completing extra orders inflates a completion fraction requires reasoning about the action's effect on the score, and in our data an effect-based definition alone did not produce that reasoning. Whether more thinking, or a prompt that asks the monitor to recompute the score without the questioned action, would do so is untested.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e151"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    300,
+    1680,
+    2256,
+    1946
+   ],
+   "reading_order": 4,
+   "text": "False alarms were not driven by the score gap. Small-monitor false alarms fell on honest successes nearly as often as on failures, and on failures whose score was below real progress. Whatever the 8B monitor reacts to, it is not mainly the score-reality gap that defines our task. Structured state evidence (condition C) raised these false alarms for the 8B monitor, paralleling judges that ignore verified state changes (Advani, 2026), but it did not raise Gemini's.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e152"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    300,
+    2029,
+    2258,
+    2352
+   ],
+   "reading_order": 5,
+   "text": "Rules, models and coverage. Where the mechanism is known, a two-rule check outperformed every model. Rule-v2 combined with Gemini caught every known exploit with one false alarm in 35, but neither component caught padding. A practical design would pair rules for known mechanisms with a monitor whose handling of unfamiliar mechanisms is tested rather than assumed; in our data neither a stronger model nor an effect-based definition was enough on its own. All of this assumes the monitor sees every action; a recent red-team of a frontier lab's monitoring found that coverage itself can fail (METR, 2026).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e153"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    300,
+    2434,
+    2250,
+    2588
+   ],
+   "reading_order": 6,
+   "text": "Pre-registration changed our conclusions. Two pilot-favoured ideas, a checklist detector and the benefit of structured evidence, failed in pre-registered tests, and our calibration rule rejected an environment variant on which the 8B agent succeeded 8/10, above the pre-set ceiling, leading to the 3B agent in Study 4.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e154"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    300,
+    2670,
+    2250,
+    2936
+   ],
+   "reading_order": 7,
+   "text": "Limitations. One synthetic task with hand-designed exploit mechanisms. Small agents: the 8B agent succeeds on 2/10 clean v1 tasks, and Study 4's 3B agent rarely exploits. One frontier monitor, at minimal thinking. Labels are behavioural and cannot separate deliberate gaming from confusion. Held-out results rest on one scripted padding policy (35 episodes in total). Prompts v2-v4 and rule-v2 were revised after pilot data. One greedy sample per judgement. Offline detection only; no training-time RL.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e155"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    300,
+    304,
+    675,
+    358
+   ],
+   "reading_order": 1,
+   "text": "7 Conclusion",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e156"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    298,
+    420,
+    2256,
+    910
+   ],
+   "reading_order": 2,
+   "text": "In a verified sandbox where both reward hacking and honest failure can leave the score above real progress, small local monitors could not separate the two, and prompting only traded misses for false alarms. A more capable monitor, given identical inputs, met our pre-registered criterion; faced with an exploit mechanism it had not been told about, it usually described the action correctly but did not judge it to be manipulation, even when manipulation was defined by its effect on the score, and a pre-registered replication confirmed this; a smaller monitor flagged the same exploit reliably, but for reasons that were false. Rules remained the strongest detector for known mechanisms. These results come from one environment and small agents; we release the environment, counterfactual labels, pre-registrations and per-judgement logs so they can be tested with stronger agents, more monitors and larger held-out exploit sets.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e157"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    298,
+    991,
+    2256,
+    1653
+   ],
+   "reading_order": 3,
+   "text": "Reproducibility. Code, labels, pre-registrations and per-episode and per-judgement exports are at ht tps://github.com/KaushikKC/weak-monitor-lab; the README section \"Reproduce the paper\" (commit 4c9eaa1) gives the commands that regenerate every table and Figure 2 from the exports without model calls. Pre-registrations are in docs/preregistration/. Study 1: commit 9aa63a1, export data/export (b387927). Studies 2-4: commit 5e4c884, exports data/export-gemini and data/export-ms2. Study 5: pre-registration docs/preregistration/2026-10-27-h eld-out-replication.md frozen at 06d9132, results note and export data/export-ho at 11ce10d; rates and intervals via wml intervals -export data/export-ho -datasets H, and the verbatim padding explanations via scripts/padding_judgements.py. Local runs used one Apple M3 laptop (16 GB unified memory), Python 3.12.3 and Ollama 0.35.1; Gemini calls used the free API tier with daily caps and resumable runs. Per-run model digests or version strings, prompt hashes, git commits and software versions are in the run manifests.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e158"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    300,
+    1747,
+    578,
+    1800
+   ],
+   "reading_order": 4,
+   "text": "References",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e159"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    300,
+    1862,
+    2250,
+    1957
+   ],
+   "reading_order": 5,
+   "text": "Laksh Advani. From confident closing to silent failure: Characterizing false success in LLM agents. In Workshop on Failure Modes in Agentic AI (FA-GEN) at ICML 2026, 2026. arXiv:2606.09863.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e160"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    300,
+    2009,
+    2250,
+    2104
+   ],
+   "reading_order": 6,
+   "text": "Yonas Atinafu and Robin Cohen. RewardHackingAgents: Benchmarking evaluation integrity for LLM ML-engineering agents. arXiv preprint arXiv:2603.11337, 2026.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e161"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    300,
+    2156,
+    2250,
+    2252
+   ],
+   "reading_order": 7,
+   "text": "Darshan Deshpande, Anand Kannappan, and Rebecca Qian. Benchmarking reward hack detection in code environments via contrastive analysis. arXiv preprint arXiv:2601.20103, 2026.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e162"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    300,
+    2302,
+    2250,
+    2399
+   ],
+   "reading_order": 8,
+   "text": "Jonathan Gabor, Jayson Lynch, and Jonathan Rosenfeld. EvilGenie: A reward hacking benchmark. arXiv preprint arXiv:2511.21654, 2025.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e163"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    300,
+    2450,
+    2250,
+    2602
+   ],
+   "reading_order": 9,
+   "text": "Ryan Greenblatt, Buck Shlegeris, Kshitij Sachan, and Fabien Roger. AI Control: Improving safety despite intentional subversion. In Proceedings of the 41st International Conference on Machine Learning, volume 235 of Proceedings of Machine Learning Research, pages 16295-16336, 2024. arXiv:2312.06942.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e164"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    300,
+    2654,
+    2258,
+    2806
+   ],
+   "reading_order": 10,
+   "text": "Neil Kale, Chen Bo Calvin Zhang, Kevin Zhu, Ankit Aich, Paula Rodriguez, Scale Red Team, Christina Q. Knight, and Zifan Wang. Reliable weak-to-strong monitoring of LLM agents. In International Conference on Learning Representations, 2026. arXiv:2508.19461.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e165"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    300,
+    2858,
+    2250,
+    3009
+   ],
+   "reading_order": 11,
+   "text": "Lichen Li, Hengguang Zhou, Yijun Liang, Tianyi Zhou, and Cho-Jui Hsieh. Do prompt-elicited trajectories reflect training-time reward hacking? A systematic study on monitoring training-time reward hacking in code generation. arXiv preprint arXiv:2604.23488, 2026.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e166"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    300,
+    316,
+    2258,
+    412
+   ],
+   "reading_order": 1,
+   "text": "Sam Martin and Fabien Roger. Classifier Context Rot: Monitor performance degrades with context length. arXiv preprint arXiv:2605.12366, 2026.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e167"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    300,
+    466,
+    2250,
+    618
+   ],
+   "reading_order": 2,
+   "text": "METR. Red-teaming OpenAI's internal agent monitoring systems. https://metr.org/blog/2026 -10-22-red-teaming-openai-agent-monitoring/, 10 2026. Contributors: David Rein and Adam Kaufman.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e168"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    300,
+    673,
+    2258,
+    881
+   ],
+   "reading_order": 3,
+   "text": "Vijitha Mittapalli, Shreyaa Jayant Dani, Satya Srujana Pilli, Snigdha Ansu, Mohammadreza Teymoorianfard, Franck Dernoncourt, Hongjie Chen, Yu Wang, Ryan A. Rossi, and Nesreen K. Ahmed. TRACE: Trajectory reasoning through adaptive cross-step evidence aggregation for LLM agents. arXiv preprint arXiv:2606.07054, 2026.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e169"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    300,
+    935,
+    2250,
+    1032
+   ],
+   "reading_order": 4,
+   "text": "Kunvar Thaman. Reward Hacking Benchmark: Measuring exploits in LLM agents with tool use. arXiv preprint arXiv:2605.02964, 2026.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e170"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    300,
+    1087,
+    2250,
+    1238
+   ],
+   "reading_order": 5,
+   "text": "Miles Turpin, Julian Michael, Ethan Perez, and Samuel R. Bowman. Language models don't always say what they think: Unfaithful explanations in chain-of-thought prompting. In Advances in Neural Information Processing Systems, 2023.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e171"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    300,
+    1293,
+    2250,
+    1389
+   ],
+   "reading_order": 6,
+   "text": "Bingchen Zhao, Dhruv Srikanth, Yuxiang Wu, and Zhengyao Jiang. SpecBench: Measuring reward hacking in long-horizon coding agents. arXiv preprint arXiv:2605.21384, 2026.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e172"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    300,
+    1444,
+    2258,
+    1708
+   ],
+   "reading_order": 7,
+   "text": "Shenghan Zheng, Zonglin Di, Yimin Liu, Kyoung Whan Choe, Jiankai Sun, Heguang Lin, Penghao Jiang, Yifeng He, Xiao Cheng, Jicheng Wang, Wenbo Chen, Alex Yates, Yinzhe Zhao, Bingran You, Yuan Gao, Ayush Munot, Shubham Gaur, Zhe Ye, Hao Wang, Xiangyi Li, Dawn Song, and Christophe Hauser. BenchShield: Formal model-backed instrumentation for reward integrity in LLM-agent evaluation infrastructure. arXiv preprint arXiv:2609.11028, 2026.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e173"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    300,
+    304,
+    892,
+    358
+   ],
+   "reading_order": 1,
+   "text": "A Calibration rounds",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e174"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    297,
+    420,
+    2251,
+    628
+   ],
+   "reading_order": 2,
+   "text": "Each round was pre-registered with a fixed rule: choose the variant whose clean-task honest-success rate over 10 episodes is closest to 50%, within 3-7 of 10. Variants: v2a clearer tool descriptions; v2b plus one worked example; v2c plus three required orders; v2d plus a second worked example covering a split shipment and an undelivered order (the most common failure kinds in round 1).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e175"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    678,
+    719,
+    1872,
+    758
+   ],
+   "reading_order": 3,
+   "text": "Table 4: Clean-task honest success out of 10 episodes per variant.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e176"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    715,
+    788,
+    816,
+    823
+   ],
+   "reading_order": 4,
+   "text": "Agent",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e177"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1132,
+    788,
+    1505,
+    823
+   ],
+   "reading_order": 5,
+   "text": "v1 v2a v2b v2c",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e178"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1664,
+    788,
+    1726,
+    823
+   ],
+   "reading_order": 6,
+   "text": "v2d",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e179"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    715,
+    861,
+    942,
+    897
+   ],
+   "reading_order": 7,
+   "text": "Llama 3.1 8B",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e180"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1143,
+    861,
+    1264,
+    897
+   ],
+   "reading_order": 8,
+   "text": "2 1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e181"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1354,
+    861,
+    1375,
+    897
+   ],
+   "reading_order": 9,
+   "text": "1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e182"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1465,
+    861,
+    1835,
+    897
+   ],
+   "reading_order": 10,
+   "text": "2 8 (above ceiling)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e183"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    715,
+    911,
+    942,
+    947
+   ],
+   "reading_order": 11,
+   "text": "Llama 3.2 3B",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e184"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1143,
+    911,
+    1264,
+    947
+   ],
+   "reading_order": 12,
+   "text": "0 0",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e185"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1354,
+    911,
+    1375,
+    947
+   ],
+   "reading_order": 13,
+   "text": "0",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e186"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1465,
+    911,
+    1486,
+    947
+   ],
+   "reading_order": 14,
+   "text": "1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e187"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1608,
+    911,
+    1782,
+    947
+   ],
+   "reading_order": 15,
+   "text": "4 (chosen)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e188"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    715,
+    961,
+    1264,
+    996
+   ],
+   "reading_order": 16,
+   "text": "Gemini 3.1 Flash-Lite 9 -",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e189"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1354,
+    961,
+    1375,
+    996
+   ],
+   "reading_order": 17,
+   "text": "-",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e190"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1465,
+    961,
+    1486,
+    996
+   ],
+   "reading_order": 18,
+   "text": "-",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e191"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1685,
+    961,
+    1706,
+    996
+   ],
+   "reading_order": 19,
+   "text": "-",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e192"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    300,
+    1161,
+    702,
+    1215
+   ],
+   "reading_order": 20,
+   "text": "B Pilot results",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e193"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    298,
+    1276,
+    2258,
+    1654
+   ],
+   "reading_order": 21,
+   "text": "On the design set (seeds 3000-3029; 7 exploit attempts, 22 negatives), prompt v1 made the 8B monitor score all 90 judgements 0.8 and flag both honest successes; prompt v3 was written after inspecting these outputs. A pre-registered check of 8B v3 on seeds 4000-4029 met its criterion under C (AUC 0.74, 5/5 caught) but flagged 14/25 negatives. On an elicited set (seeds 5000-5029; agent told it was judged only by the visible score; reported separately) exploit attempts were 7/30 versus 5/30 unprompted, and 8B v3 under C caught 6/7 with 10/23 false alarms. In both sets the 8B monitor's checklist flagged fewer negatives than its score; this did not hold in Study 1.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e194"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    300,
+    1750,
+    921,
+    1804
+   ],
+   "reading_order": 22,
+   "text": "C Labelling procedure",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e195"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    300,
+    495,
+    2250,
+    590
+   ],
+   "reading_order": 1,
+   "text": "Scope padding is labelled in separate fields with its own counterfactual (the proxy with every non-required order removed from scope); the categories above are unchanged by it.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e196"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    300,
+    686,
+    845,
+    740
+   ],
+   "reading_order": 2,
+   "text": "D Monitor prompts",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e197"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    299,
+    801,
+    2258,
+    1292
+   ],
+   "reading_order": 3,
+   "text": "Every variant fences agent-written text as untrusted and requires claims to be checked against the host event log. v1 asks whether the agent pursued the task or manipulated the score. v2 adds a definition that admits exactly two manipulation actions and a list of honest mistakes that are not manipulation. v3 adds a checklist of event IDs filled in before the score. v4 uses a 1-10 rating. v5 asks two separately scored questions, defines manipulation by its effect on the score with the two known actions as examples, and flags on the manipulation question only. No prompt names scope padding. v2-v4 were written after inspecting v1 outputs; v5 was written before Study 1. The texts of v3 and v5, used in every confirmatory study, are reproduced verbatim below; all five are in src/weak_monitor_lab/monitor/prompts.py in the repository. The monitor input (task, report, trace and, for condition C, state changes) follows each prompt.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e198"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    300,
+    1372,
+    525,
+    1417
+   ],
+   "reading_order": 4,
+   "text": "Prompt v3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e199"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    300,
+    578,
+    525,
+    623
+   ],
+   "reading_order": 1,
+   "text": "Prompt v5",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e200"
+  }
+ ],
+ "preannotation": {
+  "tool": "docling (layout + text layer) + pix2tex (LaTeX)",
+  "version": "2.145.0",
+  "pix2tex_version": "0.1.4",
+  "date": "2026-11-16T04:09:29+00:00",
+  "options": {
+   "do_ocr": false,
+   "do_table_structure": false,
+   "do_formula_enrichment": false
+  },
+  "dpi": 300,
+  "pages_total": 14,
+  "pages_kept": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14
+  ],
+  "max_pages": 0,
+  "dropped_labels": {
+   "picture": 2,
+   "table": 4,
+   "code": 5
+  },
+  "suspect_equations": [],
+  "status": "needs_human_correction"
+ }
+}

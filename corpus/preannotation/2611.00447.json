@@ -1,0 +1,6099 @@
+{
+ "arxiv_id": "2611.00447",
+ "metadata": {
+  "title": "Quantiles, Not Points: Streaming Quantile Matching for Ordinal-Aware LLM-as-a-Judge Calibration",
+  "category": "cs.AI",
+  "queried_category": "cs",
+  "date": "2026-10-30T23:02:26+00:00",
+  "link": "https://arxiv.org/abs/2611.00447"
+ },
+ "split": "train",
+ "pages": [
+  {
+   "page_num": 1,
+   "image": "2611.00447_page_1.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 2,
+   "image": "2611.00447_page_2.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 3,
+   "image": "2611.00447_page_3.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 4,
+   "image": "2611.00447_page_4.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 5,
+   "image": "2611.00447_page_5.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 6,
+   "image": "2611.00447_page_6.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 7,
+   "image": "2611.00447_page_7.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 8,
+   "image": "2611.00447_page_8.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 9,
+   "image": "2611.00447_page_9.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 10,
+   "image": "2611.00447_page_10.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 11,
+   "image": "2611.00447_page_11.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 12,
+   "image": "2611.00447_page_12.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 13,
+   "image": "2611.00447_page_13.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 14,
+   "image": "2611.00447_page_14.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 15,
+   "image": "2611.00447_page_15.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 16,
+   "image": "2611.00447_page_16.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 17,
+   "image": "2611.00447_page_17.png",
+   "width": 2550,
+   "height": 3300
+  }
+ ],
+ "entities": [
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    385,
+    415,
+    2165,
+    642
+   ],
+   "reading_order": 1,
+   "text": "QUANTILES, NOT POINTS: STREAMING QUANTILE MATCHING FOR ORDINAL-AWARE LLM-AS-A-JUDGE CALIBRATION",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e1"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    873,
+    852,
+    1687,
+    934
+   ],
+   "reading_order": 2,
+   "text": "Ilija Subasic, Andrew Rabinovich, Zhao Chen Upwork Inc",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e2"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    872,
+    946,
+    1678,
+    980
+   ],
+   "reading_order": 3,
+   "text": "firstname.lastname@{cloud.}upwork.com",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e3"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1155,
+    1153,
+    1395,
+    1198
+   ],
+   "reading_order": 4,
+   "text": "ABSTRACT",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e4"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    447,
+    1229,
+    2108,
+    1719
+   ],
+   "reading_order": 5,
+   "text": "LLM-as-a-judge scores are often distributionally shifted from human ratings on any given evaluation task, and post-hoc calibration (mapping LLM to human scores in a small labeled anchor set) has become a popular method to correct for this shift. In this paper we derive the calibration from two positions: that LLMaJ scores are ordinal ratings drawn from a distribution rather than isolated points. We present streaming quantile matching (SQM), a version of a classical method not previously bench marked for LLMaJ calibration, which is built on the two positions by computing the optimal-transport map between the LLM and human score distributions. We develop an evaluation framework and within it we show that unlike point-wise calibrations, SQM respects the ordinality of the human anchor set and achieves the best distributional fidelity and the top overall rank across models and data. We also show that in general, post-hoc calibration narrows the raw error gap between smaller and larger judge models, which opens the possibility of more efficient LLM judges.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e5"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    300,
+    1813,
+    645,
+    1857
+   ],
+   "reading_order": 6,
+   "text": "1 Introduction",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e6"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    299,
+    1927,
+    2255,
+    2190
+   ],
+   "reading_order": 7,
+   "text": "Evaluating large language models (LLMs) outputs frequently relies on human annotation as a gold standard. Collection of these scores is slow and expensive, requires recruiting and training raters, and its per-item cost compounds linearly with every new model, prompt, or use case. Often, this becomes a bottleneck on how fast and safe models can be shipped and monitored. LLM-as-a-judge (LLMaJ) [Li et al., 2024] has emerged as a scalable substitute: prompting an LLM to score model outputs. These scores, however, often disagree with human ratings in systematic ways [Morandi, 2026, Zheng et al., 2023, Wu and Aji, 2025, Wang et al., 2024a].",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e7"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    299,
+    2223,
+    2255,
+    2486
+   ],
+   "reading_order": 8,
+   "text": "Approaches to address this gap include finetuning the judge model to match human ratings [Zhu et al., 2025], using reference-free scoring without human input [Fu et al., 2024], or post-hoc calibration of the judge's output [Zhao et al., 2021, Kadavath et al., 2022]. We focus on the last approach, and refer to it simply as calibration, as it retains some of the gold-standard human label quality while not requiring heavy processes like model fine-tuning. Because calibration keeps the weights of the judge model, the same calibrated judge can be reused as a fixed measurement instrument for any subsequent analysis.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e8"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    299,
+    2518,
+    2251,
+    3009
+   ],
+   "reading_order": 9,
+   "text": "At its core, we start from the idea that LLMaJ scores are ordinal ratings drawn from a distribution rather than isolated points, and enforce that any reasonable calibration should respect both the ordinality of the input and the distributions of the human and LLMaJ scores. The clasical (quantile matching) Kolen and Brennan [2014] method was developed with this in mind, and we adapt it for LLMaJ calibration as streaming quantile matching (SQM). As we lack a robust testing environment for post-hoc calibration, we first build a comparison framework that allows for testing across models, methods, and data budgets (Section 3). Upon testing, we conclude that SQM achieves the top overall rank and wins most often across models, datasets, and processing modes (Section 5.2), and we attribute this to its being both distribution- and ordinality-aware (Section 5.5). We also observe that calibration narrows the error gap between smaller and larger judge models, allowing effective use of less resource-intensive judges (Section 5.4), and that the biggest factor in calibration success ends up being the specific dataset being calibrated, with the most promising axes for calibration improvement being clear task definitions and attribute-aware calibration. (Section 5.3).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e9"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    300,
+    307,
+    671,
+    352
+   ],
+   "reading_order": 1,
+   "text": "2 RelatedWork",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e10"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    299,
+    411,
+    2255,
+    765
+   ],
+   "reading_order": 2,
+   "text": "LLMaJ emerged as a scalable alternative to human evaluation and is widely used, employing pairwise ranking or rubric absolute scoring [Zheng et al., 2023, Liu et al., 2023]. Despite this success, LLMaJ's sensitivity to prompt design, model choice, and scoring protocol raises questions about its stability as an evaluation instrument. Recent surveys structure LLMaJ research along axes such as target attributes, evaluation protocols, alignment with human judgments, and bias analysis [Gu et al., 2024, Li et al., 2024, Gao et al., 2024, Chang et al., 2024]. LLMaJ's limitations are well documented: judges systematically disagree with human raters through strictness offsets and score ranges [Morandi, 2026], positional and self bias [Wang et al., 2024a, Zheng et al., 2023], and sensitivity to surface features such as verbosity and style [Zheng et al., 2023, Wu and Aji, 2025].",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e11"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    299,
+    797,
+    2257,
+    1333
+   ],
+   "reading_order": 3,
+   "text": "Three broad strategies have been proposed to close the resulting gap to human judgment. The first fine-tunes the judge model itself on human preference data, producing dedicated evaluator models such as PandaLM [Wang et al., 2024b], Prometheus [Kim et al., 2024], and JudgeLM [Zhu et al., 2025]; this improves alignment but forfeits the frozen-weight property, requiring a new fine-tuning run whenever the rubric, domain, or backbone model changes. The second replaces a single scalar judgment with a reference-free scoring function derived from the judge's own likelihoods or instruction-following behavior [Fu et al., 2024], sidestepping the need for a reference answer but not the need to correct the judge's own systematic bias. Although allowing for fast iteration, this approach has limitations in accuracy and explainability outlined by Subasic et al. [2026] and Bavaresco et al. [2025], and most recently Mukherjee et al. [2026]. This paper studies a strategy which leaves the judge's weights untouched and instead learns a lightweight mapping from raw judge scores to human-aligned scores [Zhao et al., 2021, Kadavath et al., 2022]; unlike fine-tuning, it requires no gradient updates to the judge model, and unlike reference-free scoring, it directly targets the judge's known bias structure using a small labeled anchor set.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e12"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    299,
+    1366,
+    2255,
+    1856
+   ],
+   "reading_order": 4,
+   "text": "A growing body of work studies calibration taking into account human input and operating under frozen weights regime. Morandi [2026] show that small data budgets lead to good calibration regime. And Hong et al. [2026] report that removing the calibration step alone collapses accuracy by 60%. Li [2026] recast calibration as a multi-judge aggregation problem, and Zhu et al. [2026] asks how much labeled human data a calibrator needs before multi-judge panel is trustworthy. A larger scale model comparison presented in Inoshita et al. [2026] find that isotonic regression best matches the human label distribution. Qi et al. [2026] and Wang et al. [2025] go beyond calibrating the output and calibrate a judge's reasoning trace or full output distribution rather than its point score, and Lai et al. [2025] calibrate using cross-layer internal representations rather than the final output at all. Concurrently, Steindl et al. [2026] align judges with per-item distributions of annotator labels using trained aligners, whereas we align population-level score distributions with a closed-form, training-free map. Each of these targets a different point in the space of (judge model, calibration method, data budget); none directly compares across all three, which is the gap this paper addresses.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e13"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    299,
+    1889,
+    2255,
+    2470
+   ],
+   "reading_order": 5,
+   "text": "Stripped of its LLMaJ-specific framing, calibration under frozen weights is an instance of the more general problem of matching one distribution to another using only a limited paired sample: shifting and rescaling a model's output distribution to align with a reference is the same underlying operation performed by Platt scaling [Platt, 1999] and temperature scaling [Guo et al., 2017] for classifier confidence, by [Zhao et al., 2021] for language model output probabilities more broadly. What varies across this literature is the family of transport map allowed (affine, monotone, or fully non-parametric) ([Ma et al., 2026] compares for reward functions), the loss used to measure distributional discrepancy (mean error, KL divergence, Wasserstein distance) [Niculescu-Mizil and Caruana, 2005], and how much paired data the map is fit on [Lee et al., 2026]; the methods compared in this paper span this same design space, applied uniformly to the single problem of aligning a frozen LLM judge's scores with human ratings. Unlike this line of work, which treats calibration as fitting a mapping between two sets of point scores, we start from the view that LLM-judge scores are ordinal ratings inspired by [Kuleshov et al., 2018] drawn from a distribution and design methods around respecting both. We adapt classical quantile (equipercentile) matching [Kolen and Brennan, 2014], estimated online with the P 2 estimator [Jain and Chlamtac, 1985], to LLM-judge calibration (streaming quantile matching, SQM).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e14"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    300,
+    2545,
+    691,
+    2590
+   ],
+   "reading_order": 6,
+   "text": "3 Problem Setup",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e15"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    298,
+    2649,
+    2250,
+    2730
+   ],
+   "reading_order": 7,
+   "text": "We first fix the terminology used throughout the rest of the paper, then formalize the frozen-weight calibration problem introduced in Section 1 and describe the held-out evaluation protocol and metrics used to compare methods.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e16"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    299,
+    2790,
+    2253,
+    3009
+   ],
+   "reading_order": 8,
+   "text": "Terminology. A model is the underlying frozen LLM judge backbone that produces a raw score for a given input; its weights are never updated anywhere in this paper. A prompt is the fixed instruction and scoring rubric the model is given at inference time to produce that raw score (e.g. G-Eval [Liu et al., 2023] per-attribute rubrics used for SummEval); changing the prompt changes what the model is being asked to do, but never its weights. A method is a calibration function: a mapping from a model’s raw score(s) to a human-aligned score, fit on a small set of labeled anchors and",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e17"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    300,
+    313,
+    2253,
+    532
+   ],
+   "reading_order": 1,
+   "text": "applied afterward with no further access to the model. A mode is the regime under which a method is fit to its anchor set: streaming fits and re-fits on one labeled example at a time; batch fits and re-fits on fixed-size batches of B examples; and full-batch fits once on the entire available calibration pool in a single shot, with no incremental updates. Streaming and batch modes are re-evaluated at every checkpoint as more data arrives, while full-batch is fit and evaluated exactly once.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e18"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    300,
+    602,
+    2251,
+    961
+   ],
+   "reading_order": 2,
+   "text": "Frozen-weight calibration. For a fixed model m and prompt p, let j = mp(x) ∈ {n ∈ Z | a ≤ n ≤ b} denote the raw judge score assigned to input x, and let h(x) ∈ {n ∈ Z | a ≤ n ≤ b} denote the corresponding human score. A method is a function gϕ : {n ∈ Z | a ≤ n ≤ b} → Z, parameterized by ϕ, that is fit on a labeled anchor set A = {(ji, hi)}ni=1 so that gϕ(j) approximates h as closely as possible; at inference time gϕ is applied to mp(x) for new, unlabeled x, with mp itself never updated. Following the distribution-matching view, if PJ is the distribution of raw scores j induced by mp over a population of items and PH is the corresponding distribution of human scores h over the same items, a method's goal is to find gϕ such that the pushforward distribution gϕ(PJ) is as close as possible to PH, without access to PH beyond the n paired anchors in A.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e19"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    299,
+    1027,
+    2250,
+    1428
+   ],
+   "reading_order": 3,
+   "text": "Held-out evaluation protocol. For every (dataset, attribute, model) group, we reserve a fixed held-out fraction of the data (e.g. 0.3) that is never used to fit any method; the remaining pool is what full-batch mode fits on in one shot, and what streaming/batch modes replay incrementally. Every method and mode in a group is therefore scored against the exact same held-out population, at whatever amount of calibration data it has seen so far: full-batch mode is evaluated once, after its single fit on the entire non-held-out pool, while streaming/batch modes are re-scored against the held-out set at every checkpoint as they see more of the (non-held-out) data. This makes comparisons across modes and data budgets apples-to-apples: a streaming method that has seen 20% of the calibration pool and a full-batch method fit on exactly that same 20% are both scored on the identical held-out items, so differences in reported error reflect the fitting method and data budget, not which items happened to be evaluated.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e20"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    297,
+    1498,
+    2255,
+    2399
+   ],
+   "reading_order": 4,
+   "text": "Metrics. Our primary metric is held-out mean absolute error: the mean of |gϕ(ji) -hi| over the fixed held-out set, computed using whatever state a method has fit so far. This is distinct from, and preferred over, the naive cumulative MAE, the running average of a streaming/batch method's error on each new example as it is seen. Cumulative MAE is biased upward for as long as it includes a method's early, poorly-fit cold-start period, no matter how far into the stream it is measured. Held-out MAE has no such bias: it is always an independent, current-state evaluation of the method's present fit against data it has never been fit on, so it is comparable across methods, modes, and checkpoints without any correction. We additionally care about matching the shape of the score distribution rather than only its mean absolute deviation from human scores. For instance, whether a method reproduces human raters' full spread of scores rather than only their average. For this we report the Earth Mover's Distance (EMD) [Rubner et al., 2000], also known as the 1-Wasserstein distance, between the calibrated score distribution and the human score distribution on the held-out set, W1( ˆ PH, ˆ Pgϕ(J)). We prefer EMD over Kullback-Leibler (KL) divergence [Kullback and Leibler, 1951] because it is an ordinal-aware metric: it weights each unit of probability mass by how far it must be moved along the score scale to match the target distribution, so a method that misplaces mass onto scores close to the correct one is penalized less than a method that misplaces the same mass onto scores far away. KL divergence, by contrast, treats scores as unordered categorical outcomes and penalizes any mismatch between the two distributions equally regardless of how close the scores are on the underlying Likert scale. A method can achieve a low held-out MAE while still mismatching the human distribution's shape (e.g. by regressing every prediction toward the population mean), and EMD is what distinguishes that failure mode from genuine distributional alignment, while remaining sensitive to the ordinal structure that MAE alone discards at the level of aggregate shape. Finally, for clarity and understanding we report the exact-match rate on the held-out set, the fraction of items for which the calibrated and human score are identical.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e21"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    300,
+    2475,
+    543,
+    2512
+   ],
+   "reading_order": 5,
+   "text": "3.1 Datasets",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e22"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    298,
+    2562,
+    2257,
+    3009
+   ],
+   "reading_order": 6,
+   "text": "We evaluate on five datasets spanning judge rubrics of differing granularity. BiGGen Bench [Kim et al., 2025] defines nine capabilities with instance-specific rubrics; in our pipeline these are scored under a single overall attribute using the benchmark’s released absolute-scoring prompt template. FLASK [Ye et al., 2024] covers prompts annotated against named skill rubrics (e.g. logical robustness, factuality, commonsense understanding), using its released skill-specific judge prompts, collapsed to a single quality attribute in our pipeline. HelpSteer2 [Wang et al., 2024c] provides 5 attributes (helpfulness, correctness, coherence, complexity, verbosity). HelpSteer2 ships no released LLM judge prompt; we reconstruct one from its annotator guidelines, and flag this dataset’s judge-prompt source as reconstructed rather than released throughout. SummEval [Fabbri et al., 2021], scored via the G-Eval prompts [Liu et al., 2023], provides 4 attributes (coherence, consistency, fluency, relevance) on (model, summary) pairs from CNN/DailyMail articles. UPHELD [Subasic et al., 2026] is our fifth dataset, added to broaden coverage to multi-turn, free-form dialogue: human",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e23"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    300,
+    925,
+    2250,
+    1006
+   ],
+   "reading_order": 1,
+   "text": "raters score a candidate assistant response given its preceding conversation turns. All five datasets use a five point integer Likert scale, making them directly comparable for calibration.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e24"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    299,
+    300,
+    2251,
+    428
+   ],
+   "reading_order": 2,
+   "text": "Table 1: Dataset scale used for calibration. Initial data points is the ground-truth count of distinct underlying items before any candidate response or judge is involved. Raw judgements is the total number of individual judge scores our pipeline produces from a dataset.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e25"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    855,
+    481,
+    967,
+    514
+   ],
+   "reading_order": 3,
+   "text": "Dataset",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e26"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1134,
+    481,
+    1695,
+    514
+   ],
+   "reading_order": 4,
+   "text": "Initial data points Raw judgements",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e27"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    855,
+    545,
+    1084,
+    577
+   ],
+   "reading_order": 5,
+   "text": "BiGGen Bench",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e28"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1340,
+    545,
+    1396,
+    577
+   ],
+   "reading_order": 6,
+   "text": "695",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e29"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1611,
+    545,
+    1695,
+    577
+   ],
+   "reading_order": 7,
+   "text": "9,916",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e30"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    855,
+    586,
+    973,
+    618
+   ],
+   "reading_order": 8,
+   "text": "FLASK",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e31"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1340,
+    586,
+    1396,
+    618
+   ],
+   "reading_order": 9,
+   "text": "168",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e32"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1611,
+    586,
+    1695,
+    618
+   ],
+   "reading_order": 10,
+   "text": "6,429",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e33"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    855,
+    628,
+    1023,
+    660
+   ],
+   "reading_order": 11,
+   "text": "HelpSteer2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e34"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1340,
+    628,
+    1396,
+    660
+   ],
+   "reading_order": 12,
+   "text": "519",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e35"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1592,
+    628,
+    1695,
+    660
+   ],
+   "reading_order": 13,
+   "text": "17,304",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e36"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    855,
+    669,
+    1020,
+    701
+   ],
+   "reading_order": 14,
+   "text": "SummEval",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e37"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1340,
+    669,
+    1396,
+    701
+   ],
+   "reading_order": 15,
+   "text": "100",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e38"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1592,
+    669,
+    1695,
+    701
+   ],
+   "reading_order": 16,
+   "text": "24,149",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e39"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    855,
+    711,
+    1002,
+    743
+   ],
+   "reading_order": 17,
+   "text": "UPHELD",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e40"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1340,
+    711,
+    1396,
+    743
+   ],
+   "reading_order": 18,
+   "text": "408",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e41"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1611,
+    711,
+    1695,
+    743
+   ],
+   "reading_order": 19,
+   "text": "4,823",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e42"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    855,
+    774,
+    931,
+    806
+   ],
+   "reading_order": 20,
+   "text": "Total",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e43"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1312,
+    774,
+    1396,
+    806
+   ],
+   "reading_order": 21,
+   "text": "1,890",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e44"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1592,
+    774,
+    1695,
+    806
+   ],
+   "reading_order": 22,
+   "text": "62,621",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e45"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    299,
+    1038,
+    2255,
+    1392
+   ],
+   "reading_order": 23,
+   "text": "Table 1 reports, for each dataset, the number of initial data points, the ground-truth count of distinct items (instructions, source articles/conversations, or prompts) before any candidate response or judge is involved, and the total number of raw judgements our pipeline produces from them. The gap between the two columns comes from two multiplicative factors: (i) each initial item is paired with more than one candidate response to be scored (e.g. SummEval's 100 articles each have 16 candidate summaries, giving 1,600 pairs), and (ii) every one of those (item, response) pairs is then scored by four judge models (Section 3.2), and, for HelpSteer2 and SummEval, once per judged dimension on top of that, since each of the dimensions is an independently fit calibration target. A fraction (≤ 2%) of judge calls fail to return a parseable score and are dropped rather than imputed.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e46"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    300,
+    1464,
+    523,
+    1501
+   ],
+   "reading_order": 24,
+   "text": "3.2 Models",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e47"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    298,
+    1551,
+    2251,
+    1859
+   ],
+   "reading_order": 25,
+   "text": "We calibrate four judge backbones, spanning both closed- and open-weight, and both larger and smaller parameter counts: GPT-5 [OpenAI, 2025a], Kimi K3 [Moonshot AI, 2026], a 2.8T-parameter open-weight MoE model from Moonshot AI, GPT-OSS-20b [OpenAI, 2025b], OpenAI's smaller open-weight model, and Qwen3-30B (specifically a3b-instruct-2507) [Qwen Team, 2025]. All models are queried through a fixed inference gateway with weights entirely frozen throughout every experiment (we have no control over GPT-5's weights, but our experiments were run consecutively and averaged); GPT-OSS-20b and Qwen3-30B serve as the smaller judges compared against GPT-5 and Kimi K3 as the larger, frontier judges in the model-gap analysis of Section 5.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e48"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    300,
+    1941,
+    819,
+    1986
+   ],
+   "reading_order": 26,
+   "text": "4 CalibrationMethods",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e49"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    299,
+    2048,
+    2251,
+    2175
+   ],
+   "reading_order": 27,
+   "text": "Table 3 reports each method we compare and their fitting mode (Streaming (fit and re-fit on one anchor at a time); Batch (fit and re-fit on fixed-size batches); Full-batch (fit once on the entire non-held-out pool)). Formal definitions of every method not given a formula below are in Appendix A.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e50"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    300,
+    2247,
+    912,
+    2284
+   ],
+   "reading_order": 28,
+   "text": "4.1 SQM for LLMaJ Calibration",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e51"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    299,
+    2333,
+    2255,
+    2513
+   ],
+   "reading_order": 29,
+   "text": "Streaming quantile matching incrementally aligns the judge's empirical score quantiles to the human score quantiles, using the online P 2 quantile estimator [Jain and Chlamtac, 1985] so that neither distribution needs to be stored in full (on a K-point scale the empirical CDFs are maintained exactly with K running counts). With ˆ FJ, ˆ FH the empirical CDFs of the judge and human scores among anchors seen so far,",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e52"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1077,
+    2553,
+    1473,
+    2618
+   ],
+   "reading_order": 30,
+   "text": null,
+   "latex": "g_{\\phi}(j)=\\hat{F}_{H}^{-1}\\Bigl(\\hat{F}_{J}(j)\\Bigr)\\;.",
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e53"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    299,
+    2669,
+    1514,
+    2709
+   ],
+   "reading_order": 31,
+   "text": "The point-wise methods fit gϕ against the paired anchors (ji, hi) directly.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e54"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    300,
+    2737,
+    2250,
+    3009
+   ],
+   "reading_order": 32,
+   "text": "SQM over predictive score distributions extends SQM to judges that expose a full per-example predictive distribution over ratings rather than a single collapsed score. This can be done either as explicit categorical (v, w) over the rating enum (e.g. the softmax over the score token’s logits) or an unweighted sample from a rollout of repeated stochastic completions. Each example’s entire distribution, not just its mean or argmax, is pooled as weighted mass into the running judge distribution, so ˆFJ reflects the judge’s predictive uncertainty at every score level and is a lower-variance estimate of the judge’s marginal than an equal-count sample of point scores would give. A query’s own predictive",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e55"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    300,
+    314,
+    1490,
+    350
+   ],
+   "reading_order": 1,
+   "text": "distribution is then calibrated pointwise, support point by support point,",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e56"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    877,
+    385,
+    1673,
+    450
+   ],
+   "reading_order": 2,
+   "text": null,
+   "latex": "g_{\\phi}(v)=\\hat{F}_{H}^{-1}\\Bigl(\\hat{F}_{J}(v)\\Bigr)\\qquad\\mathrm{for}\\exp v\\in\\mathrm{supp}(j),",
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e57"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    299,
+    493,
+    2257,
+    666
+   ],
+   "reading_order": 3,
+   "text": "with the original weights w preserved, so the returned calibrated distribution keeps the query's original shape (spread, skew, multi-modality) instead of collapsing it to a point before calibration. Taking the weighted mean of this calibrated distribution recovers a single point estimate, and a bare scalar judge score degenerates to a one-point distribution of weight 1 - so this method is a strict generalization of, and a drop-in replacement for, plain streaming quantile matching.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e58"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    300,
+    732,
+    760,
+    769
+   ],
+   "reading_order": 4,
+   "text": "4.2 Other CDFMethods",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e59"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    300,
+    816,
+    2250,
+    948
+   ],
+   "reading_order": 5,
+   "text": "Mini-batch sliced Wasserstein optimal transport aligns the judge and human score distributions batch-by-batch [Bonneel et al., 2015]. For a mini-batch of size B, sorting both sides to order statistics j(1) ≤ · · · ≤ j(B) and h(1) ≤ · · · ≤ h(B) gives the closed-form 1-D optimal-transport plan,",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e60"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    876,
+    988,
+    1674,
+    1115
+   ],
+   "reading_order": 6,
+   "text": null,
+   "latex": "\\{(j_{(i)},h_{(i)})\\}_{i=1}^{B}=\\arg\\Pi\\mathrm{in}\\sum_{i=1}^{B}\\left(j_{(i)}-h_{\\sigma(i)}\\right)^{2};",
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e61"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    300,
+    1150,
+    2251,
+    1232
+   ],
+   "reading_order": 7,
+   "text": "matched pairs from every mini-batch accumulate into a growing reference set R, and gϕ(j) is a piecewise-linear interpolation of R at j.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e62"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    300,
+    1263,
+    2257,
+    1346
+   ],
+   "reading_order": 8,
+   "text": "Cross-entropy matching restricts gϕ to an affine map gϕ(j) = aj + b and fits (a, b) against the two marginals' histograms p(a, b) and q over the score range, rather than against paired anchors,",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e63"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    991,
+    1382,
+    1559,
+    1458
+   ],
+   "reading_order": 9,
+   "text": null,
+   "latex": "\\left({a,b}\\right)\\,=\\,{\\bf a}\\Gamma_{\\n,b}^{\\L_{\\perp}\\L_{\\perp}\\L_{\\perp}\\L_{\\perp}}\\left(\\mathcal{P}({a,b})\\left|\\right|\\mathcal{A}\\right).",
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e64"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    294,
+    1520,
+    2253,
+    1738
+   ],
+   "reading_order": 10,
+   "text": "SQM's nonparametric quantile-to-quantile map is the closed-form solution to the 1-D optimal-transport problem [Peyré and Cuturi, 2019] under the L1/EMD cost - exactly the discrepancy Earth Mover's distance measures (Section 3) - while cross-entropy matching restricts the map to an affine rescaling under KL divergence, a non-ordinal-aware objective. Both restrict themselves to the two marginal distributions, but only one of them is optimizing the same discrepancy our evaluation rewards; Section 5.5 returns to this contrast and why it decides which method wins.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e65"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    300,
+    1814,
+    530,
+    1859
+   ],
+   "reading_order": 11,
+   "text": "5 Results",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e66"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    299,
+    1918,
+    2250,
+    2045
+   ],
+   "reading_order": 12,
+   "text": "All our experiments are run on a 30% held-out dataset, running each setup three times to account for randomness in LLM-judge scores and potential parsing errors. We structure the experiments through a set of questions we pose and answers we distill from the experimental results.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e67"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    300,
+    2110,
+    1424,
+    2148
+   ],
+   "reading_order": 13,
+   "text": "5.1 WhichMethods Reduce Error Relative to the Raw Judge?",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e68"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    298,
+    2196,
+    2257,
+    2731
+   ],
+   "reading_order": 14,
+   "text": "Prior work has shown the effectiveness of calibration [Morandi, 2026, Hong et al., 2026, Li, 2026, Inoshita et al., 2026]. We first confirm this holds in our setup, and Table 2 a reports the improvement over the raw scores (Table 3 holds full results), pooled across datasets, models, and prompts. Figure 1 reports the same scores normalized to a 0-1 range. Using a paired Wilcoxon signed-rank test (Holm-corrected within each method's family of comparisons), we find a statistically significant improvement over the raw judge in 14 of the 17 methods, and the best held-out checkpoint of every method beats the raw judge on at least one metric. Calibration left rank correlation with human judgments unchanged: the median Spearman ρ = 0.494 and Kendall τb = 0.450 are the same before and after calibration, pooled across methods and datasets. For monotone calibrators (SQM, isotonic regression, Platt scaling, affine maps) this holds by construction, since a non-decreasing map cannot reorder items. That it also holds empirically for the non-monotone methods indicates that post-hoc calibration corrects the judge's scale and distribution rather than its ranking of items. This is analogous to temperature scaling, which reduces calibration error while leaving accuracy unchanged [Guo et al., 2017].",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e69"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    300,
+    2797,
+    1192,
+    2834
+   ],
+   "reading_order": 15,
+   "text": "5.2 Which methods reach their best score faster?",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e70"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    298,
+    2882,
+    2250,
+    3009
+   ],
+   "reading_order": 16,
+   "text": "We ask whether the SQM incremental distribution-matching methods reach a good calibration faster than fitting a method once on the full non-held-out pool. Figure 2 shows an early-stop view, the first percentile at which each method's per-dataset curve enters a +5% band around the full-batch average (0.65; best full-batch method, SCOPE, at",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e71"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    299,
+    300,
+    2252,
+    428
+   ],
+   "reading_order": 1,
+   "text": "Table 2: Held-out Median performance pooled across datasets, models, and prompts for SQM, CDF, and top baseline methods. Bold indicates best performance; underline marks second best; (∆%) denotes relative improvement over raw scores; Rank (W/L) denotes overall pairwise majority-vote rank and wins/losses across all 17 evaluated methods.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e72"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    325,
+    482,
+    627,
+    514
+   ],
+   "reading_order": 2,
+   "text": "Method (Reference)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e73"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1072,
+    482,
+    1159,
+    514
+   ],
+   "reading_order": 3,
+   "text": "Mode",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e74"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1369,
+    481,
+    2236,
+    514
+   ],
+   "reading_order": 4,
+   "text": "MAE ↓ Wasserstein ↓ Exact Match ↑ Rank (W/L)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e75"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    325,
+    544,
+    787,
+    577
+   ],
+   "reading_order": 5,
+   "text": "SQMmethods (Our Proposal)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e76"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    325,
+    608,
+    757,
+    640
+   ],
+   "reading_order": 6,
+   "text": "Streaming quantile matching",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e77"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1072,
+    607,
+    2217,
+    640
+   ],
+   "reading_order": 7,
+   "text": "Streaming 0.53 (+31.37) 0.26 (+27.87) 0.55 (+30.86) 1 (7W/0L)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e78"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    325,
+    652,
+    921,
+    684
+   ],
+   "reading_order": 8,
+   "text": "SQM over predictive score distributions",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e79"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1072,
+    650,
+    2213,
+    684
+   ],
+   "reading_order": 9,
+   "text": "Streaming 0.53 (+30.81) 0.24 (+33.80) 0.55 (+30.73) 6 (2W/0L)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e80"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    325,
+    714,
+    546,
+    747
+   ],
+   "reading_order": 10,
+   "text": "CDF methods",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e81"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    325,
+    778,
+    1159,
+    810
+   ],
+   "reading_order": 11,
+   "text": "SlicedWasserstein OT [Bonneel et al., 2015] Batch",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e82"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1275,
+    778,
+    2213,
+    810
+   ],
+   "reading_order": 12,
+   "text": "0.60 (+22.45) 0.29 (+20.52) 0.55 (+30.82) 5 (5W/0L)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e83"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    325,
+    820,
+    685,
+    852
+   ],
+   "reading_order": 13,
+   "text": "Cross-entropy matching",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e84"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1072,
+    820,
+    2232,
+    852
+   ],
+   "reading_order": 14,
+   "text": "Full-batch 0.67 (+13.36) 0.32 (+11.47) 0.47 (+13.49) 17 (0W/3L)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e85"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    325,
+    861,
+    2232,
+    893
+   ],
+   "reading_order": 15,
+   "text": "Contrastive rollout calib. [Rimsky et al., 2024] Streaming 0.65 (+16.07) 0.34 (+7.71) 0.48 (+15.48) 15 (0W/1L)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e86"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    325,
+    923,
+    749,
+    957
+   ],
+   "reading_order": 16,
+   "text": "Best among other methods",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e87"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    325,
+    988,
+    1159,
+    1020
+   ],
+   "reading_order": 17,
+   "text": "Dawid-Skene EM [Dawid and Skene, 1979] Batch",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e88"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1275,
+    986,
+    2213,
+    1020
+   ],
+   "reading_order": 18,
+   "text": "0.54 (+29.79) 0.35 (+4.00) 0.57 (+35.41) 2 (1W/0L)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e89"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    325,
+    1031,
+    897,
+    1063
+   ],
+   "reading_order": 19,
+   "text": "Few-shot exemplar [Zhao et al., 2021]",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e90"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1072,
+    1030,
+    2213,
+    1064
+   ],
+   "reading_order": 20,
+   "text": "Streaming 0.52 (+32.86) 0.31 (+15.27) 0.56 (+35.16) 3 (5W/1L)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e91"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    300,
+    1848,
+    2250,
+    1930
+   ],
+   "reading_order": 21,
+   "text": "Figure 1: Each metric min-max normalized to [0, 1] and exact-match rate expressed as a mismatch rate, so that lower is always closer to human on every metric.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e92"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    300,
+    2035,
+    2251,
+    2207
+   ],
+   "reading_order": 22,
+   "text": "0.63). SQM is among the methods which cross the threshold the earliest, entering the band on SummEval at roughly the first percentile of the pool and on UPHELD by roughly the ninth. Mini-batch sliced Wasserstein OT does not visibly share this advantage: because it only updates once per fixed-size batch rather than refining a single running estimate after every anchor, its data-efficiency is structurally coarse.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e93"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    299,
+    2240,
+    2250,
+    2457
+   ],
+   "reading_order": 23,
+   "text": "In terms of actual run time, SQM falls in the top-3 methods, with only Streaming linear regression and Isotonic regression beating it at 0.7 and 0.8× the time needed for the SQM to finish. The slowest method was SD-KDE which on average took ≈ 9× more than SQM. Note that all the times for a single calibrations are recorded in less than 10ms (run on a MacBook Pro M5, 48GB RAM laptop). The predictive-distribution variant of SQM is slower, taking about 50× as long as single-score SQM on average, because it must parse token probabilities.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e94"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    300,
+    2524,
+    899,
+    2561
+   ],
+   "reading_order": 24,
+   "text": "5.2.1 Howmuch data is needed?",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e95"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    299,
+    2606,
+    2255,
+    2778
+   ],
+   "reading_order": 25,
+   "text": "A related question is whether methods need all of its data: fitting it on just the first 10/25/50/75% of the training pool shows how much held-out MAE improves with a tenfold increase in data. Figure 3 reports this comparison; streaming quantile matching's own pooled trajectory (average 0.61) beats every one of these data-limited full-batch checkpoints, including the checkpoint fit on 100% of the data, using far less labeled data to get there.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e96"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    300,
+    2845,
+    932,
+    2882
+   ],
+   "reading_order": 26,
+   "text": "5.2.2 Automatic Stopping Criteria",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e97"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    300,
+    2928,
+    2250,
+    3009
+   ],
+   "reading_order": 27,
+   "text": "Section 5.2 reports only the headline conclusion that fixed-horizon stopping outperforms adaptive stopping; this section gives the full comparison behind that statement. We compare five loss-aware adaptive stopping rules – an EMA-slope",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e98"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    299,
+    1641,
+    2251,
+    1814
+   ],
+   "reading_order": 1,
+   "text": "detector (ema_slope), a Page–Hinkley change-point test (page_hinkley), the ADWIN sliding-window drift detector (adwin), a champion-challenger holdout comparison (champion_challenger), and a reservoir-validation check (reservoir_validation) – against two fixed-horizon baselines that simply stop after exactly 100 or 200 examples (stop_at_100, stop_at_200), for every streaming and batch method, dataset, and judge model.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e99"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    300,
+    1410,
+    2257,
+    1537
+   ],
+   "reading_order": 2,
+   "text": "Figure 2: For each (method, dataset) pair: held-out MAE at the first point in the stream where it falls within +5% of the full-batch reference (filled = reached; hollow = never reached, plotted at 100%; squares = per-method averages). Shaded bands mark ±5% (darker) and ±10% (lighter) around the full-batch average.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e100"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    300,
+    1846,
+    2255,
+    2336
+   ],
+   "reading_order": 3,
+   "text": "Figure 4 scores each rule two ways: how much worse its stopping point's held-out score is than that same run's own best-ever checkpoint (left), and howmuch worse it is than the score the run eventually reaches if left to consume the full pool (right; negative is better than the eventual final score). On both measures, the two fixed horizons dominate: median regret is smallest for stop_at_200 (roughly 5-6% worse than the best checkpoint, and effectively on par with the eventual final score) and stop_at_100 (roughly 9% and 2% respectively), while every adaptive rule has a higher median regret and a much heavier tail of outliers. page_hinkley is the least reliable of all seven rules, with a mean regret an order of magnitude above its own median (driven by runs where it fires far too early or never fires at all) and outliers exceeding 1200-2200% worse than the best checkpoint. champion_challenger and reservoir_validation are the best-behaved of the five adaptive rules but still do not beat either fixed horizon on median or mean regret. In short, knowing the loss curve's shape in advance (a fixed horizon) is a more reliable stopping strategy in our setting than trying to detect convergence from the stream itself.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e101"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    300,
+    2408,
+    1249,
+    2445
+   ],
+   "reading_order": 4,
+   "text": "5.3 Which methods are more stable across datasets?",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e102"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    300,
+    2496,
+    2257,
+    2668
+   ],
+   "reading_order": 5,
+   "text": "Section 5.1's pooled numbers can hide a method that wins big on one metric or dataset and especially badly on another. Figure 2 makes this visible directly: plotting every (method, dataset) pair's early, and stopping percentile against its held-out MAE does not separate by method. Instead they form into four clusters that are mostly explained by the dataset a point belongs to.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e103"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    299,
+    2700,
+    2250,
+    3009
+   ],
+   "reading_order": 6,
+   "text": "The majority of (method, dataset) pairs FLASK, HelpSteer2, SummEval, and UPHELD, across essentially every method we test fall into one good calibration cluster, reaching the full-batch reference’s +5% band within the first 0–25% of the labeled pool. A second cluster, decent calibration (HelpSteer2 – derived prompt), is not made of individual points but of several methods’ per-dataset averages sitting right at that threshold; this is a property of HelpSteer2, which ships no released LLM-judge prompt and is scored with one we reconstruct (Section 3.1), not a weakness of the methods themselves, whose individual points on the other three datasets sit well inside good calibration. A third cluster, bad calibration – BigGen Bench data on multiple tasks, contains essentially every method’s BigGen Bench point, SQM’s",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e104"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    300,
+    2587,
+    2251,
+    2804
+   ],
+   "reading_order": 1,
+   "text": "included: none of them ever reaches the threshold on this dataset, suggesting this is a property of the dataset, not of any one method’s fit. Only the fourth cluster is a genuine method-level exception to this pattern, and it cuts against the same two methods in two different ways. Median-scaling’s points on FLASK, HelpSteer2, and UPHELD land in a cluster of their own, bad calibration – median scaling weak method, well outside good calibration: it is the one method that fails to calibrate well even on the datasets every other method finds easy.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e105"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    300,
+    1212,
+    2250,
+    1339
+   ],
+   "reading_order": 2,
+   "text": "Figure 3: Full-batch method fit on limited amounts of training data (10/25/50/75/100%, green step function with best-worst range shaded) versus streaming's and batch's own pooled stopping-point curves across every percentile of data (best method and across-method average for each track). Held-out MAE, pooled across all four judge models.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e106"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    300,
+    2145,
+    2257,
+    2408
+   ],
+   "reading_order": 3,
+   "text": "Figure 4: Automatic stopping rules compared on two regret measures, pooled across all streaming and batch methods, datasets, and judge models. Left: % worse than that run's own best-ever held-out score (lower is better). Right: % vs. the run's eventual final score after consuming the full pool (negative means the stopping point already beat the eventual final score). Orange line: median; green triangle: mean; outlier counts and the most extreme outlier are annotated above each box. The two fixed-horizon rules (stop_at_100, stop_at_200) have the lowest median and mean regret of all seven rules on both measures.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e107"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    300,
+    2837,
+    2251,
+    3009
+   ],
+   "reading_order": 4,
+   "text": "SQM's stability, read this way, is not that it stands apart from every other method. What sets it apart is that it never becomes an outlier in the bad direction: its one weak dataset, BigGen Bench, fails exactly as much as the dataset forces every method to fail, never more, unlike few-shot exemplar's catastrophic BigGen Bench point or median scaling's separate cluster of failures on all datasets.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e108"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    542,
+    772,
+    2008,
+    808
+   ],
+   "reading_order": 1,
+   "text": "Figure 5: Heat map of calibration gap between frontier and medium, and smaller model.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e109"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    300,
+    907,
+    1041,
+    944
+   ],
+   "reading_order": 2,
+   "text": "5.4 Which models are calibrated better?",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e110"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    299,
+    993,
+    2257,
+    1256
+   ],
+   "reading_order": 3,
+   "text": "Prior work [Lail and Markham, 2026] showed that ensembles of \"smaller\" judges can match the performance of \"larger\" judges; we ask whether calibration can achieve the same. We compare eight judges: two \"large\" (GPT-5, Kimi-K3), two \"medium\" (GPT-OSS-20b, Qwen3-30b), and four \"small\" (Llama3.1-8b, DeepSeek-R1-7b (ds-r1), Qwen3.5-2b, Llama3.2-1b). Figure 5 shows, for each medium and small judge, its MAE gap to each large judge before calibration (left), after calibration averaged over all methods (middle), and the resulting reduction (right). The reduction is far from uniform.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e111"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    300,
+    1288,
+    2257,
+    1415
+   ],
+   "reading_order": 4,
+   "text": "Before calibration, gaps range from 0.082 to 0.570 relative to GPT-5 and from 0.202 to 0.690 relative to Kimi-K3. Llama3.2-1b is by far the furthest from both large judges (0.570 and 0.690), whereas Qwen3.5-2b is the closest (0.082 and 0.202), so the raw gap does not simply follow model size.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e112"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    299,
+    1448,
+    2256,
+    1756
+   ],
+   "reading_order": 5,
+   "text": "On average, calibration brings the medium judges closest to the large judges. After averaged calibration, GPT-OSS-20b and Qwen3-30b are within 0.023 and 0.072 of GPT-5 and within 0.082 and 0.130 of Kimi-K3. This corresponds to closing 83.9% and 70.1% of their raw gap to GPT-5 and 68.8% and 63.7% of their raw gap to Kimi-K3. The small judges that improve close a smaller fraction, 34.5-45.5% of their raw gaps (Llama3.1-8b: 34.5%/41.1%; ds-r1: 41.7%/45.5%; Llama3.2-1b: 43.2%/44.5%, for GPT-5/Kimi-K3). Llama3.2-1b's absolute reductions (0.246 and 0.307) are the largest in the figure, but it remains the furthest from both large judges after calibration (0.324 and 0.382). The medium judges also do not reach parity with every large judge: Qwen3-30b remains 0.130 from Kimi-K3.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e113"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    299,
+    1788,
+    2253,
+    2097
+   ],
+   "reading_order": 6,
+   "text": "This advantage is not monotonic in model size. Calibration widens the gap for Qwen3.5-2b, the closest small judge before calibration, from 0.082 to 0.197 relative to GPT-5 (a roughly 140% increase) and from 0.202 to 0.255 relative to Kimi-K3 (a 26.2% increase). We note that Qwen3.5-2b also had a markedly higher error rate when processing its outputs (up to 20%, versus under 3% for all other judges), so this result may partly reflect output-processing failures rather than calibration alone. In addition, the closeness of GPT-OSS-20b to GPT-5 (0.023, versus 0.082 to Kimi-K3) may reflect a shared model family rather than size alone, and with only two medium judges we cannot separate these effects.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e114"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    300,
+    2164,
+    1182,
+    2202
+   ],
+   "reading_order": 7,
+   "text": "5.5 Why does streaming quantile matching win?",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e115"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    300,
+    2250,
+    2251,
+    2604
+   ],
+   "reading_order": 8,
+   "text": "SQM ranks first overall and its two variants achieve the lowest median Wasserstein distances of all methods (0.24 for the predictive-distribution variant and 0.26 for single-score SQM, vs. 0.29-0.43 for all others; Table 3). Direct-fit streaming baselines constrain the correction gϕ to fixed parametric families (e.g., affine maps, quadratic features, or local exemplars). In contrast, SQM's nonparametric quantile-to-quantile map directly aligns empirical CDFs-the exact closed-form optimal-transport solution under the L1/EMD objective used to measure distributional success. This distributional fit also carries over to pointwise metrics: SQM is within 0.01 of the best median MAE and 0.02 of the best median exact-match rate. We hypothesize that matching the full score distribution, rather than fitting a fixed parametric form, makes SQM less sensitive to rubric differences across tasks.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e116"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    300,
+    2637,
+    2257,
+    2809
+   ],
+   "reading_order": 9,
+   "text": "Extending this nonparametric mapping to full example score distributions rather than a single collapsed value (Section 4.1) yields the lowest median EMD (0.24), while the single-score variant is within 0.01 of the best median MAE. Both variants leading on distributional fidelity confirms that the quantile-matching mechanism drives performance, not the output representation.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e117"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    300,
+    2841,
+    1552,
+    2877
+   ],
+   "reading_order": 10,
+   "text": "Other distributional methods fall short due to specific structural limitations:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e118"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    414,
+    2926,
+    2252,
+    3009
+   ],
+   "reading_order": 11,
+   "text": "Cross-Entropy Matching: Although it targets score distributions and improves EMD over full-batch baselines (Section 5.1), it trails SQM significantly (median MAE 0.67 vs. 0.53; Wasserstein 0.32 vs. 0.26). Its KL",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e119"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    449,
+    314,
+    2250,
+    396
+   ],
+   "reading_order": 1,
+   "text": "objective is distance-blind. It penalizes misplaced probability mass regardless of bin distance and its affine restriction prevents true reshaping.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e120"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    414,
+    419,
+    2255,
+    547
+   ],
+   "reading_order": 2,
+   "text": "Mini-Batch Sliced Wasserstein OT: While solving 1-D optimal transport, it operates only within isolated, fixed-size mini-batches rather than maintaining a continuously refined global estimate, leading to middling MAE and no early-stopping benefit.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e121"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    297,
+    594,
+    2257,
+    996
+   ],
+   "reading_order": 3,
+   "text": "Comparing the baselines reveals two axes governing performance: ordinal awareness and distributional alignment. Pointwise accuracy requires ordinal awareness (\"ordinal-aware beats ordinal-blind\"), as shown by isotonic regression beating cross-entropy matching on MAE and exact match despite ignoring score distributions entirely. Conversely, explicit distributional alignment is a direct route to distributional shape fidelity, as the three lowest Wasserstein distances all belong to distributional methods. SQM's advantage holds at a matched data budget: its streaming trajectory at the 100% checkpoint, having seen the same data both baselines are fit on in full-batch mode, still leads both (Figure 3). This rules out data budget as a primary confounder. We note this functions as a quasi-ablation at the property level rather than model internals, disentangling the impact of loss function objectives (e.g., L1/EMD vs. isotonic regression's L2 loss) and modeling capacity (e.g., nonparametric flexibility vs. cross-entropy matching's affine restriction).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e122"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    300,
+    1067,
+    1300,
+    1112
+   ],
+   "reading_order": 4,
+   "text": "6 Limitations, FutureWork, and Conclusions",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e123"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    299,
+    1169,
+    2250,
+    1296
+   ],
+   "reading_order": 5,
+   "text": "Data scale and language. All datasets use a 5-point Likert scale; human alignment can vary on coarser or finer scales [Li et al., 2026]. HelpSteer2's native 0-4 scale is mapped to 1-5 via a standard offset. All prompts and data are English-only due to resource constraints, though the core calibration benefit should be language-agnostic.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e124"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    298,
+    1328,
+    2255,
+    1774
+   ],
+   "reading_order": 6,
+   "text": "Judge models. We hold every model's weights frozen and vary only the post-hoc calibration function (Section 3); how the judge was trained, prompted, or fine-tuned, all known to affect judge-human alignment [Zhu et al., 2025, Kim et al., 2024, Wang et al., 2024b, Xia et al., 2025], is out of scope. Whether a better trained or prompted judge needs less calibration data is left to future work. Two frontier-scale (GPT-5, Kimi-K3) and two smaller judges (GPT-oss-20b, Qwen3-30b) are enough to check that the frontier-vs-small gap and calibration's effect on it (Section 5.4) are not an artifact of one model, but too few to characterize which model families are more calibration-friendly. This paper set out to answer, under one shared experimental protocol, how much human-labeled data a frozen LLM judge needs to be calibrated well, whether calibration lets smaller judges compete with larger ones, and which calibration method to actually pick. We evaluated fifteen calibration methods, spanning streaming, batch, and full-batch fitting regimes, across four judge models and five datasets, and three findings stand out as the paper's main contributions.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e125"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    300,
+    1848,
+    613,
+    1892
+   ],
+   "reading_order": 7,
+   "text": "7 Conclusion",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e126"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    300,
+    1950,
+    2251,
+    2395
+   ],
+   "reading_order": 8,
+   "text": "First, a method fit incrementally does not need to wait for a large, fully collected anchor set to be useful. Across methods and datasets, the typical point at which an incrementally-fit method matches full-batch-level held-out MAE falls at roughly a quarter to a third of the labeled anchor pool (23-34%; Section 5.2), and a full-batch fit itself gains almost nothing from being given ten times more data (a 4.3% relative MAE improvement from 10% to 100% of the pool). Streaming quantile matching is the clearest individual example of this: its own pooled trajectory beats every one of these data-limited full-batch checkpoints, including the checkpoint fit on 100% of the data, using far less labeled data to get there (Section 5.2). Whether that data-efficiency advantage is shared by every incremental method or is specific to a handful of them is not something we generalize across the whole streaming and batch fitting modes; we report each method on its own merits rather than as a group in Section 5, and mini-batch sliced Wasserstein OT, the other incremental distribution-matching method we test, does not show the same early advantage.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e127"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    299,
+    2428,
+    2255,
+    3009
+   ],
+   "reading_order": 9,
+   "text": "Second, across all the axes we varied – data budget, judge model, calibration method, and fitting mode – the single factor that most determines whether calibration succeeds is not any of these, but how uniform the target task is. The five datasets we calibrate against are not interchangeable: BiGGen Bench’s per-instance, multi-capability rubric is uniformly harder to calibrate than the other four datasets’ single, fixed rubric per attribute, and no calibration method, data budget, or judge model closes that gap. Task uniformity, in other words, is a property of the dataset that calibration cannot fit its way around. Where a task is sufficiently uniform, however, the amount of good calibration data matters more than which model produced the raw scores: given enough well-chosen anchors, a small, cheap judge can be substituted for a much larger one. This same calibration budget closes 58–85% of the raw MAE gap between a small judge (gpt-oss-20b, qwen3-30b) and a large one (gpt-5, kimi-k3), roughly double the 32–43% reduction calibration buys within a size tier (Section 5.4) – though, as Section 5.4 details, this gap-closing effect is not uniform across methods: it holds in direction for every substantive method we test, but its magnitude ranges from 27% to 85% depending on which method is used, and a poor method choice (median scaling) can erase it almost entirely. A well-calibrated small model does not just narrow the gap to a frontier judge – with the right method and enough anchors it can land within a few hundredths of",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e128"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    300,
+    314,
+    2255,
+    714
+   ],
+   "reading_order": 1,
+   "text": "MAE of the strongest large-model judge, at a fraction of the inference cost. This reinforces two practical points: correct, task-appropriate human annotation remains essential, since calibration corrects a judge’s relationship to its labels rather than manufacturing agreement where the rubric itself is heterogeneous; and task separation – fitting an independent calibration function per attribute or rubric rather than one global correction across heterogeneous tasks – is worth doing, because it is exactly what keeps calibration from having to average away real differences in the judge-vs-human relationship across tasks. Critically, this separation is not a deployment burden. Because calibration is a lightweight, post-hoc, per-task mapping fit after the judge’s weights are already frozen, adding a new task or attribute, or swapping in a new judge model, only requires re-fitting cheap calibration functions on a small anchor set, not retraining or re-provisioning anything about the judge itself.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e129"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    294,
+    746,
+    2251,
+    1418
+   ],
+   "reading_order": 2,
+   "text": "Third, this paper is, to our knowledge, the first to apply streaming quantile matching to LLM-judge calibration, and it is the method that wins outright most often and by the widest margin. The method itself is not new - it is the classical P 2 algorithm for online quantile estimation [Jain and Chlamtac, 1985] - but its use for calibrating LLM-judge scores against human ratings is. Pooled across datasets, models, and prompts, it is the best-performing method on two of the three metrics we report and within 0.02 of the best on the third (Section 5.1), and it finishes first on eleven of the fifteen dataset×metric combinations we test, more than any other method (Section 5.1). It is also the single most reliable method by that same record: it never finishes last on any of the fifteen combinations, a distinction it shares only with Platt scaling and neural ODE calibration, both of which win far less often (Section 5.3). More broadly, we also compared, for the first time under one shared protocol, several well-established calibration and distribution-matching algorithms from the broader machine learning literature that had not previously been applied to LLM-judge calibration - including Dawid-Skene noisy-rater aggregation, conformal prediction, and mini-batch sliced Wasserstein optimal transport - alongside methods proposed specifically for this setting (Section 2). Dawid-Skene EM in particular lands 6th of fifteen methods by overall rank (Table 3), ahead of several purpose-built LLM-judge calibration methods including streaming Bayesian posterior update and neural ODE calibration, evidence that general-purpose calibration machinery not originally designed with LLM judges in mind has more to offer this setting than it has so far been credited with.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e130"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    299,
+    1451,
+    2250,
+    1714
+   ],
+   "reading_order": 3,
+   "text": "Taken together, these results give practitioners concrete, actionable guidance: which fitting mode to use under a given data budget, how much labeled data is actually worth collecting, when a smaller judge model is a safe substitute for a larger one, and which method to default to when the target task is not known in advance (Section 6). They also point to open research questions this paper does not resolve: devising calibration methods that jointly fit across heterogeneous tasks or rubrics rather than requiring separate per-task functions, and understanding more precisely what makes a task's rubric structure calibration-friendly in the first place, remain open problems for future work on LLM-judge calibration.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e131"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    300,
+    1796,
+    531,
+    1841
+   ],
+   "reading_order": 4,
+   "text": "References",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e132"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    300,
+    1881,
+    2251,
+    1963
+   ],
+   "reading_order": 5,
+   "text": "Haitao Li, Qian Dong, Junjie Chen, Huixue Su, Yujia Zhou, Qingyao Ai, Ziyi Ye, and Yiqun Liu. LLMs-as-judges: A comprehensive survey on LLM-based evaluation methods, 2024. URL https://arxiv.org/abs/2412.05579.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e133"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    300,
+    1995,
+    2250,
+    2077
+   ],
+   "reading_order": 6,
+   "text": "Andrea Morandi. Two ways to de-bias an LLM-as-a-judge: A continuous-score comparison of hierarchical Bayesian calibration and neural-ODE score transport, 2026. URL https://arxiv.org/abs/2605.09227.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e134"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    300,
+    2109,
+    2255,
+    2281
+   ],
+   "reading_order": 7,
+   "text": "Lianmin Zheng, Wei-Lin Chiang, Ying Sheng, Siyuan Zhuang, Zhanghao Wu, Yonghao Zhuang, Zi Lin, Zhuohan Li, Dacheng Li, Eric P. Xing, Hao Zhang, Joseph E. Gonzalez, and Ion Stoica. Judging LLM-as-a-judge with MT-bench and chatbot arena. In Advances in Neural Information Processing Systems (NeurIPS), Datasets and Benchmarks Track, 2023.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e135"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    300,
+    2314,
+    2265,
+    2532
+   ],
+   "reading_order": 8,
+   "text": "Minghao Wu and Alham Fikri Aji. Style over substance: Evaluation biases for large language models. In Owen Rambow, Leo Wanner, Marianna Apidianaki, Hend Al-Khalifa, Barbara Di Eugenio, and Steven Schockaert, editors, Proceedings of the 31st International Conference on Computational Linguistics, pages 297-312, Abu Dhabi, UAE, January 2025. Association for Computational Linguistics. URL https://aclanthology.org/2025. coling-main.21/.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e136"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    300,
+    2564,
+    2250,
+    2691
+   ],
+   "reading_order": 9,
+   "text": "Peiyi Wang, Lei Li, Liang Chen, Zefan Cai, Dawei Zhu, Binghuai Lin, Yunbo Cao, Qi Liu, Tianyu Liu, and Zhifang Sui. Large language models are not fair evaluators. In Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (ACL), 2024a. URL https://arxiv.org/abs/2305.17926.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e137"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    300,
+    2723,
+    2265,
+    2850
+   ],
+   "reading_order": 10,
+   "text": "Lianghui Zhu, Xinggang Wang, and Xinlong Wang. JudgeLM: Fine-tuned large language models are scalable judges. In International Conference on Learning Representations (ICLR), 2025. URL https://arxiv.org/abs/2310. 17631.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e138"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    300,
+    2881,
+    2250,
+    3009
+   ],
+   "reading_order": 11,
+   "text": "Jinlan Fu, See-Kiong Ng, Zhengbao Jiang, and Pengfei Liu. GPTScore: Evaluate as you desire. In Proceedings of the 2024 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies (NAACL-HLT), 2024. URL https://arxiv.org/abs/2302.04166.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e139"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    300,
+    314,
+    2255,
+    442
+   ],
+   "reading_order": 1,
+   "text": "Tony Z. Zhao, Eric Wallace, Shi Feng, Dan Klein, and Sameer Singh. Calibrate before use: Improving few-shot performance of language models. In Proceedings of the 38th International Conference on Machine Learning (ICML), 2021. URL https://arxiv.org/abs/2102.09690.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e140"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    300,
+    471,
+    2257,
+    734
+   ],
+   "reading_order": 2,
+   "text": "Saurav Kadavath, Tom Conerly, Amanda Askell, Tom Henighan, Dawn Drain, Ethan Perez, Nicholas Schiefer, Zac Hatfield-Dodds, Nova DasSarma, Eli Tran-Johnson, Scott Johnston, Sheer El-Showk, Andy Jones, Nelson Elhage, Tristan Hume, Anna Chen, Yuntao Bai, Sam Bowman, Stanislav Fort, Deep Ganguli, Danny Hernandez, Josh Jacobson, Jackson Kernion, Shauna Kravec, Liane Lovitt, Kamal Ndousse, Catherine Olsson, Sam Ringer, Dario Amodei, Tom Brown, Jack Clark, Nicholas Joseph, Ben Mann, Sam McCandlish, Chris Olah, and Jared Kaplan. Language models (mostly) know what they know, 2022. URL https://arxiv.org/abs/2207.05221.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e141"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    300,
+    762,
+    2252,
+    844
+   ],
+   "reading_order": 3,
+   "text": "Michael J. Kolen and Robert L. Brennan. Test Equating, Scaling, and Linking: Methods and Practices. Springer, New York, 3rd edition, 2014. ISBN 978-1-4939-0316-0. doi: 10.1007/978-1-4939-0317-7.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e142"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    300,
+    873,
+    2250,
+    1000
+   ],
+   "reading_order": 4,
+   "text": "Yang Liu, Dan Iter, Yichong Xu, Shuohang Wang, Ruochen Xu, and Chenguang Zhu. G-Eval: NLG evaluation using GPT-4 with better human alignment. In Proceedings of the Conference on Empirical Methods in Natural Language Processing (EMNLP), 2023.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e143"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    300,
+    1029,
+    2250,
+    1157
+   ],
+   "reading_order": 5,
+   "text": "Jiawei Gu, Xuhui Jiang, Zhichao Shi, Hexiang Tan, Xuehao Zhai, Chengjin Xu, Wei Li, Yinghan Shen, Shengjie Ma, Honghao Liu, Saizhuo Wang, Kun Zhang, Yuanzhuo Wang, Wen Gao, Lionel Ni, and Jian Guo. A survey on LLM-as-a-judge, 2024. URL https://arxiv.org/abs/2411.15594.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e144"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    300,
+    1185,
+    2250,
+    1267
+   ],
+   "reading_order": 6,
+   "text": "Mingqi Gao, Xinyu Hu, Jie Ruan, Xiao Pu, and Xiaojun Wan. LLM-based NLG evaluation: Current status and challenges, 2024. URL https://arxiv.org/abs/2402.01383.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e145"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    300,
+    1296,
+    2255,
+    1423
+   ],
+   "reading_order": 7,
+   "text": "Yupeng Chang, Xu Wang, Jindong Wang, Yuan Wu, Linyi Yang, Kaijie Zhu, Hao Chen, Xiaoyuan Yi, Cunxiang Wang, Yidong Wang, Wei Ye, Yue Zhang, Yi Chang, Philip S. Yu, Qiang Yang, and Xing Xie. A survey on evaluation of large language models. ACM Transactions on Intelligent Systems and Technology, 15(3):Article 39, 2024.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e146"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    300,
+    1452,
+    2252,
+    1625
+   ],
+   "reading_order": 8,
+   "text": "Yidong Wang, Zhuohao Yu, Zhengran Zeng, Linyi Yang, Cunxiang Wang, Hao Chen, Chaoya Jiang, Rui Xie, Jindong Wang, Xing Xie, Wei Ye, Shikun Zhang, and Yue Zhang. PandaLM: An automatic evaluation benchmark for LLM instruction tuning optimization. In International Conference on Learning Representations (ICLR), 2024b. URL https://arxiv.org/abs/2306.05087.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e147"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    300,
+    1654,
+    2265,
+    1826
+   ],
+   "reading_order": 9,
+   "text": "Seungone Kim, Jamin Shin, Yejin Cho, Joel Jang, Shayne Longpre, Hwaran Lee, Sangdoo Yun, Seongjin Shin, Sungdong Kim, James Thorne, and Minjoon Seo. Prometheus: Inducing fine-grained evaluation capability in language models. In International Conference on Learning Representations (ICLR), 2024. URL https://arxiv. org/abs/2310.08491.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e148"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    300,
+    1855,
+    2265,
+    1982
+   ],
+   "reading_order": 10,
+   "text": "Ilija Subasic, Andrew Rabinovich, and Zhao Chen. Evaluating language models in realistic conversational contexts. In Proceedings of the 43rd International Conference on Machine Learning (ICML), 2026. URL https://openreview. net/forum?id=5kv79PBBy3.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e149"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    300,
+    2011,
+    2257,
+    2365
+   ],
+   "reading_order": 11,
+   "text": "Anna Bavaresco, Raffaella Bernardi, Leonardo Bertolazzi, Desmond Elliott, Raquel Fernández, Albert Gatt, Esam Ghaleb, Mario Giulianelli, Michael Hanna, Alexander Koller, Andre Martins, Philipp Mondorf, Vera Neplenbroek, Sandro Pezzelle, Barbara Plank, David Schlangen, Alessandro Suglia, Aditya K Surikuchi, Ece Takmaz, and Alberto Testoni. LLMs instead of human judges? a large scale empirical study across 20 NLP evaluation tasks. In Wanxiang Che, Joyce Nabende, Ekaterina Shutova, and Mohammad Taher Pilehvar, editors, Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 2: Short Papers), pages 238-255, Vienna, Austria, July 2025. Association for Computational Linguistics. ISBN 979-8-89176-252-7. doi: 10.18653/v1/2025.acl-short.20. URL https://aclanthology.org/2025.acl-short.20/.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e150"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    300,
+    2394,
+    2265,
+    2521
+   ],
+   "reading_order": 12,
+   "text": "Sourabrata Mukherjee, H. Hamna, Kalika Bali, and Sunayana Sitaram. The geometry of llm-as-judge: Why inter-llm consensus is not human alignment. arXiv preprint arXiv:2606.03043, 2026. URL https://arxiv.org/abs/2606. 03043.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e151"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    300,
+    2550,
+    2256,
+    2632
+   ],
+   "reading_order": 13,
+   "text": "Yihan Hong, Huaiyuan Yao, Bolin Shen, Wanpeng Xu, Hua Wei, and Yushun Dong. From rubrics to reliable scores: Evidence-grounded text evaluation with LLM judges, 2026. URL https://arxiv.org/abs/2601.08654.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e152"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    300,
+    2661,
+    2265,
+    2743
+   ],
+   "reading_order": 14,
+   "text": "Yanran Li. Calibrate, don't curate: Label-efficient estimation from noisy LLM judges, 2026. URL https://arxiv. org/abs/2605.09702.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e153"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    300,
+    2772,
+    2261,
+    2853
+   ],
+   "reading_order": 15,
+   "text": "Bin Zhu, Yi Xie, and Yanghui Rao. A finite-calibration regime map for LLM judge panels, 2026. URL https: //arxiv.org/abs/2606.01034. To appear at WISE 2026.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e154"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    300,
+    2882,
+    2265,
+    3009
+   ],
+   "reading_order": 16,
+   "text": "Keito Inoshita, Xiaokang Zhou, Akira Kawai, and Katsutoshi Yada. LLMs capture emotion labels, not emotion uncertainty: Distributional analysis and calibration of human-LLM judgment gaps, 2026. URL https://arxiv. org/abs/2604.27345.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e155"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    300,
+    314,
+    2250,
+    396
+   ],
+   "reading_order": 1,
+   "text": "Jasmine Qi, Danylo Dantsev, and Muyang Sun. VERDI: Single-call confidence estimation for verification-based LLM judges via decomposed inference, 2026. URL https://arxiv.org/abs/2605.11334.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e156"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    300,
+    423,
+    2257,
+    550
+   ],
+   "reading_order": 2,
+   "text": "Victor Wang, Michael J. Q. Zhang, and Eunsol Choi. Improving LLM-as-a-judge inference with the judgment distribution. In Findings of the Association for Computational Linguistics: EMNLP 2025, pages 23173-23199, 2025. URL https://aclanthology.org/2025.findings-emnlp.1259/.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e157"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    300,
+    576,
+    2250,
+    704
+   ],
+   "reading_order": 3,
+   "text": "Peng Lai, Jianjie Zheng, Sijie Cheng, Yun Chen, Peng Li, Yang Liu, and Guanhua Chen. Beyond the surface: Enhancing LLM-as-a-judge alignment with human via internal representations. In Advances in Neural Information Processing Systems (NeurIPS), 2025. URL https://arxiv.org/abs/2508.03550.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e158"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    300,
+    730,
+    2257,
+    812
+   ],
+   "reading_order": 4,
+   "text": "Sebastian Steindl, Nikos Voskarides, Alberto Gasparin, and Diego Marcheggiani. Post-hoc alignment of LLM-judges to human judgment distribution, 2026. URL https://arxiv.org/abs/2609.01073. To appear at EMNLP 2026.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e159"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    300,
+    838,
+    2250,
+    965
+   ],
+   "reading_order": 5,
+   "text": "John C. Platt. Probabilistic outputs for support vector machines and comparisons to regularized likelihood methods. In Alexander J. Smola, Peter Bartlett, Bernhard Schölkopf, and Dale Schuurmans, editors, Advances in Large Margin Classifiers, pages 61-74. MIT Press, 1999.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e160"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    300,
+    991,
+    2250,
+    1119
+   ],
+   "reading_order": 6,
+   "text": "Chuan Guo, Geoff Pleiss, Yu Sun, and Kilian Q. Weinberger. On calibration of modern neural networks. In Proceedings of the 34th International Conference on Machine Learning (ICML), volume 70 of Proceedings of Machine Learning Research, pages 1321-1330, 2017.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e161"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    300,
+    1146,
+    2257,
+    1228
+   ],
+   "reading_order": 7,
+   "text": "Rachel Ma, Dylan Hadfield-Menell, and Kristjan Greenewald. Distributional process reward models: Calibrated prediction of future rewards via conditional optimal transport, 2026. URL https://arxiv.org/abs/2605.06785.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e162"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    300,
+    1253,
+    2250,
+    1335
+   ],
+   "reading_order": 8,
+   "text": "Alexandru Niculescu-Mizil and Rich Caruana. Predicting good probabilities with supervised learning. In Proceedings of the 22nd International Conference on Machine Learning (ICML), pages 625-632, 2005.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e163"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    300,
+    1362,
+    2250,
+    1489
+   ],
+   "reading_order": 9,
+   "text": "Junghyun Lee, Sanghwa Kim, Yassir Jedra, Alexandre Proutiere, and Se-Young Yun. Instance-optimal estimation with multiple LLM judges on a budget, 2026. URL https://arxiv.org/abs/2605.23362. ICML 2026 Workshop on Combining Theory and Benchmarks.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e164"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    300,
+    1516,
+    2250,
+    1643
+   ],
+   "reading_order": 10,
+   "text": "Volodymyr Kuleshov, Nathan Fenner, and Stefano Ermon. Accurate uncertainties for deep learning using calibrated regression. In Proceedings of the 35th International Conference on Machine Learning (ICML), volume 80 of Proceedings of Machine Learning Research, pages 2796-2804, 2018.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e165"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    300,
+    1663,
+    2250,
+    1751
+   ],
+   "reading_order": 11,
+   "text": "Raj Jain and Imrich Chlamtac. The P 2 algorithm for dynamic calculation of quantiles and histograms without storing observations. Communications of the ACM, 28(10):1076-1085, 1985.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e166"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    300,
+    1778,
+    2257,
+    1859
+   ],
+   "reading_order": 12,
+   "text": "Yossi Rubner, Carlo Tomasi, and Leonidas J. Guibas. The earth mover's distance as a metric for image retrieval. International Journal of Computer Vision, 40(2):99-121, 2000.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e167"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    300,
+    1886,
+    2255,
+    1967
+   ],
+   "reading_order": 13,
+   "text": "Kullback and R. A. Leibler. On information and sufficiency. The Annals of Mathematical Statistics, 22(1):79-86, 1951.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e168"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    300,
+    1995,
+    2257,
+    2440
+   ],
+   "reading_order": 14,
+   "text": "Seungone Kim, Juyoung Suk, Ji Yong Cho, Shayne Longpre, Chaeeun Kim, Dongkeun Yoon, Guijin Son, Yejin Cho, Sheikh Shafayat, Jinheon Baek, Sue Hyun Park, Hyeonbin Hwang, Jinkyung Jo, Hyowon Cho, Haebin Shin, Seongyun Lee, Hanseok Oh, Noah Lee, Namgyu Ho, Se June Joo, Miyoung Ko, Yoonjoo Lee, Hyungjoo Chae, Jamin Shin, Joel Jang, Seonghyeon Ye, Bill Yuchen Lin, Sean Welleck, Graham Neubig, Moontae Lee, Kyungjae Lee, and Minjoon Seo. The BiGGen bench: A principled benchmark for fine-grained evaluation of language models with language models. In Luis Chiruzzo, Alan Ritter, and Lu Wang, editors, Proceedings of the 2025 Conference of the Nations of the Americas Chapter of the Association for Computational Linguistics: Human Language Technologies (Volume 1: Long Papers), pages 5877-5919, Albuquerque, New Mexico, April 2025. Association for Computational Linguistics. ISBN 979-8-89176-189-6. doi: 10.18653/v1/2025.naacl-long.303. URL https://aclanthology.org/2025.naacl-long.303/.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e169"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    300,
+    2466,
+    2255,
+    2593
+   ],
+   "reading_order": 15,
+   "text": "Seonghyeon Ye, Doyoung Kim, Sungdong Kim, Hyeonbin Hwang, Seungone Kim, Yongrae Jo, James Thorne, Juho Kim, and Minjoon Seo. FLASK: Fine-grained language model evaluation based on alignment skill sets. In International Conference on Learning Representations (ICLR), 2024.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e170"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    300,
+    2620,
+    2257,
+    2747
+   ],
+   "reading_order": 16,
+   "text": "Zhilin Wang, Yi Dong, Olivier Delalleau, Jiaqi Zeng, Gerald Shen, Egert Daniel, Jimmy Zhang, Makesh Narsimhan Sreedhar, and Oleksii Kuchaiev. Helpsteer2: Open-source dataset for training top-performing reward models. In Advances in Neural Information Processing Systems, volume 37, pages 1474-1501. Curran Associates, Inc., 2024c.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e171"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    300,
+    2773,
+    2257,
+    2900
+   ],
+   "reading_order": 17,
+   "text": "Alexander R. Fabbri, Wojciech Kry´sci ´nski, Bryan McCann, Caiming Xiong, Richard Socher, and Dragomir Radev. SummEval: Re-evaluating summarization evaluation. Transactions of the Association for Computational Linguistics, 9:391-409, 2021.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e172"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    300,
+    2928,
+    2254,
+    3009
+   ],
+   "reading_order": 18,
+   "text": "OpenAI. GPT-5 system card. Technical report, OpenAI, 2025a. URL https://cdn.openai.com/ gpt-5-system-card.pdf.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e173"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    300,
+    314,
+    2265,
+    396
+   ],
+   "reading_order": 1,
+   "text": "Moonshot AI. Kimi K3: Open frontier intelligence. Technical report, Moonshot AI, 2026. URL https://github. com/MoonshotAI/Kimi-K3/blob/main/k3_tech_report.pdf.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e174"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    300,
+    428,
+    2072,
+    464
+   ],
+   "reading_order": 2,
+   "text": "OpenAI. gpt-oss-120b & gpt-oss-20b model card, 2025b. URL https://arxiv.org/abs/2508.10925.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e175"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    300,
+    495,
+    1846,
+    532
+   ],
+   "reading_order": 3,
+   "text": "Qwen Team. Qwen3 technical report, 2025. URL https://arxiv.org/abs/2505.09388.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e176"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    300,
+    563,
+    2250,
+    644
+   ],
+   "reading_order": 4,
+   "text": "Nicolas Bonneel, Julien Rabin, Gabriel Peyré, and Hanspeter Pfister. Sliced and Radon Wasserstein barycenters of measures. Journal of Mathematical Imaging and Vision, 51(1):22-45, 2015.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e177"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    300,
+    676,
+    2250,
+    758
+   ],
+   "reading_order": 5,
+   "text": "Gabriel Peyré and Marco Cuturi. Computational Optimal Transport: With Applications to Data Science. Foundations and Trends in Machine Learning. Now Publishers, 2019. ISBN 9781680835502.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e178"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    300,
+    790,
+    2250,
+    917
+   ],
+   "reading_order": 6,
+   "text": "Nina Rimsky, Nick Gabrieli, Julian Schulz, Meg Tong, Evan Hubinger, and Alexander Matt Turner. Steering Llama 2 via contrastive activation addition. In Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (ACL), pages 15504-15522, 2024. URL https://aclanthology.org/2024.acl-long.828/.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e179"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    300,
+    948,
+    2250,
+    1029
+   ],
+   "reading_order": 7,
+   "text": "P. Dawid and A. M. Skene. Maximum likelihood estimation of observer error-rates using the EM algorithm. Journal of the Royal Statistical Society: Series C (Applied Statistics), 28(1):20-28, 1979.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e180"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    300,
+    1062,
+    2261,
+    1143
+   ],
+   "reading_order": 8,
+   "text": "Ryan Lail and Luke Markham. On cost-effective LLM-as-a-judge improvement techniques, 2026. URL https: //arxiv.org/abs/2604.13717.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e181"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    300,
+    1175,
+    2255,
+    1302
+   ],
+   "reading_order": 9,
+   "text": "Weiyue Li, Minda Zhao, Weixuan Dong, Jiahui Cai, Yuze Wei, Michael Pocress, Yi Li, Wanyan Yuan, Xiaoyue Wang, Ruoyu Hou, et al. Grading scale impact on LLM-as-a-judge: Human-LLM alignment is highest on 0-5 grading scale, 2026. URL https://arxiv.org/abs/2601.03444.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e182"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    300,
+    1334,
+    2265,
+    1506
+   ],
+   "reading_order": 10,
+   "text": "Yuxi Xia, Pedro Henrique Luz de Araujo, Klim Zaporojets, and Benjamin Roth. Influences on LLM calibration: A study of response agreement, loss functions, and prompt styles. In Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (ACL), 2025. URL https://aclanthology.org/2025.acl-long. 188/.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e183"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    300,
+    1538,
+    2257,
+    1619
+   ],
+   "reading_order": 11,
+   "text": "Eddie Landesberg and Manjari Narayan. Causal judge evaluation: Calibrated surrogate metrics for LLM systems, 2025. URL https://arxiv.org/abs/2512.11150.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e184"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    300,
+    1651,
+    2254,
+    1778
+   ],
+   "reading_order": 12,
+   "text": "Sher Badshah, Ali Emami, and Hassan Sajjad. SCOPE: Selective conformal optimized pairwise LLM judging. In Proceedings of the 43rd International Conference on Machine Learning (ICML), 2026. URL https://arxiv.org/ abs/2602.13110.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e185"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    300,
+    1809,
+    1710,
+    1845
+   ],
+   "reading_order": 13,
+   "text": "Christopher M. Bishop. Pattern Recognition and Machine Learning. Springer, 2006.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e186"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    300,
+    1877,
+    2054,
+    1913
+   ],
+   "reading_order": 14,
+   "text": "Peter C. Young. Recursive Estimation and Time-Series Analysis: An Introduction. Springer-Verlag, 1984.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e187"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    300,
+    1944,
+    2257,
+    1981
+   ],
+   "reading_order": 15,
+   "text": "Vladimir Vovk, Alexander Gammerman, and Glenn Shafer. Algorithmic Learning in a Random World. Springer, 2005.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e188"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    300,
+    2013,
+    2257,
+    2139
+   ],
+   "reading_order": 16,
+   "text": "Bianca Zadrozny and Charles Elkan. Transforming classifier scores into accurate multiclass probability estimates. In Proceedings of the Eighth ACM SIGKDD International Conference on Knowledge Discovery and Data Mining (KDD), pages 694-699, 2002.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e189"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    300,
+    2172,
+    2257,
+    2298
+   ],
+   "reading_order": 17,
+   "text": "Elliot L. Epstein, Rajat Dwaraknath, Thanawat Sornwanee, John Winnicki, and Jerry Weihong Liu. SD-KDE: Scoredebiased kernel density estimation, 2025. URL https://arxiv.org/abs/2504.19084. ICLR 2025 Workshop on Frontiers in Probabilistic Inference.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e190"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    300,
+    2405,
+    1295,
+    2450
+   ],
+   "reading_order": 18,
+   "text": "A Formal Definitions of CalibrationMethods",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e191"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    300,
+    2512,
+    2255,
+    2775
+   ],
+   "reading_order": 19,
+   "text": "Section 4 introduces calibration methods and already gives formal definitions of methods directly (Section 4.1). Of the remaining, judge evaluation [Landesberg and Narayan, 2025], SCOPE [Badshah et al., 2026], and Neural ODE calibration [Morandi, 2026] are cited directly against a paper that already formalizes an LLM-judge calibration method, so we do not re-derive them here. For the remaining methods, whose citations (where they exist) are to classifier calibration or image-retrieval techniques from outside the LLM-judge setting, we give the exact correction gϕ each one fits.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e192"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    300,
+    2832,
+    1916,
+    2881
+   ],
+   "reading_order": 20,
+   "text": "Median scaling. With running median ¯j over anchors seen so far and ui = ji -¯j, vi = hi -¯j,",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e193"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    943,
+    2914,
+    1607,
+    3026
+   ],
+   "reading_order": 21,
+   "text": null,
+   "latex": "T\\,=\\,\\frac{\\sum_{i}u_{i}^{2}}{\\sum_{i}u_{i}v_{i}},\\ \\ \\ \\ \\ \\ \\ \\,g_{\\phi}(j)=\\overline{{{j}}}\\,+\\,\\frac{j\\,-\\overline{{{j}}}}{T}.",
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e194"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    300,
+    313,
+    2250,
+    399
+   ],
+   "reading_order": 1,
+   "text": "Few-shot exemplar calibration. Given the current exemplar pool A = {(ji, hi)} and a new score j, let Nk(j) ⊆ A be the k exemplars with smallest |j - ji|; with weights wi = 1/(|j - ji| + ϵ),",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e195"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1063,
+    430,
+    1487,
+    548
+   ],
+   "reading_order": 2,
+   "text": null,
+   "latex": "g_{\\phi}(j)=\\frac{\\sum_{k\\in N_{k}}(j)\\frac{w_{i}h_{i}}{\\sum_{i\\in N_{k}}(j)\\frac{w_{i}}{w_{i}}}.",
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e196"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    300,
+    605,
+    1557,
+    642
+   ],
+   "reading_order": 3,
+   "text": "Streaming linear regression. An affine map fit by ordinary least squares,",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e197"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    719,
+    672,
+    1831,
+    787
+   ],
+   "reading_order": 4,
+   "text": null,
+   "latex": "g_{\\phi}(j)=\\alpha+\\beta j,\\qquad\\beta=\\frac{\\sum_{i}(j_{i}-\\vec{j})(h_{i}-\\vec{h})}{\\sum_{i}(j_{i}-\\vec{j})^{2}},\\qquad\\alpha=\\vec{h}-\\beta\\vec{j},",
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e198"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    299,
+    819,
+    2250,
+    901
+   ],
+   "reading_order": 5,
+   "text": "with (α, β) recomputed after every anchor from running first/second moments and the cross-moment (recursive least squares), not refit from scratch.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e199"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    297,
+    956,
+    2257,
+    1090
+   ],
+   "reading_order": 6,
+   "text": "Streaming Bayesian posterior update. With feature map ϕ(j) = (j 2 , j, 1)⊤, weight vector w, prior precision Λ0 = τI, and observation noise variance σ2 , each new anchor (ji, hi) updates the posterior precision and precisionweighted mean in closed form,",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e200"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    746,
+    1126,
+    1804,
+    1225
+   ],
+   "reading_order": 7,
+   "text": null,
+   "latex": "\\Lambda_{i}=\\Lambda_{i-1}+\\frac{\\phi(j_{i})\\phi(j_{i})^{\\top}}{\\sigma^{2}},\\quad\\quad\\Lambda_{i}\\mu_{i}=\\Lambda_{i-1}\\mu_{i-1}+\\frac{\\phi(j_{i})\\,h_{i}}{\\sigma^{2}},",
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e201"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    300,
+    1252,
+    943,
+    1299
+   ],
+   "reading_order": 8,
+   "text": "and gϕ(j) = ϕ(j)⊤µn after n anchors.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e202"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    300,
+    1356,
+    2255,
+    1464
+   ],
+   "reading_order": 9,
+   "text": "Dawid-Skene EM. Scores are discretized into K classes. Let πk be the prior over the latent true class k, and πJ k,c , πH k,c the judge's and (during fitting) the human's confusion matrices, P(observed class = c | true = k). EM alternates",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e203"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    457,
+    1502,
+    2093,
+    1597
+   ],
+   "reading_order": 10,
+   "text": null,
+   "latex": "\\gamma_{i}(k)\\propto\\pi_{k}\\;\\pi_{k,c_{i}^{J}}^{J}\\;\\pi_{k,c_{i}^{J}}^{H}\\;\\;\\;\\;\\mathrm{(E.strp)},\\qquad\\pi_{k}\\propto\\sum_{i}\\gamma_{i}(k),\\quad\\pi_{k,c}^{J}\\propto\\sum_{i}\\gamma_{i}(k),\\quad\\pi_{k,c}^{J}\\propto\\sum_{i}\\gamma_{i}(k),\\quad\\pi_{k,c}^{J}\\propto\\sum_{i}\\gamma_{i}(k),\\quad\\tau_{k,c}^{J}=c_{i}^{J}\\quad(\\mathrm{M-slep}),",
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e204"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    299,
+    1633,
+    1909,
+    1670
+   ],
+   "reading_order": 11,
+   "text": "with the human update analogous. At prediction time only the judge's class c(j) is observed, and",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e205"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    846,
+    1709,
+    1704,
+    1806
+   ],
+   "reading_order": 12,
+   "text": null,
+   "latex": "g_{\\phi}(j)=\\sum_{k}\\gamma(k\\mid j)\\,v_{k},\\qquad\\gamma(k\\mid j)\\propto\\pi_{k}\\,\\pi_{k,c(j)}^{J},",
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e206"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    299,
+    1840,
+    910,
+    1880
+   ],
+   "reading_order": 13,
+   "text": "where vk is class k's score midpoint.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e207"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    300,
+    1938,
+    2255,
+    2111
+   ],
+   "reading_order": 14,
+   "text": "Contrastive Rollout Calibration. Each judge output is a rollout over K rating values r1, . . . , rK, snapped onto the fixed rating enum as a probability vector p ∈ ∆K-1 and mapped to logit space z = log(p + ϵ). During fitting the (j, h) pairing is used directly: example i is agreeing if | ∑k rkpik - hi| ≤ τ and disagreeing otherwise. Two streaming means accumulate logits over the two groups,",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e208"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    675,
+    2150,
+    1875,
+    2190
+   ],
+   "reading_order": 15,
+   "text": null,
+   "latex": "\\mu_{\\mathrm{pos}}=\\mathbb{E}[z\\mid{\\mathrm{agree}}],\\qquad\\mu_{\\mathrm{neg}}=\\mathbb{E}[z\\mid\\dim\\mathrm{sagree}],\\qquad v=\\mu_{\\mathrm{pos}}-\\mu_{\\mathrm{neg.}}.",
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e209"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    299,
+    2226,
+    2250,
+    2309
+   ],
+   "reading_order": 16,
+   "text": "At prediction time only the judge rollout is observed. Let ˆ v = v/∥v∥, target = µpos · ˆ v, and s = z · ˆ v. The calibrated logits are",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e210"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1006,
+    2311,
+    1544,
+    2356
+   ],
+   "reading_order": 17,
+   "text": null,
+   "latex": "z^{\\prime}=z+\\mathrm{max}(0,\\mathrm{~target-}s)\\,\\hat{v},",
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e211"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    300,
+    2385,
+    2060,
+    2421
+   ],
+   "reading_order": 18,
+   "text": "leaving examples that already project at or beyond the agreeing cluster unchanged. The calibrated score is",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e212"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1024,
+    2458,
+    1526,
+    2555
+   ],
+   "reading_order": 19,
+   "text": null,
+   "latex": "g_{\\phi}(j)=\\sum_{k}r_{k}\\operatorname{softmax}(z^{\\prime})_{k},",
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e213"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    300,
+    2591,
+    1719,
+    2631
+   ],
+   "reading_order": 20,
+   "text": "a convex combination of the rating enum and therefore always in [mink rk,maxk rk].",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e214"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    300,
+    2687,
+    2250,
+    2792
+   ],
+   "reading_order": 21,
+   "text": "Conformal prediction. A streaming-linear-regression point estimate ˆh(j) = α+βj is maintained as above; over a sliding window of the W most recent nonconformity scores ri = |ˆh(ji) - hi|, the margin is their (1 - α)-quantile,",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e215"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    789,
+    2826,
+    1761,
+    2881
+   ],
+   "reading_order": 22,
+   "text": null,
+   "latex": "g_{\\phi}(j)=\\hat{h}(j),\\qquad\\mathrm{margin}=\\mathrm{Quantile}_{1-\\alpha}(\\{r_{i}\\}_{i\\in\\mathrm{uindow}}),",
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e216"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    299,
+    2915,
+    2250,
+    3009
+   ],
+   "reading_order": 23,
+   "text": "with the returned interval [ˆh(j) -margin, ˆh(j) +margin] used only for coverage evaluation, not for the point-estimate error metrics.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e217"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    300,
+    1011,
+    2250,
+    1138
+   ],
+   "reading_order": 1,
+   "text": "Figure 6: Held-out MAE, Wasserstein distance, and exact-match rate per calibration method (raw vs. best-checkpoint calibrated), in native units. Methods are grouped by track (streaming, batch, full-batch); outlier counts and the most extreme outlier value are annotated above each box.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 16,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e218"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    300,
+    1226,
+    2255,
+    1311
+   ],
+   "reading_order": 2,
+   "text": "Platt scaling. Human scores are min-max normalized to soft targets ti = (hi -hmin)/(hmax -hmin) ∈ [ϵ, 1- ϵ], and (A, B) are fit by minimizing cross-entropy against ti,",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 16,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e219"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    608,
+    1343,
+    1942,
+    1446
+   ],
+   "reading_order": 3,
+   "text": null,
+   "latex": "(A,B)=\\operatorname{arg\\,min}_{A,B}-\\sum_{i}\\left[t_{i}\\log\\sigma(A j_{i}+B)+(1-t_{i})\\log\\left(1-\\sigma(A j_{i}+B)\\right)\\right]\\!,",
+   "eq_number": null,
+   "page_num": 16,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e220"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    299,
+    1480,
+    1578,
+    1520
+   ],
+   "reading_order": 4,
+   "text": "with σ the logistic sigmoid, and gϕ(j) = hmin + (hmax - hmin) σ(Aj + B).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 16,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e221"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    300,
+    1576,
+    1469,
+    1613
+   ],
+   "reading_order": 5,
+   "text": "Isotonic regression. The non-parametric monotone least-squares fit,",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 16,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e222"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    906,
+    1646,
+    1644,
+    1745
+   ],
+   "reading_order": 6,
+   "text": null,
+   "latex": "{\\begin{array}{c}{{g_{\\phi}\\stackrel{\\leftarrow}{\\longrightarrow}(M_{\\phi}\\stackrel{\\textstyle{\\frac{\\textstyle}{\\partial v_{\\phi}}}}_{\\mathrm{\\tiny{nononing}}}^{\\textstyle{\\textstyle\\leftarrow}}}\\stackrel{\\textstyle{\\sum}}{\\to}(\\stackrel{\\textstyle{\\frac{}{\\o{\\partial i}}}}{\\prod_{i}\\prod_{i}\\leq\\rlap{\\frac{\\partial{\\theta i}}_{i}\\Big)}^{2}).}}\\end{array}}",
+   "eq_number": null,
+   "page_num": 16,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e223"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    300,
+    1778,
+    1108,
+    1814
+   ],
+   "reading_order": 7,
+   "text": "solved via the pool-adjacent-violators algorithm.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 16,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e224"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    300,
+    1866,
+    2250,
+    1982
+   ],
+   "reading_order": 8,
+   "text": "Score-debiased KDE (SD-KDE). At query j, with Gaussian kernel weights wi(j) = K((j - ji)/h), a weighted local-linear fit (β0(j), β1(j)) = argminβ0,β1 ∑i wi(j)(hi - β0 - β1(ji - j))2 is solved at every query, and",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 16,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e225"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1148,
+    2016,
+    1402,
+    2056
+   ],
+   "reading_order": 9,
+   "text": null,
+   "latex": "g_{\\phi}(\\dot{y})\\underline{{{}}}\\underline{{{-}}}\\ \\beta_{0}(\\dot{y}),",
+   "eq_number": null,
+   "page_num": 16,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e226"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    300,
+    2092,
+    2250,
+    2182
+   ],
+   "reading_order": 10,
+   "text": "the fitted local intercept - this removes the leading-order boundary/curvature bias of a plain Nadaraya-Watson weighted average ∑i wi(j)hi/ ∑i wi(j).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 16,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e227"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    300,
+    2248,
+    1753,
+    2293
+   ],
+   "reading_order": 11,
+   "text": "B SupportingMaterial: Held-Out Metrics per CalibrationMethod",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 16,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e228"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    299,
+    2352,
+    2250,
+    2433
+   ],
+   "reading_order": 12,
+   "text": "Table 3 in Section 5.1 reports the per-method, per-track results and the average, pooled effect of calibration across all methods. This section gives the full distributional view behind that table.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 16,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e229"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    299,
+    2465,
+    2250,
+    2728
+   ],
+   "reading_order": 13,
+   "text": "Figures 6 and 1 show the same held-out MAE, Wasserstein distance, and exact-match rate, broken out per method (grouped by mode: streaming, batch, full-batch) rather than pooled. For each method, the raw-judge and calibrated distributions are shown as boxplots across all (dataset, model, attribute) held-out groups. Figure 6 reports each metric in its native units; because MAE, Wasserstein distance, and exact-match rate live on different scales, comparing methods across metrics is easier in Figure 1, where each metric is min-max normalized to [0, 1] and exact-match rate is flipped to a mismatch rate (1 - exact match), so that lower is always closer to human on every metric.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 16,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e230"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    300,
+    2804,
+    1888,
+    2848
+   ],
+   "reading_order": 14,
+   "text": "C SupportingMaterial: Per-Dataset and Per-Model Method Comparison",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 16,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e231"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    299,
+    2907,
+    2250,
+    2988
+   ],
+   "reading_order": 15,
+   "text": "Section 5.3 looks at each method's held-out MAE reduction split out by judge model, and at its stability using the win/last-place record from Table 3. Figure 7 gives the per-model breakdown",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 16,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e232"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    298,
+    502,
+    2257,
+    719
+   ],
+   "reading_order": 1,
+   "text": "Table 3: Methods' MAE, Wasserstein distance, and exact-match rate, pooled across all datasets, models, and prompts. Median is the median calibrated value across held-out groups; Best is that method's single best-performing held-out group. Bold marks the best value in each column and underline the second best; (∆%) is the relative improvement over the raw scores; W/L is the number of dataset×metric combinations in which the method finished first / last by pairwise majority vote over metrics, with ties counted.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e233"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1141,
+    764,
+    1298,
+    784
+   ],
+   "reading_order": 2,
+   "text": "Held-out MAE ↓",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e234"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1509,
+    764,
+    1637,
+    784
+   ],
+   "reading_order": 3,
+   "text": "Wasserstein ↓",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e235"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1863,
+    764,
+    1996,
+    784
+   ],
+   "reading_order": 4,
+   "text": "Exact match ↑",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e236"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    314,
+    802,
+    502,
+    821
+   ],
+   "reading_order": 5,
+   "text": "Method (Reference)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e237"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    933,
+    801,
+    2236,
+    821
+   ],
+   "reading_order": 6,
+   "text": "Mode Median (∆ +/-%) Best (∆+/- %) Median (∆+/- %) Best (∆+/- %) Median (∆+/- %) Best (∆+/- %) Rank (W/L)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e238"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    314,
+    838,
+    601,
+    859
+   ],
+   "reading_order": 7,
+   "text": "SQMmethods (Our Proposal)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e239"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    314,
+    877,
+    582,
+    897
+   ],
+   "reading_order": 8,
+   "text": "Streaming quantile matching",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e240"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    933,
+    877,
+    1028,
+    897
+   ],
+   "reading_order": 9,
+   "text": "Streaming",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e241"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1093,
+    877,
+    1375,
+    897
+   ],
+   "reading_order": 10,
+   "text": "0.53 (+31.37) 0.19 (+75.24)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e242"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1447,
+    876,
+    1730,
+    897
+   ],
+   "reading_order": 11,
+   "text": "0.26 (+27.87) 0.06 (+83.87)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e243"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1801,
+    876,
+    2236,
+    897
+   ],
+   "reading_order": 12,
+   "text": "0.55 (+30.86) 0.91 (+117.27) 1 (7W/0L)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e244"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    314,
+    903,
+    685,
+    923
+   ],
+   "reading_order": 13,
+   "text": "SQM over predictive score distributions",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e245"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    933,
+    903,
+    1028,
+    923
+   ],
+   "reading_order": 14,
+   "text": "Streaming",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e246"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1093,
+    903,
+    1375,
+    923
+   ],
+   "reading_order": 15,
+   "text": "0.53 (+30.81) 0.20 (+74.10)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e247"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1447,
+    902,
+    1730,
+    923
+   ],
+   "reading_order": 16,
+   "text": "0.24 (+33.80) 0.06 (+82.75)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e248"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1801,
+    903,
+    2236,
+    923
+   ],
+   "reading_order": 17,
+   "text": "0.55 (+30.73) 0.90 (+115.64) 6 (2W/0L)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e249"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    314,
+    947,
+    451,
+    968
+   ],
+   "reading_order": 18,
+   "text": "CDF methods",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e250"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    314,
+    985,
+    837,
+    1005
+   ],
+   "reading_order": 19,
+   "text": "Mini-batch sliced Wasserstein OT [Bonneel et al., 2015]",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e251"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    933,
+    985,
+    987,
+    1005
+   ],
+   "reading_order": 20,
+   "text": "Batch",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e252"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1093,
+    984,
+    1375,
+    1005
+   ],
+   "reading_order": 21,
+   "text": "0.60 (+22.45) 0.18 (+76.29)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e253"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1447,
+    985,
+    1729,
+    1005
+   ],
+   "reading_order": 22,
+   "text": "0.29 (+20.52) 0.07 (+79.85)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e254"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1801,
+    984,
+    2236,
+    1005
+   ],
+   "reading_order": 23,
+   "text": "0.55 (+30.82) 0.91 (+117.27) 5 (5W/0L)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e255"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    314,
+    1012,
+    538,
+    1032
+   ],
+   "reading_order": 24,
+   "text": "Cross-entropy matching",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e256"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    933,
+    1012,
+    1028,
+    1032
+   ],
+   "reading_order": 25,
+   "text": "Full-batch",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e257"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1093,
+    1012,
+    1375,
+    1032
+   ],
+   "reading_order": 26,
+   "text": "0.67 (+13.36) 0.28 (+64.11)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e258"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1447,
+    1012,
+    1729,
+    1032
+   ],
+   "reading_order": 27,
+   "text": "0.32 (+11.47) 0.09 (+75.58)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e259"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1801,
+    1012,
+    2236,
+    1032
+   ],
+   "reading_order": 28,
+   "text": "0.47 (+13.49) 0.84 (+100.50) 17 (0W/3L)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e260"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    314,
+    1037,
+    1028,
+    1057
+   ],
+   "reading_order": 29,
+   "text": "Contrastive rollout calibration inspired by [Rimsky et al., 2024] Streaming",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e261"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1093,
+    1037,
+    1375,
+    1057
+   ],
+   "reading_order": 30,
+   "text": "0.65 (+16.07) 0.23 (+69.71)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e262"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1459,
+    1037,
+    1729,
+    1057
+   ],
+   "reading_order": 31,
+   "text": "0.34 (+7.71) 0.12 (+65.71)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e263"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1801,
+    1037,
+    2236,
+    1057
+   ],
+   "reading_order": 32,
+   "text": "0.48 (+15.48) 0.89 (+112.74) 15 (0W/1L)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e264"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    314,
+    1080,
+    463,
+    1101
+   ],
+   "reading_order": 33,
+   "text": "Other methods",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e265"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    314,
+    1118,
+    727,
+    1138
+   ],
+   "reading_order": 34,
+   "text": "Dawid-Skene EM [Dawid and Skene, 1979]",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e266"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    933,
+    1118,
+    987,
+    1138
+   ],
+   "reading_order": 35,
+   "text": "Batch",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e267"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1093,
+    1118,
+    1375,
+    1138
+   ],
+   "reading_order": 36,
+   "text": "0.54 (+29.79) 0.24 (+68.87)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e268"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1459,
+    1118,
+    1729,
+    1138
+   ],
+   "reading_order": 37,
+   "text": "0.35 (+4.00) 0.08 (+77.65)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e269"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1801,
+    1117,
+    2236,
+    1138
+   ],
+   "reading_order": 38,
+   "text": "0.57 (+35.41) 0.91 (+116.68) 2 (1W/0L)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e270"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    314,
+    1145,
+    795,
+    1165
+   ],
+   "reading_order": 39,
+   "text": "Few-shot exemplar (inspired by [Zhao et al., 2021])",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e271"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    933,
+    1145,
+    1028,
+    1165
+   ],
+   "reading_order": 40,
+   "text": "Streaming",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e272"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1093,
+    1144,
+    1375,
+    1165
+   ],
+   "reading_order": 41,
+   "text": "0.52 (+32.86) 0.18 (+76.47)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e273"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1447,
+    1145,
+    1729,
+    1165
+   ],
+   "reading_order": 42,
+   "text": "0.31 (+15.27) 0.09 (+76.28)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e274"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1801,
+    1145,
+    2236,
+    1165
+   ],
+   "reading_order": 43,
+   "text": "0.56 (+35.16) 0.90 (+115.52) 3 (5W/1L)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e275"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    314,
+    1172,
+    802,
+    1191
+   ],
+   "reading_order": 44,
+   "text": "Streaming Bayesian posterior update [Bishop, 2006]",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e276"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    933,
+    1172,
+    1028,
+    1191
+   ],
+   "reading_order": 45,
+   "text": "Streaming",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e277"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1093,
+    1172,
+    1375,
+    1191
+   ],
+   "reading_order": 46,
+   "text": "0.55 (+28.87) 0.27 (+65.06)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e278"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1459,
+    1172,
+    1729,
+    1191
+   ],
+   "reading_order": 47,
+   "text": "0.34 (+5.97) 0.08 (+77.65)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e279"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1801,
+    1172,
+    2084,
+    1191
+   ],
+   "reading_order": 48,
+   "text": "0.56 (+33.80) 0.83 (+98.16)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e280"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2137,
+    1172,
+    2236,
+    1191
+   ],
+   "reading_order": 49,
+   "text": "4 (1W/0L)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e281"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    314,
+    1198,
+    847,
+    1218
+   ],
+   "reading_order": 50,
+   "text": "Causal judge evaluation [Landesberg and Narayan, 2025]",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e282"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    933,
+    1198,
+    987,
+    1218
+   ],
+   "reading_order": 51,
+   "text": "Batch",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e283"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1093,
+    1198,
+    1375,
+    1218
+   ],
+   "reading_order": 52,
+   "text": "0.55 (+28.25) 0.24 (+68.39)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e284"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1459,
+    1198,
+    1729,
+    1218
+   ],
+   "reading_order": 53,
+   "text": "0.34 (+6.17) 0.12 (+67.35)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e285"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1801,
+    1198,
+    2084,
+    1218
+   ],
+   "reading_order": 54,
+   "text": "0.54 (+29.94) 0.83 (+97.51)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e286"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2137,
+    1198,
+    2236,
+    1218
+   ],
+   "reading_order": 55,
+   "text": "7 (1W/0L)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e287"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    314,
+    1224,
+    820,
+    1244
+   ],
+   "reading_order": 56,
+   "text": "Neural ODE calibration (inspired by) [Morandi, 2026]",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e288"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    933,
+    1224,
+    987,
+    1244
+   ],
+   "reading_order": 57,
+   "text": "Batch",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e289"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1093,
+    1224,
+    1375,
+    1244
+   ],
+   "reading_order": 58,
+   "text": "0.55 (+29.35) 0.24 (+68.34)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e290"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1459,
+    1223,
+    1730,
+    1244
+   ],
+   "reading_order": 59,
+   "text": "0.35 (+4.58) 0.06 (+82.37)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e291"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1801,
+    1224,
+    2084,
+    1244
+   ],
+   "reading_order": 60,
+   "text": "0.54 (+30.38) 0.83 (+97.51)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e292"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2137,
+    1224,
+    2236,
+    1244
+   ],
+   "reading_order": 61,
+   "text": "8 (1W/0L)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e293"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    314,
+    1249,
+    709,
+    1269
+   ],
+   "reading_order": 62,
+   "text": "Streaming linear regression [Young, 1984]",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e294"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    933,
+    1249,
+    1028,
+    1269
+   ],
+   "reading_order": 63,
+   "text": "Streaming",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e295"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1093,
+    1249,
+    1375,
+    1269
+   ],
+   "reading_order": 64,
+   "text": "0.55 (+28.47) 0.28 (+63.62)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e296"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1459,
+    1249,
+    1729,
+    1269
+   ],
+   "reading_order": 65,
+   "text": "0.36 (+0.82) 0.16 (+55.34)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e297"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1801,
+    1249,
+    2084,
+    1269
+   ],
+   "reading_order": 66,
+   "text": "0.56 (+34.96) 0.83 (+97.51)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e298"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2137,
+    1249,
+    2236,
+    1269
+   ],
+   "reading_order": 67,
+   "text": "9 (2W/0L)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e299"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    314,
+    1276,
+    834,
+    1296
+   ],
+   "reading_order": 68,
+   "text": "Conformal prediction (derived from [Vovk et al., 2005])",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e300"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    933,
+    1276,
+    987,
+    1296
+   ],
+   "reading_order": 69,
+   "text": "Batch",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e301"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1093,
+    1276,
+    1375,
+    1296
+   ],
+   "reading_order": 70,
+   "text": "0.56 (+28.19) 0.26 (+66.67)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e302"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1459,
+    1276,
+    1729,
+    1296
+   ],
+   "reading_order": 71,
+   "text": "0.34 (+5.69) 0.11 (+68.55)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e303"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1801,
+    1276,
+    2236,
+    1296
+   ],
+   "reading_order": 72,
+   "text": "0.56 (+33.66) 0.84 (+100.50) 10 (2W/0L)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e304"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    314,
+    1302,
+    457,
+    1322
+   ],
+   "reading_order": 73,
+   "text": "Median scaling",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e305"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    933,
+    1302,
+    1028,
+    1322
+   ],
+   "reading_order": 74,
+   "text": "Streaming",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e306"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1104,
+    1302,
+    1375,
+    1322
+   ],
+   "reading_order": 75,
+   "text": "0.71 (+8.43) 0.26 (+66.67)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e307"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1452,
+    1302,
+    1729,
+    1322
+   ],
+   "reading_order": 76,
+   "text": "0.43 (-18.19) 0.08 (+77.65)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e308"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1813,
+    1302,
+    2236,
+    1322
+   ],
+   "reading_order": 77,
+   "text": "0.45 (+8.54) 0.84 (+100.50) 11 (1W/3L)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e309"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    314,
+    1328,
+    757,
+    1348
+   ],
+   "reading_order": 78,
+   "text": "Isotonic regression [Zadrozny and Elkan, 2002]",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e310"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    933,
+    1328,
+    1028,
+    1348
+   ],
+   "reading_order": 79,
+   "text": "Full-batch",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e311"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1093,
+    1328,
+    1375,
+    1348
+   ],
+   "reading_order": 80,
+   "text": "0.57 (+26.17) 0.28 (+63.59)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e312"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1464,
+    1328,
+    1729,
+    1348
+   ],
+   "reading_order": 81,
+   "text": "0.40 (-8.61) 0.15 (+58.72)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e313"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1801,
+    1327,
+    2236,
+    1348
+   ],
+   "reading_order": 82,
+   "text": "0.57 (+35.41) 0.84 (+100.50) 12 (0W/1L)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e314"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    314,
+    1353,
+    591,
+    1373
+   ],
+   "reading_order": 83,
+   "text": "SCOPE[Badshah et al., 2026]",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e315"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    933,
+    1353,
+    1028,
+    1373
+   ],
+   "reading_order": 84,
+   "text": "Full-batch",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e316"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1093,
+    1353,
+    1375,
+    1373
+   ],
+   "reading_order": 85,
+   "text": "0.57 (+26.38) 0.28 (+63.46)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e317"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1452,
+    1353,
+    1729,
+    1373
+   ],
+   "reading_order": 86,
+   "text": "0.40 (-10.13) 0.16 (+57.31)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e318"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1801,
+    1353,
+    2236,
+    1373
+   ],
+   "reading_order": 87,
+   "text": "0.54 (+30.02) 0.84 (+100.50) 13 (0W/0L)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e319"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    314,
+    1379,
+    816,
+    1398
+   ],
+   "reading_order": 88,
+   "text": "Score-debiased KDE (SD-KDE) [Epstein et al., 2025]",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e320"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    933,
+    1379,
+    1028,
+    1398
+   ],
+   "reading_order": 89,
+   "text": "Full-batch",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e321"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1093,
+    1379,
+    1375,
+    1398
+   ],
+   "reading_order": 90,
+   "text": "0.57 (+26.19) 0.28 (+63.59)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e322"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1464,
+    1379,
+    1729,
+    1398
+   ],
+   "reading_order": 91,
+   "text": "0.39 (-8.23) 0.15 (+58.72)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e323"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1801,
+    1378,
+    2236,
+    1398
+   ],
+   "reading_order": 92,
+   "text": "0.57 (+35.41) 0.84 (+100.50) 14 (0W/1L)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e324"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    314,
+    1404,
+    550,
+    1424
+   ],
+   "reading_order": 93,
+   "text": "Platt scaling [Platt, 1999]",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e325"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    933,
+    1404,
+    1028,
+    1424
+   ],
+   "reading_order": 94,
+   "text": "Full-batch",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e326"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1093,
+    1404,
+    1375,
+    1424
+   ],
+   "reading_order": 95,
+   "text": "0.62 (+20.08) 0.29 (+63.12)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e327"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1452,
+    1404,
+    1729,
+    1424
+   ],
+   "reading_order": 96,
+   "text": "0.41 (-11.27) 0.20 (+46.32)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e328"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1801,
+    1404,
+    2236,
+    1424
+   ],
+   "reading_order": 97,
+   "text": "0.55 (+30.83) 0.83 (+99.21) 16 (2W/5L)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e329"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    300,
+    2672,
+    2253,
+    2799
+   ],
+   "reading_order": 98,
+   "text": "Figure 7: Held-out MAE reduction (raw judge minus calibrated final MAE) per calibration method, one bar cluster per judge model. Larger is better. Improvement is consistently largest for the two weaker judges (gpt-oss-20b, qwen3-30b) and smallest for kimi-k3; median scaling is the exception, with near-zero improvement for every model.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 17,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e330"
+  }
+ ],
+ "preannotation": {
+  "tool": "docling (layout + text layer) + pix2tex (LaTeX)",
+  "version": "2.145.0",
+  "pix2tex_version": "0.1.4",
+  "date": "2026-11-16T05:55:54+00:00",
+  "options": {
+   "do_ocr": false,
+   "do_table_structure": false,
+   "do_formula_enrichment": false
+  },
+  "dpi": 300,
+  "pages_total": 17,
+  "pages_kept": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17
+  ],
+  "max_pages": 0,
+  "dropped_labels": {
+   "table": 3,
+   "picture": 7
+  },
+  "suspect_equations": [
+   "e196",
+   "e226"
+  ],
+  "status": "needs_human_correction"
+ }
+}

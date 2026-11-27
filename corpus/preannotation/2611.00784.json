@@ -1,0 +1,5132 @@
+{
+ "arxiv_id": "2611.00784",
+ "metadata": {
+  "title": "ConstraintMatch: Compositional Image-Text Matching through Constrained Regional Evidence Selection",
+  "category": "cs.CV",
+  "queried_category": "cs",
+  "date": "2026-10-31T09:57:06+00:00",
+  "link": "https://arxiv.org/abs/2611.00784"
+ },
+ "split": "train",
+ "pages": [
+  {
+   "page_num": 1,
+   "image": "2611.00784_page_1.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 2,
+   "image": "2611.00784_page_2.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 3,
+   "image": "2611.00784_page_3.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 4,
+   "image": "2611.00784_page_4.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 5,
+   "image": "2611.00784_page_5.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 6,
+   "image": "2611.00784_page_6.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 7,
+   "image": "2611.00784_page_7.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 8,
+   "image": "2611.00784_page_8.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 9,
+   "image": "2611.00784_page_9.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 10,
+   "image": "2611.00784_page_10.png",
+   "width": 2550,
+   "height": 3300
+  }
+ ],
+ "entities": [
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    286,
+    446,
+    2264,
+    574
+   ],
+   "reading_order": 1,
+   "text": "ConstraintMatch: Compositional Image-Text Matching through Constrained Regional Evidence Selection",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e1"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    816,
+    679,
+    1751,
+    730
+   ],
+   "reading_order": 2,
+   "text": "Yuhong Zhou1 Yubo Gao2 Xiangbo Shu1*",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e2"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    580,
+    737,
+    1970,
+    846
+   ],
+   "reading_order": 3,
+   "text": "1Nanjing University of Science and Technology 2The Hong Kong University of Science and Technology (Guangzhou)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e3"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    548,
+    873,
+    1990,
+    899
+   ],
+   "reading_order": 4,
+   "text": "zhouyh0315@gmail.com yubogao1015@gmail.com shuxb@njust.edu.cn",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e4"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    643,
+    1031,
+    829,
+    1075
+   ],
+   "reading_order": 5,
+   "text": "Abstract",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e5"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    244,
+    1137,
+    1228,
+    2418
+   ],
+   "reading_order": 6,
+   "text": "Local image-text matching can find strong evidence for individual concepts yet favor captions with incorrect attribute-entity bindings. We introduce ConstraintMatch, a training-free inference method that turns entity-level regional consistency into an explicit matching cost. On the same frozen condition-region similarity matrix, it compares independent crop selection for each category and attribute with a shared crop choice within each entity. Their gap quantifies the score advantage obtained by relaxing the shared-region constraint. Spatial references from the same image calibrate this gap by keeping category evidence fixed while jointly shifting an entity's attribute maps. Per-entity clipping prevents cancellation across residuals, and the scaled mean cost is subtracted from global similarity. ConstraintMatch uses pooled embeddings, and spatial calibration requires no additional encoder calls. With parameters fixed per backbone across tasks, ConstraintMatch improves over global matching by 7.70 percentage points on full ARO Attribute and 5.63 points on held-out SugarCrepe++ attribute swaps, averaged across Qwen 2B and CORE 2B. Against SGI adapted to the same 13-crop budget, the respective gains are 4.85 and 3.51 points. Controlled analyses distinguish the effects of shared-region matching and candidate score calibration. The results establish entitylevel evidence selection as a practical scoring principle for compositional multimodal retrieval.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e6"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    244,
+    2526,
+    564,
+    2570
+   ],
+   "reading_order": 7,
+   "text": "1. Introduction",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e7"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    244,
+    2612,
+    1228,
+    2897
+   ],
+   "reading_order": 8,
+   "text": "Recognizing the objects and attributes in a scene does not by itself establish whether a caption assigns them correctly. In Fig. 1, a brown horse with a white mane and a white horse with a brown mane contain the same concepts but specify different bindings. The restaurant example makes the same distinction across objects: red stools and a blue table versus",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e8"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1322,
+    1037,
+    2306,
+    1223
+   ],
+   "reading_order": 9,
+   "text": "blue stools and a red table. Distinguishing these descrip- tions requires evidence for the relationship between an at- tribute and its entity, making attribute binding a central chal- lenge in compositional image–text matching [19, 27, 35].",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e9"
+  },
+  {
+   "type": "text_block",
+   "subtype": "footnote",
+   "bbox": [
+    289,
+    2940,
+    601,
+    2969
+   ],
+   "reading_order": 10,
+   "text": "*Corresponding author.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e10"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1322,
+    1238,
+    2306,
+    1822
+   ],
+   "reading_order": 11,
+   "text": "Global embeddings summarize scene content but can overlook correspondences between individual conditions [10, 18, 23, 35]. Recent approaches address this issue through phrase-level crop selection (SGI) [19], refinement of object and attribute representations (ABE-CLIP) [39], and explicit constraint execution over concept evidence (LCSE) [1]. These approaches motivate a closer look at evidence selection within an entity. We ask how much the matching score increases when category and attribute conditions may select regions independently instead of sharing one region, and whether this advantage can inform compositional matching.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e11"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1322,
+    1837,
+    2306,
+    2271
+   ],
+   "reading_order": 12,
+   "text": "The distinction matters because strong individual matches can support an incorrect composition. For the phrase blue stools in Fig. 1, category evidence could come from the stools while color evidence comes from the table. Rewarding these separate matches does not establish that the stools are blue. Comparing the two selection rules on identical evidence quantifies the advantage of allowing such separate choices, without attributing differences to a changed encoder or a different crop pool.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e12"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1322,
+    2285,
+    2306,
+    2870
+   ],
+   "reading_order": 13,
+   "text": "We introduce ConstraintMatch, a training-free method that turns this selection advantage into an entity-level correction to global similarity. Frozen encoders produce a condition-region similarity matrix from fixed image crops and separate category and attribute descriptions. Independent selection finds the best crop for each condition before averaging; shared selection averages condition evidence before choosing a crop. Sharing applies within an entity, while different entities retain separate choices. Their difference measures the score advantage obtained by relaxing the shared-region requirement, giving the correction an explicit interpretation in terms of evidence selection.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e13"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1322,
+    2886,
+    2306,
+    2971
+   ],
+   "reading_order": 14,
+   "text": "Fixed crops provide an approximation to object consistency: a crop can contain multiple objects, and an object's",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e14"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    260,
+    325,
+    514,
+    360
+   ],
+   "reading_order": 1,
+   "text": "Horse and mane",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e15"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    760,
+    325,
+    1022,
+    360
+   ],
+   "reading_order": 2,
+   "text": "Stools and table",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e16"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    244,
+    945,
+    1228,
+    1068
+   ],
+   "reading_order": 3,
+   "text": "Figure 1. Attribute binding in SCPP [6]. Checks/crosses mark positive/swapped captions with the same entities and colors. Text is shortened; (b) is cropped for display.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e17"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    244,
+    1196,
+    1228,
+    1680
+   ],
+   "reading_order": 4,
+   "text": "conditions can favor different crops. ConstraintMatch calibrates this variation using spatial references from the same image. Category score maps remain fixed while an entity's attribute maps shift together, preserving their mutual alignment. The reference adjusts the observed gap, and each entity's residual is clipped at zero before averaging, with zerocost entities retained. The scaled mean cost is subtracted from global similarity (Figure 2). All operations use standard pooled embeddings; spatial calibration reuses existing similarities without further encoder calls.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e18"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    244,
+    1706,
+    1228,
+    2290
+   ],
+   "reading_order": 5,
+   "text": "With one parameter setting fixed per backbone, ConstraintMatch improves over global matching by 7.70 percentage points on full ARO Attribute and 5.63 points on held-out SugarCrepe++ (SCPP) attribute swaps, averaged across Qwen 2B and CORE 2B. It also outperforms SGI at the same regional budget on these binding tasks. COLA is used in development; we reevaluate the previously analysed ARO and held-out SCPP benchmarks with the method and parameters fixed. We additionally examine bidirectional matching, broader task families and inference cost to relate the gains to task structure and the evidence available to the method.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e19"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    294,
+    2316,
+    659,
+    2352
+   ],
+   "reading_order": 6,
+   "text": "Our contributions are:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e20"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    244,
+    2379,
+    1228,
+    2564
+   ],
+   "reading_order": 7,
+   "text": "An entity-level correction that compares independent and shared selection on identical frozen evidence, calibrates their gap with same-image spatial references, and retains nonnegative entity costs without additional training.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e21"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    244,
+    2578,
+    1228,
+    2763
+   ],
+   "reading_order": 8,
+   "text": "An analysis separating shared-region discrimination from candidate score calibration, and clarifying how the independent reference, spatial adjustment, entity aggregation and parsing support shape compositional matching.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e22"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    244,
+    2777,
+    1228,
+    2962
+   ],
+   "reading_order": 9,
+   "text": "Attribute-binding gains from ConstraintMatch over global matching and budget-matched SGI on two backbones, with evaluations of bidirectional matching, transfer and computational tradeoffs.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e23"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1322,
+    307,
+    1668,
+    352
+   ],
+   "reading_order": 10,
+   "text": "2. Related Work",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e24"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1322,
+    394,
+    2306,
+    780
+   ],
+   "reading_order": 11,
+   "text": "Image-text retrieval and pretrained alignment. CLIP and ALIGN learn global image-text alignment for retrieval and zero-shot transfer [10, 23]. LiT aligns text with a locked image encoder [37], while SigLIP uses a pairwise sigmoid objective [38] and ALBEF and BLIP combine alignment with multimodal learning [14, 15]. We study evidence selection and aggregation over fixed pretrained representations.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e25"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1322,
+    865,
+    2306,
+    1550
+   ],
+   "reading_order": 12,
+   "text": "Compositional matching and attribute binding. Compositional evaluation separates concept recognition from structural matching. ARO probes attributes, relations and word order [35], while VL-CheckList separates object, attribute and relation tests [40]. Caption-based tests address linguistic shortcuts through SugarCrepe's controlled negatives [7] and SugarCrepe++'s semantic changes and equivalent lexical variations [6]. Winoground and COLA test structure through contrasting image-caption combinations [24, 27], and EqBen emphasizes minimal visual changes [30]. VALSE examines linguistic grounding [20], CREPE tests systematicity and productivity [18], and related analyses examine composition within visual embeddings [3].",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e26"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1322,
+    1566,
+    2306,
+    1851
+   ],
+   "reading_order": 13,
+   "text": "Training strengthens composition through hard negatives in NegCLIP [35], language-structured augmentation in SVLC [5], synthetic negative captions and images in TripletCLIP [21], scene graphs in Structure-CLIP [8], and improved caption guidance [26]. Our intervention operates at inference time with fixed representations.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e27"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1322,
+    1935,
+    2306,
+    2421
+   ],
+   "reading_order": 14,
+   "text": "Local alignment and object-centric binding. Regionword retrieval models learn local alignments through crossattention, regional reasoning and similarity filtering [4, 12, 13, 16]. During pretraining, FILIP uses token-wise maximum patch similarity [33], whereas FLAIR learns textconditioned attention pooling from detailed descriptions and sub-captions [31]. Multigranular alignment in XVLM [36] and the detailed captions, region supervision and fine-grained negatives in FG-CLIP [32] shape local evidence.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e28"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1322,
+    2437,
+    2306,
+    2971
+   ],
+   "reading_order": 15,
+   "text": "Object-centric methods model binding explicitly. OC- CLIP aligns caption scene graphs with visual slots through competitive attention and a learned structured similarity [2]; CORA composes attributes and relations through scene- graph attention with global and local alignment losses [22]. In scene-memory retrieval, FRAME learns attribute read- outs over stored object representations and aggregates them by query [9]. ConstraintMatch imposes an entity-level shared-selection constraint on fixed crop embeddings with- out learning a binding module. A shared crop approximates object consistency and may contain several objects. Con-",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e29"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    244,
+    314,
+    1228,
+    400
+   ],
+   "reading_order": 1,
+   "text": "straintMatch forms its score correction by comparing inde- pendent and shared region selection within each entity.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e30"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    244,
+    471,
+    1228,
+    1305
+   ],
+   "reading_order": 2,
+   "text": "Structured inference and score correction. Inference methods differ in their evidence and decision rules. ComCLIP combines weighted subject/object/action subimage embeddings with the global representation without further training [11]. Grounding CLIP uses an open-vocabulary detector to localize entities and relations before fusing local and global embeddings [29]. SGI averages best-crop similarities for complete object-attribute phrases and the full caption [19]; its paper separately trains an alignment transformer over frozen patch and token features. SGI preserves binding within each composed phrase when selecting a crop. ConstraintMatch instead encodes category and attribute conditions separately and ties their crop choices in the shared score. Comparing independent and shared choices on this matrix measures the score advantage obtained by allowing conditions to select regions independently.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e31"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    244,
+    1319,
+    1228,
+    2102
+   ],
+   "reading_order": 3,
+   "text": "Representation refinement and logical execution provide related routes to score correction. ABE-CLIP refines object and attribute text representations, uses token-patch alignment, and combines the refined local score and its absolute change from the original score with global similarity [39]. LCSE separates evidence extraction from constraint execution in a framework extending beyond Boolean constraints [1]; its implementation corrects global similarity using the logit difference between logical aggregation of calibrated concept evidence and ordinary averaging. We compare selection constraints on identical condition-region evidence, calibrate their gap with spatial references, and analyse when the independent term cancels between candidates. We use SGI (13 regions) for matched-backbone quantitative comparisons, and ABE-CLIP and LCSE to contrast representation refinement and logical score correction.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e32"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    244,
+    2153,
+    460,
+    2198
+   ],
+   "reading_order": 4,
+   "text": "3. Method",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e33"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    244,
+    2239,
+    1228,
+    2474
+   ],
+   "reading_order": 5,
+   "text": "ConstraintMatch compares independent and shared region selection on fixed evidence, calibrates their gap with spatial references from the same image, and averages nonnegative entity costs to correct global similarity (Figure 2). All encoders remain frozen.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e34"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    244,
+    2512,
+    1045,
+    2553
+   ],
+   "reading_order": 6,
+   "text": "3.1. Representations and Entity Evidence",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e35"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    244,
+    2585,
+    1228,
+    2772
+   ],
+   "reading_order": 7,
+   "text": "For an image I and caption T, the frozen encoding interfaces fI and fT return ℓ2-normalized pooled vectors in Rd . Their global similarity is G(I, T) = fI(I)⊤fT (T), using the whole image and full effective caption.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e36"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    244,
+    2786,
+    1228,
+    2977
+   ],
+   "reading_order": 8,
+   "text": "Fixed dependency-parsing rules extract supported entities E(T), with MT = |E(T)|. Each entity e contains an object category and its directly modifying attributes, represented by Ke atomic descriptions Ae = {ae1, . . . , aeKe }.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e37"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1322,
+    314,
+    2306,
+    649
+   ],
+   "reading_order": 9,
+   "text": "Category and attribute descriptions are encoded separately with fixed prompts and equal within-entity weights. This exposes their individual region preferences while preserving modifier relationships: black jacket and red motorcycle in Figure 2 form distinct entities. The global branch retains caption content outside these groups. Appendix A.1 specifies the prompts, input policy and parsing rules.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e38"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1322,
+    662,
+    2306,
+    948
+   ],
+   "reading_order": 10,
+   "text": "A caption-independent 2 × 2 grid and 3 × 3 grid provide R = 13 crops R(I) = {r1, . . . , rR}. Keeping the whole image outside this local set reduces the chance that a view containing several objects masks disagreement among region choices. The condition-crop evidence for each entity is",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e39"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1389,
+    990,
+    2306,
+    1039
+   ],
+   "reading_order": 11,
+   "text": null,
+   "latex": "A_{e}[k,j]=f_{T}(a_{e k})^{\\top}f_{I}(r_{j}),\\qquad A_{e}\\in\\mathbb{R}^{K_{e}\\times R}.",
+   "eq_number": "(1)",
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e40"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1322,
+    1088,
+    2306,
+    1223
+   ],
+   "reading_order": 12,
+   "text": "Rows index conditions and columns index crops. All selection and calibration operations reuse this matrix and the same fixed representations.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e41"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1322,
+    1265,
+    2011,
+    1306
+   ],
+   "reading_order": 13,
+   "text": "3.2. Shared-Region Gap Correction",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e42"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1322,
+    1339,
+    2306,
+    1475
+   ],
+   "reading_order": 14,
+   "text": "For a fixed pair (I, T), we omit its arguments from entitylevel scores. With region indices j ∈ {1, . . . ,R}, independent and shared selection are",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e43"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1580,
+    1513,
+    2306,
+    1788
+   ],
+   "reading_order": 15,
+   "text": null,
+   "latex": "U_{e}=\\frac{1}{K_{e}}\\sum_{k=1}^{K_{e}}\\operatorname*{max}_{j}\\d x\\,A_{e}[k,j],",
+   "eq_number": "(2)",
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e44"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1322,
+    1830,
+    2306,
+    2065
+   ],
+   "reading_order": 16,
+   "text": "Independent selection chooses a region for each condition before averaging; shared selection averages condition evidence before choosing a region. Sharing applies within each entity: different entities may select different crops or reuse a crop.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e45"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1322,
+    2079,
+    2306,
+    2215
+   ],
+   "reading_order": 17,
+   "text": "Their gap measures the cost of requiring an entity's conditions to share regional evidence. For MT > 0, we correct global similarity by its entity average:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e46"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1466,
+    2264,
+    2306,
+    2438
+   ],
+   "reading_order": 18,
+   "text": null,
+   "latex": "\\begin{array}{l l}{{\\Delta_{e}=U_{e}-C_{e}\\sum0,}}&{{}}\\\\ {{S_{\\mathrm{base}}(I,T)=G(I,T)-\\frac{\\lambda}{M_{T}}\\sum_{e\\in\\mathcal E(T)}\\Delta_{e}.}}&{{}}\\end{array}",
+   "eq_number": "(3)",
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e47"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1322,
+    2487,
+    2306,
+    2971
+   ],
+   "reading_order": 19,
+   "text": "A small gap indicates that a common region nearly matches the separate optima; larger gaps record the advantage of independent choices. The correction rewards shared compatibility while calibrating it against the independently attainable score. Both use the same atomic similarities, isolating the selection constraint from the representation. Appendix A gives the equivalent score decomposition. We use equal entity weights and λ = 2. Captions with no supported entity, or triggering predefined caption-level fallbacks, retain G(I , T ).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e48"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1143,
+    320,
+    1481,
+    378
+   ],
+   "reading_order": 1,
+   "text": "Independent selection",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e49"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    244,
+    1490,
+    2306,
+    1798
+   ],
+   "reading_order": 2,
+   "text": "Figure 2. ConstraintMatch overview. Frozen category and attribute evidence is aggregated under independent and shared selection. The expanded computation follows the swapped candidate's red jacket entity (Ue,Ce,∆e,Be); the second residual row, black motorcycle, uses its own gap and reference. Bold cells mark maxima in the selection panels and track a permuted score entry in the spatial-reference panels. Photo frames are actual fixed-grid crops; purple grids show cosine similarities. Residuals are clipped per entity before averaging, including zeros. In this Qwen 2B candidate pair, subtracting the swapped caption's cost reverses the ranking; the positive caption has zero cost. Bottom phrases are abbreviated, while Global uses the whole image and full effective captions. Checks/crosses indicate dataset positive/negative annotations.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e50"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    244,
+    1897,
+    1208,
+    1938
+   ],
+   "reading_order": 3,
+   "text": "3.3. Spatial Reference and Per-Entity Adjustment",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e51"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    244,
+    1972,
+    1228,
+    2358
+   ],
+   "reading_order": 4,
+   "text": "Spatial references. We calibrate each gap using spatial shifts of the same evidence. Within an n × n grid, a cyclic shift adds an offset (δy, δx) ∈ {0, . . . , n-1}2 to the region coordinates modulo n. Excluding the zero offset separately at each scale leaves three shifts for the 2 × 2 grid and eight for the 3 × 3 grid. Their Cartesian product defines a fixed set T of 24 transformations, each permuting indices only within its scale.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e52"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    244,
+    2373,
+    1228,
+    2513
+   ],
+   "reading_order": 5,
+   "text": "Let row 1 of Ae contain category evidence and the remaining rows contain attributes. For the region permutation πτ induced by τ ∈ T , define",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e53"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    422,
+    2560,
+    1228,
+    2676
+   ],
+   "reading_order": 6,
+   "text": null,
+   "latex": "A_{e}^{(\\tau)}[k,j]=\\left\\{\\begin{array}{l l}{{A_{e}[1,j],\\ \\ \\ \\ \\ \\ \\ k=1,\\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ (4)}}\\\\ {{A_{e}[k,\\pi_{\\tau}(j)],\\ \\ \\ k>1.\\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ (4)}}\\end{array}\\right.",
+   "eq_number": "(4)",
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e54"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    244,
+    2736,
+    1228,
+    2971
+   ],
+   "reading_order": 7,
+   "text": "All attributes of an entity use the same transformation, pre- serving their mutual alignment and each row’s score distri- bution while changing their correspondence with the fixed category evidence. Row maxima are preserved, so Ue is unchanged and only shared compatibility must be recom-",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e55"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1322,
+    1901,
+    2306,
+    2086
+   ],
+   "reading_order": 8,
+   "text": "puted. Shifting all conditions together would merely rela- bel regions and leave both scores unchanged; anchoring the category makes the reference sensitive to category–attribute correspondence.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e56"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1322,
+    2206,
+    2306,
+    2296
+   ],
+   "reading_order": 9,
+   "text": "Calibrated entity costs. We recompute shared scores and average their gaps fromUe:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e57"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1549,
+    2360,
+    2306,
+    2613
+   ],
+   "reading_order": 10,
+   "text": null,
+   "latex": "C_{e}^{(\\tau)}=\\operatorname*{max}_{j}\\frac{1}{K_{e}}\\sum_{k=1}^{K_{e}}A_{e}^{(\\tau)}[k,j],",
+   "eq_number": "(5)",
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e58"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1322,
+    2677,
+    2306,
+    2863
+   ],
+   "reading_order": 11,
+   "text": "Each reference Be ≥ 0 uses the same atoms, weights and similarities as its observed gap ∆e. Computing these references requires only matrix indexing and aggregation, with no additional image or atomic-text encoding.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e59"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1322,
+    2884,
+    2306,
+    2971
+   ],
+   "reading_order": 12,
+   "text": "We subtract a fraction η ∈[0, 1] of the reference from each entity’s gap, clip its residual, and average the nonneg-",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e60"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    244,
+    314,
+    428,
+    350
+   ],
+   "reading_order": 1,
+   "text": "ative costs:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e61"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    419,
+    402,
+    1228,
+    576
+   ],
+   "reading_order": 2,
+   "text": null,
+   "latex": "\\begin{array}{l l l}{{\\hat{\\Delta}_{e}=[\\Delta_{e}-\\eta B_{e}]_{+},}}&{{}}&{{}}&{{}}\\\\ {{S(I,T)=G(I,T)-\\frac{\\lambda}{M_{T}}\\sum_{e\\in\\mathcal{E}(T)}\\sum_{~~~~~~~~~~~~(6)}}}\\end{array}",
+   "eq_number": "(6)",
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e62"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    244,
+    632,
+    1228,
+    968
+   ],
+   "reading_order": 3,
+   "text": "Here [z]+ = max(z, 0). Clipping each entity before averaging prevents negative residuals from offsetting positive costs. All MT supported entities remain in the denominator, including those assigned zero cost, preserving their equal weights. Clipping after averaging permits cancellation when residuals have mixed signs; the two orders coincide for a single entity.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e63"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    244,
+    982,
+    1228,
+    1566
+   ],
+   "reading_order": 4,
+   "text": "At η = 0, the score recovers Sbase, with Sbase ≤ S ≤ G. At η = 1, the adjusted cost measures the shortfall of observed shared compatibility relative to its mean under spatial shifts. Calibration thus depends on the image and entity: equal observed gaps need not receive equal relief. Appendix A derives these identities and the exact penalty reduction. Uniform-weakening and mean-matched controls test whether this dependence adds value beyond reducing average penalty strength. The same λ = 2 and global fallback rules apply. We fix η = 1 for Qwen 2B and η = 0.25 for CORE 2B across tasks; Section 4.1 specifies the development protocol.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e64"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    244,
+    1582,
+    1228,
+    1866
+   ],
+   "reading_order": 5,
+   "text": "The mixed-sign residuals in Figure 2 illustrate the aggregation order: clipping retains the positive entity cost and sets the other cost to zero, with both entities included in the mean. Averaging signed residuals first would allow cancellation. For this pair, the resulting penalty reverses the swapped caption's initial ranking advantage.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e65"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    244,
+    1912,
+    999,
+    1953
+   ],
+   "reading_order": 6,
+   "text": "3.4. Inference and Computational Cost",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e66"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    244,
+    1988,
+    1228,
+    2572
+   ],
+   "reading_order": 7,
+   "text": "We cache one global and 13 regional vectors per image; identical atomic prompts share vectors while retaining entity memberships and weights. Text-to-image retrieval precomputes image vectors and parses and encodes the query caption and atoms, holding its groups fixed across images. Image-to-text retrieval precomputes caption and atomic vectors and groups, then constructs the query's global and regional image vectors once for all candidates, using each caption's groups. Both directions use the same score and retain the benchmark's candidate pools and tie rules. Fixed parsing and representations also permit reuse of Ue, Ce, Be across calibration settings.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e67"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    244,
+    2587,
+    1228,
+    2971
+   ],
+   "reading_order": 8,
+   "text": "Once condition–crop similarities are available, the 24 spatial references are computed by reindexing and aggre- gating these scores, without further image or atomic-text encoding. This adds scoring work but no additional image- vector storage. At equal dimension and precision, the global and regional image-vector cache occupies 14 times the global-only image-vector footprint. Table 3 reports mea- sured latency and storage for the base configuration; cached",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e68"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1322,
+    314,
+    2306,
+    450
+   ],
+   "reading_order": 9,
+   "text": "spatial-reference computation is reported separately in Ap- pendix F. Appendix B provides the operation counts and full storage accounting.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e69"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1322,
+    510,
+    1643,
+    555
+   ],
+   "reading_order": 10,
+   "text": "4. Experiments",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e70"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1322,
+    598,
+    2306,
+    833
+   ],
+   "reading_order": 11,
+   "text": "We test whether constrained evidence selection improves attribute binding, distinguish the roles of its independent and spatial references, and examine the resulting behavior across task families and retrieval directions. All encoders remain frozen.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e71"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1322,
+    880,
+    1791,
+    921
+   ],
+   "reading_order": 12,
+   "text": "4.1. Experimental Setup",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e72"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1322,
+    955,
+    2306,
+    1540
+   ],
+   "reading_order": 13,
+   "text": "Benchmarks. Our main binding evaluations are full ARO Attribute [35] and the source-held-out partition of SugarCrepe++ (SCPP) [6]. We report both full and official macro accuracy for ARO, and both attribute-swap and overall accuracy for SCPP. The mechanism analysis uses a separate source-filtered ARO population. COLA multi-object matching [24] evaluates two images and two captions: I2T and T2I require both matches within a direction, while allfour requires all four strict inequalities. Broader evaluations cover ARO Relation and order sensitivity, COLA singleobject retrieval, and Flickr30k [34]. Appendix C gives the population sizes, splits and metric rules.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e73"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1322,
+    1620,
+    2306,
+    2255
+   ],
+   "reading_order": 14,
+   "text": "Backbones and controls. We use Qwen3-VLEmbedding-2B [17] (Qwen 2B) and CORE-Embedding2B [25] (CORE 2B), with SigLIP 2 L/16-384 [28] in additional mechanism and budget studies. Global uses whole-image and full-caption embeddings. Our matchedbudget adaptation of SGI [19] shares the backbone, 13 local crops and global view with ConstraintMatch. This fixes the available visual observations while retaining each method's text decomposition and aggregation; it does not equate their text-encoding or scoring costs. Shared fusion additionally fixes the condition-region similarities, providing a more focused control for the selection rule. Reported two-backbone means are arithmetic averages.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e74"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1322,
+    2336,
+    2306,
+    2971
+   ],
+   "reading_order": 15,
+   "text": "Selection and uncertainty. We fix one parameter setting per backbone across tasks. The coefficient λ = 2 was se- lected on SCPP development swaps. Spatial calibration is selected from η ∈{0, 0.25, 0.5, 1}: eligible values must match or exceed base accuracy on both the full develop- ment partition and its attribute-swap subset, after which we maximize COLA I2T and break ties toward smaller η. This gives η = 1 for Qwen 2B and η = 0.25 for CORE 2B. We then freeze these settings across tasks and reevaluate the previously analysed ARO and held-out SCPP benchmarks; COLA remains development evidence. We report pointwise 95% source-group bootstrap intervals from 2,000 resam- ples. Paired comparisons use the same resampled groups",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e75"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    244,
+    2235,
+    1228,
+    2420
+   ],
+   "reading_order": 1,
+   "text": "for both methods. Evaluation is deterministic, so these in- tervals measure resampling uncertainty rather than training- seed variation. Appendix C.2 provides the complete proto- col and paired results.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e76"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    244,
+    1041,
+    2306,
+    1166
+   ],
+   "reading_order": 2,
+   "text": "Table 1. Comparison at a matched regional budget. Accuracy (%). Exact pointwise 95% bootstrap intervals are given in Appendix C.3. Regional methods use 13 crops; our controls and full method use λ = 2. The full method fixes η = 1/0.25 for Qwen 2B/CORE 2B. COLA is used in development. Bold denotes the best displayed accuracy per backbone.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e77"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    252,
+    362,
+    401,
+    395
+   ],
+   "reading_order": 3,
+   "text": "Backbone",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e78"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    553,
+    362,
+    669,
+    395
+   ],
+   "reading_order": 4,
+   "text": "Method",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e79"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    920,
+    326,
+    1141,
+    358
+   ],
+   "reading_order": 5,
+   "text": "ARO Attribute",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e80"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1354,
+    326,
+    1575,
+    358
+   ],
+   "reading_order": 6,
+   "text": "SCPP held-out",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e81"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1943,
+    326,
+    2045,
+    358
+   ],
+   "reading_order": 7,
+   "text": "COLA",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e82"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    884,
+    400,
+    1427,
+    432
+   ],
+   "reading_order": 8,
+   "text": "Full Macro Attr. swap",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e83"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1536,
+    400,
+    1584,
+    432
+   ],
+   "reading_order": 9,
+   "text": "All",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e84"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1756,
+    400,
+    1810,
+    432
+   ],
+   "reading_order": 10,
+   "text": "I2T",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e85"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1967,
+    400,
+    2021,
+    432
+   ],
+   "reading_order": 11,
+   "text": "T2I",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e86"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2145,
+    400,
+    2265,
+    432
+   ],
+   "reading_order": 12,
+   "text": "All four",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e87"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    255,
+    570,
+    397,
+    602
+   ],
+   "reading_order": 13,
+   "text": "Qwen 2B",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e88"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    560,
+    470,
+    662,
+    502
+   ],
+   "reading_order": 14,
+   "text": "Global",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e89"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    872,
+    470,
+    957,
+    502
+   ],
+   "reading_order": 15,
+   "text": "68.71",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e90"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1083,
+    470,
+    1167,
+    502
+   ],
+   "reading_order": 16,
+   "text": "67.56",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e91"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1307,
+    470,
+    1391,
+    502
+   ],
+   "reading_order": 17,
+   "text": "54.80",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e92"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1518,
+    470,
+    1602,
+    502
+   ],
+   "reading_order": 18,
+   "text": "74.51",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e93"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1741,
+    469,
+    1825,
+    502
+   ],
+   "reading_order": 19,
+   "text": "49.52",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e94"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1952,
+    470,
+    2036,
+    502
+   ],
+   "reading_order": 20,
+   "text": "25.24",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e95"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2163,
+    470,
+    2247,
+    502
+   ],
+   "reading_order": 21,
+   "text": "19.05",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e96"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    486,
+    520,
+    736,
+    552
+   ],
+   "reading_order": 22,
+   "text": "SGI (13 regions)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e97"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    872,
+    520,
+    957,
+    552
+   ],
+   "reading_order": 23,
+   "text": "70.28",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e98"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1083,
+    520,
+    1167,
+    552
+   ],
+   "reading_order": 24,
+   "text": "71.52",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e99"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1307,
+    520,
+    1391,
+    552
+   ],
+   "reading_order": 25,
+   "text": "58.49",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e100"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1518,
+    520,
+    1602,
+    552
+   ],
+   "reading_order": 26,
+   "text": "70.60",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e101"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1741,
+    520,
+    1825,
+    552
+   ],
+   "reading_order": 27,
+   "text": "40.95",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e102"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1952,
+    519,
+    2036,
+    552
+   ],
+   "reading_order": 28,
+   "text": "30.95",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e103"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2163,
+    519,
+    2247,
+    552
+   ],
+   "reading_order": 29,
+   "text": "22.38",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e104"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    508,
+    570,
+    714,
+    603
+   ],
+   "reading_order": 30,
+   "text": "Shared fusion",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e105"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    872,
+    570,
+    957,
+    603
+   ],
+   "reading_order": 31,
+   "text": "71.07",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e106"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1083,
+    570,
+    1167,
+    603
+   ],
+   "reading_order": 32,
+   "text": "71.04",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e107"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1307,
+    570,
+    1391,
+    603
+   ],
+   "reading_order": 33,
+   "text": "59.04",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e108"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1518,
+    570,
+    1602,
+    603
+   ],
+   "reading_order": 34,
+   "text": "68.71",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e109"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1741,
+    570,
+    1825,
+    603
+   ],
+   "reading_order": 35,
+   "text": "32.38",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e110"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1952,
+    570,
+    2036,
+    603
+   ],
+   "reading_order": 36,
+   "text": "24.76",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e111"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2163,
+    570,
+    2247,
+    603
+   ],
+   "reading_order": 37,
+   "text": "13.33",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e112"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    435,
+    621,
+    787,
+    653
+   ],
+   "reading_order": 38,
+   "text": "ConstraintMatch (base)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e113"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    872,
+    619,
+    957,
+    653
+   ],
+   "reading_order": 39,
+   "text": "75.89",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e114"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1083,
+    619,
+    1167,
+    653
+   ],
+   "reading_order": 40,
+   "text": "76.80",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e115"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1307,
+    619,
+    1391,
+    653
+   ],
+   "reading_order": 41,
+   "text": "62.92",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e116"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1518,
+    621,
+    1602,
+    653
+   ],
+   "reading_order": 42,
+   "text": "75.01",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e117"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1741,
+    621,
+    1825,
+    653
+   ],
+   "reading_order": 43,
+   "text": "39.05",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e118"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1952,
+    621,
+    2036,
+    653
+   ],
+   "reading_order": 44,
+   "text": "28.10",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e119"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2163,
+    621,
+    2247,
+    653
+   ],
+   "reading_order": 45,
+   "text": "15.71",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e120"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    473,
+    669,
+    749,
+    703
+   ],
+   "reading_order": 46,
+   "text": "ConstraintMatch",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e121"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    872,
+    671,
+    957,
+    703
+   ],
+   "reading_order": 47,
+   "text": "74.65",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e122"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1083,
+    671,
+    1167,
+    703
+   ],
+   "reading_order": 48,
+   "text": "74.47",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e123"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1307,
+    671,
+    1391,
+    703
+   ],
+   "reading_order": 49,
+   "text": "59.96",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e124"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1518,
+    669,
+    1602,
+    703
+   ],
+   "reading_order": 50,
+   "text": "75.24",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e125"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1741,
+    671,
+    1825,
+    703
+   ],
+   "reading_order": 51,
+   "text": "48.10",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e126"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1952,
+    671,
+    2036,
+    703
+   ],
+   "reading_order": 52,
+   "text": "26.19",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e127"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2163,
+    671,
+    2247,
+    703
+   ],
+   "reading_order": 53,
+   "text": "20.00",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e128"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    250,
+    842,
+    403,
+    874
+   ],
+   "reading_order": 54,
+   "text": "CORE 2B",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e129"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    560,
+    743,
+    662,
+    775
+   ],
+   "reading_order": 55,
+   "text": "Global",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e130"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    872,
+    743,
+    957,
+    775
+   ],
+   "reading_order": 56,
+   "text": "67.21",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e131"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1083,
+    743,
+    1167,
+    775
+   ],
+   "reading_order": 57,
+   "text": "66.72",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e132"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1307,
+    743,
+    1391,
+    775
+   ],
+   "reading_order": 58,
+   "text": "65.68",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e133"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1518,
+    743,
+    1602,
+    775
+   ],
+   "reading_order": 59,
+   "text": "79.73",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e134"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1741,
+    743,
+    1825,
+    775
+   ],
+   "reading_order": 60,
+   "text": "48.57",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e135"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1952,
+    743,
+    2036,
+    775
+   ],
+   "reading_order": 61,
+   "text": "32.38",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e136"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2163,
+    743,
+    2247,
+    775
+   ],
+   "reading_order": 62,
+   "text": "23.81",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e137"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    486,
+    793,
+    736,
+    825
+   ],
+   "reading_order": 63,
+   "text": "SGI (13 regions)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e138"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    872,
+    793,
+    957,
+    825
+   ],
+   "reading_order": 64,
+   "text": "71.34",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e139"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1083,
+    793,
+    1167,
+    825
+   ],
+   "reading_order": 65,
+   "text": "73.21",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e140"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1307,
+    793,
+    1391,
+    825
+   ],
+   "reading_order": 66,
+   "text": "66.24",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e141"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1518,
+    793,
+    1602,
+    825
+   ],
+   "reading_order": 67,
+   "text": "75.96",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e142"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1741,
+    793,
+    1825,
+    825
+   ],
+   "reading_order": 68,
+   "text": "47.62",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e143"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1952,
+    792,
+    2036,
+    825
+   ],
+   "reading_order": 69,
+   "text": "40.95",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e144"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2163,
+    792,
+    2247,
+    825
+   ],
+   "reading_order": 70,
+   "text": "29.52",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e145"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    508,
+    843,
+    714,
+    875
+   ],
+   "reading_order": 71,
+   "text": "Shared fusion",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e146"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    872,
+    843,
+    957,
+    875
+   ],
+   "reading_order": 72,
+   "text": "72.27",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e147"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1083,
+    843,
+    1167,
+    875
+   ],
+   "reading_order": 73,
+   "text": "73.38",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e148"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1307,
+    843,
+    1391,
+    875
+   ],
+   "reading_order": 74,
+   "text": "66.61",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e149"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1518,
+    843,
+    1602,
+    875
+   ],
+   "reading_order": 75,
+   "text": "72.84",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e150"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1741,
+    843,
+    1825,
+    875
+   ],
+   "reading_order": 76,
+   "text": "35.71",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e151"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1952,
+    843,
+    2036,
+    875
+   ],
+   "reading_order": 77,
+   "text": "32.86",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e152"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2163,
+    843,
+    2247,
+    875
+   ],
+   "reading_order": 78,
+   "text": "16.19",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e153"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    435,
+    894,
+    787,
+    926
+   ],
+   "reading_order": 79,
+   "text": "ConstraintMatch (base)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e154"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    872,
+    894,
+    957,
+    926
+   ],
+   "reading_order": 80,
+   "text": "76.23",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e155"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1083,
+    894,
+    1167,
+    926
+   ],
+   "reading_order": 81,
+   "text": "77.41",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e156"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1307,
+    894,
+    1391,
+    926
+   ],
+   "reading_order": 82,
+   "text": "71.03",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e157"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1518,
+    894,
+    1602,
+    926
+   ],
+   "reading_order": 83,
+   "text": "79.62",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e158"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1741,
+    894,
+    1825,
+    926
+   ],
+   "reading_order": 84,
+   "text": "50.48",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e159"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1952,
+    894,
+    2036,
+    926
+   ],
+   "reading_order": 85,
+   "text": "32.86",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e160"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2163,
+    894,
+    2247,
+    926
+   ],
+   "reading_order": 86,
+   "text": "25.71",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e161"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    473,
+    942,
+    749,
+    976
+   ],
+   "reading_order": 87,
+   "text": "ConstraintMatch",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e162"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    872,
+    942,
+    957,
+    976
+   ],
+   "reading_order": 88,
+   "text": "76.67",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e163"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1083,
+    942,
+    1167,
+    976
+   ],
+   "reading_order": 89,
+   "text": "78.16",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e164"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1307,
+    942,
+    1391,
+    976
+   ],
+   "reading_order": 90,
+   "text": "71.77",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e165"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1518,
+    942,
+    1602,
+    976
+   ],
+   "reading_order": 91,
+   "text": "80.07",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e166"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1741,
+    942,
+    1825,
+    976
+   ],
+   "reading_order": 92,
+   "text": "50.95",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e167"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1952,
+    944,
+    2036,
+    976
+   ],
+   "reading_order": 93,
+   "text": "35.24",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e168"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2163,
+    944,
+    2247,
+    976
+   ],
+   "reading_order": 94,
+   "text": "27.62",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e169"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    244,
+    1781,
+    1228,
+    2134
+   ],
+   "reading_order": 95,
+   "text": "Figure 3. Shared selection and independent-reference calibration. Accuracy on source-filtered ARO for the base configuration (η = 0, λ = 2, 13 crops). Left: 9,295 pairs with identical weighted atoms; right: all 26,598 filtered pairs. Within each method, bars show Qwen 2B then CORE 2B. Whiskers show pointwise 95% source-group percentile bootstrap intervals (2,000 resamples). Methods are compared within each population and backbone; the left panel is a subset of the right.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e170"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    244,
+    2462,
+    1220,
+    2503
+   ],
+   "reading_order": 96,
+   "text": "4.2. Attribute Binding and Bidirectional Matching",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e171"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    244,
+    2537,
+    1228,
+    2971
+   ],
+   "reading_order": 97,
+   "text": "ConstraintMatch improves attribute binding on both back- bones relative to Global, shared fusion and matched-budget SGI (Table 1). Averaged across Qwen 2B and CORE 2B, ConstraintMatch gains 7.70 percentage points on full ARO Attribute and 5.63 points on held-out SCPP attribute swaps over Global. Improvements also hold under ARO’s official macro-average, which uses its eligible attribute-pair subset and weights groups equally. The same scoring rule thus re- tains gains under both aggregate and group-balanced evalu-",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e172"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1322,
+    2578,
+    2306,
+    2763
+   ],
+   "reading_order": 98,
+   "text": "ation. Its advantage over SGI at the same crop budget fur- ther indicates that access to regional views alone does not account for the improvement: how their evidence is selected and compared matters.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e173"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1322,
+    2012,
+    2306,
+    2457
+   ],
+   "reading_order": 99,
+   "text": "Table 2. Component ablations. Accuracy (%). ARO: full ARO Attribute; SCPP: held-out attribute swaps; COLA: all-four matching. All variants use 13 crops and λ = 2; spatial variants use the fixed η from Table 1. Without spatial references, η = 0. Uniform weakening and Mean-matched rescale the original gap. Removing clipping retains signed entity residuals; Post-mean clip clips after entity averaging, allowing cancellation; ConstraintMatch clips each entity before averaging. COLA is used in development. Bold denotes the best displayed value per backbone and metric; paired comparisons appear in Appendix C.4.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e174"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1331,
+    1281,
+    1480,
+    1313
+   ],
+   "reading_order": 100,
+   "text": "Backbone",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e175"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1617,
+    1281,
+    1725,
+    1313
+   ],
+   "reading_order": 101,
+   "text": "Variant",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e176"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1889,
+    1281,
+    2278,
+    1313
+   ],
+   "reading_order": 102,
+   "text": "ARO SCPP COLA",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e177"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1334,
+    1469,
+    1477,
+    1501
+   ],
+   "reading_order": 103,
+   "text": "Qwen 2B",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e178"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1560,
+    1344,
+    1783,
+    1377
+   ],
+   "reading_order": 104,
+   "text": "w/o spatial ref.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e179"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1885,
+    1344,
+    2270,
+    1377
+   ],
+   "reading_order": 105,
+   "text": "75.89 62.92 15.71",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e180"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1522,
+    1395,
+    2270,
+    1427
+   ],
+   "reading_order": 106,
+   "text": "Uniformweakening 68.71 54.80 19.05",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e181"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1559,
+    1445,
+    1783,
+    1477
+   ],
+   "reading_order": 107,
+   "text": "Mean-matched",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e182"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1885,
+    1445,
+    2270,
+    1477
+   ],
+   "reading_order": 108,
+   "text": "73.77 56.64 18.57",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e183"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1577,
+    1495,
+    1765,
+    1527
+   ],
+   "reading_order": 109,
+   "text": "w/o clipping",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e184"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1885,
+    1494,
+    2270,
+    1527
+   ],
+   "reading_order": 110,
+   "text": "77.00 63.47 18.57",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e185"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1560,
+    1545,
+    1783,
+    1577
+   ],
+   "reading_order": 111,
+   "text": "Post-mean clip",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e186"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1885,
+    1544,
+    2270,
+    1578
+   ],
+   "reading_order": 112,
+   "text": "74.07 59.59 20.00",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e187"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1533,
+    1594,
+    2270,
+    1628
+   ],
+   "reading_order": 113,
+   "text": "ConstraintMatch 74.65 59.96 20.00",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e188"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1329,
+    1788,
+    1482,
+    1820
+   ],
+   "reading_order": 114,
+   "text": "CORE 2B",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e189"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1560,
+    1663,
+    1783,
+    1695
+   ],
+   "reading_order": 115,
+   "text": "w/o spatial ref.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e190"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1885,
+    1663,
+    2270,
+    1695
+   ],
+   "reading_order": 116,
+   "text": "76.23 71.03 25.71",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e191"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1522,
+    1714,
+    2270,
+    1746
+   ],
+   "reading_order": 117,
+   "text": "Uniformweakening 76.17 70.85 25.71",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e192"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1559,
+    1764,
+    1783,
+    1796
+   ],
+   "reading_order": 118,
+   "text": "Mean-matched",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e193"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1885,
+    1764,
+    2270,
+    1796
+   ],
+   "reading_order": 119,
+   "text": "76.17 70.85 25.71",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e194"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1577,
+    1814,
+    1765,
+    1846
+   ],
+   "reading_order": 120,
+   "text": "w/o clipping",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e195"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1885,
+    1813,
+    2270,
+    1846
+   ],
+   "reading_order": 121,
+   "text": "77.21 71.96 27.62",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e196"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1560,
+    1864,
+    1783,
+    1896
+   ],
+   "reading_order": 122,
+   "text": "Post-mean clip",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e197"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1885,
+    1863,
+    2270,
+    1896
+   ],
+   "reading_order": 123,
+   "text": "76.87 72.14 27.14",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e198"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1533,
+    1913,
+    2270,
+    1947
+   ],
+   "reading_order": 124,
+   "text": "ConstraintMatch 76.67 71.77 27.62",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e199"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1322,
+    2786,
+    2306,
+    2971
+   ],
+   "reading_order": 125,
+   "text": "These comparisons probe different aspects of the score. Global tests whether the correction helps beyond wholescene similarity; matched-budget SGI tests whether the improvement is explained by adding the same regional views;",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e200"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    244,
+    314,
+    1228,
+    599
+   ],
+   "reading_order": 1,
+   "text": "the base method versus shared fusion tests the independent reference while fixing atomic similarities. This distinction matters for attribute swaps, where both candidates can match the image's inventory of concepts. Recognizing each concept alone does not establish which entity it modifies: the score must respond to how the conditions are grouped.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e201"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    244,
+    615,
+    1228,
+    1447
+   ],
+   "reading_order": 2,
+   "text": "Bidirectional matching reveals a different balance between configurations. Spatial calibration raises COLA allfour accuracy over the base method and Global on both backbones, while SGI remains stronger on this criterion. Relative to Global, CORE 2B improves in both retrieval directions, whereas Qwen 2B remains slightly lower on I2T. Requiring all four matches tests the joint ranking of both images and captions, rather than only a single positivenegative caption decision. The joint-ranking improvement comes with lower attribute accuracy than the base configuration on Qwen 2B, whereas CORE 2B improves on both binding tasks. These are development observations, and the paired all-four gains over Global have intervals that include zero. We therefore use COLA to characterize the observed tradeoff, with the fixed-configuration ARO and SCPP reevaluations providing the evidence for attributebinding gains.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e202"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    244,
+    1494,
+    834,
+    1535
+   ],
+   "reading_order": 3,
+   "text": "4.3. Mechanism and Ablations",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e203"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    244,
+    1569,
+    1228,
+    2105
+   ],
+   "reading_order": 4,
+   "text": "Shared selection and its reference. Shared compatibility and the independent reference have distinguishable roles. Figure 3 compares shared fusion G+2C with the base score G + 2C - 2U, where C and U are entity averages. When two captions have identical atomic prompts and cumulative weights, U is identical and cancels from their ranking. Shared fusion and the base method then make exactly the same decisions across all three encoders, and both improve over Global. Attribute reassignment can change which conditions must share a region even when this independent evidence is unchanged.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e204"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    244,
+    2120,
+    1228,
+    2753
+   ],
+   "reading_order": 5,
+   "text": "The independent reference contributes when weighted atomic compositions differ. Across the full source-filtered population, subtracting 2U improves over shared fusion by 4.67 percentage points on Qwen 2B and 3.81 points on CORE 2B. The advantage persists in the subset where both captions have parsing support but different weighted atoms. It is therefore not solely explained by one candidate receiving a correction while the other falls back to Global. Together, the two populations distinguish compatibility under a common-region constraint from calibration against the score available under independent choices. All comparisons reuse the same fixed-crop evidence; complete estimates and paired intervals appear in Appendix C.4.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e205"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    244,
+    2834,
+    1228,
+    2971
+   ],
+   "reading_order": 6,
+   "text": "Spatial calibration. The spatial controls test whether the reference helps only by weakening the penalty (Table 2). Uniform weakening rescales every gap by the same factor.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e206"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1322,
+    314,
+    2306,
+    998
+   ],
+   "reading_order": 7,
+   "text": "Mean-matched weakening instead matches the average adjusted penalty on unlabeled development inputs, while discarding its image- and entity-specific allocation. It therefore controls for average penalty strength on those inputs, allowing the comparison to examine where penalty relief is applied. Under either scalar control, equal original gaps receive equal adjusted costs, even when the underlying spatial alignments differ. The spatial reference can distinguish these cases by comparing each entity's observed alignment with its own shifted alignments. Mean matching fixes a common multiplier from development-set averages, so it cannot retain this entity-specific reference. This comparison therefore examines the allocation of penalty relief after controlling its average strength on development inputs.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e207"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1322,
+    1014,
+    2306,
+    1598
+   ],
+   "reading_order": 8,
+   "text": "After mean matching, spatial calibration improves ARO accuracy on both backbones. The paired analysis also supports the SCPP gain on Qwen 2B; the CORE 2B SCPP and both COLA intervals include zero. The ARO results thus support image- and entity-dependent calibration beyond matching the development-set mean penalty. These controls reuse the same atomic similarities and crops, so their differences do not rely on a stronger visual representation or additional regional evidence. The references preserve the independent optima while changing shared compatibility. Appendix D gives the control definitions, fixed matching coefficients and complete paired comparisons.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e208"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1322,
+    1684,
+    2306,
+    2120
+   ],
+   "reading_order": 9,
+   "text": "Entity-level clipping. Clipping determines whether calibration acts only as a nonnegative inconsistency cost or can also reward an entity. Retaining signed residuals yields stronger attribute accuracy in Table 2. ConstraintMatch instead preserves the cost interpretation: an entity with a negative residual contributes zero and cannot offset another entity's positive cost. Clipping after averaging permits this cancellation; clipping each entity first prevents it while retaining zero-cost entities in the denominator.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e209"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1322,
+    2136,
+    2306,
+    2670
+   ],
+   "reading_order": 10,
+   "text": "The accuracy effect of this ordering depends on the backbone and task. Compared with Post-mean clip, entity-level clipping improves Qwen 2B ARO accuracy but reduces CORE 2B ARO accuracy, and the two orders have the same mean SCPP swap accuracy. Their COLA comparison does not establish a positive gain. Together, these variants separate spatial calibration from the choice to aggregate nonnegative entity costs. The latter prevents cross-entity cancellation, while the measured tradeoffs identify how that constraint affects each task. Appendix C.4 reports the corresponding intervals.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e210"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1322,
+    2686,
+    2306,
+    2971
+   ],
+   "reading_order": 11,
+   "text": "The base correction's binding gains also persist across the tested crop budgets and nonzero penalty coefficients on all three encoders. This sensitivity analysis tests whether the result depends on a single regional pool or coefficient choice. Appendix D gives the complete sensitivity results and paired intervals.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e211"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    244,
+    310,
+    880,
+    351
+   ],
+   "reading_order": 1,
+   "text": "4.4. Task Structure and Transfer",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e212"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    244,
+    386,
+    1228,
+    720
+   ],
+   "reading_order": 2,
+   "text": "ConstraintMatch improves overall held-out SCPP accuracy on both backbones, with the largest gain concentrated in attribute swaps. Other SCPP task families change by less than one percentage point in the two-backbone mean. The overall score retains the benchmark's broader mixture of replacements and swaps, showing how that targeted improvement contributes to aggregate performance.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e213"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    244,
+    735,
+    1228,
+    1269
+   ],
+   "reading_order": 3,
+   "text": "The difference between replacement and swapping makes this concentration interpretable. A replacement can change whether a concept is present, whereas an attribute swap preserves the concepts and challenges their assignment. Strong atomic matches can therefore support both the original caption and its attribute-swapped counterpart. Entity grouping allows shared-region compatibility to differ even when the independent score remains unchanged. This connects the task's construction to the selection constraint, explaining why attribute-swap accuracy is informative alongside the broader benchmark score.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e214"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    244,
+    1284,
+    1228,
+    1967
+   ],
+   "reading_order": 4,
+   "text": "We separately evaluate the base configuration on broader task families (Appendix E). ARO Relation predictions coincide with Global, primarily because both captions trigger the unchanged fallback. Word-order accuracy decreases on COCO-Order and Flickr-Order. The error transitions identify an important interaction with parsing support: a supported positive can receive a penalty while a negative retains its uncorrected global score. This asymmetry affects candidate comparability as well as coverage and helps explain why binding gains do not automatically transfer to ordersensitive negatives. Single-object COLA and Flickr retrieval show smaller losses. These broader-task results concern the base configuration; Table 1 evaluates ConstraintMatch with spatial calibration.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e215"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    244,
+    1982,
+    1228,
+    2416
+   ],
+   "reading_order": 5,
+   "text": "A common-protocol SigLIP 2 comparison further separates the selection rule from crop count. The base method exceeds SGI with larger view budgets on source-filtered ARO and SCPP swaps, while SGI remains stronger on COLA and official ARO macro accuracy (Appendix E.1). These results connect the value of the correction to task structure and available local evidence, rather than suggesting that increasing the regional budget resolves all compositional errors.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e216"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    244,
+    2461,
+    718,
+    2502
+   ],
+   "reading_order": 6,
+   "text": "4.5. Computational Cost",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e217"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    244,
+    2537,
+    1228,
+    2971
+   ],
+   "reading_order": 7,
+   "text": "Regional evidence construction adds image encoding and index storage beyond global matching (Table 3). The method stores one global and 13 regional vectors per image. Spatial calibration then reuses their condition-region similarities: it changes the reductions over existing evidence and requires neither further encoder calls nor additional imagevector copies. This distinction separates the cost of constructing regional representations from the cost of applying the calibrated score.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e218"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1322,
+    666,
+    2306,
+    882
+   ],
+   "reading_order": 8,
+   "text": "Table 3. Measured inference cost. Median (p50) request latency (ms) and FP32 image-vector index size (MiB) for 1,000 images. I2T ranks 5,000 captions; T2I ranks 1,000 images using the cachereset-pass protocol in Appendix F. ConstraintMatch uses η = 0; spatial-reference updates are measured separately.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e219"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1323,
+    326,
+    1473,
+    358
+   ],
+   "reading_order": 9,
+   "text": "Backbone",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e220"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1640,
+    326,
+    1756,
+    358
+   ],
+   "reading_order": 10,
+   "text": "Method",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e221"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1946,
+    326,
+    2141,
+    358
+   ],
+   "reading_order": 11,
+   "text": "I2T T2I",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e222"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2213,
+    326,
+    2297,
+    358
+   ],
+   "reading_order": 12,
+   "text": "Index",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e223"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1327,
+    421,
+    1469,
+    453
+   ],
+   "reading_order": 13,
+   "text": "Qwen 2B",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e224"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1647,
+    397,
+    1749,
+    429
+   ],
+   "reading_order": 14,
+   "text": "Global",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e225"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1931,
+    397,
+    2288,
+    429
+   ],
+   "reading_order": 15,
+   "text": "58.89 26.87 7.81",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e226"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1522,
+    447,
+    2306,
+    479
+   ],
+   "reading_order": 16,
+   "text": "ConstraintMatch (base) 192.43 44.70 109.38",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e227"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1322,
+    542,
+    1474,
+    574
+   ],
+   "reading_order": 17,
+   "text": "CORE 2B",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e228"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1647,
+    518,
+    1749,
+    550
+   ],
+   "reading_order": 18,
+   "text": "Global",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e229"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1931,
+    518,
+    2288,
+    550
+   ],
+   "reading_order": 19,
+   "text": "58.65 29.13 7.81",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e230"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1522,
+    568,
+    2306,
+    600
+   ],
+   "reading_order": 20,
+   "text": "ConstraintMatch (base) 193.51 60.09 109.38",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e231"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1322,
+    986,
+    2306,
+    1420
+   ],
+   "reading_order": 21,
+   "text": "We measure the base method's end-to-end request latency and visual-index storage on one A800 SXM4 80GB GPU. The two retrieval directions follow their respective cache protocols, so their measured overheads need not be identical. We report cached spatial-reference updates separately to distinguish their matrix-level cost from end-to-end request latency. Appendix F specifies the timing boundaries, numerical precision and cache handling, and reports the cached updates and larger-view SGI comparisons.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e232"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1322,
+    1434,
+    2306,
+    2067
+   ],
+   "reading_order": 22,
+   "text": "The retrieval direction determines where regional evidence is constructed. In image-to-text retrieval, regional vectors belong to the query image; in text-to-image retrieval, they belong to database images and are precomputed in the visual index. Reversing the direction therefore changes the query-time work while leaving the pairwise scoring rule unchanged. Request latency measures that workflow under the stated cache protocol. Index size instead measures the visual representations retained across requests, so it captures a storage requirement that latency alone does not describe. The index measurement includes image embeddings and excludes model weights, text caches and temporary working memory.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e233"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1322,
+    2124,
+    1610,
+    2169
+   ],
+   "reading_order": 23,
+   "text": "5. Conclusion",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e234"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1322,
+    2210,
+    2306,
+    2893
+   ],
+   "reading_order": 24,
+   "text": "ConstraintMatch makes shared regional support for an entity's conditions an explicit component of image-text scoring. It compares independent and shared region choices on fixed evidence, then calibrates their gap using spatial references from the same image. Controlled analyses distinguish the use of a shared region to compare attribute assignments from the independent-reference correction used to calibrate candidate scores. On Qwen 2B and CORE 2B, ConstraintMatch improves attribute binding over global matching and budget-matched SGI, with the same scoring rule applicable in both retrieval directions. These findings show how structured evidence selection can complement frozen representations in compositional image-text matching without retraining the encoders.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e235"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    244,
+    307,
+    475,
+    352
+   ],
+   "reading_order": 1,
+   "text": "References",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e236"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    262,
+    392,
+    1228,
+    561
+   ],
+   "reading_order": 2,
+   "text": "Sultan Alshehri, Zhantao Yang, Han Zhang, and Marios Savvides. Similarity Is Not Logic: Factored Inference for Dual-Encoder Vision-Language Models. arXiv preprint arXiv:2607.23052, 2026. 1, 3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e237"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    262,
+    578,
+    1228,
+    747
+   ],
+   "reading_order": 3,
+   "text": "Rim Assouel, Florian Bordes, Pietro Astolfi, Michal Drozdzal, and Adriana Romero-Soriano. Object-centric Binding in Contrastive Language-Image Pretraining. arXiv preprint arXiv:2502.14113, 2025. 2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e238"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    262,
+    764,
+    1228,
+    1024
+   ],
+   "reading_order": 4,
+   "text": "Davide Berasi, Matteo Farina, Massimiliano Mancini, Elisa Ricci, and Nicola Strisciuglio. Not Only Text: Exploring Compositionality of Visual Representations in VisionLanguage Models. In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, pages 24917-24927, 2025. 2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e239"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    262,
+    1041,
+    1228,
+    1210
+   ],
+   "reading_order": 5,
+   "text": "Haiwen Diao, Ying Zhang, Lin Ma, and Huchuan Lu. Similarity Reasoning and Filtration for Image-Text Matching. In Proceedings of the AAAI Conference on Artificial Intelligence, pages 1218-1226, 2021. 2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e240"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    262,
+    1226,
+    1228,
+    1487
+   ],
+   "reading_order": 6,
+   "text": "Sivan Doveh, Assaf Arbelle, Sivan Harary, Eli Schwartz, Roei Herzig, Raja Giryes, Rogerio Feris, Rameswar Panda, Shimon Ullman, and Leonid Karlinsky. Teaching Structured Vision & Language Concepts to Vision & Language Models. In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, 2023. 2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e241"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    262,
+    1504,
+    1228,
+    1718
+   ],
+   "reading_order": 7,
+   "text": "Sri Harsha Dumpala, Aman Jaiswal, Chandramouli Sastry, Evangelos Milios, Sageev Oore, and Hassan Sajjad. SUGARCREPE++ Dataset: Vision-Language Model Sensitivity to Semantic and Lexical Alterations. arXiv preprint arXiv:2406.11171, 2024. 2, 5",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e242"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    262,
+    1735,
+    1228,
+    1904
+   ],
+   "reading_order": 8,
+   "text": "Cheng-Yu Hsieh, Jieyu Zhang, Zixian Ma, Aniruddha Kembhavi, and Ranjay Krishna. SugarCrepe: Fixing Hackable Benchmarks for Vision-Language Compositionality. In Advances in Neural Information Processing Systems, 2023. 2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e243"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    262,
+    1921,
+    1228,
+    2181
+   ],
+   "reading_order": 9,
+   "text": "Yufeng Huang, Jiji Tang, Zhuo Chen, Rongsheng Zhang, Xinfeng Zhang, Weijie Chen, Zeng Zhao, Zhou Zhao, Tangjie Lv, Zhipeng Hu, and Wen Zhang. Structure-CLIP: Towards Scene Graph Knowledge to Enhance Multi-Modal Structured Representations. In Proceedings of the AAAI Conference on Artificial Intelligence, pages 2417-2425, 2024. 2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e244"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    262,
+    2198,
+    1228,
+    2367
+   ],
+   "reading_order": 10,
+   "text": "Woosang Jeon, Sanghyeok Choi, Minwoo Kim, Taehyun Jung, and Taehyeong Kim. FRAME: Factored Retrieval via Attribute Readouts for Object-Centric Scene Memory. arXiv preprint arXiv:2609.08886, 2026. 2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e245"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    244,
+    2384,
+    1228,
+    2644
+   ],
+   "reading_order": 11,
+   "text": "Chao Jia, Yinfei Yang, YeXia, Yi-TingChen, Zarana Parekh, Hieu Pham, Quoc Le, Yun-Hsuan Sung, Zhen Li, and Tom Duerig. Scaling Up Visual and Vision-Language Representation Learning With Noisy Text Supervision. In International Conference on Machine Learning, pages 4904-4916, 2021. 1, 2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e246"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    244,
+    2661,
+    1228,
+    2876
+   ],
+   "reading_order": 12,
+   "text": "Kenan Jiang, Xuehai He, Ruize Xu, and Xin Wang. ComCLIP: Training-Free Compositional Image and Text Matching. In Proceedings of the Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies, 2024. 3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e247"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    244,
+    2893,
+    1228,
+    2970
+   ],
+   "reading_order": 13,
+   "text": "Andrej Karpathy and Li Fei-Fei. Deep Visual-Semantic Alignments for Generating Image Descriptions. In Proceed-",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e248"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1405,
+    317,
+    2306,
+    395
+   ],
+   "reading_order": 14,
+   "text": "ings of the IEEE Conference on Computer Vision and Pattern Recognition, pages 3128-3137, 2015. 2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e249"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1322,
+    414,
+    2306,
+    583
+   ],
+   "reading_order": 15,
+   "text": "Kuang-Huei Lee, Xi Chen, Gang Hua, Houdong Hu, and Xiaodong He. Stacked Cross Attention for Image-Text Matching. In Proceedings of the European Conference on Computer Vision, 2018. 2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e250"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1322,
+    603,
+    2306,
+    817
+   ],
+   "reading_order": 16,
+   "text": "Junnan Li, Ramprasaath Selvaraju, Akhilesh Gotmare, Shafiq Joty, Caiming Xiong, and Steven Chu Hong Hoi. Align before Fuse: Vision and Language Representation Learning with MomentumDistillation. In Advances in Neural Information Processing Systems, 2021. 2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e251"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1322,
+    837,
+    2306,
+    1052
+   ],
+   "reading_order": 17,
+   "text": "Junnan Li, Dongxu Li, Caiming Xiong, and Steven Hoi. BLIP: Bootstrapping Language-Image Pre-training for Unified Vision-Language Understanding and Generation. In International Conference on Machine Learning, pages 1288812900, 2022. 2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e252"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1322,
+    1071,
+    2306,
+    1240
+   ],
+   "reading_order": 18,
+   "text": "Kunpeng Li, Yulun Zhang, Kai Li, Yuanyuan Li, and Yun Fu. Visual Semantic Reasoning for Image-Text Matching. In Proceedings of the IEEE/CVF International Conference on Computer Vision, pages 4654-4662, 2019. 2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e253"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1322,
+    1259,
+    2306,
+    1520
+   ],
+   "reading_order": 19,
+   "text": "Mingxin Li, Yanzhao Zhang, Dingkun Long, Keqin Chen, Sibo Song, Shuai Bai, Zhibo Yang, Pengjun Xie, An Yang, Dayiheng Liu, Jingren Zhou, and Junyang Lin. Qwen3-VLEmbedding and Qwen3-VL-Reranker: A Unified Framework for State-of-the-Art Multimodal Retrieval and Ranking. arXiv preprint arXiv:2601.04720, 2026. 5",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e254"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1322,
+    1539,
+    2306,
+    1800
+   ],
+   "reading_order": 20,
+   "text": "Zixian Ma, Jerry Hong, Mustafa Omer Gul, Mona Gandhi, Irena Gao, and Ranjay Krishna. CREPE: Can VisionLanguage Foundation Models Reason Compositionally? In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, pages 10910-10921, 2023. 1, 2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e255"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1322,
+    1819,
+    2306,
+    1988
+   ],
+   "reading_order": 21,
+   "text": "Imanol Miranda, Ander Salaberria, EnekoAgirre, andGorka Azkune. Revisiting Compositionality in Dual-Encoder Vision-Language Models: The Role of Inference. arXiv preprint arXiv:2604.11496, 2026. 1, 3, 5",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e256"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1322,
+    2008,
+    2306,
+    2314
+   ],
+   "reading_order": 22,
+   "text": "Letitia Parcalabescu, Michele Cafagna, Lilitta Muradjan, Anette Frank, Iacer Calixto, and Albert Gatt. VALSE: A Task-Independent Benchmark for Vision and Language Models Centered on Linguistic Phenomena. In Proceedings of the 60th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers), pages 82538280, 2022. 2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e257"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1322,
+    2333,
+    2306,
+    2593
+   ],
+   "reading_order": 23,
+   "text": "Maitreya Patel, Abhiram Kusumba, Sheng Cheng, Changhoon Kim, Tejas Gokhale, Chitta Baral, and Yezhou Yang. TripletCLIP: Improving Compositional Reasoning of CLIP via Synthetic Vision-Language Negatives. In Advances in Neural Information Processing Systems, 2024. 2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e258"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1322,
+    2613,
+    2306,
+    2827
+   ],
+   "reading_order": 24,
+   "text": "Khoi Pham, Chuong Huynh, Ser-Nam Lim, and Abhinav Shrivastava. Composing Object Relations and Attributes for Image-Text Matching. In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, pages 14354-14363, 2024. 2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e259"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1322,
+    2847,
+    2306,
+    2970
+   ],
+   "reading_order": 25,
+   "text": "Alec Radford, Jong Wook Kim, Chris Hallacy, Aditya Ramesh, Gabriel Goh, Sandhini Agarwal, Girish Sastry, Amanda Askell, Pamela Mishkin, Jack Clark, Gretchen",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e260"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    327,
+    317,
+    1228,
+    441
+   ],
+   "reading_order": 1,
+   "text": "Krueger, and Ilya Sutskever. Learning Transferable Visual Models From Natural Language Supervision. In International Conference on Machine Learning, 2021. 1, 2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e261"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    244,
+    461,
+    1228,
+    675
+   ],
+   "reading_order": 2,
+   "text": "Arijit Ray, Filip Radenovic, Abhimanyu Dubey, Bryan A. Plummer, Ranjay Krishna, and Kate Saenko. COLA: A Benchmark for Compositional Text-to-image Retrieval. In Advances in Neural Information Processing Systems, 2023. 2, 5",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e262"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    244,
+    695,
+    1228,
+    910
+   ],
+   "reading_order": 3,
+   "text": "Tingyu Song, Mingxin Li, Yanzhao Zhang, Dingkun Long, Chu Liu, Pengjun Xie, Yilun Zhao, and Shu Wu. CORE: Improving Compositional Reasoning in MLLM Embedding via Reranker Distillation. arXiv preprint arXiv:2609.04083, 2026. 5",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e263"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    244,
+    930,
+    1228,
+    1190
+   ],
+   "reading_order": 4,
+   "text": "Austin Stone, Hagen Soltau, Robert Geirhos, Xi Yi, Ye Xia, Bingyi Cao, Kaifeng Chen, Abhijit Ogale, and Jonathon Shlens. Learning Visual Composition through Improved Semantic Guidance. In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, pages 3740-3750, 2025. 2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e264"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    244,
+    1210,
+    1228,
+    1471
+   ],
+   "reading_order": 5,
+   "text": "Tristan Thrush, Ryan Jiang, Max Bartolo, Amanpreet Singh, Adina Williams, Douwe Kiela, and Candace Ross. Winoground: Probing Vision and Language Models for Visio-Linguistic Compositionality. In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, 2022. 1, 2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e265"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    244,
+    1491,
+    1228,
+    1842
+   ],
+   "reading_order": 6,
+   "text": "Michael Tschannen, Alexey Gritsenko, Xiao Wang, Muhammad Ferjad Naeem, Ibrahim Alabdulmohsin, Nikhil Parthasarathy, Talfan Evans, Lucas Beyer, Ye Xia, Basil Mustafa, Olivier H´enaff, Jeremiah Harmsen, Andreas Steiner, and Xiaohua Zhai. SigLIP 2: Multilingual VisionLanguage Encoders with Improved Semantic Understanding, Localization, and Dense Features. arXiv preprint arXiv:2502.14786, 2025. 5",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e266"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    244,
+    1862,
+    1228,
+    2077
+   ],
+   "reading_order": 7,
+   "text": "Madhukar Reddy Vongala, Saurabh Srivastava, and Jana Kosecka. Compositional Image-Text Matching and Retrieval by Grounding Entities. In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops, pages 241-250, 2025. 3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e267"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    244,
+    2097,
+    1228,
+    2357
+   ],
+   "reading_order": 8,
+   "text": "Tan Wang, Kevin Lin, Linjie Li, Chung-Ching Lin, Zhengyuan Yang, Hanwang Zhang, Zicheng Liu, and Lijuan Wang. Equivariant Similarity for Vision-Language Foundation Models. In Proceedings of the IEEE/CVF International Conference on Computer Vision, pages 11998-12008, 2023. 2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e268"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    244,
+    2377,
+    1228,
+    2592
+   ],
+   "reading_order": 9,
+   "text": "Rui Xiao, Sanghwan Kim, Mariana-Iuliana Georgescu, Zeynep Akata, and Stephan Alaniz. FLAIR: VLM with Finegrained Language-informed Image Representations. In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, 2025. 2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e269"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    244,
+    2612,
+    1228,
+    2827
+   ],
+   "reading_order": 10,
+   "text": "Chunyu Xie, Bin Wang, Fanjing Kong, Jincheng Li, Dawei Liang, Gengshen Zhang, Dawei Leng, and Yuhui Yin. FGCLIP: Fine-Grained Visual and Textual Alignment. In International Conference on Machine Learning, pages 6877768793, 2025. 2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e270"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    244,
+    2847,
+    1228,
+    2970
+   ],
+   "reading_order": 11,
+   "text": "Lewei Yao, Runhui Huang, Lu Hou, Guansong Lu, Minzhe Niu, Hang Xu, Xiaodan Liang, Zhenguo Li, Xin Jiang, and Chunjing Xu. FILIP: Fine-grained Interactive Language-",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e271"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1405,
+    317,
+    2306,
+    395
+   ],
+   "reading_order": 12,
+   "text": "Image Pre-Training. In International Conference on Learning Representations, 2022. 2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e272"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1322,
+    413,
+    2306,
+    627
+   ],
+   "reading_order": 13,
+   "text": "Peter Young, Alice Lai, Micah Hodosh, and Julia Hockenmaier. From image descriptions to visual denotations: New similarity metrics for semantic inference over event descriptions. Transactions of the Association for Computational Linguistics, 2:67-78, 2014. 5",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e273"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1322,
+    645,
+    2306,
+    860
+   ],
+   "reading_order": 14,
+   "text": "Mert Yuksekgonul, Federico Bianchi, Pratyusha Kalluri, Dan Jurafsky, and James Zou. When and Why VisionLanguage Models Behave like Bags-of-Words, and What to Do About It? In International Conference on Learning Representations, 2023. 1, 2, 5",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e274"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1322,
+    878,
+    2306,
+    1047
+   ],
+   "reading_order": 15,
+   "text": "Yan Zeng, Xinsong Zhang, and Hang Li. Multi-Grained Vision Language Pre-Training: Aligning Texts with Visual Concepts. In International Conference on Machine Learning, pages 25994-26009, 2022. 2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e275"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1322,
+    1064,
+    2306,
+    1325
+   ],
+   "reading_order": 16,
+   "text": "Xiaohua Zhai, Xiao Wang, Basil Mustafa, Andreas Steiner, Daniel Keysers, Alexander Kolesnikov, and Lucas Beyer. LiT: Zero-Shot Transfer With Locked-Image Text Tuning. In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, pages 18123-18133, 2022. 2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e276"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1322,
+    1343,
+    2306,
+    1557
+   ],
+   "reading_order": 17,
+   "text": "Xiaohua Zhai, Basil Mustafa, Alexander Kolesnikov, and Lucas Beyer. Sigmoid Loss for Language Image PreTraining. In Proceedings of the IEEE/CVF International Conference on Computer Vision, pages 11975-11986, 2023. 2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e277"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1322,
+    1575,
+    2306,
+    1744
+   ],
+   "reading_order": 18,
+   "text": "Qi Zhang, Yuxu Chen, Lei Deng, and Lili Shen. ABECLIP: Training-Free Attribute Binding Enhancement for Compositional Image-Text Matching. arXiv preprint arXiv:2512.17178, 2025. 1, 3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e278"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1322,
+    1762,
+    2306,
+    2022
+   ],
+   "reading_order": 19,
+   "text": "Tiancheng Zhao, Tianqi Zhang, Mingwei Zhu, Haozhan Shen, Kyusong Lee, Xiaopeng Lu, and Jianwei Yin. An Explainable Toolbox for Evaluating Pre-trained VisionLanguage Models. In Proceedings of the 2022 Conference on Empirical Methods in Natural Language Processing: System Demonstrations, pages 30-37, 2022. 2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e279"
+  }
+ ],
+ "preannotation": {
+  "tool": "docling (layout + text layer) + pix2tex (LaTeX)",
+  "version": "2.145.0",
+  "pix2tex_version": "0.1.4",
+  "date": "2026-11-13T07:20:13+00:00",
+  "options": {
+   "do_ocr": false,
+   "do_table_structure": false,
+   "do_formula_enrichment": false
+  },
+  "dpi": 300,
+  "pages_total": 10,
+  "pages_kept": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "max_pages": 0,
+  "dropped_labels": {
+   "picture": 3,
+   "table": 3
+  },
+  "suspect_equations": [
+   "e54",
+   "e62"
+  ],
+  "status": "needs_human_correction"
+ }
+}

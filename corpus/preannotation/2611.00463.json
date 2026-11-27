@@ -1,0 +1,4405 @@
+{
+ "arxiv_id": "2611.00463",
+ "metadata": {
+  "title": "Exo: An Architecture for Self-Improving Systems at Runtime",
+  "category": "cs.AI",
+  "queried_category": "cs",
+  "date": "2026-10-30T23:31:22+00:00",
+  "link": "https://arxiv.org/abs/2611.00463"
+ },
+ "split": "test",
+ "pages": [
+  {
+   "page_num": 1,
+   "image": "2611.00463_page_1.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 2,
+   "image": "2611.00463_page_2.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 3,
+   "image": "2611.00463_page_3.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 4,
+   "image": "2611.00463_page_4.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 5,
+   "image": "2611.00463_page_5.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 6,
+   "image": "2611.00463_page_6.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 7,
+   "image": "2611.00463_page_7.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 8,
+   "image": "2611.00463_page_8.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 9,
+   "image": "2611.00463_page_9.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 10,
+   "image": "2611.00463_page_10.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 11,
+   "image": "2611.00463_page_11.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 12,
+   "image": "2611.00463_page_12.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 13,
+   "image": "2611.00463_page_13.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 14,
+   "image": "2611.00463_page_14.png",
+   "width": 2550,
+   "height": 3300
+  }
+ ],
+ "entities": [
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    290,
+    383,
+    2198,
+    437
+   ],
+   "reading_order": 1,
+   "text": "EXO: A HARNESS ARCHITECTURE FOR RUNTIME SELF-IMPROVEMENT",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e1"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    447,
+    587,
+    2033,
+    629
+   ],
+   "reading_order": 2,
+   "text": "Alexander Krentsel 1 * Sylvia Ratnasamy 1 Ion Stoica 1 Martin Casado 2 Ankur Goyal 3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e2"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    693,
+    651,
+    1794,
+    691
+   ],
+   "reading_order": 3,
+   "text": "1 University of California, Berkeley 2 Andreessen Horowitz 3 Braintrust",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e3"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1124,
+    809,
+    1363,
+    854
+   ],
+   "reading_order": 4,
+   "text": "ABSTRACT",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e4"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    313,
+    868,
+    2180,
+    1401
+   ],
+   "reading_order": 5,
+   "text": "Agent harnesses govern how language models act in an environment; designing their policies by hand is difficult, while automated techniques require representative datasets and costly executions. We present Exo, an agent runtime architecture for safe learning during ongoing work that collapses the optimization loop into task execution, allowing agents to revise both their harness and their strategies for further improvement. A minimal protected mechanism layer preserves execution history and governs policy activation while the harness evolves through inspectable code changes. On long-running objectives in an open-world game, Exo reduces model cost by 12-53% relative to Codex and Pi in standalone runs and 45-82% in transfer runs, while matching task completion rates. Compared with the same starting policy without the ability to edit policy, Exo reduces held-out model cost by 35-61% on AppWorld and SREGym with comparable correctness, cutting AppWorld's mean task time by 13% and SREGym's median diagnosis time by 35%. On Continual Learning Bench coding tasks, model cost including learning falls by 14%, with both policies resolving every issue.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e5"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    232,
+    1482,
+    658,
+    1527
+   ],
+   "reading_order": 6,
+   "text": "1 INTRODUCTION",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e6"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    230,
+    1570,
+    1213,
+    2254
+   ],
+   "reading_order": 7,
+   "text": "Agents have risen rapidly as a new class of application workload, with wide adoption in developer tools (Anthropic, 2026; OpenAI, 2025a), personal assistants (OpenClaw, 2026; Nous Research, 2026), and enterprise workflows (Pace, 2026; Resolve.ai, 2026; Sierra, 2026). These applications combine a language model with a specialized harness whose policy constructs context, provides tools, manages memory, and coordinates actions in an environment. Adapting agents to each domain requires adapting these harness policies: a network operations agent needs different tools, context, and execution policies from a coding agent. Harness engineering makes this specialization possible without changing the model's weights, but developers must decide which policies suit each task.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e7"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    230,
+    2293,
+    1213,
+    2876
+   ],
+   "reading_order": 8,
+   "text": "Building effective harness policies requires substantial de- velopment effort. Developers must choose prompts, decide what information to retain and how to assemble context, and select which tools and skills to expose. Making these choices by hand is time-consuming and relies on domain expertise and intuition. Agent-building and optimization tools aim to automate this process on benchmarks: Meta- Harness searches over harness implementations (Lee et al., 2026), GEPA optimizes prompts by reflecting on execution trajectories (Agrawal et al., 2025), AlphaEvolve and Sky- Discover support evaluator-guided program optimization and synthesis (Liu et al., 2026; Novikov et al., 2025), and",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e8"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1281,
+    1490,
+    2263,
+    1675
+   ],
+   "reading_order": 9,
+   "text": "industry offers similar solutions (Pace Team, 2026). These systems organize development into an external optimization loop that proposes candidate harnesses, executes them on benchmarks, and uses results to guide subsequent revisions.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e9"
+  },
+  {
+   "type": "text_block",
+   "subtype": "footnote",
+   "bbox": [
+    284,
+    2915,
+    1005,
+    2955
+   ],
+   "reading_order": 10,
+   "text": "* Corresponding author: akrentsel@berkeley.edu",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e10"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1280,
+    1714,
+    2263,
+    2546
+   ],
+   "reading_order": 11,
+   "text": "However, external optimization depends on evaluation tasks that may be unavailable and repeated executions that are increasingly costly, while leaving harness policies fixed during subsequent work. In new domains, benchmark tasks and faithful evaluation environments are often unavailable; one study reports that 75% of interviewed teams evaluate their agents without benchmark sets (Pan et al., 2025). Even when benchmarks exist, the trend toward longer task horizons increases the cost of evaluating candidates through task completion, with some reported executions already lasting days or weeks (OpenAI, 2025b; Lin, 2026; Carlini, 2026). Benchmarks can also become outdated as the environment changes. Finally, the resulting harness policies remain fixed during execution, even when an agent's runtime experience may expose a possible gap. Taken together, these challenges can make external agent-building techniques impractical in real-world settings or limit their effectiveness.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e11"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1280,
+    2585,
+    2263,
+    2970
+   ],
+   "reading_order": 12,
+   "text": "In this work, we propose an alternative approach to harness adaptation: equip a minimal agent to inspect and edit its own harness, then let it use experience from ongoing work to revise and adapt itself at runtime. As we explain in §3.1, two properties enable this departure from traditional external adaptive control: the agent can inspect and reason about the code implementing its own harness, and it can implement policy revisions with the same code-editing tools it uses",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e12"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    242,
+    284,
+    947,
+    334
+   ],
+   "reading_order": 1,
+   "text": "Illustrative: diagnosing a service incident",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e13"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    229,
+    1081,
+    1213,
+    1205
+   ],
+   "reading_order": 2,
+   "text": "Figure 1. Illustrative harness adaptation during a service incident. The agent builds a diagnostic tool and revises context assembly while continuing the same task. Model weights remain unchanged.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e14"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    231,
+    1308,
+    1213,
+    1793
+   ],
+   "reading_order": 3,
+   "text": "for ordinary task actions. This enables us to collapse the optimization loop: the agent chooses both task actions and changes to how it acts (Fig. 1). Adaptation need not wait for retrospective review of completed execution traces: with self-editing available as an explicit action, the agent can explore alternative behaviors, assess their effects, and decide whether to incorporate them into its harness during the task. This design allows for the very policy the agent uses to govern its action to evolve at runtime with experience, including to improve its ability to improve itself.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e15"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    231,
+    1832,
+    1213,
+    2266
+   ],
+   "reading_order": 4,
+   "text": "However, enabling agents to edit themselves introduces two core systems challenges. First, the resulting fate-sharing between the optimizer and the running systemmeans that a faulty edit can disable both the agent and the logic needed to diagnose and repair it. Second, self-edits can erase unprotected state - execution history, memory, and task artifacts - destroying accumulated progress and the record of past actions, successes, and failures. An agent cannot repair itself if it cannot execute, nor learn from experience it has lost.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e16"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    230,
+    2305,
+    1213,
+    2988
+   ],
+   "reading_order": 5,
+   "text": "To address these, we present Exo, an agent runtime archi- tecture for learning and adaptation during ongoing work, with mechanisms to support safe evolution of an agent’s harness policy. Our key idea is to partition the agent into an evolvable policy layer and a minimal set of protected mechanisms necessary for safe operation. As we show in §4, these mechanisms preserve execution history and prior state across policy revisions and keep recovery authority outside the editable layer. Inspired by operating systems work on separating policy from mechanism, particularly exokernels (Engler et al., 1995), we expose primitive inter- faces that leave as much policy as possible in the evolvable layer, including how the agent uses its experience and im- proves itself. Exo’s architecture makes learning observable",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e17"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1280,
+    294,
+    2263,
+    877
+   ],
+   "reading_order": 6,
+   "text": "and adaptable while limiting the damage a faulty revision can cause. The agent can examine its execution history, including outcomes, model costs, and cache use, to iden- tify improvements grounded in the environment where it actually works. It can use that evidence to revise both its task policy and its optimization strategy. Throughout this process, protected history and snapshots preserve the expe- rience and recovery points needed to continue learning after a failed revision, while an independent guardian controls when revised harness policies take effect (§4). The result- ing adaptations are interpretable: they appear as explicit changes to harness code that developers can inspect.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e18"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1279,
+    917,
+    2263,
+    1849
+   ],
+   "reading_order": 7,
+   "text": "We evaluate two benefits of runtime learning: improving efficiency within complex tasks and transferring the resulting specialization to similar tasks. We study long-task adaptation in RuneScape, a dynamic, open-world multiplayer role-playing game, across combat, crafting, and currency objectives. In standalone runs, Exo completes combat and crafting at 12-53% lower model cost than Codex and Pi and earns 44-125% more currency per model dollar. In combat transfer runs on fresh accounts, the cost reduction is 72-82%. We also compare Exo to the same starting policy without the ability to edit policy on AppWorld, SREGym, and Continual Learning Bench (CLB) coding tasks (Asawa et al., 2026). On AppWorld, Exo reduces held-out cost by 61% at the same observed 96.9% pass rate and total cost including learning by 43%. On 20 held-out SREGym incidents, it reduces median diagnosis time and test cost by 35%, and model rounds by 38%. On CLB, it uses 15% fewer shell steps and 14% less model cost including reflection, with matching issue resolution rates across five runs.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e19"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1281,
+    1888,
+    1984,
+    1924
+   ],
+   "reading_order": 8,
+   "text": "In this work, we make three contributions:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e20"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    1281,
+    1963,
+    2256,
+    2148
+   ],
+   "reading_order": 9,
+   "text": "We propose runtime harness self-editing and identify the properties that allow the running agent to revise both its task policy and its improvement strategy, collapsing the optimization loop.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e21"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    1281,
+    2162,
+    2263,
+    2347
+   ],
+   "reading_order": 10,
+   "text": "We identify the challenges of runtime self-editing and address them through an architecture that separates evolvable policy from protected mechanisms for preserving state and controlling policy changes.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e22"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    1281,
+    2361,
+    2263,
+    2596
+   ],
+   "reading_order": 11,
+   "text": "We implement and release Exo as open-source software (Exo Contributors, 2026), and evaluate it across open-world objectives and three graded benchmarks, demonstrating efficiency gains during ongoing work and reuse of learned policies on subsequent tasks.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e23"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1282,
+    2672,
+    1676,
+    2717
+   ],
+   "reading_order": 12,
+   "text": "2 BACKGROUND",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e24"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1279,
+    2760,
+    2256,
+    2846
+   ],
+   "reading_order": 13,
+   "text": "We first define agents and their policy, then describe the challenges of adapting policies to real-world workloads.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e25"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    231,
+    292,
+    714,
+    330
+   ],
+   "reading_order": 1,
+   "text": "2.1 Agents and Harnesses",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e26"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    229,
+    371,
+    1213,
+    856
+   ],
+   "reading_order": 2,
+   "text": "An agent couples language-model inference to an environment through a repeated interaction loop (Yao et al., 2023). We view the harness as the scaffolding surrounding the model that (1) assembles the model's input and (2) executes and observes actions on the environment (Anthropic, 2025), which is most often a computing sandbox. A task is a unit of work with an objective and completion criteria, which may be implicit. Task granularity varies: an SRE agent might manage one software rollout or a month's availability SLO across all rollouts.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e27"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    231,
+    893,
+    1213,
+    1379
+   ],
+   "reading_order": 3,
+   "text": "Harness policy. We use policy to refer to all of the programmable rules and procedures governing how an agent uses its model, state, and environment. These include tool implementations and selection; prompting; context assembly and compaction; memory and skill indexing and retrieval; and external integrations, such as service adapters and task scheduling. These choices are encoded in harness code, prompts, configuration, and reusable skills. Policy also includes the strategy for deciding when and how to attempt further improvements.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e28"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    230,
+    1418,
+    1213,
+    1702
+   ],
+   "reading_order": 4,
+   "text": "Though tools in policy and agent-written code in the environment are similar in spirit (in what they can accomplish), they differ in how they are managed by the agent. Policylevel tools are often wired directly into context assembly, whereas code in the environment must be remembered and managed entirely by model reasoning.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e29"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    231,
+    1770,
+    929,
+    1807
+   ],
+   "reading_order": 5,
+   "text": "2.2 Challenges in Harness Adaptation",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e30"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    230,
+    1849,
+    1213,
+    2084
+   ],
+   "reading_order": 6,
+   "text": "Automated optimization methods develop harness policies through an external loop that proposes candidates, executes them on evaluation tasks, and uses the results to guide revisions (Agrawal et al., 2025; Lee et al., 2026). Three limitations motivate a different approach.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e31"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    231,
+    2122,
+    1213,
+    2657
+   ],
+   "reading_order": 7,
+   "text": "Evaluation datasets are difficult to obtain and maintain. New domains often lack representative task sets and faithful evaluation environments. In a study of production agents, 75% of interviewed teams evaluated without benchmark sets (Pan et al., 2025). Constructing a benchmark requires capturing relevant tasks, expected outcomes, and the environment in which actions take effect. Even then, changing services, interfaces, and user requirements can make those tasks and environments outdated (Krentsel et al., 2026). An optimizer may consequently improve performance against a proxy that no longer reflects reality.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e32"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    230,
+    2694,
+    1213,
+    2981
+   ],
+   "reading_order": 8,
+   "text": "Longer tasks increase evaluation cost. Evaluated task horizons are increasing (METR, 2026), with software- building and theorem-proving projects already spanning weeks (Carlini, 2026; OpenAI, 2026b). As executions lengthen, evaluating successive candidate policies through complete task runs becomes more expensive. Waiting for",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e33"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1281,
+    1400,
+    2263,
+    1535
+   ],
+   "reading_order": 9,
+   "text": "task completion also delays feedback, even when an ineffi- cient procedure or recurring failure becomes apparent much earlier.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e34"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1280,
+    632,
+    2204,
+    666
+   ],
+   "reading_order": 10,
+   "text": "(a) Classical \"adaptive control\" with optimizer and controller.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e35"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1280,
+    978,
+    2097,
+    1011
+   ],
+   "reading_order": 11,
+   "text": "(b) Collapsed optimizer + controller (Exo's approach).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e36"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1279,
+    1116,
+    2262,
+    1287
+   ],
+   "reading_order": 12,
+   "text": "Figure 2. Collapsing an adaptive optimization loop. In (a), a separate optimizer maps execution feedback to harness updates θ. In (b), the agent chooses task and revision actions through the same action interface u.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e37"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1281,
+    1572,
+    2263,
+    2058
+   ],
+   "reading_order": 13,
+   "text": "Fixed harness policies limit runtime adaptation. Even a policy optimized for a representative workload can encounter new patterns during execution. A fixed harness can react to observations and retain memories, but its procedures for constructing context and executing actions remain unchanged. For example, an agent may recognize that most diagnostic output is irrelevant while its context-construction policy continues to include it. Without a path from that observation to a policy revision, the same inefficiency can recur throughout the task.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e38"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1282,
+    2134,
+    1605,
+    2179
+   ],
+   "reading_order": 14,
+   "text": "3 APPROACH",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e39"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1280,
+    2222,
+    2263,
+    2457
+   ],
+   "reading_order": 15,
+   "text": "To address the challenges raised in §2, we propose an alternate method of policy creation: runtime harness adaptation, where the running agent uses experience from ongoing work to revise the policy governing that work. This brings task actions and policy revisions into the same decision process.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e40"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1281,
+    2524,
+    1978,
+    2562
+   ],
+   "reading_order": 16,
+   "text": "3.1 Collapsing the Optimization Loop",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e41"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1280,
+    2604,
+    2257,
+    2988
+   ],
+   "reading_order": 17,
+   "text": "The external optimization systems described in §2.2 can be viewed through the lens of control theory as adaptive control loops (Astrom & Murray, 2008). In a traditional adaptive control model, shown in Fig. 2(a), the controller (harness policy) maps an objective r and observations of the environment y to task actions u (tool calls). An optimizer then observes the same execution and produces an update θ to the controller policy.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e42"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    231,
+    294,
+    1213,
+    778
+   ],
+   "reading_order": 1,
+   "text": "Harnesses have two special properties that allow us to bring the optimizer into the core policy itself. First, a harness revision can be realized in the same action domain as ordinary task work, which we refer to as optimizer symmetry. More precisely, the update θ can be produced by a sequence of actions in U ∗ : the agent can inspect source, edit files, run tests, and request activation using tools already exposed through u. Revision actions therefore become choices available to the core policy alongside actions that act directly on the task.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e43"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    231,
+    816,
+    1213,
+    1201
+   ],
+   "reading_order": 2,
+   "text": "Second, the harness is operationally homoiconic: its policy is code, and that code is represented as files the agent can observe and manipulate with its code-editing tools. The object being optimized is consequently available as data in the optimizer's environment. Together, same-domain actions and editable policy representation allow the optimizer's proposal logic to move inside the harness, producing the collapsed loop in Fig. 2(b).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e44"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    231,
+    1240,
+    1207,
+    1475
+   ],
+   "reading_order": 3,
+   "text": "Because the policy governing when and how to revise the harness is itself editable, the agent can revise both its task behavior and its strategy for further improvement. Each successor can adopt a new policy while retaining the ability to revise itself further, independent of model retraining.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e45"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    231,
+    1543,
+    918,
+    1580
+   ],
+   "reading_order": 4,
+   "text": "3.2 State and Replacement Contracts",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e46"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    231,
+    1622,
+    1213,
+    1957
+   ],
+   "reading_order": 5,
+   "text": "Bringing revision into ongoing execution creates two systems challenges. First, it introduces fate-sharing between core logic and optimizer logic, meaning a faulty edit can disable both the agent and the logic it would use to diagnose and repair itself. Second, edits to unprotected state can erase accumulated progress and execution evidence, including records of failed revisions.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e47"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    230,
+    1996,
+    1213,
+    2181
+   ],
+   "reading_order": 6,
+   "text": "To address these two critical failure modes, we turn to system architecture. We first model the system's runtime state and transitions, then specify the properties the architecture must enforce as the agent revises its policy.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e48"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    231,
+    2218,
+    1206,
+    2408
+   ],
+   "reading_order": 7,
+   "text": "State and transitions. We call the replaceable program that implements the agent's harness policy the executor. We take runtime state at step t to be st, and let a protected mechanism K apply the executor's chosen operation at:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e49"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    600,
+    2442,
+    1209,
+    2482
+   ],
+   "reading_order": 8,
+   "text": null,
+   "latex": "S_{t}\\,\\longrightarrow\\,\\Big({\\cal Q}_{t}\\,,\\,{\\cal G}_{t}\\,,\\,{\\cal T}_{t}\\,,\\,{\\cal T}_{t}\\Big),\\qquad\\qquad\\qquad\\qquad\\qquad\\qquad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad.",
+   "eq_number": "(1)",
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e50"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    558,
+    2504,
+    1209,
+    2544
+   ],
+   "reading_order": 9,
+   "text": null,
+   "latex": "\\begin{array}{l l l l l l l l}{{S_{t+1}}}&{{\\underline{{{-}}}}}&{{K_{t}(s_{t},Q_{t}).}}&{{}}&{{}}&{{}}&{{}}&{{}}&{{}}&{{}}&{{}}&{{}}&{{}}\\\\ {{S_{t+1}}}&{{\\underline{{{-}}}}}&{{}}&{{}}&{{}}&{{}}&{{}}\\end{array}",
+   "eq_number": "(2)",
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e51"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    231,
+    2577,
+    1213,
+    2913
+   ],
+   "reading_order": 10,
+   "text": "Here dt contains durable data, including history, memory, and artifacts; et contains sandbox files, dependencies, and processes; and πt identifies the active executor implementation and configuration. Operations may update data, act in the sandbox, or request replacement. In order to stay protected, the storage and replacement rules in K must remain outside the executor's editing authority.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e52"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    231,
+    2951,
+    1206,
+    2988
+   ],
+   "reading_order": 11,
+   "text": "Storage contract. Let H(d) denote canonical execution",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e53"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1281,
+    294,
+    2256,
+    429
+   ],
+   "reading_order": 12,
+   "text": "history: the record of messages, tool calls and results, and policy-replacement events. The storage contract requires this history to be append-only:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e54"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1608,
+    470,
+    2259,
+    510
+   ],
+   "reading_order": 13,
+   "text": null,
+   "latex": "H(d_{t})\\ \\underline{{{\\smile}}}\\ H(d_{t+1}),",
+   "eq_number": "(3)",
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e55"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1280,
+    548,
+    2257,
+    784
+   ],
+   "reading_order": 14,
+   "text": "where ⪯ denotes the prefix relation. Existing records cannot be overwritten or deleted. Memory and task artifacts may have mutable current values, but updates must retain prior versions for recovery. These rules preserve evidence without prescribing how the policy uses it.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e56"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1281,
+    822,
+    2263,
+    1108
+   ],
+   "reading_order": 15,
+   "text": "Replacement contract. Editing source produces an arbitrary candidate π′ , which may have any sort of behavior including crashing; activating this as the active policy must therefore require a check that lies outside of the policy itself. We call this mechanism the guardian G(st, π′ ), which evaluates to {0, 1}. Thus, for a replacement request,",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e57"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1497,
+    1142,
+    2259,
+    1258
+   ],
+   "reading_order": 16,
+   "text": null,
+   "latex": "\\pi_{t+1}=\\left\\{\\frac{\\pi^{\\prime},\\quad\\mathrm{i}\\Gamma\\,G(s_{t},\\pi^{\\prime})\\,=\\,1,",
+   "eq_number": "(4)",
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e58"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1281,
+    1325,
+    2256,
+    1460
+   ],
+   "reading_order": 17,
+   "text": "Policy replacement preserves durable data and leaves the sandbox unchanged, while appending replacement events to history; the acceptance decision may inspect both.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e59"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1280,
+    1499,
+    2263,
+    1884
+   ],
+   "reading_order": 18,
+   "text": "Taken together, these contracts enable the agent to revise its policy with maximal flexibility while ensuring that edits cannot erase protected history or bypass replacement checks. Notably, this protection holds regardless of how the agent chooses its edits, but does not on its own guarantee improved behavior or continued progress. We give the preservation proof and discuss these guarantees' assumptions and limits in §A.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e60"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1282,
+    1960,
+    1532,
+    2004
+   ],
+   "reading_order": 19,
+   "text": "4 DESIGN",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e61"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1280,
+    2048,
+    2263,
+    2283
+   ],
+   "reading_order": 20,
+   "text": "The goal of Exo's architecture is to implement the state and replacement contracts in §3.2 to provide safety, while enabling the agent to self-edit at runtime with as much freedom as possible to change how it works. We now describe our architectural design decisions to enable this.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e62"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1281,
+    2350,
+    1999,
+    2387
+   ],
+   "reading_order": 21,
+   "text": "4.1 Partitioning Policy andMechanism",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e63"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1279,
+    2429,
+    2263,
+    2814
+   ],
+   "reading_order": 22,
+   "text": "We consider agent architecture through the lens of a computing system. The traditional view of harnesses combines two different concerns: the infrastructure required to serve an agent, including durable history, privileged resources, and sandboxes; and the policies governing how the agent thinks and acts, including prompt assembly, compaction, memory, and tools. This makes self-evolution difficult to do safely, as the evolvable policy is not distinct from protected resources.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e64"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1281,
+    2853,
+    2256,
+    2988
+   ],
+   "reading_order": 23,
+   "text": "Our key guiding design decision is to partition the harness into two distinct layers: a protected mechanism layer and an editable policy layer, akin to the kernel and userspace",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e65"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    661,
+    785,
+    1143,
+    819
+   ],
+   "reading_order": 1,
+   "text": "(a) Policy-mechanism partition.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e66"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1707,
+    785,
+    2141,
+    819
+   ],
+   "reading_order": 2,
+   "text": "(b) State across replacement.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e67"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    229,
+    874,
+    2256,
+    997
+   ],
+   "reading_order": 3,
+   "text": "Figure 3. Exo separates editable policy from protected mechanisms (a). Policy source is exposed for self-editing, with executor activation controlled by a guardian. Across an accepted executor replacement (b), history is retained and extended, and the sandbox can remain in place. State and replacement contracts are given in §3.2.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e68"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    231,
+    1095,
+    1213,
+    1380
+   ],
+   "reading_order": 4,
+   "text": "split in operating system (OS) design. To determine what functionality should go in each, we draw on inspiration from Exokernel (Engler et al., 1995), aiming to isolate the minimal set of functionality needed for our safety properties, and to expose it at the lowest level of abstraction to maximize the space of behaviors that can be expressed above it.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e69"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    229,
+    1419,
+    1213,
+    1903
+   ],
+   "reading_order": 5,
+   "text": "We show our chosen partition in Fig. 3(a). Below the boundary, Exo protects the state and mechanisms needed to preserve continuity across self-edits. These are the canonical execution history, which is exposed through an append-only queryable interface annotated with costs, along with a versioned artifact store that can hold arbitrary data such as memory, skills, or sandbox snapshots. Finally, Exo provides the protected mechanisms for credential storage, sandbox API, and the independent guardian mechanism that controls activation of replacement executors.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e70"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    230,
+    1942,
+    1213,
+    2525
+   ],
+   "reading_order": 6,
+   "text": "All other harness functionality is expressed in the policy layer, which we call the executor. These include tool implementations and selection; context assembly and compaction; prompting; memory and skill indexing and retrieval; and external integrations, including service adapters and task scheduling. For example, the protected mechanism preserves execution history, while the policy decides which parts of that history are included in the prompt sent to the model. The agent can revise any policy code above the protected boundary, including its tools, model calls, compaction, and the procedures governing when and how it attempts further improvements.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e71"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    231,
+    2593,
+    873,
+    2630
+   ],
+   "reading_order": 7,
+   "text": "4.2 Enabling Runtime Self-Editing",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e72"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    230,
+    2672,
+    1206,
+    2758
+   ],
+   "reading_order": 8,
+   "text": "To enable runtime self-editing on this architecture, we take two steps:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e73"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    231,
+    2772,
+    1206,
+    2857
+   ],
+   "reading_order": 9,
+   "text": "Mount the executor code in the sandbox, allowing the agent to inspect and edit it with its existing tools.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e74"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    231,
+    2871,
+    1206,
+    2957
+   ],
+   "reading_order": 10,
+   "text": "Provide a tool to request executor replacement through a protected guardian, which builds the candidate and activates",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e75"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1281,
+    1094,
+    1960,
+    1131
+   ],
+   "reading_order": 11,
+   "text": "it only if it passes a guardian function G.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e76"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1280,
+    1145,
+    2263,
+    1479
+   ],
+   "reading_order": 12,
+   "text": "The agent can thus inspect and edit its own implementation during task execution, then request activation of the revised policy (Fig. 3(b)). The guardian runs independently of the executor, and replacement requests and outcomes are recorded in the event history. Our default guardian checks build success; richer implementations could evaluate candidate behavior over a longer observation period (§7).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e77"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1280,
+    1517,
+    2263,
+    2052
+   ],
+   "reading_order": 13,
+   "text": "Independent rollback. Exo's split also enables independent rollback of executor policy, durable agent state, and environment sandboxes. Executor rollback restores an earlier code version and reactivates it through the guardian. Append-only history supports forking from an earlier event, while versioned artifacts retain earlier state for recovery. The sandbox API separately supports snapshotting and restoring the task environment. These operations preserve the original execution record, allowing the agent to retain evidence of what it tried even after a rollback. Snapshot scope and limits on reversing external effects are discussed in §A.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e78"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1281,
+    2120,
+    1700,
+    2157
+   ],
+   "reading_order": 14,
+   "text": "4.3 Internal Legibility",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e79"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1280,
+    2199,
+    2263,
+    2832
+   ],
+   "reading_order": 15,
+   "text": "To guide self-improvement, an agent needs to inspect both its past behavior and the costs it incurred. Exo exposes execution history for retrieval and analysis, annotating modelmessage events with cost and token counts, including cached tokens. This makes earlier execution available for inspection even when it is no longer included in the model's context. Policy code can surface these annotations alongside the messages it retrieves to assemble context, or through tools that summarize execution statistics. Our implementation provides a reporting tool covering spending, cached input share, repeated tool calls, and context composition. For example, the agent can inspect whether a context revision reduces input tokens while preserving cache reuse.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e80"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1281,
+    2870,
+    2261,
+    2957
+   ],
+   "reading_order": 16,
+   "text": "Implementation and deployment. We have implemented and released Exo as open-source software (Exo Contributors,",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e81"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    231,
+    294,
+    1213,
+    529
+   ],
+   "reading_order": 1,
+   "text": "2026). The core runtime architecture, including protected mechanisms, totaled ∼20,000 lines of code, and the base starting policy comprises ∼1000 lines. The runtime is deployed in production, having served O(10k) diverse tasks over O(5m) messages.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e82"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    232,
+    605,
+    597,
+    650
+   ],
+   "reading_order": 2,
+   "text": "5 EVALUATION",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e83"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    229,
+    693,
+    1213,
+    1077
+   ],
+   "reading_order": 3,
+   "text": "We evaluate two facets of Exo's runtime learning: (1) whether specialization improves efficiency within an ongoing task, and (2) whether the resulting tools and policies remain useful on subsequent tasks. We first compare Exo with existing harnesses on long-running open-world objectives, then examine how specialization develops and transfers. Finally, we evaluate efficiency and correctness across graded application, infrastructure, and coding tasks.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e84"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    231,
+    1145,
+    678,
+    1182
+   ],
+   "reading_order": 4,
+   "text": "5.1 Experimental Setup",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e85"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    231,
+    1222,
+    1213,
+    1708
+   ],
+   "reading_order": 5,
+   "text": "Comparisons. Our open-world experiments compare Exo, Codex (OpenAI, 2026a), and Pi (Zechner, 2026) using gpt-6.1-sol at medium reasoning effort across different objectives. For AppWorld, SREGym, and Continual Learning Bench (CLB) coding, we use gpt-5.6-sol and compare Exo to the same starting policy without the ability to edit policy. This control includes standard tools for coding, shell access, subtask planning, and memory and is labeled Control in our figures. We describe each workload's task sequence and feedback below.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e86"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    231,
+    1745,
+    1213,
+    2231
+   ],
+   "reading_order": 6,
+   "text": "Metrics. We report task outcomes alongside model cost and time. For finite game objectives, we measure cost to completion and progress per model dollar over a fixed window. All costs use common token pricing that accounts for caching. For graded tasks, we report correctness and execution efficiency, distinguishing cost on held-out tasks from total cost including learning and reflection. A standalone run starts without retained agent state; for game objectives, a transfer run repeats the objective on a fresh account while retaining agent state.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e87"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    231,
+    2298,
+    1130,
+    2336
+   ],
+   "reading_order": 7,
+   "text": "5.2 Specialization During Open-World Execution",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e88"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    229,
+    2378,
+    1213,
+    2961
+   ],
+   "reading_order": 8,
+   "text": "We first examine runtime specialization in a long-running task in an emulated environment based on RuneScape, an open-world multiplayer role-playing game (Jagex, 2026). Agents act through the common RS-SDK interface (Bittker, 2026) to pursue objectives, starting from new accounts. We select three distinct objectives: training all combat stats to their maximum; accumulating currency through any avail- able strategy; and directly crafting a challenging item, the adamant platebody, which requires resource gathering and training, without buying the finished item. These objectives require hours of coordinated action across a very large open world with a dynamic environment of monsters and shared",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e89"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1280,
+    294,
+    2257,
+    529
+   ],
+   "reading_order": 9,
+   "text": "resources. Combat runs were performed on a public server with 1,200-1,500 other players and bots. The other tasks reported were run on a shared private server due to public server overload. All agents run concurrently in the same game world.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e90"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1280,
+    566,
+    2263,
+    1052
+   ],
+   "reading_order": 10,
+   "text": "Exo completes the finite objectives at lower model cost than Codex and Pi, and earns more currency per model dollar. Fig. 4 compares standalone and transfer outcomes; Tab. A1 provides a tabular view of these outcomes. In standalone combat, Exo spends $3.71, versus $7.26 for Codex and $7.95 for Pi; in crafting, it spends $2.99, versus $3.90 and $3.41. Together these yield 12-53% lower completion cost. For money-making, Exo earns approximately 332k coins per dollar, versus 231k and 148k, an improvement of 44-125%. All arms finish the finite objectives.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e91"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1281,
+    1114,
+    2048,
+    1150
+   ],
+   "reading_order": 11,
+   "text": "5.2.1 Looking Inside Runtime Specialization",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e92"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1279,
+    1191,
+    2263,
+    1876
+   ],
+   "reading_order": 12,
+   "text": "Exo shows an early investment in specialization followed by a lower rate of model spending during the same task. Fig. 5(a) shows progress trajectories across agents for the combat task. At ten minutes, Exo has spent approximately $0.31, versus $0.12 for Codex and $0.16 for Pi (Fig. 5(a)). Much of the early work for Exo builds and revises a reusable combat tool and edits context assembly policy, while Codex and Pi make progress towards their goals with comparatively less reasoning. However, as a result of these changes, Exo quickly optimizes its spend rate, with Pi's cumulative spending overtaking Exo at 25 minutes, and Codex's at 86 minutes. We call this early expense the \"specialization cost\", where self-improvement pays an early premium for improved later performance within the standalone execution.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e93"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1281,
+    1913,
+    2263,
+    2648
+   ],
+   "reading_order": 13,
+   "text": "Exo's specialization appears as concrete changes to its tools, action procedures, and context policy. Fig. 5(c) highlights three of the sixteen self-edits Exo made at runtime. At A, Exo creates train combat, which batches melee actions and reports experience gained and observations. After repeated failures to attack a target, it revises the tool at B to skip stalled targets and retreat earlier. At C, it builds combat cycle, which selects the lowest uncapped melee skill, trains for 180 seconds, collects nearby resources, and stops on low health. Later, it changes context assembly to retain only four earlier turn summaries, leaving older strategy in durable memory. These edits replace repeated model decisions with reusable procedures and change how the agent presents its experience to the model, which result in meaningfully more efficient agent behavior.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e94"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1281,
+    2685,
+    2263,
+    2972
+   ],
+   "reading_order": 14,
+   "text": "Specialization may not repay its cost when work offers little reuse. We selected one additional objective represen- tative of the least repetitive class of task: completing as many quests as possible. Each quest is completed once and requires largely distinct steps, items, and locations. Across three runs per arm, Exo averages $0.28 per quest point, ver-",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e95"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    231,
+    2101,
+    1213,
+    2336
+   ],
+   "reading_order": 1,
+   "text": "sus $0.24 for Codex and $0.21 for Pi. Exo builds reusable dialogue tools, but the quest-specific work leaves little op- portunity to amortize specialization cost. Thus other har- nesses without self-reflection or improvement operate more cheaply for such a task.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e96"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    229,
+    842,
+    2259,
+    920
+   ],
+   "reading_order": 2,
+   "text": "Figure 4. Open-world outcomes in standalone and transfer runs. Combat and crafting report model cost to finish (lower is better); money-making reports coins per model dollar near eight active hours (higher is better).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e97"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    228,
+    1789,
+    2256,
+    2003
+   ],
+   "reading_order": 3,
+   "text": "Figure 5. Combat specialization and reuse. (a) First 45 active minutes, magnifying the purple box in (b). Circles in (a,b) mark Exo's tool changes and memory updates. (b-d) Standalone cost, progress, and decision time through five active hours; A-C identify tool changes discussed in the text. (e,f) Transfer cost and progress on fresh accounts with prior agent state retained; A spike in public-server usage lengthens transfer runs. Cost in (a,b) steps at model calls. Decision time is the median time from input to the next model action in each 15-minute window, including provider and network delay.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e98"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    231,
+    2403,
+    953,
+    2441
+   ],
+   "reading_order": 4,
+   "text": "5.3 Transfer of the Specialized Harness",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e99"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    230,
+    2481,
+    1213,
+    2967
+   ],
+   "reading_order": 5,
+   "text": "The tools and policies learned during standalone runs remain useful when the agent repeats the objectives on fresh accounts. All three arms retain their history and sandbox state; Exo also carries its self-modifications. As shown in Fig. 4, Exo’s combat cost falls from $3.71 to $1.92, versus transfer costs of $6.87 for Codex and $10.89 for Pi. Its crafting cost falls from $2.99 to $0.88, versus $1.89 and $1.61. Exo thus completes these transfer objectives at 45– 82% lower model cost than the other harnesses. Its own efficiency improves from the standalone to transfer run as",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e100"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1281,
+    2101,
+    2256,
+    2236
+   ],
+   "reading_order": 6,
+   "text": "it has paid the upfront learning cost. Its money-making efficiency remains approximately unchanged, as it found the close-to-optimal strategy early in the standalone run.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e101"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1280,
+    2274,
+    2263,
+    2809
+   ],
+   "reading_order": 7,
+   "text": "In combat transfer, Exo reuses its specialized harness without further self-changes. The low spending rate in Fig. 5(e) reflects the application of tools and context changes acquired during the preceding run. All arms retain their experience, but their resulting policies use that experience differently: Exo can invoke its learned action procedures directly. As Fig. 5(f) shows, all three arms reach the combat target after approximately nine active hours, longer than the standalone run, while Exo maintains its model-cost advantage. This experiment demonstrates reuse on a repeated objective under changed execution conditions.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e102"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    229,
+    1155,
+    1210,
+    1324
+   ],
+   "reading_order": 1,
+   "text": "Figure 6. AppWorld held-out outcomes across three seeds. Bars are means, symbols show seeds, and error bars are 95% t-intervals. Control uses the same starting policy without the ability to edit policy.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e103"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1282,
+    1155,
+    2257,
+    1324
+   ],
+   "reading_order": 2,
+   "text": "Figure 7. AppWorld: cumulative model cost including reflection over a full run (top), with the purple box enlarged below. Dashed lines mark Exo's policy edits. Exo's cumulative cost falls below Control's at task 9.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e104"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    231,
+    1420,
+    874,
+    1457
+   ],
+   "reading_order": 3,
+   "text": "5.4 Learning Across Graded Tasks",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e105"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    229,
+    1499,
+    1213,
+    1933
+   ],
+   "reading_order": 4,
+   "text": "We next evaluate whether harness adaptation improves efficiency across application, infrastructure, and coding tasks. For all three benchmarks, we compare against the same starting policy without the ability to edit policy. We restrict network access on all arms to prevent cheating. All arms receive the same correctness feedback after learning tasks. AppWorld and SREGym then use held-out tasks without feedback; CLB measures learning across a fixed issue sequence. Tab. 1 summarizes the primary outcomes.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e106"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    231,
+    1996,
+    522,
+    2032
+   ],
+   "reading_order": 5,
+   "text": "5.4.1 AppWorld",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e107"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    230,
+    2074,
+    1213,
+    2459
+   ],
+   "reading_order": 6,
+   "text": "AppWorld (Trivedi et al., 2024) presents user requests spanning nine everyday applications, such as computing payments made to roommates. Exo learns on one variant of each of 50 scenarios, with grader feedback and reflection after each task, then executes 100 held-out variants of those scenarios without feedback or reflection. We repeat this sequence with three seeds, using the same task order for both arms and all seeds.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e108"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    231,
+    2496,
+    1213,
+    2832
+   ],
+   "reading_order": 7,
+   "text": "Exo reduces held-out model cost by 61% at the same observed pass rate, with savings that also cover the learning period. Both arms pass 96.9% of held-out tasks. Exo costs $0.141 per task versus $0.359, uses 27% fewer model rounds, and reduces mean task time by 13% (Fig. 6). Including learning and reflection, mean total cost falls from $57.36 to $32.70, a 43% reduction.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e109"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    231,
+    2870,
+    1213,
+    2957
+   ],
+   "reading_order": 8,
+   "text": "Inspection of the learned harness shows reusable APIdocumentation tools and changes to context construction.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e110"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1279,
+    1450,
+    2263,
+    1619
+   ],
+   "reading_order": 9,
+   "text": "Table 1. Graded-task outcomes for Exo vs identical policy without policy editing (Control). Arrows indicate the preferred direction. AppWorld and CLB values are means; SREGym reports median time and rounds and mean cost. CLB costs include reflection.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e111"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1281,
+    1641,
+    1401,
+    1678
+   ],
+   "reading_order": 10,
+   "text": "Metric",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e112"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1963,
+    1641,
+    2256,
+    1678
+   ],
+   "reading_order": 11,
+   "text": "Control Exo",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e113"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1281,
+    1718,
+    1855,
+    1755
+   ],
+   "reading_order": 12,
+   "text": "AppWorld Held-out tasks; 3 seeds",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e114"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1281,
+    1774,
+    1527,
+    1811
+   ],
+   "reading_order": 13,
+   "text": "Tasks passed ↑",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e115"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1986,
+    1774,
+    2256,
+    1811
+   ],
+   "reading_order": 14,
+   "text": "96.9% 96.9%",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e116"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1281,
+    1830,
+    1597,
+    1867
+   ],
+   "reading_order": 15,
+   "text": "Model cost / task ↓",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e117"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1986,
+    1829,
+    2256,
+    1867
+   ],
+   "reading_order": 16,
+   "text": "$0.359 $0.141",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e118"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1281,
+    1885,
+    1497,
+    1922
+   ],
+   "reading_order": 17,
+   "text": "Time / task ↓",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e119"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2005,
+    1885,
+    2256,
+    1922
+   ],
+   "reading_order": 18,
+   "text": "36.5 s 31.9 s",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e120"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1281,
+    1958,
+    1806,
+    1995
+   ],
+   "reading_order": 19,
+   "text": "SREGym 20 held-out incidents",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e121"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1281,
+    2014,
+    1562,
+    2051
+   ],
+   "reading_order": 20,
+   "text": "Diagnosis time ↓",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e122"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2036,
+    2015,
+    2100,
+    2051
+   ],
+   "reading_order": 21,
+   "text": "81 s",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e123"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2191,
+    2013,
+    2256,
+    2051
+   ],
+   "reading_order": 22,
+   "text": "53 s",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e124"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1281,
+    2069,
+    1710,
+    2106
+   ],
+   "reading_order": 23,
+   "text": "Model rounds / incident ↓",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e125"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2059,
+    2071,
+    2100,
+    2106
+   ],
+   "reading_order": 24,
+   "text": "16",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e126"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2214,
+    2069,
+    2256,
+    2106
+   ],
+   "reading_order": 25,
+   "text": "10",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e127"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1281,
+    2125,
+    1664,
+    2162
+   ],
+   "reading_order": 26,
+   "text": "Model cost / incident ↓",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e128"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1986,
+    2125,
+    2256,
+    2162
+   ],
+   "reading_order": 27,
+   "text": "$0.892 $0.584",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e129"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1281,
+    2197,
+    1780,
+    2235
+   ],
+   "reading_order": 28,
+   "text": "CLB coding All tasks; 5 runs",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e130"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1281,
+    2253,
+    1564,
+    2290
+   ],
+   "reading_order": 29,
+   "text": "Issues resolved ↑",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e131"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1997,
+    2253,
+    2256,
+    2290
+   ],
+   "reading_order": 30,
+   "text": "100% 100%",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e132"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1281,
+    2309,
+    1606,
+    2346
+   ],
+   "reading_order": 31,
+   "text": "Shell steps / issue ↓",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e133"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2028,
+    2309,
+    2256,
+    2346
+   ],
+   "reading_order": 32,
+   "text": "7.42 6.28",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e134"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1281,
+    2365,
+    1613,
+    2402
+   ],
+   "reading_order": 33,
+   "text": "Model cost / issue ↓",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e135"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1986,
+    2365,
+    2256,
+    2402
+   ],
+   "reading_order": 34,
+   "text": "$0.507 $0.436",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e136"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1281,
+    2554,
+    2263,
+    2988
+   ],
+   "reading_order": 35,
+   "text": "For example, appworld api docs fetches compact doc- umentation for several relevant APIs in one call, avoiding repeated discovery. Exo also moves its changing task list out of the standing prompt and revises context construction; cached input share rises from 57.5% to 86.1%. Fig. 7 traces seed 2: Exo revises its harness after each of the first three tasks, and its cumulative cost falls below Control’s at task 9. The learned procedures differ across seeds. Seeds 1 and 2 build broadly reusable tools, while seed 3 creates many",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e137"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    231,
+    294,
+    1213,
+    479
+   ],
+   "reading_order": 1,
+   "text": "scenario-specific tools and spends more during learning. All three nevertheless achieve lower held-out cost. This varia- tion shows that specialization need not converge to a single implementation.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e138"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    231,
+    541,
+    505,
+    577
+   ],
+   "reading_order": 2,
+   "text": "5.4.2 SREGym",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e139"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    231,
+    620,
+    1213,
+    904
+   ],
+   "reading_order": 3,
+   "text": "SREGym (Clark et al., 2026) evaluates agents diagnosing and mitigating faults injected into running services. The efficiency comparison uses 21 learning incidents with feedback and reflection, followed by 20 unseen incidents from the same fault families on different applications, without feedback or reflection.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e140"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    230,
+    942,
+    1213,
+    1278
+   ],
+   "reading_order": 4,
+   "text": "Exo's learned policy reduces diagnosis time, model rounds, and the cost of handling subsequent incidents. Median diagnosis time falls from 81 to 53 seconds (35%), median model rounds from 16 to 10 (38%), and mean model cost per held-out incident from $0.892 to $0.584 (35%; Tab. 1). Correctness is comparable across additional holdout runs.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e141"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    231,
+    1316,
+    1207,
+    1751
+   ],
+   "reading_order": 5,
+   "text": "Exo builds and repeatedly refines a diagnostic tool that packages evidence needed across incidents. Exo creates and refines an incident-snapshot tool that collects unhealthy pods, revision and template anomalies, and suspicious log lines, revising this tool five times and reusing it as its first diagnostic step on held-out incidents. The tool consolidates evidence that otherwise requires multiple shell calls, giving subsequent diagnoses a reusable starting procedure. It builds an additional 5 tools for targeted investigation.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e142"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    231,
+    1814,
+    930,
+    1849
+   ],
+   "reading_order": 6,
+   "text": "5.4.3 Continual Learning Bench Coding",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e143"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    231,
+    1890,
+    1206,
+    2376
+   ],
+   "reading_order": 7,
+   "text": "On CLB coding tasks, Exo uses 15% fewer shell steps and 14% less model cost, with both policies resolving every issue. We evaluate a fixed sequence of 19 issues from tablib and tenacity using Continual Learning Bench (Asawa et al., 2026), with five runs per arm. Both arms reflect after each graded issue; there is no separate held-out phase. Exo averages 6.28 shell steps and $0.436 per issue, versus 7.42 and $0.507 for the control, including reflection. Its observed self-changes are tool and skill edits between issues.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e144"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    230,
+    2455,
+    1213,
+    2891
+   ],
+   "reading_order": 8,
+   "text": "Limits of adaptation. Access to self-editing provides a benefit only when the model is capable enough to discover and reuse effective changes. In additional experimentation running Exo on AppWorld with gpt-5-mini, three seeds made limited harness edits and did not reuse their created tools on held-out tasks. Total cost and pass rates were similar ($6.63 and 59% vs $6.73 and 55% for Exo vs control). Thus, we believe there is an intelligence floor necessary to reap the benefits of Exo's architecture.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e145"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1282,
+    287,
+    1733,
+    331
+   ],
+   "reading_order": 9,
+   "text": "6 RELATED WORK",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e146"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1280,
+    373,
+    2261,
+    809
+   ],
+   "reading_order": 10,
+   "text": "Learning from execution feedback. Execution feedback can guide future behavior through retained lessons (Shinn et al., 2023; Zhao et al., 2024; Ouyang et al., 2025) or revisions to prompts and workflows (Zhang et al., 2025b; Agrawal et al., 2025; Yuksekgonul et al., 2024; Cheng et al., 2024). The Self-Defining Operator focuses on incident response, learning reusable playbooks and detectors (Li et al., 2026). In Exo, the running agent can also revise the code governing when and how it learns from feedback.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e147"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1280,
+    846,
+    2263,
+    1531
+   ],
+   "reading_order": 11,
+   "text": "Harness construction and self-modification. Harness search automates policy generation and refinement (Lee et al., 2026; Lou et al., 2026; Xia et al., 2026), including evolution over unlabeled test batches (Nie et al., 2026). JITAgent generates task-conditioned harnesses with immutable history and mutable controller state (Zhang et al., 2026a). Self-modification spans changes to running code (Yin et al., 2024), benchmark-driven agent evolution (Zhang et al., 2025a), and editable improvement procedures (Zhang et al., 2026b). Concurrent work, Harness2 , refines task harnesses without ground-truth verifiers and updates an improvement harness across tasks (Xu et al., 2026). Exo couples selfmodification to task continuation: an accepted revision continues the task, retaining its history and environment.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e148"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1279,
+    1570,
+    2263,
+    1954
+   ],
+   "reading_order": 12,
+   "text": "Within-task adaptation differs in what remains fixed. LiveSWE-agent creates tools while retaining its underlying agent loop (Xia et al., 2025); Continual Harness periodically invokes a refiner over prompts, sub-agents, skills, and memory (Karten et al., 2026). Exo also exposes the executor code governing context construction, model calls, and refinement. The acting agent can change both these behaviors and the policy deciding when and how to revise them.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e149"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1280,
+    1992,
+    2263,
+    2627
+   ],
+   "reading_order": 13,
+   "text": "Runtime support for adaptation. Runtime adaptation requires both extensibility and independent control over state and execution. DeepSeek Harness combines replaceable plugins with an append-only event log (DeepSeek-AI, 2026), using Cordis for hot replacement and reversible component effects (Shi et al., 2026). Independent checks govern which actions and changes take effect: LogAct couples a shared log with decoupled voters admitting task actions (Balakrishnan et al., 2026), while Self-Healing Harness admits behavioral rules through replay or forward trials (Tayebati et al., 2026). Exo uses this separation to let the agent replace the policy governing an ongoing task while keeping execution history and replacement authority outside that policy's control.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e150"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1282,
+    2703,
+    1632,
+    2748
+   ],
+   "reading_order": 14,
+   "text": "7 DISCUSSION",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e151"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1280,
+    2789,
+    2256,
+    2976
+   ],
+   "reading_order": 15,
+   "text": "Building bitter-lesson-aligned systems. As reasoning capabilities grow, we believe it is important that the systems we build around them provide benefits that persist and scale proportionally with that growth, rather than being obviated",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e152"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    230,
+    294,
+    1213,
+    877
+   ],
+   "reading_order": 1,
+   "text": "as per the Bitter Lesson (Sutton, 2019). Doing so requires a reprioritization of traditional design goals: flexibility, modi- fiability, and legibility must be elevated to first-class design principles. In the limit, this suggests placing all harness policy, including how it improves itself, under model con- trol, retaining only the mechanisms needed for safe self- evolution. Exo pursues this design with a minimal protected core and an editable, inspectable policy layer. Notably, this does not prescribe a ”thin” harness: the agent can and does build substantial domain-specific tooling or remove machin- ery it no longer needs. The appropriate harness can change with both the model and its workload.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e153"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    230,
+    915,
+    1213,
+    1450
+   ],
+   "reading_order": 2,
+   "text": "Runtime legibility enables better decision making. In order to make self-improving systems effective, they need visibility into their own behavior. Policy source code exposes what can be changed, while queryable history records what happened and cost, latency, and cache annotations expose resources consumed. These observations provide denser reward signals about execution efficiency, helping the agent assess and guide improvements before task completion. We believe this to be a key reason for Exo's effectiveness. Preserving history across rollbacks likewise keeps evidence of failed attempts available to future decisions.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e154"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    230,
+    1488,
+    1213,
+    2372
+   ],
+   "reading_order": 3,
+   "text": "A new timescale of system development. Historically, the time to build a system has been longer than the timescale of an individual task. As model-assisted development has become faster and task horizons grow, this assumption has begun to flip, and constructing useful specialization can now take less time than the single task that motivates it. Thus, we must increasingly consider development as something that can continue during execution, with procedures synthesized just in time to address the workload at hand. Exo is motivated by this trend, and we see this occur in its evaluations on long-running open-world tasks (§5.2), with investment in tooling and policy edits paying back before the objective is complete (§5.2.1). Learning in the deployment environment also grounds revisions in the conditions where they will be used, reducing dependence on representative benchmarks and faithful emulation. This suggests a broader role for continually adapting systems, with trust in their revisions becoming a central systems challenge.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e155"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    230,
+    2409,
+    1213,
+    2945
+   ],
+   "reading_order": 4,
+   "text": "Generalizing guardians. Exo’s guardian separates the authority to propose a revision from the authority to acti- vate it. The minimal check we provide as default in our implementation is build success; richer guardians could ad- ditionally do closer LLM-as-a-judge policy inspection, or even trials in forked environments. The agent could propose additional tests as failures emerge, while changes to the gov- erning acceptance criteria remain independently authorized. More extensive validation incurs additional cost. An open question is how to match validation effort to a revision’s consequences while retaining an independent enforcement",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e156"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1281,
+    294,
+    2263,
+    379
+   ],
+   "reading_order": 5,
+   "text": "boundary. We leave exploring additional guardian mecha- nisms to future work.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e157"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1280,
+    417,
+    2263,
+    1052
+   ],
+   "reading_order": 6,
+   "text": "Interpretable continual learning. Exo's adaptations appear as explicit changes to code, prompts, and skills. Compared with continual learning encoded solely in model weights, these artifacts expose the learned procedures directly, allowing agent operators to inspect, test, and revise them. Changes can also be examined alongside the execution history that motivated them. This is particularly valuable in domains where operators need to understand, audit, and authorize changes to system behavior. Future guardians could present proposed revisions, supporting evidence, and validation results to a human for approval or rejection before activation. This would let organizations selectively adopt learned procedures through existing review processes.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e158"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1280,
+    1089,
+    2263,
+    1774
+   ],
+   "reading_order": 7,
+   "text": "Exo as an agent runtime. Exo's agent runtime decomposition into executor and protected state provides additional benefits in a practical deployment setting. Agents can switch between executor implementations while retaining their durable history and artifacts. Shared runtime services support multiple agents executing concurrently on a single node, each with its own policy and state. Sandbox execution can be offloaded to remote providers, while interchangeable environment backends let deployments change where and how task actions execute without rewriting agent policy. These capabilities allow executor hosting, persistence, and environment resources to be provisioned separately. We leave reporting on a systematic evaluation of agent density, throughput, and resource efficiency to future work.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e159"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1281,
+    1812,
+    2256,
+    2148
+   ],
+   "reading_order": 8,
+   "text": "Future work. A natural next step from Exo's current architecture is exploring parallel self-improvement through explicit agent lineages: fork canonical state, record the parent-child relationship in the event log, and provide a communication channel between branches. Agents could then explore revisions concurrently and share findings with traceable provenance. We leave this to future work.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e160"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1282,
+    2224,
+    1659,
+    2269
+   ],
+   "reading_order": 9,
+   "text": "8 CONCLUSION",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e161"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1279,
+    2312,
+    2263,
+    2895
+   ],
+   "reading_order": 10,
+   "text": "We presented Exo, an agent runtime architecture for inharness learning and adaptation during ongoing work. Exo collapses the optimization loop into task execution, allowing agents to revise all aspects of their harness at runtime. Protected mechanisms preserve execution history and govern executor replacement, while learned adaptations remain explicit and inspectable. Across open-world objectives and graded benchmarks, our evaluation demonstrates efficiency gains during ongoing work and reuse of learned procedures on subsequent tasks. Exo offers a path toward systems whose policies can evolve with their workloads and the capabilities of their underlying models.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e162"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    232,
+    287,
+    530,
+    331
+   ],
+   "reading_order": 1,
+   "text": "REFERENCES",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e163"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    231,
+    369,
+    1213,
+    703
+   ],
+   "reading_order": 2,
+   "text": "Agrawal, L. A., Tan, S., Soylu, D., Ziems, N., Khare, R., Opsahl-Ong, K., Singhvi, A., Shandilya, H., Ryan, M. J., Jiang, M., Potts, C., Sen, K., Dimakis, A. G., Stoica, I., Klein, D., Zaharia, M., and Khattab, O. GEPA: Reflective prompt evolution can outperform reinforcement learning. arXiv:2507.19457, 2025. URL https://arxiv.or g/abs/2507.19457.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e164"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    231,
+    755,
+    1223,
+    940
+   ],
+   "reading_order": 3,
+   "text": "Anthropic. Effective context engineering for AI agents, September 2025. URL https://www.anthropic. com/engineering/effective-context-eng ineering-for-ai-agents.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e165"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    231,
+    993,
+    1206,
+    1128
+   ],
+   "reading_order": 4,
+   "text": "Anthropic. Claude Code, 2026. URL https://clau de.com/product/claude-code. Web resource consulted September 9, 2026.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e166"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    231,
+    1180,
+    1213,
+    1465
+   ],
+   "reading_order": 5,
+   "text": "Asawa, P., Glaze, C. M., Orlanski, G., Ramakrishnan, R., Xu, B., Biswal, A., Chen, V. S., Sala, F., Zaharia, M., and Gonzalez, J. E. Continual Learning Bench: Evaluating frontier AI systems in real-world stateful environments. arXiv:2606.05661, 2026. URL https://arxiv.or g/abs/2606.05661.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e167"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    231,
+    1516,
+    1213,
+    1652
+   ],
+   "reading_order": 6,
+   "text": "Astrom, K. J. and Murray, R. M. Feedback systems: An introduction for scientists and engineers. Princeton University Press, Princeton, NJ, April 2008.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e168"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    231,
+    1704,
+    1218,
+    1939
+   ],
+   "reading_order": 7,
+   "text": "Balakrishnan, M., Bharambe, A., Testuggine, D., Geraghty, D., Mao, D., Venkat, V., Mironov, I., Baradi, R., Aiyer, G., and Dudin, V. LogAct: Enabling agentic reliability via shared logs. arXiv:2604.07988, 2026. URL https: //arxiv.org/abs/2604.07988.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e169"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    231,
+    1992,
+    1218,
+    2177
+   ],
+   "reading_order": 8,
+   "text": "Bittker, M. RS-SDK: RuneScape automation library for coding agents. Software repository, 2026. URL https: //github.com/MaxBittker/rs-sdk. Accessed October 29, 2026.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e170"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    231,
+    2229,
+    1208,
+    2414
+   ],
+   "reading_order": 9,
+   "text": "Carlini, N. Building a C compiler with a team of parallel Claudes. Anthropic Engineering, February 2026. URL https://www.anthropic.com/engineerin g/building-c-compiler.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e171"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    231,
+    2466,
+    1213,
+    2701
+   ],
+   "reading_order": 10,
+   "text": "Cheng, C.-A., Nie, A., and Swaminathan, A. Trace is the next AutoDiff: Generative optimization with rich feedback, execution traces, and LLMs. arXiv:2406.16218, 2024. URL https://arxiv.org/abs/2406.1 6218.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e172"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    231,
+    2753,
+    1218,
+    2988
+   ],
+   "reading_order": 11,
+   "text": "Clark, J., Su, Y., Pial, S. M. R., Tian, Y., Gniedziejko, L., Jacobsen, H.-A., Chen, Y., and Xu, T. SREGym: A live benchmark for AI SRE agents with high-fidelity failure scenarios. arXiv:2605.07161, 2026. URL https: //arxiv.org/abs/2605.07161.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e173"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1281,
+    294,
+    2263,
+    529
+   ],
+   "reading_order": 12,
+   "text": "DeepSeek-AI. DeepSeek Harness: Everything is a plugin. Software and architecture documentation, 2026. URL https://github.com/deepseek-ai/deep seek-harness. Accessed October 27, 2026; source revision 22ddee3792402c3e70ec5f86a63c3e3e895a2f60.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e174"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1281,
+    578,
+    2263,
+    863
+   ],
+   "reading_order": 13,
+   "text": "Engler, D. R., Kaashoek, M. F., and O'Toole, Jr., J. Exokernel: An operating system architecture for applicationlevel resource management. In Proceedings of the Fifteenth ACM Symposium on Operating Systems Principles, pp. 251-266, New York, NY, USA, 1995. Association for Computing Machinery. doi: 10.1145/224056.224076.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e175"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1281,
+    912,
+    2256,
+    1097
+   ],
+   "reading_order": 14,
+   "text": "Exo Contributors. Exo. Software repository, commit c5c1963, 2026. URL https://github.com/e xoharness/exo/tree/c5c1963a3445417e6 4938c139da88edd9154075d.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e176"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1281,
+    1147,
+    2256,
+    1232
+   ],
+   "reading_order": 15,
+   "text": "Jagex. RuneScape, 2026. URL https://www.runesc ape.com/. Web resource consulted October 29, 2026.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e177"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1281,
+    1282,
+    2263,
+    1517
+   ],
+   "reading_order": 16,
+   "text": "Karten, S., Zhang, J., Upaa, T., Feng, R., Li, W., Shi, C., Jin, C., and Vodrahalli, K. Continual harness: Online adaptation for self-improving foundation agents. arXiv:2605.09998, 2026. URL https://arxiv.or g/abs/2605.09998.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e178"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1281,
+    1566,
+    2261,
+    1801
+   ],
+   "reading_order": 17,
+   "text": "Krentsel, A., Agarwal, S., Cemri, M., Liu, S., Sankhe, S., Mao, Z., Zaharia, M., and Stoica, I. Reality is the final verifier: On two key gaps in agentic software engineering, 2026. URL https://arxiv.org/abs/2609.1 2039.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e179"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1281,
+    1850,
+    2261,
+    2035
+   ],
+   "reading_order": 18,
+   "text": "Lee, Y., Nair, R., Zhang, Q., Lee, K., Khattab, O., and Finn, C. Meta-Harness: End-to-end optimization of model harnesses. arXiv:2603.28052, 2026. URL https:// arxiv.org/abs/2603.28052.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e180"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1281,
+    2085,
+    2263,
+    2270
+   ],
+   "reading_order": 19,
+   "text": "Li, S., Anderson, T., Mahajan, R., Peter, S., and Zettlemoyer, L. A self-defining operator for distributed applications. arXiv:2610.14547, 2026. URL https://arxiv.or g/abs/2610.14547.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e181"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1281,
+    2319,
+    2261,
+    2455
+   ],
+   "reading_order": 20,
+   "text": "Lin, W. Towards self-driving codebases. Cursor Research, February 2026. URL https://cursor.com/blo g/self-driving-codebases.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e182"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1281,
+    2504,
+    2268,
+    2988
+   ],
+   "reading_order": 21,
+   "text": "Liu, S., Cemri, M., Agarwal, S., Krentsel, A., Naren, A., Mang, Q., Li, Z., Gupta, A., Maheswaran, M., Cheng, A., Pan, M., Boneh, E., Ramchandran, K., Sen, K., Zaharia, M., Dimakis, A. G., and Stoica, I. SkyDiscover: A flexible, adaptive framework for AI-driven scientific and algorithmic discovery. In Proceedings of the ACM Conference on AI and Agentic Systems, pp. 1223-1227. Association for Computing Machinery, 2026. doi: 10.1145/3786335.3813221. URL https: //doi.org/10.1145/3786335.3813221.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e183"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    231,
+    294,
+    1213,
+    529
+   ],
+   "reading_order": 1,
+   "text": "Lou, X., L´azaro-Gredilla, M., Dedieu, A., Wendelken, C., Lehrach, W., and Murphy, K. P. AutoHarness: Improving LLM agents by automatically synthesizing a code harness. arXiv:2603.03329, 2026. URL https://arxiv.or g/abs/2603.03329.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e184"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    231,
+    581,
+    1213,
+    716
+   ],
+   "reading_order": 2,
+   "text": "METR. Task-completion time horizons of frontier AI models, 2026. URL https://metr.org/time-hor izons/.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e185"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    231,
+    768,
+    1213,
+    953
+   ],
+   "reading_order": 3,
+   "text": "Nie, J., Zhang, Y., Song, J., Cai, Q., Yu, D., Guo, Y., Tian, X., and Han, B. TTHE: Test-time harness evolution. arXiv:2607.08124, 2026. URL https://arxiv.or g/abs/2607.08124.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e186"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    231,
+    1005,
+    1213,
+    1190
+   ],
+   "reading_order": 4,
+   "text": "Nous Research. Hermes Agent. Software repository, 2026. URL https://github.com/NousResearch/ hermes-agent. Web resource consulted September 9, 2026.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e187"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    231,
+    1242,
+    1211,
+    1577
+   ],
+   "reading_order": 5,
+   "text": "Novikov, A., V˜u, N., Eisenberger, M., Dupont, E., Huang, P.-S., Wagner, A. Z., Shirobokov, S., Kozlovskii, B., Ruiz, F. J. R., Mehrabian, A., Kumar, M. P., See, A., Chaudhuri, S., Holland, G., Davies, A., Nowozin, S., Kohli, P., and Balog, M. AlphaEvolve: A coding agent for scientific and algorithmic discovery. arXiv:2506.13131, 2025. URL https://arxiv.org/abs/2506.13131.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e188"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    231,
+    1629,
+    1218,
+    1715
+   ],
+   "reading_order": 6,
+   "text": "OpenAI. Introducing Codex, May 2025a. URL https: //openai.com/index/introducing-codex/.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e189"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    231,
+    1767,
+    1213,
+    1902
+   ],
+   "reading_order": 7,
+   "text": "OpenAI. Building more with GPT-5.1-Codex-Max, November 2025b. URL https://openai.com/index/g pt-5-1-codex-max/.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e190"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    231,
+    1954,
+    1206,
+    2089
+   ],
+   "reading_order": 8,
+   "text": "OpenAI. Codex CLI. Software repository, 2026a. URL ht tps://github.com/openai/codex. Accessed October 29, 2026.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e191"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    231,
+    2141,
+    1211,
+    2277
+   ],
+   "reading_order": 9,
+   "text": "OpenAI. On the Navier-Stokes millennium prize problem, September 2026b. URL https://openai.com/i ndex/navier-stokes-solution/.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e192"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    231,
+    2329,
+    1206,
+    2414
+   ],
+   "reading_order": 10,
+   "text": "OpenClaw. OpenClaw, 2026. URL https://opencl aw.ai/. Web resource consulted September 9, 2026.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e193"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    231,
+    2466,
+    1213,
+    2801
+   ],
+   "reading_order": 11,
+   "text": "Ouyang, S., Yan, J., Hsu, I.-H., Chen, Y., Jiang, K., Wang, Z., Han, R., Le, L. T., Daruki, S., Tang, X., Tirumalashetty, V., Lee, G., Rofouei, M., Lin, H., Han, J., Lee, C.-Y., and Pfister, T. ReasoningBank: Scaling agent self-evolving with reasoning memory. arXiv:2509.25140, 2025. URL https://arxiv.org/abs/2509.2 5140.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e194"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    231,
+    2853,
+    1208,
+    2988
+   ],
+   "reading_order": 12,
+   "text": "Pace. The AI operations platform for insurance, 2026. URL https://withpace.com/. Web resource consulted September 9, 2026.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e195"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1281,
+    294,
+    2268,
+    379
+   ],
+   "reading_order": 13,
+   "text": "Pace Team. Introducing Tempo, July 2026. URL https: //withpace.com/news/tempo.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e196"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1281,
+    420,
+    2261,
+    805
+   ],
+   "reading_order": 14,
+   "text": "Pan, M. Z., Arabzadeh, N., Cogo, R., Zhu, Y., Xiong, A., Agrawal, L. A., Mao, H., Shen, E., Pallerla, S., Patel, L., Liu, S., Shi, T., Liu, X., Davis, J. Q., Lacavalla, E., Basile, A., Yang, S., Castro, P., Kang, D., Sen, K., Song, D., Gonzalez, J. E., Stoica, I., Zaharia, M., and Ellis, M. Measuring agents in production. arXiv:2512.04123, 2025. URL https://arxiv.org/abs/2512.0 4123v4. Version 4, revised June 4, 2026.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e197"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1281,
+    846,
+    2257,
+    931
+   ],
+   "reading_order": 15,
+   "text": "Resolve.ai. AI for prod, 2026. URL https://resolv e.ai/. Web resource consulted September 9, 2026.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e198"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1281,
+    972,
+    2263,
+    1107
+   ],
+   "reading_order": 16,
+   "text": "Shi, Y., Zhang, W., and Cui, T. A programming paradigm for spatiotemporal composability. arXiv:2608.25512, 2026. URL https://arxiv.org/abs/2608.25512.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e199"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1281,
+    1148,
+    2261,
+    1383
+   ],
+   "reading_order": 17,
+   "text": "Shinn, N., Cassano, F., Berman, E., Gopinath, A., Narasimhan, K., and Yao, S. Reflexion: Language agents with verbal reinforcement learning. arXiv:2303.11366, 2023. URL https://arxiv.org/abs/2303.1 1366.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e200"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1281,
+    1424,
+    2263,
+    1559
+   ],
+   "reading_order": 18,
+   "text": "Sierra. How SiriusXM drives listener loyalty with Sierra, 2026. URL https://sierra.ai/customers/ siriusxm. Web resource consulted September 9, 2026.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e201"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1281,
+    1600,
+    2268,
+    1735
+   ],
+   "reading_order": 19,
+   "text": "Sutton, R. S. The bitter lesson, March 2019. URL http: //www.incompleteideas.net/IncIdeas/B itterLesson.html.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e202"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1281,
+    1776,
+    2258,
+    1961
+   ],
+   "reading_order": 20,
+   "text": "Tayebati, S., Kumar, D., Darabi, N., Krishnan, R., and Trivedi, A. R. Self-healing harness for runtime oversight of agent self-modification. arXiv:2609.24130, 2026. URL https://arxiv.org/abs/2609.24130.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e203"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1281,
+    2002,
+    2268,
+    2436
+   ],
+   "reading_order": 21,
+   "text": "Trivedi, H., Khot, T., Hartmann, M., Manku, R., Dong, V., Li, E., Gupta, S., Sabharwal, A., and Balasubramanian, N. AppWorld: A controllable world of apps and people for benchmarking interactive coding agents. In Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers), pp. 1602216076. Association for Computational Linguistics, 2024. doi: 10.18653/v1/2024.acl-long.850. URL https: //aclanthology.org/2024.acl-long.850/.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e204"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1281,
+    2477,
+    2268,
+    2662
+   ],
+   "reading_order": 22,
+   "text": "Xia, C. S., Wang, Z., Yang, Y., Wei, Y., and Zhang, L. LiveSWE-agent: Can software engineering agents self-evolve on the fly? arXiv:2511.13646, 2025. URL https: //arxiv.org/abs/2511.13646.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e205"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1281,
+    2703,
+    2273,
+    2988
+   ],
+   "reading_order": 23,
+   "text": "Xia, P., Han, R., Wang, Z., Chen, Y., Zhuang, Y., Lee, Y., Huang, C., Yu, H., CuiZhu, Z., Ming, Y., Yao, H., Gokturk, B., Pfister, T., and Lee, C.-Y. RRSI: Regularized recursive self-improvement of agent harnesses. arXiv:2609.24972v3, 2026. URL https://arxiv. org/abs/2609.24972v3.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e206"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    231,
+    294,
+    1212,
+    529
+   ],
+   "reading_order": 1,
+   "text": "Xu, R., Chen, Y., CuiZhu, Z., Mishra, B. D., Ming, Y., Yu, H., Han, R., Lee, C.-Y., and Pfister, T. Harness2 : Recursive agent harnessing for an open world. arXiv preprint arXiv:2610.14224, 2026. URL https://ar xiv.org/abs/2610.14224.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e207"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    231,
+    579,
+    1213,
+    814
+   ],
+   "reading_order": 2,
+   "text": "Yao, S., Zhao, J., Yu, D., Du, N., Shafran, I., Narasimhan, K., and Cao, Y. ReAct: Synergizing reasoning and acting in language models. In The Eleventh International Conference on Learning Representations, 2023. URL https://arxiv.org/abs/2210.03629.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e208"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    231,
+    865,
+    1213,
+    1050
+   ],
+   "reading_order": 3,
+   "text": "Yin, X., Wang, X., Pan, L., Lin, L., Wan, X., and Wang, W. Y. G¨odel agent: A self-referential agent framework for recursive self-improvement. arXiv:2410.04444, 2024. URL https://arxiv.org/abs/2410.04444.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e209"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    231,
+    1101,
+    1213,
+    1286
+   ],
+   "reading_order": 4,
+   "text": "Yuksekgonul, M., Bianchi, F., Boen, J., Liu, S., Huang, Z., Guestrin, C., and Zou, J. TextGrad: Automatic \"differentiation\" via text. arXiv:2406.07496, 2024. URL https://arxiv.org/abs/2406.07496.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e210"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    231,
+    1336,
+    1213,
+    1471
+   ],
+   "reading_order": 5,
+   "text": "Zechner, M. Pi: Coding agent. Software repository, 2026. URL https://github.com/earendil-works /pi. Accessed October 29, 2026.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e211"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    231,
+    1522,
+    1213,
+    1807
+   ],
+   "reading_order": 6,
+   "text": "Zhang, G., Lu, L., Xie, F., Zhu, K., Wang, J., Xie, Z., Yu, Z., Liu, Z., Sun, Z., Li, Q., Liao, Y., Chang, H., Hu, X., Ren, Q., Zhou, W., Hu, C., Deng, Y., and Yan, S. JIT-Agent: Scaling harness intelligence via just-in-time harness evolution. arXiv:2608.25593v2, 2026a. URL https://arxiv.org/abs/2608.25593v2.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e212"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    231,
+    1857,
+    1207,
+    2042
+   ],
+   "reading_order": 7,
+   "text": "Zhang, J., Hu, S., Lu, C., Lange, R., and Clune, J. Darwin g¨odel machine: Open-ended evolution of self-improving agents. arXiv:2505.22954, 2025a. URL https://ar xiv.org/abs/2505.22954.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e213"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    231,
+    2093,
+    1213,
+    2278
+   ],
+   "reading_order": 8,
+   "text": "Zhang, J., Zhao, B., Yang, W., Foerster, J., Clune, J., Jiang, M., Devlin, S., and Shavrina, T. Hyperagents. arXiv:2603.19461, 2026b. URL https://arxiv.or g/abs/2603.19461.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e214"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    231,
+    2329,
+    1218,
+    2613
+   ],
+   "reading_order": 9,
+   "text": "Zhang, Q., Hu, C., Upasani, S., Ma, B., Hong, F., Kamanuru, V., Rainton, J., Wu, C., Ji, M., Li, H., Thakker, U., Zou, J., and Olukotun, K. Agentic context engineering: Evolving contexts for self-improving language models. arXiv:2510.04618, 2025b. URL https: //arxiv.org/abs/2510.04618.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e215"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    231,
+    2664,
+    1213,
+    2949
+   ],
+   "reading_order": 10,
+   "text": "Zhao, A., Huang, D., Xu, Q., Lin, M., Liu, Y.-J., and Huang, G. ExpeL: LLM agents are experiential learners. Proceedings of the AAAI Conference on Artificial Intelligence, 38 (17):19632-19642, 2024. doi: 10.1609/aaai.v38i17.2993 6. URL https://ojs.aaai.org/index.php/A AAI/article/view/29936.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e216"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1282,
+    287,
+    1811,
+    331
+   ],
+   "reading_order": 11,
+   "text": "AI USAGE DISCLOSURE",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e217"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1280,
+    375,
+    2263,
+    759
+   ],
+   "reading_order": 12,
+   "text": "The authors used Claude Code and Codex to assist with inspecting and organizing experiment results and some figure rendering. All coding was done collaboratively with Claude Code or Codex with models varying from April 2026 through July 2026, with human-written design documents and collaborative programming. Paper writing was done primarily by the authors, using codex to assist in revising passages for clarity or brevity, and formatting.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e218"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    232,
+    287,
+    1097,
+    331
+   ],
+   "reading_order": 1,
+   "text": "A PRESERVATION PROOF AND SCOPE",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e219"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    229,
+    373,
+    1206,
+    460
+   ],
+   "reading_order": 2,
+   "text": "We use the main paper's state st = (dt, et, πt), protected transition mechanism K, and guardian G.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e220"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    231,
+    498,
+    1213,
+    734
+   ],
+   "reading_order": 3,
+   "text": "Preservation under self-editing. If the initial state satisfies the storage contract, every operation affecting protected state is mediated by K, and every permitted transition preserves the contract, then it holds after any finite sequence of operations and executor replacements.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e221"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    230,
+    773,
+    1213,
+    1058
+   ],
+   "reading_order": 4,
+   "text": "The proof is induction on transitions. The initial state satisfies the contract by assumption. If it holds at step t, applying K preserves append-only history and prior artifact versions at step t + 1, including when the operation replaces πt. Induction establishes preservation for any finite execution, independently of how the executor chooses edits.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e222"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    231,
+    1089,
+    1207,
+    1282
+   ],
+   "reading_order": 5,
+   "text": "Similarly, if G(s, π′ ) = 1 implies a candidate property C(π′ ) and the initial executor satisfies C, every installed executor satisfies C at installation: a transition either retains the current implementation or installs one accepted by G.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e223"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    231,
+    1319,
+    1213,
+    2054
+   ],
+   "reading_order": 6,
+   "text": "Enforcement assumptions and limits. The storage and replacement mechanisms must remain outside the executor's editing authority. Direct storage access or unrestricted administrative deletion would invalidate complete mediation; the broadly writable development configuration does not enforce these restrictions. Guardian acceptance establishes only the properties actually checked: build success alone guarantees neither task correctness nor improvement. Recovery from a hung executor requires independent authority to stop it and activate a fallback; preservation alone does not ensure liveness. Scoped storage keeps credentials outside sandbox files, but model-context exposure depends on authorized reads and executor tools. We provide such authorized reads, but do not describe their implementation here as it is out of scope for this paper.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e224"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    231,
+    2092,
+    1213,
+    2328
+   ],
+   "reading_order": 7,
+   "text": "Recovery scope. Policy and sandbox rollback preserve canonical history and record the rollback. Snapshot scope depends on the provider: Docker image snapshots omit process memory and host-mounted source. Neither reverses external effects, which require domain-specific recovery.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e225"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1282,
+    287,
+    2255,
+    331
+   ],
+   "reading_order": 8,
+   "text": "B OPEN-WORLD MEASUREMENT DETAILS",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e226"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1280,
+    375,
+    2263,
+    610
+   ],
+   "reading_order": 9,
+   "text": "Tab. A1 reports one standalone/transfer pair per objective and harness. Completion costs use the first recorded endpoint at or above the target. Money-making uses the last sampled turn before eight active hours, excluding logged outages.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e227"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1279,
+    702,
+    2262,
+    917
+   ],
+   "reading_order": 10,
+   "text": "Table A1. Open-world outcomes, one run per entry. Combat/crafting report completion cost; money-making is sampled before eight active hours. Shading compares harnesses within each row and run group: green (best), orange (intermediate), red (worst).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e228"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1624,
+    938,
+    1803,
+    972
+   ],
+   "reading_order": 11,
+   "text": "Standalone",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e229"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2010,
+    938,
+    2148,
+    972
+   ],
+   "reading_order": 12,
+   "text": "Transfer",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e230"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1281,
+    1001,
+    1381,
+    1033
+   ],
+   "reading_order": 13,
+   "text": "Metric",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e231"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1555,
+    1001,
+    2211,
+    1033
+   ],
+   "reading_order": 14,
+   "text": "Exo Codex Pi Exo Codex Pi",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e232"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1281,
+    1062,
+    2238,
+    1096
+   ],
+   "reading_order": 15,
+   "text": "Combat ($) ↓ 3.71 7.26 7.95 1.92 6.87 10.89",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e233"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1281,
+    1104,
+    2228,
+    1137
+   ],
+   "reading_order": 16,
+   "text": "Crafting ($) ↓ 2.99 3.90 3.41 0.88 1.89 1.61",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e234"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1281,
+    1145,
+    1468,
+    1179
+   ],
+   "reading_order": 17,
+   "text": "Money ($) ↓",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e235"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1552,
+    1145,
+    2228,
+    1179
+   ],
+   "reading_order": 18,
+   "text": "2.84 5.14 5.08 2.84 3.68 4.08",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e236"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1318,
+    1187,
+    2224,
+    1220
+   ],
+   "reading_order": 19,
+   "text": "Coins/$ (k) ↑ 332 231 148 334 265 210",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e237"
+  }
+ ],
+ "preannotation": {
+  "tool": "docling (layout + text layer) + pix2tex (LaTeX)",
+  "version": "2.145.0",
+  "pix2tex_version": "0.1.4",
+  "date": "2026-11-13T06:17:33+00:00",
+  "options": {
+   "do_ocr": false,
+   "do_table_structure": false,
+   "do_formula_enrichment": false
+  },
+  "dpi": 300,
+  "pages_total": 14,
+  "pages_kept": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14
+  ],
+  "max_pages": 0,
+  "dropped_labels": {
+   "picture": 7,
+   "table": 2
+  },
+  "suspect_equations": [
+   "e51",
+   "e55",
+   "e58"
+  ],
+  "status": "needs_human_correction"
+ }
+}

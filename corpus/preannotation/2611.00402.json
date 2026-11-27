@@ -1,0 +1,4122 @@
+{
+ "arxiv_id": "2611.00402",
+ "metadata": {
+  "title": "SPHERE: A Multi-Attribute No-Reference metric for Binaural Speech Quality And Spatial Fidelity",
+  "category": "cs.SD",
+  "queried_category": "cs",
+  "date": "2026-10-30T21:42:32+00:00",
+  "link": "https://arxiv.org/abs/2611.00402"
+ },
+ "split": "train",
+ "pages": [
+  {
+   "page_num": 1,
+   "image": "2611.00402_page_1.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 2,
+   "image": "2611.00402_page_2.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 3,
+   "image": "2611.00402_page_3.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 4,
+   "image": "2611.00402_page_4.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 5,
+   "image": "2611.00402_page_5.png",
+   "width": 2550,
+   "height": 3300
+  }
+ ],
+ "entities": [
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    289,
+    396,
+    2267,
+    496
+   ],
+   "reading_order": 1,
+   "text": "SPHERE: A MULTI-ATTRIBUTE NO-REFERENCE METRIC FOR BINAURAL SPEECH QUALITY AND SPATIAL FIDELITY",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e1"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    581,
+    563,
+    1975,
+    606
+   ],
+   "reading_order": 2,
+   "text": "Bala Manikya Prasad Puram, Chandan K A Reddy, Artem Dementyev",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e2"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1151,
+    674,
+    1405,
+    717
+   ],
+   "reading_order": 3,
+   "text": "Google LLC",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e3"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    465,
+    730,
+    2091,
+    772
+   ],
+   "reading_order": 4,
+   "text": "Emails: pbmprasad@google.com, chandanka@google.com, artemd@google.com",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e4"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    635,
+    892,
+    836,
+    925
+   ],
+   "reading_order": 5,
+   "text": "ABSTRACT",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e5"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    956,
+    1249,
+    1509
+   ],
+   "reading_order": 6,
+   "text": "In this paper, we introduce SPHERE (Spatial and Perceptual Human Evaluation and Rating Estimator), a multidimensional no-reference perceptual evaluation framework for binaural speech. SPHERE defines nine distinct perceptual and spatial attributes that characterize the immersive listening experience. We detail the crowdsourcing protocol and evaluation template used to collect ground-truth human ratings. To demonstrate the tractability of automating this framework, we evaluate six baseline configurations across single-branch and Siamese architectures utilizing Mel-spectrograms, complex STFTs, and pretrained spatial embeddings (PhaseCoder). Experimental results demonstrate that these baseline estimators achieve strong correlation with human subjective ratings, proving the feasibility of automated multidimensional spatial audio quality assessment.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e6"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    227,
+    1537,
+    1247,
+    1614
+   ],
+   "reading_order": 7,
+   "text": "Index Terms- Binaural speech quality, spatial audio fidelity, no-reference metric, multi-task learning, psychoacoustics",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e7"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    559,
+    1682,
+    907,
+    1716
+   ],
+   "reading_order": 8,
+   "text": "1. INTRODUCTION",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e8"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    226,
+    1766,
+    1249,
+    2188
+   ],
+   "reading_order": 9,
+   "text": "The proliferation of advanced hearables, smart glasses, and augmented reality (AR) devices has made spatial audio rendering and environmental noise suppression critical components of the modern acoustic experience [1, 2]. In these binaural systems, preserving precise interaural time and level differences (ITD and ILD) is essential for maintaining accurate sound localization and spatial immersion. However, aggressive non-linear signal processing-such as applying dual-channel neural noise suppression-frequently distorts these delicate spatial cues, leading to unnatural source wandering, localized artifacts, and increased listening effort [2, 3].",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e9"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    226,
+    2200,
+    1247,
+    2709
+   ],
+   "reading_order": 10,
+   "text": "While traditional objective metrics like PESQ [4], POLQA [5], and ViSQOL [6] are highly effective for telephony speech, they are strictly single-channel and fail to capture spatial cues like sound localization and orientation. Recent deep-learning-based no-reference (NR) models, such as NISQA [7], DNSMOS [8], and SESQA [9], successfully predict multi-dimensional speech quality but remain blind to spatial degradation. Conversely, multichannel metrics such as PEAQ (ITU-R BS.1387) [10] and AMBIQUAL [11] evaluate perceptual similarity in ambisonics and spatial music. However, they require clean, full reference signals and do not assess speech-specific dimensions like listening effort, speech distortion, or neural voice enhancement artifacts.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e10"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    227,
+    2720,
+    1249,
+    3012
+   ],
+   "reading_order": 11,
+   "text": "To address these complexities, we developed a subjective testing template capturing nine distinct perceptual attributes. Built on estab- lished standards, it evaluates core quality and effort (ITU-T P.835 [12], P.810 [13]), spatial immersion (ITU-T P.830 [14]), and annoyance factors like artifacts and spatial wandering (ITU-T P.811/Supplement 29 [15]). To automate this evaluation, we introduce SPHERE, a no-reference objective framework predicting these nine attributes",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e11"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1313,
+    893,
+    2335,
+    1142
+   ],
+   "reading_order": 12,
+   "text": "from stereo inputs. We evaluate six baseline configurations across single-branch and Siamese architectures utilizing Mel-spectrograms, complex STFTs, and pretrained spatial embeddings (PhaseCoder [16]). Experimental results demonstrate strong correlation with sub- jective human ratings, providing a foundational tool for evaluating binaural speech enhancement.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e12"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1375,
+    1217,
+    2268,
+    1294
+   ],
+   "reading_order": 13,
+   "text": "2. SUBJECTIVE EVALUATION FRAMEWORK FOR BINAURAL SPEECH QUALITY",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e13"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1313,
+    1344,
+    2226,
+    1378
+   ],
+   "reading_order": 14,
+   "text": "2.1. Crowdsourcing Protocol and Hardware Pre-filtering",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e14"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1312,
+    1417,
+    2336,
+    1709
+   ],
+   "reading_order": 15,
+   "text": "To collect reliable ground-truth perceptual ratings across large-scale binaural audio, we established a crowdsourced listening test protocol following the principles of ITU-T Recommendation P.808 [17]. Unlike monaural telephony evaluation, binaural spatial audio assessment is uniquely sensitive to listener hardware variability, as acoustic crosstalk from loudspeakers completely collapses interaural time and level differences (ITD/ILD).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e15"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1312,
+    1721,
+    2336,
+    2795
+   ],
+   "reading_order": 16,
+   "text": "To ensure measurement integrity, the protocol enforces a strict multi-tier pre-filtering procedure: (1) Hardware Pre-filter & Exclusion: Prior to accessing tests, raters declare their playback equipment category (wired over-ear, on-ear, in-ear earbuds, or built-in speakers). Laptop, phone, and external speakers are strictly disqualified. Hardware model details and Bluetooth/ANC states are logged to verify that spatial ratings are not contaminated by uncontrolled onboard DSP. (2) Binaural Channel Verification: To verify true stereo reproduction and correct ear orientation, raters must pass an acoustic screening test consisting of speech and tone tokens played exclusively in either the left or right ear, as well as binaural phase-cancellation checks. Raters failing this check are barred from the study. (3) Volume Calibration: Listeners adjust computer volume to a comfortable listening level during a standardized digit-in-noise sample and are instructed not to alter volume during evaluation. (4) Listener Qualification &Anti-Spam: Raters complete hearing screening questions (disqualifying individuals reporting hearing loss or prior involvement in speech coding) and spam/attention checks (transcribing 3 digits in background noise, and performing an audio math verification). Each test Human Intelligence Task (HIT) contains 10 evaluation clips, 1 hidden pristine gold anchor (rating < 4.0 disqualifies), and 1 degraded trap clip. Each clip receives a minimum of 5 screened ratings post-filtering (SEM ≈ 0.35 per clip); aggregating across conditions (> 100 clips per condition) reduces the standard error of the mean (SEM) to < 0.04, ensuring robust statistical significance for benchmarking.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e16"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1313,
+    2865,
+    2079,
+    2898
+   ],
+   "reading_order": 17,
+   "text": "2.2. Evaluation Template and Target Attributes",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e17"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1313,
+    2937,
+    2335,
+    3013
+   ],
+   "reading_order": 18,
+   "text": "Ground-truth ratings are collected via a structured 4-part template: Part 1 (Core Quality & Effort) evaluates Speech Distortion (MOS-",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e18"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    226,
+    317,
+    1249,
+    1173
+   ],
+   "reading_order": 1,
+   "text": "SIG) and Background Intrusiveness (MOS-BAK) on 5-point ACR scales per ITU-T P.835 [12] (1: Very distorted/intrusive to 5: Not distorted/noticeable), Overall Quality (MOS-OVRL, 1: Bad to 5: Excellent) per P.800/P.835, and Listening Effort (1: Extremely high effort to 5: Very low effort / complete ease) adapted from ITU-T P.810 [13]. Part 2 (Spatial Immersion) assesses Loudness Comfort (P.800, P.830, P.840) to evaluate dynamic compression and Sound Localization (P.830) to evaluate directional orientation accuracy. Part 3 (Annoyance & Processing Artifacts) tracks Distracting Artifacts (clicks, pops, frame drops per P.830/P.835), Spatial Stability (un- natural source wandering per ITU-T P.811 / Supp. 29 [15]), and Background Noise Behavior (noise pumping or gating fluctuations per P.835). Part 4 (Conditional Low Score Justification) provides a structural validation mechanism. Triggered whenever a rater assigns MOS-OVRL ≤2, the rater must identify the primary root cause (ex- cessive background noise, speech distortion, loudness imbalance, or spatial instability). This cross-validates the inter-metric relationships between MOS-SIG, MOS-BAK, and MOS-OVRL, eliminating arbi- trary scores and ensuring that the subjective MOS targets represent authentic, interpretable perceptual ground truth.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e19"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    615,
+    1247,
+    854,
+    1280
+   ],
+   "reading_order": 2,
+   "text": "3. DATASETS",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e20"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    226,
+    1332,
+    1249,
+    1538
+   ],
+   "reading_order": 3,
+   "text": "To develop a robust no-reference perceptual quality metric for binaural speech, we compiled a large-scale database of binaural audio. This section describes the dataset compilation, the crowdsourcing perceptual labeling methodology, and the subsequent data augmentation and splitting protocols for model training.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e21"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    227,
+    1607,
+    817,
+    1640
+   ],
+   "reading_order": 4,
+   "text": "3.1. Dataset Collection and Labeling",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e22"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    1679,
+    1249,
+    2361
+   ],
+   "reading_order": 5,
+   "text": "The core database consists of approximately 9,000 binaural audio clips of 10 to 20 seconds duration, designed to evaluate earbud playback and voice enhancement performance. The audio clips comprise: (1) Real-time captures recorded directly from commercial earbuds during active digital signal processing (DSP); (2) In-lab HATS recordings using a Head and Torso Simulator (HATS) in controlled acoustic chambers with varying speaker distance, azimuth angles, and background noise; and (3) Field recordings using mobile recorders to capture authentic environmental ambiance. The speech content includes voice signals processed by multiple configurations of neural voice enhancement algorithms alongside unprocessed baseline recordings. For each binaural clip, 5 human subjective ratings were collected via a crowdsourced listening test using the structured evaluation template detailed in Section 2. Ground-truth ratings were obtained across 9 distinct attributes of the perceptual and spatial experience, as summarized in Table 1.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e23"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    227,
+    2374,
+    1249,
+    2753
+   ],
+   "reading_order": 6,
+   "text": "The distribution of the mean opinion scores (MOS) of 5 ratings across all 9 dimensions is illustrated in Fig. 1, showing a comprehensive quality spectrum spanning the full range of 1.0 to 5.0. Fig. 2 shows the correlation matrix between these metrics. We observe a very high correlation (0.93) between overall quality and listening effort, and a high correlation (0.81-0.82) between overall quality, spatial localization, and loudness comfort, demonstrating that spatial attributes are highly integrated into the overall human perceptual rating of binaural speech.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e24"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    227,
+    2822,
+    932,
+    2855
+   ],
+   "reading_order": 7,
+   "text": "3.2. Two-Stage Data Augmentation Pipeline",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e25"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    226,
+    2894,
+    1249,
+    3012
+   ],
+   "reading_order": 8,
+   "text": "To train deep networks effectively and prevent overfitting, we imple- ment a two-stage data augmentation pipeline using Apache Beam. The pipeline branches the source data into a pristine dataset and an",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e26"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1311,
+    2096,
+    2335,
+    2607
+   ],
+   "reading_order": 9,
+   "text": "augmented training corpus: (1) Sliding Window Chunking, where a 10-second window is slid across each 20-second source clip with a 2-second stride, extracting 6 chunks per file and propagating parent MOS labels under a weak supervision assumption. While overall quality remains stationary across 20 seconds, transient localized de- fects introduce label noise for unaffected chunks, explaining lower correlations on defect metrics; and (2) Perceptually Invariant Trans- formations, applying random time shifting (up to ±50 ms), gain adjustments (up to ±2.5 dB), and polarity inversion preserving MOS validity. The unmodified first chunk (0–10 s) forms the pristine dataset, while all sliding chunks and their invariant augmented vari- ants form the augmented training corpus.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e27"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1313,
+    944,
+    2332,
+    1021
+   ],
+   "reading_order": 10,
+   "text": "Fig. 1. Distribution of human subjective Mean Opinion Scores (MOS) across the 9 evaluated attributes of the binaural speech dataset.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e28"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1313,
+    1863,
+    2330,
+    2026
+   ],
+   "reading_order": 11,
+   "text": "Fig. 2. Pearson correlation matrix between the 9 subjective spatial audio metrics, illustrating high redundancy between overall quality and listening effort, and moderate correlation between speech and noise quality.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e29"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1313,
+    2688,
+    1821,
+    2721
+   ],
+   "reading_order": 12,
+   "text": "3.3. No-Leak Splitting Protocol",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e30"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1312,
+    2764,
+    2336,
+    3012
+   ],
+   "reading_order": 13,
+   "text": "To ensure a rigorous evaluation and prevent data leakage across parti- tions, we enforce a strict speaker- and session-level splitting protocol. The partitioning is performed on the unique clean base audio file- names before any chunking or augmentation transformations are applied. This guarantees that all augmented variations (simulated rooms, spatial positions, gains, and window crops) of a given source",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e31"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    869,
+    1249,
+    1509
+   ],
+   "reading_order": 1,
+   "text": "audio file are mapped strictly to the same partition, preventing any overlap of speaker characteristics or environmental acoustic contents between the training and validation sets. The base clean filename is resolved for every record by stripping all augmentation and chunk suffixes. Shuffling and splitting (80% training, 20% validation) are performed directly on this list of unique base filenames. All subse- quent augmented variations of a clean audio file are mapped strictly to the same partition. Prior to feature extraction, waveforms are nor- malized to [−1.0, 1.0] by scaling the 16-bit integer representation by 32768.0. While the training set is fully augmented, we apply deter- ministic under-sampling to the validation split to keep the evaluation size manageable while preserving diversity. For each base file in the validation split, we keep the pristine chunk, and randomly select only 2 sliding window chunks (out of 5 possible) and 2 gain steps (out of 4).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e32"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    226,
+    341,
+    2329,
+    418
+   ],
+   "reading_order": 2,
+   "text": "Table 1. The 9 target perceptual attributes, their underlying acoustic/psychoacoustic cues, and their engineering significance in spatial wearables (earbuds, smart glasses, and AR/VR headsets).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e33"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    251,
+    437,
+    459,
+    461
+   ],
+   "reading_order": 3,
+   "text": "Perceptual Metric",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e34"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    646,
+    437,
+    1127,
+    461
+   ],
+   "reading_order": 4,
+   "text": "Underlying Acoustic/Psychoacoustic Cues",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e35"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1410,
+    437,
+    1981,
+    461
+   ],
+   "reading_order": 5,
+   "text": "Engineering & Product Significance in Wearables",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e36"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    251,
+    484,
+    552,
+    507
+   ],
+   "reading_order": 6,
+   "text": "Speech Quality (MOS-SIG)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e37"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    646,
+    484,
+    1228,
+    507
+   ],
+   "reading_order": 7,
+   "text": "Speech distortion, timbral coloration, phase mismatch",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e38"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1410,
+    484,
+    2221,
+    507
+   ],
+   "reading_order": 8,
+   "text": "Evaluates the impact of voice processing on speaker naturalness and clarity",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e39"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    251,
+    516,
+    1232,
+    539
+   ],
+   "reading_order": 9,
+   "text": "Noise Intrusiveness (MOS-BAK) Signal-to-Noise Ratio (SNR), background noise levels",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e40"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1410,
+    516,
+    2201,
+    539
+   ],
+   "reading_order": 10,
+   "text": "Measures the effectiveness of ambient noise suppression for user comfort",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e41"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    251,
+    547,
+    584,
+    570
+   ],
+   "reading_order": 11,
+   "text": "Overall Quality (MOS-OVRL)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e42"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    646,
+    547,
+    2162,
+    570
+   ],
+   "reading_order": 12,
+   "text": "Integrates speech quality, noise suppression, and spatial naturalness Primary metric for product benchmarking and competitor comparison",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e43"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    251,
+    578,
+    424,
+    601
+   ],
+   "reading_order": 13,
+   "text": "Listening Effort",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e44"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    646,
+    578,
+    1158,
+    601
+   ],
+   "reading_order": 14,
+   "text": "Intelligibility, cognitive fatigue, acoustic clarity",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e45"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1410,
+    578,
+    2127,
+    601
+   ],
+   "reading_order": 15,
+   "text": "Critical KPI for conversation boost and hearing assistance features",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e46"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    251,
+    610,
+    453,
+    633
+   ],
+   "reading_order": 16,
+   "text": "Loudness Comfort",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e47"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    646,
+    610,
+    1221,
+    633
+   ],
+   "reading_order": 17,
+   "text": "Volume appropriateness, dynamic range compression",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e48"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1410,
+    610,
+    2237,
+    633
+   ],
+   "reading_order": 18,
+   "text": "Evaluates comfort of automatic volume leveling under varying environments",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e49"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    251,
+    641,
+    462,
+    664
+   ],
+   "reading_order": 19,
+   "text": "Sound Localization",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e50"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    646,
+    641,
+    1227,
+    664
+   ],
+   "reading_order": 20,
+   "text": "Interaural Time/Level Differences (ITD/ILD), HRTFs",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e51"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1410,
+    641,
+    2138,
+    664
+   ],
+   "reading_order": 21,
+   "text": "Ensures spatial rendering preserves accurate sound source direction",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e52"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    251,
+    672,
+    424,
+    695
+   ],
+   "reading_order": 22,
+   "text": "Spatial Stability",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e53"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    646,
+    672,
+    1194,
+    695
+   ],
+   "reading_order": 23,
+   "text": "Angular tracking stability, ITD/ILD drift over time",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e54"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1410,
+    672,
+    2304,
+    695
+   ],
+   "reading_order": 24,
+   "text": "Detects unnatural wandering of voices due to head-tracking/dynamic-steering jitter",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e55"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    251,
+    703,
+    472,
+    727
+   ],
+   "reading_order": 25,
+   "text": "Distracting Artifacts",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e56"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    646,
+    703,
+    1266,
+    727
+   ],
+   "reading_order": 26,
+   "text": "Clicks, pops, frame drops, high-frequency digital glitches",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e57"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1410,
+    703,
+    2186,
+    727
+   ],
+   "reading_order": 27,
+   "text": "Monitors low-latency DSP processing errors and codec-level distortions",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e58"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    251,
+    735,
+    558,
+    758
+   ],
+   "reading_order": 28,
+   "text": "Background Noise Behavior",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e59"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    646,
+    735,
+    1281,
+    758
+   ],
+   "reading_order": 29,
+   "text": "Noise pumping, gating fluctuations, residual noise stability",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e60"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1410,
+    735,
+    2203,
+    758
+   ],
+   "reading_order": 30,
+   "text": "Identifies distracting noise modulation artifacts caused by dynamic VADs",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e61"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    226,
+    1527,
+    1245,
+    1733
+   ],
+   "reading_order": 31,
+   "text": "The resulting split yields a training set of 433,396 records (1.394 TB stored in ArrayRecord format across 50 shards) and a multi-dimensional validation set of 12,554 records (∼40 GB) categorized into standard, gain-augmented, and sliding-window variants.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e62"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    471,
+    1837,
+    997,
+    1871
+   ],
+   "reading_order": 32,
+   "text": "4. MODEL ARCHITECTURES",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e63"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    226,
+    1934,
+    1249,
+    2183
+   ],
+   "reading_order": 33,
+   "text": "To establish the feasibility of predicting the 9 perceptual MOS metrics automatically, we evaluate two modeling paradigms: a single-branch (Non-Siamese) network and a two-branch (Siamese) weight-shared network. Both models employ a hybrid CNN-RNN architecture designed to capture spectral, temporal, and spatial cues from 10second stereo audio segments.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e64"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    225,
+    2283,
+    900,
+    2317
+   ],
+   "reading_order": 34,
+   "text": "4.1. Stereo Baseline Model (Non-Siamese)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e65"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    226,
+    2366,
+    1249,
+    2745
+   ],
+   "reading_order": 35,
+   "text": "The Non-Siamese baseline processes stereo audio by first extracting dual-channel features (either log-magnitude Mel-spectrograms or Short-Time Fourier Transform (STFT) magnitudes) from the left and right channels. These features are stacked along the channel dimension, yielding a tensor of shape [B, T, F, 2], where B is batch size, T is time frames, and F is frequency bins. This 2-channel representation is fed into a 2D CNN encoder consisting of five convolutional blocks with filter sizes (32, 32, 64, 64, 128) and batch normalization, followed by max-pooling layers.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e66"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    227,
+    2762,
+    1249,
+    3012
+   ],
+   "reading_order": 36,
+   "text": "The output is reshaped to [B, T,D] (D = 1024 for Mel). A temporal trunk of 2 stacked BiLSTM layers (128 units) captures bidirectional temporal context. Global Average Pooling yields a fixed-size representation of shape [B, 256]. For multi-task regression, this is routed to 9 independent heads (64-unit Dense with ReLU, dropout 0.5, and 1-unit linear projection), totaling ∼321k parameters.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e67"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1313,
+    2194,
+    2330,
+    2271
+   ],
+   "reading_order": 37,
+   "text": "Fig. 3. Detailed architecture of the two-branch Siamese network evaluated in SPHERE.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e68"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1312,
+    2407,
+    2122,
+    2441
+   ],
+   "reading_order": 38,
+   "text": "4.2. Symmetric Two-Branch Siamese Architecture",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e69"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1312,
+    2550,
+    2335,
+    2799
+   ],
+   "reading_order": 39,
+   "text": "Binaural perception relies on Interaural Time Differences (ITD) and Level Differences (ILD). To explore symmetric processing, we evaluate a Siamese architecture [18, 19]. As shown in Fig. 3, left and right channels are processed by identical, weight-shared 2D CNN encoders (Shared θ). For STFT, complex STFT features [B, T, F, 2] stack real and imaginary parts.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e70"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1312,
+    2849,
+    2335,
+    3012
+   ],
+   "reading_order": 40,
+   "text": "The CNN outputs are merged in a fusion layer hfused = [hL ; hR ; |hL -hR| ; hL ⊙hR] and projected to match the baseline BiLSTM input dimension, maintaining comparable capacity (∼330k parameters).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e71"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    226,
+    341,
+    2329,
+    505
+   ],
+   "reading_order": 1,
+   "text": "Table 2. Performance comparison across the 9 perceptual dimensions on the leak-free validation set (N = 2, 119 clips). Attribute-level Pearson Correlation Coefficients (Clip PCC, rp) and 9-attribute model averages across all evaluation metrics are reported. For the monaural DNSMOS baseline [8], standard per-channel score averaging ((f(xL)+f(xR))/2) is reported on its 3 supported P.835 dimensions (9-attribute averages are omitted as DNSMOS cannot predict 6 of the 9 dimensions). Best results in bold.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e72"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    249,
+    524,
+    461,
+    549
+   ],
+   "reading_order": 2,
+   "text": "Perceptual Metric",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e73"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    671,
+    524,
+    2307,
+    549
+   ],
+   "reading_order": 3,
+   "text": "DNSMOS [8] Non-Siamese MEL Siamese MEL Non-Siamese STFT Siamese STFT Non-Siamese MEL + SF Siamese MEL + SF",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e74"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    249,
+    572,
+    588,
+    596
+   ],
+   "reading_order": 4,
+   "text": "Overall Quality (MOS-OVRL)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e75"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    718,
+    572,
+    780,
+    596
+   ],
+   "reading_order": 5,
+   "text": "0.284",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e76"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    938,
+    572,
+    1000,
+    596
+   ],
+   "reading_order": 6,
+   "text": "0.759",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e77"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1162,
+    572,
+    1224,
+    596
+   ],
+   "reading_order": 7,
+   "text": "0.766",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e78"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1390,
+    572,
+    1451,
+    596
+   ],
+   "reading_order": 8,
+   "text": "0.764",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e79"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1620,
+    572,
+    1682,
+    596
+   ],
+   "reading_order": 9,
+   "text": "0.750",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e80"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1878,
+    571,
+    1939,
+    596
+   ],
+   "reading_order": 10,
+   "text": "0.773",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e81"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2163,
+    571,
+    2225,
+    596
+   ],
+   "reading_order": 11,
+   "text": "0.773",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e82"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    249,
+    604,
+    425,
+    628
+   ],
+   "reading_order": 12,
+   "text": "Listening Effort",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e83"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    735,
+    604,
+    763,
+    628
+   ],
+   "reading_order": 13,
+   "text": "-",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e84"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    938,
+    604,
+    1000,
+    628
+   ],
+   "reading_order": 14,
+   "text": "0.776",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e85"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1162,
+    604,
+    1224,
+    628
+   ],
+   "reading_order": 15,
+   "text": "0.781",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e86"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1390,
+    604,
+    1451,
+    628
+   ],
+   "reading_order": 16,
+   "text": "0.781",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e87"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1620,
+    604,
+    1682,
+    628
+   ],
+   "reading_order": 17,
+   "text": "0.769",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e88"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1878,
+    603,
+    1939,
+    628
+   ],
+   "reading_order": 18,
+   "text": "0.784",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e89"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2163,
+    604,
+    2225,
+    628
+   ],
+   "reading_order": 19,
+   "text": "0.783",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e90"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    249,
+    636,
+    606,
+    660
+   ],
+   "reading_order": 20,
+   "text": "Background Noise (MOS-BAK)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e91"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    718,
+    636,
+    780,
+    660
+   ],
+   "reading_order": 21,
+   "text": "0.460",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e92"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    938,
+    636,
+    1000,
+    660
+   ],
+   "reading_order": 22,
+   "text": "0.789",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e93"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1162,
+    636,
+    1224,
+    660
+   ],
+   "reading_order": 23,
+   "text": "0.800",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e94"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1390,
+    636,
+    1451,
+    660
+   ],
+   "reading_order": 24,
+   "text": "0.779",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e95"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1620,
+    636,
+    1682,
+    660
+   ],
+   "reading_order": 25,
+   "text": "0.785",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e96"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1878,
+    635,
+    1939,
+    660
+   ],
+   "reading_order": 26,
+   "text": "0.807",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e97"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2163,
+    636,
+    2225,
+    660
+   ],
+   "reading_order": 27,
+   "text": "0.801",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e98"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    249,
+    668,
+    556,
+    692
+   ],
+   "reading_order": 28,
+   "text": "Speech Quality (MOS-SIG)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e99"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    718,
+    668,
+    780,
+    692
+   ],
+   "reading_order": 29,
+   "text": "0.054",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e100"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    938,
+    667,
+    1000,
+    692
+   ],
+   "reading_order": 30,
+   "text": "0.669",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e101"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1162,
+    668,
+    1224,
+    692
+   ],
+   "reading_order": 31,
+   "text": "0.663",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e102"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1390,
+    668,
+    1451,
+    692
+   ],
+   "reading_order": 32,
+   "text": "0.664",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e103"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1620,
+    668,
+    1682,
+    692
+   ],
+   "reading_order": 33,
+   "text": "0.636",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e104"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1878,
+    668,
+    1939,
+    692
+   ],
+   "reading_order": 34,
+   "text": "0.656",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e105"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2163,
+    667,
+    2225,
+    692
+   ],
+   "reading_order": 35,
+   "text": "0.669",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e106"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    249,
+    700,
+    455,
+    724
+   ],
+   "reading_order": 36,
+   "text": "Loudness Comfort",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e107"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    735,
+    700,
+    763,
+    724
+   ],
+   "reading_order": 37,
+   "text": "-",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e108"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    938,
+    700,
+    1000,
+    724
+   ],
+   "reading_order": 38,
+   "text": "0.755",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e109"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1162,
+    700,
+    1224,
+    724
+   ],
+   "reading_order": 39,
+   "text": "0.745",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e110"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1390,
+    700,
+    1451,
+    724
+   ],
+   "reading_order": 40,
+   "text": "0.747",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e111"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1620,
+    700,
+    1682,
+    724
+   ],
+   "reading_order": 41,
+   "text": "0.736",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e112"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1878,
+    699,
+    1939,
+    724
+   ],
+   "reading_order": 42,
+   "text": "0.759",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e113"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2163,
+    700,
+    2225,
+    724
+   ],
+   "reading_order": 43,
+   "text": "0.756",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e114"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    249,
+    732,
+    464,
+    756
+   ],
+   "reading_order": 44,
+   "text": "Sound Localization",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e115"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    735,
+    732,
+    763,
+    756
+   ],
+   "reading_order": 45,
+   "text": "-",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e116"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    938,
+    731,
+    1000,
+    756
+   ],
+   "reading_order": 46,
+   "text": "0.710",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e117"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1162,
+    732,
+    1224,
+    756
+   ],
+   "reading_order": 47,
+   "text": "0.697",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e118"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1390,
+    732,
+    1451,
+    756
+   ],
+   "reading_order": 48,
+   "text": "0.697",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e119"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1620,
+    732,
+    1682,
+    756
+   ],
+   "reading_order": 49,
+   "text": "0.659",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e120"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1878,
+    732,
+    1939,
+    756
+   ],
+   "reading_order": 50,
+   "text": "0.706",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e121"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2163,
+    732,
+    2225,
+    756
+   ],
+   "reading_order": 51,
+   "text": "0.700",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e122"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    249,
+    764,
+    426,
+    788
+   ],
+   "reading_order": 52,
+   "text": "Spatial Stability",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e123"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    735,
+    764,
+    763,
+    788
+   ],
+   "reading_order": 53,
+   "text": "-",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e124"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    938,
+    764,
+    1000,
+    788
+   ],
+   "reading_order": 54,
+   "text": "0.637",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e125"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1162,
+    764,
+    1224,
+    788
+   ],
+   "reading_order": 55,
+   "text": "0.627",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e126"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1390,
+    763,
+    1451,
+    788
+   ],
+   "reading_order": 56,
+   "text": "0.644",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e127"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1620,
+    764,
+    1682,
+    788
+   ],
+   "reading_order": 57,
+   "text": "0.603",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e128"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1878,
+    764,
+    1939,
+    788
+   ],
+   "reading_order": 58,
+   "text": "0.643",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e129"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2163,
+    764,
+    2225,
+    788
+   ],
+   "reading_order": 59,
+   "text": "0.636",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e130"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    249,
+    796,
+    474,
+    820
+   ],
+   "reading_order": 60,
+   "text": "Distracting Artifacts",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e131"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    735,
+    796,
+    763,
+    820
+   ],
+   "reading_order": 61,
+   "text": "-",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e132"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    938,
+    795,
+    1000,
+    820
+   ],
+   "reading_order": 62,
+   "text": "0.632",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e133"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1162,
+    796,
+    1224,
+    820
+   ],
+   "reading_order": 63,
+   "text": "0.607",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e134"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1390,
+    796,
+    1451,
+    820
+   ],
+   "reading_order": 64,
+   "text": "0.625",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e135"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1620,
+    796,
+    1682,
+    820
+   ],
+   "reading_order": 65,
+   "text": "0.573",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e136"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1878,
+    796,
+    1939,
+    820
+   ],
+   "reading_order": 66,
+   "text": "0.618",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e137"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2163,
+    796,
+    2225,
+    820
+   ],
+   "reading_order": 67,
+   "text": "0.611",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e138"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    249,
+    828,
+    562,
+    852
+   ],
+   "reading_order": 68,
+   "text": "Background Noise Behavior",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e139"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    735,
+    828,
+    763,
+    852
+   ],
+   "reading_order": 69,
+   "text": "-",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e140"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    938,
+    828,
+    1000,
+    852
+   ],
+   "reading_order": 70,
+   "text": "0.593",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e141"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1162,
+    828,
+    1224,
+    852
+   ],
+   "reading_order": 71,
+   "text": "0.568",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e142"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1390,
+    828,
+    1451,
+    852
+   ],
+   "reading_order": 72,
+   "text": "0.604",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e143"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1620,
+    828,
+    1682,
+    852
+   ],
+   "reading_order": 73,
+   "text": "0.540",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e144"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1878,
+    827,
+    1939,
+    852
+   ],
+   "reading_order": 74,
+   "text": "0.611",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e145"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2163,
+    828,
+    2225,
+    852
+   ],
+   "reading_order": 75,
+   "text": "0.589",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e146"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    249,
+    874,
+    526,
+    900
+   ],
+   "reading_order": 76,
+   "text": "Average Clip PCC (rp ↑)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e147"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    735,
+    875,
+    763,
+    899
+   ],
+   "reading_order": 77,
+   "text": "-",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e148"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    938,
+    875,
+    1000,
+    899
+   ],
+   "reading_order": 78,
+   "text": "0.702",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e149"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1162,
+    875,
+    1224,
+    899
+   ],
+   "reading_order": 79,
+   "text": "0.695",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e150"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1390,
+    875,
+    1451,
+    899
+   ],
+   "reading_order": 80,
+   "text": "0.700",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e151"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1620,
+    875,
+    1682,
+    899
+   ],
+   "reading_order": 81,
+   "text": "0.673",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e152"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1878,
+    874,
+    1939,
+    899
+   ],
+   "reading_order": 82,
+   "text": "0.706",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e153"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2163,
+    875,
+    2225,
+    899
+   ],
+   "reading_order": 83,
+   "text": "0.702",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e154"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    249,
+    906,
+    544,
+    932
+   ],
+   "reading_order": 84,
+   "text": "Average Clip SRCC (rs ↑)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e155"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    735,
+    907,
+    763,
+    931
+   ],
+   "reading_order": 85,
+   "text": "-",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e156"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    938,
+    907,
+    1000,
+    931
+   ],
+   "reading_order": 86,
+   "text": "0.660",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e157"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1162,
+    907,
+    1224,
+    931
+   ],
+   "reading_order": 87,
+   "text": "0.652",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e158"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1390,
+    907,
+    1451,
+    931
+   ],
+   "reading_order": 88,
+   "text": "0.655",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e159"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1620,
+    907,
+    1682,
+    931
+   ],
+   "reading_order": 89,
+   "text": "0.630",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e160"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1878,
+    907,
+    1939,
+    931
+   ],
+   "reading_order": 90,
+   "text": "0.659",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e161"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2163,
+    906,
+    2225,
+    931
+   ],
+   "reading_order": 91,
+   "text": "0.660",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e162"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    249,
+    938,
+    515,
+    963
+   ],
+   "reading_order": 92,
+   "text": "Average Clip RMSE (↓)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e163"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    735,
+    939,
+    763,
+    963
+   ],
+   "reading_order": 93,
+   "text": "-",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e164"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    938,
+    939,
+    1000,
+    963
+   ],
+   "reading_order": 94,
+   "text": "0.744",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e165"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1162,
+    939,
+    1224,
+    963
+   ],
+   "reading_order": 95,
+   "text": "0.733",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e166"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1390,
+    939,
+    1451,
+    963
+   ],
+   "reading_order": 96,
+   "text": "0.742",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e167"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1620,
+    939,
+    1682,
+    963
+   ],
+   "reading_order": 97,
+   "text": "0.752",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e168"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1878,
+    939,
+    1939,
+    963
+   ],
+   "reading_order": 98,
+   "text": "0.734",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e169"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2163,
+    938,
+    2225,
+    963
+   ],
+   "reading_order": 99,
+   "text": "0.726",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e170"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    249,
+    970,
+    501,
+    995
+   ],
+   "reading_order": 100,
+   "text": "Average Clip MAE (↓)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e171"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    735,
+    971,
+    763,
+    995
+   ],
+   "reading_order": 101,
+   "text": "-",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e172"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    938,
+    971,
+    1000,
+    995
+   ],
+   "reading_order": 102,
+   "text": "0.599",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e173"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1162,
+    971,
+    1224,
+    995
+   ],
+   "reading_order": 103,
+   "text": "0.589",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e174"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1390,
+    971,
+    1451,
+    995
+   ],
+   "reading_order": 104,
+   "text": "0.600",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e175"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1620,
+    971,
+    1682,
+    995
+   ],
+   "reading_order": 105,
+   "text": "0.604",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e176"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1878,
+    971,
+    1939,
+    995
+   ],
+   "reading_order": 106,
+   "text": "0.591",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e177"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2163,
+    970,
+    2225,
+    995
+   ],
+   "reading_order": 107,
+   "text": "0.582",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e178"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    249,
+    1002,
+    582,
+    1028
+   ],
+   "reading_order": 108,
+   "text": "Average System PCC (rsys ↑)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e179"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    735,
+    1003,
+    763,
+    1027
+   ],
+   "reading_order": 109,
+   "text": "-",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e180"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    938,
+    1003,
+    1000,
+    1027
+   ],
+   "reading_order": 110,
+   "text": "0.715",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e181"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1162,
+    1002,
+    1224,
+    1027
+   ],
+   "reading_order": 111,
+   "text": "0.770",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e182"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1390,
+    1003,
+    1451,
+    1027
+   ],
+   "reading_order": 112,
+   "text": "0.752",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e183"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1620,
+    1003,
+    1682,
+    1027
+   ],
+   "reading_order": 113,
+   "text": "0.688",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e184"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1878,
+    1003,
+    1939,
+    1027
+   ],
+   "reading_order": 114,
+   "text": "0.728",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e185"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2163,
+    1003,
+    2225,
+    1027
+   ],
+   "reading_order": 115,
+   "text": "0.730",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e186"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    249,
+    1034,
+    763,
+    1060
+   ],
+   "reading_order": 116,
+   "text": "Average Quality Tier PCC (rtier ↑) -",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e187"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    938,
+    1034,
+    1000,
+    1059
+   ],
+   "reading_order": 117,
+   "text": "0.994",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e188"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1162,
+    1034,
+    1224,
+    1059
+   ],
+   "reading_order": 118,
+   "text": "0.994",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e189"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1390,
+    1034,
+    1451,
+    1059
+   ],
+   "reading_order": 119,
+   "text": "0.994",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e190"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1620,
+    1035,
+    1682,
+    1059
+   ],
+   "reading_order": 120,
+   "text": "0.992",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e191"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1878,
+    1034,
+    1939,
+    1059
+   ],
+   "reading_order": 121,
+   "text": "0.994",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e192"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2163,
+    1035,
+    2225,
+    1059
+   ],
+   "reading_order": 122,
+   "text": "0.993",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e193"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    225,
+    1132,
+    868,
+    1166
+   ],
+   "reading_order": 123,
+   "text": "4.3. Spatial Feature Fusion (MEL + SF)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e194"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    1202,
+    1249,
+    1496
+   ],
+   "reading_order": 124,
+   "text": "To evaluate self-supervised spatial embeddings, the MEL + SF configuration augments the Mel baseline with pretrained PhaseCoder [16] representations. PhaseCoder extracts a 256-D embedding capturing microphone-geometry agnostic interaural phase structures. This vector is z-score normalized, projected via a 64-unit Dense layer with SiLU, and concatenated with the 256-D pooled BiLSTM trunk ([B, 320]) before routing to the 9 prediction heads (∼353k params).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e195"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    433,
+    1568,
+    1037,
+    1602
+   ],
+   "reading_order": 125,
+   "text": "5. EXPERIMENTAL EVALUATION",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e196"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    227,
+    1652,
+    544,
+    1685
+   ],
+   "reading_order": 126,
+   "text": "5.1. Training Setup",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e197"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    226,
+    1715,
+    1249,
+    1929
+   ],
+   "reading_order": 127,
+   "text": "Models are trained with Adam (learning rate 2×10-4 , batch size 128, TPU) with L2 regularization (10-4 ). The objective is Weighted Mean Squared Error (WMSE) with equal attribute weights (wk = 1.0, ∀k): L = (1/N) ∑n ∑9k=1 wk(ˆ yn,k-yn,k)2 . Checkpoints are validated every 500 steps, retaining the model with maximum validation PCC.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e198"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    227,
+    1997,
+    900,
+    2031
+   ],
+   "reading_order": 128,
+   "text": "5.2. EvaluationMetrics andMethodology",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e199"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    226,
+    2069,
+    1249,
+    2795
+   ],
+   "reading_order": 129,
+   "text": "Models are benchmarked across five complementary statistical criteria: (1) Clip PCC (rp): Pearson correlation coefficient evaluating linear alignment across all N = 2, 119 individual validation clips. (2) Clip SRCC (rs): Spearman rank correlation coefficient assessing monotonic ranking accuracy invariant to non-linear score compression. (3) Absolute Error (RMSE, MAE): Root Mean Square Error and Mean Absolute Error quantifying absolute deviations on the 1.05.0 MOS scale. (4) System-Level PCC (rsys): Evaluates algorithm benchmarking fidelity per ITU-T P.808/P.835. For each enhancement condition s ∈ S (N = 6 systems, e.g., unprocessed audio, classic beamforming/DSP, and 4 neural voice enhancement baselines), clip ratings and predictions are averaged (¯ ys, ¯ˆ ys). System PCC is the Pearson correlation across condition means, filtering per-clip idiosyncratic acoustic variance. (5) Quality Tier PCC (rtier): Evaluates global calibration linearity across 5 discrete subjective quality intervals ([1, 2], (2, 3], (3, 3.5], (3.5, 4], and (4, 5]) by averaging predictions and ratings per tier.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e200"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    227,
+    2805,
+    1249,
+    3013
+   ],
+   "reading_order": 130,
+   "text": "Clip-Level Correlation & Error: All configurations show robust clip-level tracking (Avg. PCC ≈ 0.70, SRCC ≈ 0.66, RMSE ≈ 0.73, MAE ≈ 0.58). Augmenting Mel spectrograms with PhaseCoder embeddings (MEL + SF) achieves the highest clip-level correlation (Avg. PCC = 0.706) and lowest error (Avg. RMSE = 0.726, MAE",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e201"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1313,
+    1132,
+    2335,
+    1296
+   ],
+   "reading_order": 131,
+   "text": "= 0.582 in Siamese MEL + SF), while improving rank correlation on Overall Quality (attribute-level SRCC = 0.708 vs. 0.687). Furthermore, Quality Tier PCC exceeds 0.99 across all models, confirming monotonic calibration across the degradation spectrum.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e202"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1312,
+    1307,
+    2335,
+    2469
+   ],
+   "reading_order": 132,
+   "text": "System-Level Ranking vs. Clip-Level Noise (Why Siamese?): While unconstrained 2D filters in Non-Siamese models show a marginal advantage on raw per-clip PCC (0.706 vs. 0.702), the Siamese architecture decisively outperforms Non-Siamese at the System Level (Avg. System PCC of 0.770 vs. 0.715). Weight-shared Siamese encoders enforce physical symmetry and interaural consistency (ITD/ILD), yielding dramatic gains on spatial attributes: Sound Localization jumps from 0.793 to 0.910, and Spatial Stability jumps from 0.786 to 0.867. Siamese models also excel on Background Noise (0.715 vs. 0.665) and Distracting Artifacts (0.822 vs. 0.768), confirming that symmetric inductive bias is essential for benchmarking spatial audio systems. Comparison with Monaural Baseline (DNSMOS): To quantify the need for native binaural modeling, we evaluated the open-source ITU-T P.835 DNSMOS predictor [8] (16 kHz) on the same validation set (N = 2, 119). Since DNSMOS accepts only single-channel inputs, we evaluated both time-domain downmixing (xmono = (xL + xR)/2) and standard per-channel score averaging (ˆ y = (f(xL) + f(xR))/2). Acoustic downmixing introduces severe phase cancellation and comb-filtering due to interaural time differences (ITDs) and HRTFs (MOS-SIG rp = 0.039, MOS-OVRL rp = 0.256). While per-channel score averaging (reported in Table 2) avoids comb-filtering and improves correlation (MOS-OVRL rp = 0.284, MOS-BAK rp = 0.460, MOS-SIG rp = 0.054), it still lags behind SPHERE by +0.347 to +0.615 PCC points because monaural models cannot capture binaural unmasking or interaural spatial cues and cannot predict listening effort or spatial attributes.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e203"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1669,
+    2547,
+    1973,
+    2580
+   ],
+   "reading_order": 133,
+   "text": "6. CONCLUSION",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e204"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1312,
+    2633,
+    2336,
+    3012
+   ],
+   "reading_order": 134,
+   "text": "We introduced SPHERE, a 9-attribute subjective evaluation framework for binaural speech quality, listening effort, and spatial fidelity. Evaluated on a crowdsourced dataset with strict hardware pre-filtering and no-leak splitting, baseline neural architectures reliably predict all 9 attributes (up to 0.706 clip PCC, 0.770 system PCC, robust SRCC, and low RMSE/MAE). Crucially, system aggregation demonstrates that symmetric Siamese processing is vital for spatial fidelity (0.910 localization PCC), providing a foundational benchmark for next-generation hearables.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e205"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    583,
+    316,
+    885,
+    349
+   ],
+   "reading_order": 1,
+   "text": "7. REFERENCES",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e206"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    245,
+    405,
+    1249,
+    524
+   ],
+   "reading_order": 2,
+   "text": "Jean-Marc Valin et al., \"Audio processing for augmented reality and smart glasses,\" in IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP), 2023.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e207"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    245,
+    558,
+    1249,
+    720
+   ],
+   "reading_order": 3,
+   "text": "Simon Doclo, Walter Kellermann, Shoji Makino, and Sven E Nordholm, \"Binaural noise reduction algorithms for hearing aids,\" IEEE Signal Processing Magazine, vol. 27, no. 1, pp. 11-30, 2010.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e208"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    245,
+    755,
+    1249,
+    917
+   ],
+   "reading_order": 4,
+   "text": "Marc René Schädler, Anna Warzybok, and Birger Kollmeier, \"Binaural speech intelligibility benefits with directional microphones and noise reduction algorithms,\" Trends in Hearing, vol. 24, pp. 2331216520938220, 2020.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e209"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    245,
+    951,
+    1249,
+    1200
+   ],
+   "reading_order": 5,
+   "text": "A.W. Rix, J.G. Beerends, M.P. Hollier, and A.P. Hekstra, \"Perceptual evaluation of speech quality (pesq)-a new method for speech quality assessment of telephone networks and codecs,\" in 2001 IEEE International Conference on Acoustics, Speech, and Signal Processing. Proceedings (Cat. No.01CH37221), 2001, vol. 2, pp. 749-752 vol.2.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e210"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    245,
+    1235,
+    1249,
+    1484
+   ],
+   "reading_order": 6,
+   "text": "John G. Beerends, Christian Schmidmer, Jan Berger, Maarten Oome, Rajmund Ptasinski, and Cornelis Hoogendoorn, \"Perceptual objective listening quality assessment (polqa), the third generation itu-t standard for end-to-end speech quality measurement part i-temporal alignment,\" Journal of the Audio Engineering Society, vol. 61, no. 6, pp. 366-374, 2013.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e211"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    245,
+    1518,
+    1247,
+    1723
+   ],
+   "reading_order": 7,
+   "text": "Andrew Hines, Eoin Gillen, Damien Kelly, Jan Skoglund, Anil Kokaram, and Naomi Harte, \"Visqolaudio: An objective audio quality metric for low bitrate codecs,\" in The Journal of the Acoustical Society of America. Acoustical Society of America, 2015, vol. 137, pp. 2298-2298.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e212"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    245,
+    1758,
+    1249,
+    1920
+   ],
+   "reading_order": 8,
+   "text": "Gabriel Mittag, Babak Naderi, Assmaa Chehadi, and Sebastian Möller, \"NISQA: A Deep CNN-Self-Attention Model for Multidimensional Speech Quality Prediction with Crowdsourced Datasets,\" in Interspeech 2021. Aug 2021, ISCA.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e213"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    245,
+    1954,
+    1249,
+    2160
+   ],
+   "reading_order": 9,
+   "text": "Chandan KA Reddy, Vishak Gopal, and Ross Cutler, \"DNSMOS P.835: A non-intrusive perceptual objective speech quality metric to evaluate noise suppressors,\" in ICASSP 2022-2022 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP). IEEE, 2022, pp. 886-890.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e214"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    245,
+    2194,
+    1249,
+    2356
+   ],
+   "reading_order": 10,
+   "text": "Joan Serrà, Jordi Pons, and Pascual Santiago, \"Sesqa: Semisupervised learning for speech quality assessment,\" in ICASSP 2021-2021 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP). IEEE, 2021, pp. 381-385.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e215"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    227,
+    2391,
+    1249,
+    2510
+   ],
+   "reading_order": 11,
+   "text": "ITU-R, \"Method for objective measurements of perceived audio quality,\" Recommendation BS.1387-2, International Telecommunication Union, Geneva, Switzerland, 2014.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e216"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    227,
+    2544,
+    1249,
+    2706
+   ],
+   "reading_order": 12,
+   "text": "Miroslaw Narbutt, Jan Skoglund, Andrew Allen, and Michael Chinen, \"AMBIQUAL: Towards a quality metric for ambisonics,\" in Proc. AES International Conference on Audio for Virtual and Augmented Reality, 2020.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e217"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    227,
+    2740,
+    1244,
+    2859
+   ],
+   "reading_order": 13,
+   "text": "ITU-T Recommendation P.835, \"Subjective test methodology for evaluating speech communication systems that include noise suppression algorithm.,\" 2003.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e218"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    227,
+    2894,
+    1247,
+    3012
+   ],
+   "reading_order": 14,
+   "text": "International Telecommunication Union, \"P.810: Modulated noise reference unit (mnru),\" Recommendation ITU-T P.810, International Telecommunication Union, 2023.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e219"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1313,
+    317,
+    2336,
+    479
+   ],
+   "reading_order": 15,
+   "text": "ITU-T, \"Subjective performance assessment of telephone-band and wideband digital codecs,\" Recommendation P.830, International Telecommunication Union, Geneva, Switzerland, Aug. 1996.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e220"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1313,
+    507,
+    2335,
+    713
+   ],
+   "reading_order": 16,
+   "text": "International Telecommunication Union, \"ITU-T Recommendation P.811: Subjective test methodology for evaluating speech oriented stereo communication systems over headphones,\" Recommendation P.811, International Telecommunication Union, Geneva, Switzerland, 2019.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e221"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1313,
+    741,
+    2335,
+    903
+   ],
+   "reading_order": 17,
+   "text": "Artem Dementyev, Wazeer Zulfikar, Sinan Hersek, Pascal Getreuer, Anurag Kumar, and Vivek Kumar, \"PhaseCoder: Microphone geometry-agnostic spatial audio understanding for multimodal LLMs,\" Proc. ICML, 2026.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e222"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1313,
+    931,
+    2329,
+    1006
+   ],
+   "reading_order": 18,
+   "text": "ITU-T Recommendation P.808, \"Subjective evaluation of speech quality with a crowdsourcing approach.,\" 2018.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e223"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1313,
+    1034,
+    2329,
+    1153
+   ],
+   "reading_order": 19,
+   "text": "Gabriel Mittag and Sebastian Möller, \"Full-reference speech quality estimation with attentional siamese neural networks,\" in Proc. ICASSP, 2020, pp. 346-350.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e224"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1313,
+    1181,
+    2330,
+    1300
+   ],
+   "reading_order": 20,
+   "text": "Pedro Morgado, Nuno Vasconcelos, Timothy Langlois, and Oliver Wang, \"Self-supervised generation of spatial audio for 360° video,\" in Proc. NeurIPS, 2018.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e225"
+  }
+ ],
+ "preannotation": {
+  "tool": "docling (layout + text layer) + pix2tex (LaTeX)",
+  "version": "2.145.0",
+  "pix2tex_version": "0.1.4",
+  "date": "2026-11-16T01:43:30+00:00",
+  "options": {
+   "do_ocr": false,
+   "do_table_structure": false,
+   "do_formula_enrichment": false
+  },
+  "dpi": 300,
+  "pages_total": 5,
+  "pages_kept": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "max_pages": 0,
+  "dropped_labels": {
+   "picture": 3,
+   "table": 2
+  },
+  "suspect_equations": [],
+  "status": "needs_human_correction"
+ }
+}

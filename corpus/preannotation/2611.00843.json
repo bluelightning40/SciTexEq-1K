@@ -1,0 +1,1924 @@
+{
+ "arxiv_id": "2611.00843",
+ "metadata": {
+  "title": "Running a 20B Video Diffusion Transformer on Consumer Hardware: A Deployment and Measurement Report for MiniMax H3 on Apple Silicon",
+  "category": "cs.CV",
+  "queried_category": "cs",
+  "date": "2026-10-31T11:46:56+00:00",
+  "link": "https://arxiv.org/abs/2611.00843"
+ },
+ "split": "train",
+ "pages": [
+  {
+   "page_num": 1,
+   "image": "2611.00843_page_1.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 2,
+   "image": "2611.00843_page_2.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 3,
+   "image": "2611.00843_page_3.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 4,
+   "image": "2611.00843_page_4.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 5,
+   "image": "2611.00843_page_5.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 6,
+   "image": "2611.00843_page_6.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 7,
+   "image": "2611.00843_page_7.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 8,
+   "image": "2611.00843_page_8.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 9,
+   "image": "2611.00843_page_9.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 10,
+   "image": "2611.00843_page_10.png",
+   "width": 2550,
+   "height": 3300
+  }
+ ],
+ "entities": [
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    335,
+    467,
+    2215,
+    712
+   ],
+   "reading_order": 1,
+   "text": "Running a 20B Video Diffusion Transformer on Consumer Hardware: A Deployment and Measurement Report for MiniMax H3 on Apple Silicon",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e1"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    839,
+    785,
+    1027,
+    828
+   ],
+   "reading_order": 2,
+   "text": "Luke Shi",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e2"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    679,
+    843,
+    1181,
+    887
+   ],
+   "reading_order": 3,
+   "text": "Independent Researcher",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e3"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1346,
+    785,
+    1867,
+    887
+   ],
+   "reading_order": 4,
+   "text": "Steven Shi Western Springs College",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e4"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1132,
+    941,
+    1418,
+    984
+   ],
+   "reading_order": 5,
+   "text": "October 2026",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e5"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    300,
+    1100,
+    2250,
+    1236
+   ],
+   "reading_order": 6,
+   "text": "Author contributions: L.S. designed the study, performed the deployment and measurements, and wrote the manuscript. S.S. produced the figures and conducted the independent blind review of the production clips (Section 4.7).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e6"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1190,
+    1289,
+    1360,
+    1322
+   ],
+   "reading_order": 7,
+   "text": "Abstract",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e7"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    404,
+    1355,
+    2146,
+    1981
+   ],
+   "reading_order": 8,
+   "text": "We report the end-to-end deployment and measurement of MiniMax H3, a 20.38-billion-parameter video diffusion transformer (DiT) - the count measured from the safetensors headers of the Q8 checkpoint as deployed locally (Section 3.2) - running entirely on consumer Apple Silicon hardware: an Apple Mac mini with M5 Pro chip and 64 GiB of unified memory. Using the official bf16-to-Q8 (8-bit, group size 64) quantization path executed locally on the machine, we produced a working text-to-video pipeline with no cloud dependency. We document the full deployment procedure, including two non-trivial blockers and their fixes, and report measured figures for build time, peak memory, and per-clip render latency across four resolution tiers (Draft 384×640 through Native 768×1344). A 15.08-second 576×1024 clip rendered in 4838.49 seconds with a measured MLX peak of 27.467 GiB. We further operated the system as an unattended production pipeline, completing 17 clips in 26.49 hours with zero render failures. A blind human review of the 17 production clips (generation prompts withheld) averaged 3.12, 3.18, and 2.94 out of 5 for structural integrity, temporal consistency, and visible artifacts. All figures in this report are our own measurements except where explicitly labeled as third-party data. This is a systems/empirical report; we make no claim of model innovation.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e8"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    300,
+    2070,
+    771,
+    2122
+   ],
+   "reading_order": 9,
+   "text": "1 Introduction",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e9"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    300,
+    2174,
+    2250,
+    2409
+   ],
+   "reading_order": 10,
+   "text": "Cloud video-generation APIs have made high-quality text-to-video broadly accessible, but they carry recurring per-second costs and require uploading prompts - and often reference assets - to third-party infrastructure. For sustained, high-volume, or privacy-sensitive iteration, local inference is attractive. The open question we address is a practical one: can a 20B-parameter video diffusion transformer run, end to end, on a single consumer machine, and can it do so unattended for hours at a time?",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e10"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    300,
+    2423,
+    2250,
+    2658
+   ],
+   "reading_order": 11,
+   "text": "We answer in the affirmative for one concrete configuration: MiniMax H3, quantized to 8-bit locally, running on an M5 Pro Mac mini with 64 GiB of unified memory via the MLX framework. Our contribution is not a new model or a new quantization method. It is a reproducible deployment record with measured numbers: what breaks, what it costs in time and memory, and what sustained unattended operation looks like on hardware anyone can buy off the shelf.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e11"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    300,
+    2672,
+    2250,
+    2857
+   ],
+   "reading_order": 12,
+   "text": "The intended audience is practitioners and researchers considering local video-model deployment, particularly in resource-constrained or privacy-sensitive settings. All measurements were taken on our own hardware between 11-12 October 2026 (NZDT). We report both successes and blockers; Section 5 discusses the ecosystem gaps this work exposed.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e12"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    300,
+    301,
+    752,
+    353
+   ],
+   "reading_order": 1,
+   "text": "2 Background",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e13"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    300,
+    407,
+    744,
+    450
+   ],
+   "reading_order": 2,
+   "text": "2.1 MiniMax H3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e14"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    300,
+    489,
+    2250,
+    874
+   ],
+   "reading_order": 3,
+   "text": "MiniMax H3 (marketed under the Hailuo line) is a video diffusion transformer released by MiniMax under a Community license. The DiT checkpoint we deployed locally contains 20,382,983,040 parameters, counted from the safetensors headers of the five Q8 shards (8-bit weights plus unquantized biases; quantization auxiliary data excluded). We state this as the scale of our deployed artifact, not as a claim about the vendor's canonical model size. The vendor distributes bf16 weights; no official pre-quantized checkpoint was available at the time of our work, so quantization had to be performed locally (see Section 3). We report measurements only; we do not redistribute weights, and we note the Community license constraint in the footnote on the title page.1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e15"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    300,
+    948,
+    1382,
+    992
+   ],
+   "reading_order": 4,
+   "text": "2.2 The MLX / Phosphene inference stack",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e16"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    300,
+    1031,
+    2250,
+    1316
+   ],
+   "reading_order": 5,
+   "text": "Our inference stack is built on Apple's MLX framework, which executes directly on the unified-memory GPU of Apple Silicon. We used Phosphene v4.19.0 together with an H3 runner component. A /status health endpoint returning HTTP 200 confirmed the runner was live with MLX GPU execution enabled. The unified-memory architecture is central to this report: model weights, activations, and the operating system share a single 64 GiB pool, which makes peak-memory measurement - not just parameter count - the binding constraint.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e17"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    300,
+    1390,
+    1256,
+    1434
+   ],
+   "reading_order": 6,
+   "text": "2.3 Quantization: 8-bit, group size 64",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e18"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    300,
+    1472,
+    2250,
+    1658
+   ],
+   "reading_order": 7,
+   "text": "We used the vendor's official h3 build q8.sh script, which converts the bf16 checkpoint to 8-bit quantization with group size 64 (Q8 g64). The official flow is designed for Macs with 36 GiB or more of unified memory and completes the build in approximately 5 minutes on suitable hardware. Quantization is load-bearing here: the full bf16 checkpoint cannot usefully coexist with the build process inside 64 GiB (Section 3.3).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e19"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    300,
+    1746,
+    632,
+    1799
+   ],
+   "reading_order": 8,
+   "text": "3 Method",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e20"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    300,
+    1853,
+    1321,
+    1896
+   ],
+   "reading_order": 9,
+   "text": "3.1 Hardware and software environment",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e21"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    362,
+    1935,
+    2076,
+    1971
+   ],
+   "reading_order": 10,
+   "text": "Machine: Apple Mac mini, M5 Pro chip, 64 GiB unified memory, 512 GB internal storage.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e22"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    362,
+    2018,
+    1695,
+    2054
+   ],
+   "reading_order": 11,
+   "text": "Inference stack: Phosphene v4.19.0, H3 runner, MLX GPU backend.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e23"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    362,
+    2101,
+    2250,
+    2337
+   ],
+   "reading_order": 12,
+   "text": "Model storage: after initial trials, model weights and outputs were migrated to an external volume (/Volumes/DevStorage/h3/); per-file SHA checksums were verified and symlinks left at the original locations. The full Q8 model footprint, including the Q8 pack plus text encoder, VAEs, and configs, measured 55.75 GB. (An earlier figure of approximately 34 GB referred to download size only, not the deployed footprint.)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e24"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    300,
+    2411,
+    986,
+    2454
+   ],
+   "reading_order": 13,
+   "text": "3.2 Deployment procedure",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e25"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    351,
+    2493,
+    2250,
+    2579
+   ],
+   "reading_order": 14,
+   "text": "Installed Phosphene v4.19.0 and the H3 runner; verified /status returned HTTP 200 with MLX GPU active.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e26"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    351,
+    2626,
+    2250,
+    2712
+   ],
+   "reading_order": 15,
+   "text": "Downloaded the bf16 weights (41,399,442,656 bytes, verified 100% complete) plus the missing components: text encoder, video VAE, audio VAE, and configs.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e27"
+  },
+  {
+   "type": "text_block",
+   "subtype": "footnote",
+   "bbox": [
+    300,
+    2749,
+    2250,
+    2863
+   ],
+   "reading_order": 16,
+   "text": "1MiniMax H3 is distributed under the MiniMax Community license. This report contains measured performance data only. We do not redistribute model weights, and any commercial use or redistribution should be checked against the license terms. Local research use in New Zealand was not blocked by the license.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e28"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    351,
+    313,
+    2250,
+    449
+   ],
+   "reading_order": 1,
+   "text": "Ran the official h3 build q8.sh, which produced 532 tensors, of which 258 were quantized to 8-bit g64. The build artifact was approximately 20 GB, loaded successfully (LOAD OK), and completed with no out-of-memory event.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e29"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    351,
+    496,
+    1672,
+    532
+   ],
+   "reading_order": 2,
+   "text": "Resolved two blockers (Section 3.4), then ran smoke tests (Section 4).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e30"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    300,
+    606,
+    1220,
+    650
+   ],
+   "reading_order": 3,
+   "text": "3.3 Memory-boundary methodology",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e31"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    300,
+    689,
+    2250,
+    825
+   ],
+   "reading_order": 4,
+   "text": "Because weights, activations, and the OS share one 64 GiB pool, we treated peak MLX-allocated memory as the primary feasibility metric. During the build phase we recorded a memory-gate event (p4): holding bf16 and Q8 resident simultaneously required approximately 58.77 GiB against 64 GiB of physical memory",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e32"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    300,
+    838,
+    2250,
+    974
+   ],
+   "reading_order": 5,
+   "text": "- uncomfortably close to the ceiling, and the empirical justification for building Q8 and then deleting the bf16 checkpoint (Figure 4). After the build succeeded, the bf16 weights were deleted, leaving 109 GiB of free disk. Peak memory during inference was sampled via MLX's own reporting in each experiment below.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e33"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    300,
+    1837,
+    2250,
+    1923
+   ],
+   "reading_order": 6,
+   "text": "Figure 4: Memory budget: peak MLX allocation when holding bf16 and Q8 resident simultaneously against the 64 GiB physical ceiling.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e34"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    300,
+    2047,
+    870,
+    2091
+   ],
+   "reading_order": 7,
+   "text": "3.4 Blockers and fixes",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e35"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    300,
+    2129,
+    2250,
+    2265
+   ],
+   "reading_order": 8,
+   "text": "Blocker 1: hard bf16 dependency in h3 paths(). The path-resolution logic assumed bf16 weights would always be present, even in a Q8-only deployment. We resolved this in line with the official flow (download bf16 first, convert locally, then delete), rather than by forking the logic.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e36"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    300,
+    2279,
+    2250,
+    2415
+   ],
+   "reading_order": 9,
+   "text": "Blocker 2: text-encoder dependency conflict. The text encoder required fused apply from mlxvlm v0.6.0, while the installed mlx-vlm was v0.4.4. We applied a hasattr-based compatibility patch and merged it into the runner. This was the only source-level change required for deployment.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e37"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    300,
+    2503,
+    771,
+    2556
+   ],
+   "reading_order": 10,
+   "text": "4 Experiments",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e38"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    300,
+    2607,
+    2250,
+    2694
+   ],
+   "reading_order": 11,
+   "text": "All experiments ran on the M5 Pro / 64 GiB machine described in Section 3.1. Outputs were verified with ffprobe and a full decode pass unless otherwise noted. Times are wall-clock.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e39"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    300,
+    2767,
+    641,
+    2811
+   ],
+   "reading_order": 12,
+   "text": "4.1 Q8 build",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e40"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    300,
+    2849,
+    2250,
+    2985
+   ],
+   "reading_order": 13,
+   "text": "The official h3 build q8.sh converted the 41,399,442,656-byte bf16 checkpoint into 532 tensors (258 at 8-bit g64), producing an approximately 20 GB artifact that loaded cleanly with no out-of-memory event. The vendor's stated design point - 36 GiB+ Macs, roughly 5-minute builds - held on our hardware.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e41"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    300,
+    307,
+    946,
+    351
+   ],
+   "reading_order": 1,
+   "text": "4.2 First smoke test (p9)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e42"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    300,
+    390,
+    2250,
+    576
+   ],
+   "reading_order": 2,
+   "text": "On 2026-10-11 at 04:07 NZDT, the Q8 pipeline completed its first full text-to-video run: text encoding → DiT denoising → decoded clip. Parameters: 512×288, 3 seconds, 73 frames, prompt \"a small dog running in a park\". Total wall time was 84.31 seconds with an MLX peak of 25.587 GiB. The output passed ffprobe and full-decode verification.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e43"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    300,
+    650,
+    864,
+    693
+   ],
+   "reading_order": 3,
+   "text": "4.3 Vertical 9:16 tiers",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e44"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    300,
+    732,
+    2250,
+    919
+   ],
+   "reading_order": 4,
+   "text": "The runner natively supports vertical 9:16 output. We tested the High tier (576×1024); the available tiers are Draft 384×640, Standard 448×768, High 576×1024, and Native 768×1344, with 1080p-fit export delivering 1080×1920. A 3-second, 73-frame vertical baseline at High rendered in 640.28 seconds (10 minutes 40 seconds) with an MLX peak of 25.609 GiB, verified by ffprobe and decode (Figure 3).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e45"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    734,
+    1783,
+    1816,
+    1819
+   ],
+   "reading_order": 5,
+   "text": "Figure 3: Per-clip render time by resolution tier (log scale).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e46"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    300,
+    1943,
+    998,
+    1987
+   ],
+   "reading_order": 6,
+   "text": "4.4 Full-length vertical clip",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e47"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    300,
+    2026,
+    2250,
+    2163
+   ],
+   "reading_order": 7,
+   "text": "On 2026-10-11 at 11:00 NZDT we rendered a full-length vertical clip: 576×1024 High, 362 frames (approximately 15.08 seconds). Wall time was 4838.49 seconds (approximately 80.6 minutes) with an MLX peak of 27.467 GiB. Output passed ffprobe and full-decode verification.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e48"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    300,
+    2175,
+    2250,
+    2411
+   ],
+   "reading_order": 8,
+   "text": "During a two-hour render window on 2026-10-13/14 we sampled M5 Pro GPU hardware counters with powermetrics at 10-second cadence (720 samples; Figure 9). Mean GPU hardware active residency was 96.8% (range 3.8%-100%) with mean GPU power draw of 31.4 W (max 41.2 W). Utilization stayed near saturation for the full window: on this hardware, H3 rendering is GPU-compute-bound, not memory-bandwidthbound.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e49"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    300,
+    2485,
+    991,
+    2528
+   ],
+   "reading_order": 9,
+   "text": "4.5 Native tier (768×1344)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e50"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    300,
+    2567,
+    2250,
+    2902
+   ],
+   "reading_order": 10,
+   "text": "Four consecutive 15-second fashion clips at Native 768×1344 completed with zero failures, each taking approximately 1 hour 48 minutes; this is consistent with an earlier single-clip measurement of 107.49 minutes. The MLX peak-memory figure for the Native tier was recovered from the runner's per-phase metrics records (h3 metrics/*.json): across 27 completed Native renders, the maximum of each run's per-phase peak (max(phases[].peak gib)) is 29.010 GiB, reached during the joint-denoise phases. The extraction method was validated against a High-tier record whose computed peak (27.467 GiB) matched the previously reported figure exactly (difference 0.000 GiB).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e51"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    300,
+    1182,
+    2250,
+    1268
+   ],
+   "reading_order": 1,
+   "text": "Figure 9: M5 Pro GPU hardware active residency and power draw over a two-hour render window (10 s cadence, 720 samples).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e52"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    300,
+    1361,
+    1215,
+    1405
+   ],
+   "reading_order": 2,
+   "text": "4.6 Unattended production pipeline",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e53"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    300,
+    1443,
+    2250,
+    2177
+   ],
+   "reading_order": 3,
+   "text": "The differentiating result of this report is sustained unattended operation. From 2026-10-11 19:37:42 to 2026-10-12 22:07:15 NZDT (26.49 hours), the system operated as a lights-out production pipeline (Figure 1): a scheduler ticked every 60 seconds, dispatched one queued prompt at a time to the renderer, pulled completed clips back, and verified each by hash plus full decode before archiving. In that window it completed 17 clips with zero render failures - 9 animal-themed (one Standard 448×768, eight High 576×1024) and 8 fashion-themed (all Native 768×1344). Each clip matched exactly one native render record (state done, error null); all 17 archived files were re-verified by full SHA-256 comparison plus complete audio-video decode. Per-clip render times from the renderer's own queue records averaged 1 h 50 min at Native 768×1344 (range 1 h 48 min-1 h 54 min) and 1 h 24 min at High 576×1024 (range 1 h 22 min-1 h 30 min), consistent with the single-clip measurements in Sections 4.4-4.5; the single Standard clip took 25.4 minutes. Inter-completion intervals (Figure 5) bound per-clip time from above, scheduling overhead included, and show the same tier split. Overall throughput was 17 clips in 26.49 hours - roughly 15 clips per day. (An earlier estimate of 21-22 clips per day is voided; it was based on a lower-quality configuration and we no longer stand behind it.) This is, to our knowledge, the first reported unattended video-DiT production run on consumer Apple Silicon.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e54"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    300,
+    2251,
+    1926,
+    2295
+   ],
+   "reading_order": 4,
+   "text": "4.7 Generation quality: blind human review (our measurements)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e55"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    300,
+    2334,
+    2250,
+    2619
+   ],
+   "reading_order": 5,
+   "text": "We conducted a blind human review of the 17 production clips from Section 4.6 (362 frames / 15.08 s each). Generation prompts were withheld from the reviewer. Each clip was scored 1-5 (5 = no issue found) on three dimensions: structural integrity (breakage, disappearing objects), temporal consistency (flicker, jitter, abrupt changes), and visible artifacts (smearing, color blocks, illegible text). As a locating aid only, an automated pipeline extracted one frame per second into contact sheets and flagged suspect frames at full resolution; AI-generated draft scores were recorded for comparison but used nowhere in the results.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e56"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    300,
+    2632,
+    2250,
+    2968
+   ],
+   "reading_order": 6,
+   "text": "Clips averaged 3.12 for structure, 3.18 for temporal consistency, and 2.94 for artifacts (Figure 6). Fashion clips scored far lower than pet clips on temporal consistency (2.25 vs 4.00; all nine pet clips scored 4). Artifacts were the weakest dimension overall, with three clips at the minimum score of 1. Recurring failure modes (Figure 8): loss of object permanence within long tracking shots (a frisbee teleporting between the dog's mouth and mid-air), background drift within a single shot, limb and cloth artifacts under fast motion, and illegible pseudo-text. Six of eight fashion clips contain hard cuts, five of them at the same frame (247, ≈10.3 s), with lighting, wardrobe, or identity changes across the cut. Sample frames are shown in Figure 7.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e57"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    613,
+    1568,
+    1937,
+    1604
+   ],
+   "reading_order": 1,
+   "text": "Figure 1: System architecture of the unattended H3 production pipeline.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e58"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    401,
+    2751,
+    2149,
+    2787
+   ],
+   "reading_order": 2,
+   "text": "Figure 5: Production timeline of the 17-clip unattended run (bars = inter-completion intervals).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e59"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    300,
+    313,
+    2250,
+    499
+   ],
+   "reading_order": 1,
+   "text": "Prompt adherence was assessed at unblinding by comparing each blind description against its generation prompt: sixteen clips scored 5/5 and one (fashion-03) scored 4/5, for a mean of 4.94. The frame-247 hard cuts recurred across clips with otherwise high prompt adherence, indicating systematic model behavior rather than prompt-directed editing.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e60"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    300,
+    512,
+    2250,
+    648
+   ],
+   "reading_order": 2,
+   "text": "On method: the AI draft scores averaged 1.00 / 0.64 / 1.30 points higher than the human scores (structure / temporal / artifacts), with the largest gaps on fashion clips. One frame per second suffices to locate suspect frames but not to replace human scoring; we report human scores throughout.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e61"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    300,
+    1451,
+    2250,
+    1537
+   ],
+   "reading_order": 3,
+   "text": "Figure 6: Blind human quality scores per clip (heatmap): structural integrity, temporal consistency, visible artifacts.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e62"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    300,
+    1653,
+    1980,
+    1697
+   ],
+   "reading_order": 4,
+   "text": "4.8 Quantization fidelity: third-party data (not our measurements)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e63"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    300,
+    1736,
+    2250,
+    1822
+   ],
+   "reading_order": 5,
+   "text": "We did not run our own bf16-vs-quantized quality comparison (the bf16 checkpoint was deleted after the Q8 build to reclaim disk). We report two third-party sources, clearly labeled as such:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e64"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    362,
+    1877,
+    2250,
+    2013
+   ],
+   "reading_order": 6,
+   "text": "(a) HuggingFace model page pipenetwork/MiniMax-H3-MLX-4bit: reports 8-bit vs bf16 PSNR of 27.6 dB with correlation 0.959, described as near-identical; visible artifacts appear at 4-bit and output is described as destroyed at 3-bit. Third-party data, not our measurement.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e65"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    362,
+    2059,
+    2250,
+    2195
+   ],
+   "reading_order": 7,
+   "text": "(b) sawfwair/mere-run benchmark on M4 Max: reports Q8 vs bf16 SSIM of 0.90-0.92 and PSNR of approximately 29 dB, with no breakdown observed on manual viewing. Third-party data, not our measurement.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e66"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    300,
+    2284,
+    708,
+    2336
+   ],
+   "reading_order": 8,
+   "text": "5 Discussion",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e67"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    300,
+    2387,
+    2250,
+    2623
+   ],
+   "reading_order": 9,
+   "text": "The pre-quantized gap. The most consequential ecosystem finding is mundane: at the time of our work, no official pre-quantized H3 checkpoint existed. Every consumer-hardware user must therefore download the full bf16 weights (41.4 GB in our case) and quantize locally - a step that itself nearly exhausts a 64 GiB machine (Section 3.3). Pre-quantized community checkpoints (such as the 4-bit MLX page cited above) partially fill this gap, but official Q8 artifacts would remove the most failure-prone step of the deployment.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e68"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    300,
+    2636,
+    2250,
+    2872
+   ],
+   "reading_order": 10,
+   "text": "Tooling assumes a ready environment. Video-generation toolchains in the ComfyUI tradition generally assume the local environment is already correctly configured; our experience is that on Apple Silicon the environment itself - dependency versions (Section 3.4, Blocker 2), memory ceilings, path assumptions - is where deployment actually fails. Measurement reports like this one are the missing documentation layer.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e69"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    300,
+    2885,
+    2250,
+    2971
+   ],
+   "reading_order": 11,
+   "text": "The 64 GiB gap. The most comparable published Q8 deployment we found (sawfwair/mere-run [3], M4 Max) runs on 128 GiB hosts, and its catalog explicitly \"makes no 48/64 GB claim.\" Our deployment",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e70"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    732,
+    2516,
+    1818,
+    2553
+   ],
+   "reading_order": 1,
+   "text": "Figure 7: Sample frames from 6 clips at 3 timestamps each.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e71"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    448,
+    912,
+    785,
+    940
+   ],
+   "reading_order": 1,
+   "text": "(a) Object permanence",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e72"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    448,
+    954,
+    1146,
+    978
+   ],
+   "reading_order": 2,
+   "text": "frisbee in mouth → pole appears → frisbee back in mid-air",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e73"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    511,
+    1551,
+    697,
+    1573
+   ],
+   "reading_order": 3,
+   "text": "pets-r2-02 · f262",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e74"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    835,
+    1551,
+    1021,
+    1573
+   ],
+   "reading_order": 4,
+   "text": "pets-r2-02 · f274",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e75"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1456,
+    912,
+    1926,
+    940
+   ],
+   "reading_order": 5,
+   "text": "(b) Continuity across a hard cut",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e76"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1456,
+    954,
+    1972,
+    978
+   ],
+   "reading_order": 6,
+   "text": "frames 246 → 247: lighting and set change",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e77"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1159,
+    1551,
+    1345,
+    1573
+   ],
+   "reading_order": 7,
+   "text": "pets-r2-02 · f282",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e78"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    485,
+    1608,
+    802,
+    1636
+   ],
+   "reading_order": 8,
+   "text": "(c) Close-up anatomy",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e79"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    485,
+    1650,
+    912,
+    1674
+   ],
+   "reading_order": 9,
+   "text": "ear on the shoulder; stretched torso",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e80"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    300,
+    313,
+    2250,
+    399
+   ],
+   "reading_order": 1,
+   "text": "targets exactly that unclaimed territory: full Q8 text-to-video plus an unattended production pipeline on a 64 GiB consumer machine — the configuration a buyer can actually take home off the shelf.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e81"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    548,
+    2247,
+    733,
+    2269
+   ],
+   "reading_order": 10,
+   "text": "pets-r2-04 · f180",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e82"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    872,
+    2247,
+    1057,
+    2269
+   ],
+   "reading_order": 11,
+   "text": "pets-r2-04 · f216",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e83"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1521,
+    1551,
+    1708,
+    1573
+   ],
+   "reading_order": 12,
+   "text": "fashion-01 · f246",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e84"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1850,
+    1551,
+    2037,
+    1573
+   ],
+   "reading_order": 13,
+   "text": "fashion-01 · f247",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e85"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1168,
+    1608,
+    1454,
+    1674
+   ],
+   "reading_order": 14,
+   "text": "(d) Pseudo-text illegible print on the bag",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e86"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1646,
+    1608,
+    1987,
+    1674
+   ],
+   "reading_order": 15,
+   "text": "(e) Paw-muzzle fusion paws merge with the muzzle",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e87"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1263,
+    2247,
+    1503,
+    2269
+   ],
+   "reading_order": 16,
+   "text": "pets-r4-cal1-01 · f200",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e88"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1736,
+    2247,
+    1975,
+    2269
+   ],
+   "reading_order": 17,
+   "text": "pets-r4-cal1-03 · f252",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e89"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    718,
+    2367,
+    1832,
+    2403
+   ],
+   "reading_order": 18,
+   "text": "Figure 8: Typical failure modes observed in the blind review.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e90"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    300,
+    413,
+    2250,
+    698
+   ],
+   "reading_order": 2,
+   "text": "What the blind review tells us. The 17-clip review (Section 4.7) moves this report beyond \"it runs\" to \"here is what it gets wrong\": object permanence fails inside long tracking shots, backgrounds drift within a single shot, and a systematic hard cut at frame 247 affects most fashion clips. These are semantic failures, not decode failures - every clip decoded cleanly - and they are invisible to the structural verification in Sections 4.2-4.6. For practitioners, the implication is that unattended pipelines need a perceptual review gate, not just a decode gate, before any clip is published.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e91"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    300,
+    712,
+    2250,
+    947
+   ],
+   "reading_order": 3,
+   "text": "Limitations. (1) All results are from a single hardware configuration; we make no claim about other Apple Silicon variants beyond noting the M4 Max third-party figures above. (2) Quality scores are from a single human reviewer; inter-rater agreement was not measured. (3) Thermal behavior was not instrumented; GPU power/utilization was sampled during a single two-hour render window (Section 4.4, Figure 9) but not across all tiers.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e92"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    300,
+    1036,
+    1253,
+    1088
+   ],
+   "reading_order": 4,
+   "text": "6 Conclusion and Future Work",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e93"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    300,
+    1139,
+    2250,
+    1424
+   ],
+   "reading_order": 5,
+   "text": "We demonstrated that a 20B-parameter video diffusion transformer (MiniMax H3) can be deployed, quantized, and operated as an unattended production pipeline on a single consumer machine - an M5 Pro Mac mini with 64 GiB of unified memory - with zero cloud dependency. Measured highlights: a 15.08-second 576×1024 clip in 4838.49 seconds at 27.467 GiB MLX peak; 17 consecutive clips in 26.49 hours with zero render failures; and a blind human review averaging 3.12 / 3.18 / 2.94 out of 5 for structural integrity, temporal consistency, and artifacts.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e94"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    300,
+    1438,
+    2250,
+    1574
+   ],
+   "reading_order": 6,
+   "text": "Future work: a same-prompt Q8-vs-bf16 perceptual study if disk budget allows re-downloading bf16; thermal instrumentation across tiers; and evaluating whether the emerging pre-quantized checkpoints reproduce our pipeline results without the local build step.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e95"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    300,
+    1662,
+    615,
+    1715
+   ],
+   "reading_order": 7,
+   "text": "References",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e96"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    300,
+    1766,
+    2215,
+    1803
+   ],
+   "reading_order": 8,
+   "text": "MiniMax H3 model card and Community license. https://huggingface.co/MiniMaxAI/MiniMax-H3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e97"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    300,
+    1849,
+    2250,
+    1936
+   ],
+   "reading_order": 9,
+   "text": "pipenetwork/MiniMax-H3-MLX-4bit HuggingFace model page - third-party quality figures cited in Section 4.8. https://huggingface.co/pipenetwork/MiniMax-H3-MLX-4bit",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e98"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    300,
+    1982,
+    2250,
+    2069
+   ],
+   "reading_order": 10,
+   "text": "sawfwair/mere-run benchmark on M4 Max - third-party quality figures cited in Section 4.8. https: //github.com/sawfwair/mere-run",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e99"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    300,
+    2115,
+    2250,
+    2202
+   ],
+   "reading_order": 11,
+   "text": "Apple MLX framework documentation. https://ml-explore.github.io/mlx/build/html/index. html",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e100"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    300,
+    2247,
+    2250,
+    2285
+   ],
+   "reading_order": 12,
+   "text": "Phosphene v4.19.0 release notes. https://github.com/mrbizarro/Phosphene/releases/tag/v4.19.0",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e101"
+  }
+ ],
+ "preannotation": {
+  "tool": "docling (layout + text layer) + pix2tex (LaTeX)",
+  "version": "2.145.0",
+  "pix2tex_version": "0.1.4",
+  "date": "2026-11-16T02:39:36+00:00",
+  "options": {
+   "do_ocr": false,
+   "do_table_structure": false,
+   "do_formula_enrichment": false
+  },
+  "dpi": 300,
+  "pages_total": 10,
+  "pages_kept": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "max_pages": 0,
+  "dropped_labels": {
+   "picture": 16
+  },
+  "suspect_equations": [],
+  "status": "needs_human_correction"
+ }
+}

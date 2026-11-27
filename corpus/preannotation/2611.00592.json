@@ -1,0 +1,5680 @@
+{
+ "arxiv_id": "2611.00592",
+ "metadata": {
+  "title": "Saidzoda-Tajik-E5-Large: Fine-Tuning a 560M Embedder for Tajik Retrieval",
+  "category": "cs.CL",
+  "queried_category": "cs",
+  "date": "2026-10-31T03:41:43+00:00",
+  "link": "https://arxiv.org/abs/2611.00592"
+ },
+ "split": "train",
+ "pages": [
+  {
+   "page_num": 1,
+   "image": "2611.00592_page_1.png",
+   "width": 2480,
+   "height": 3508
+  },
+  {
+   "page_num": 2,
+   "image": "2611.00592_page_2.png",
+   "width": 2480,
+   "height": 3508
+  },
+  {
+   "page_num": 3,
+   "image": "2611.00592_page_3.png",
+   "width": 2480,
+   "height": 3508
+  },
+  {
+   "page_num": 4,
+   "image": "2611.00592_page_4.png",
+   "width": 2480,
+   "height": 3508
+  },
+  {
+   "page_num": 5,
+   "image": "2611.00592_page_5.png",
+   "width": 2480,
+   "height": 3508
+  },
+  {
+   "page_num": 6,
+   "image": "2611.00592_page_6.png",
+   "width": 2480,
+   "height": 3508
+  },
+  {
+   "page_num": 7,
+   "image": "2611.00592_page_7.png",
+   "width": 2480,
+   "height": 3508
+  },
+  {
+   "page_num": 8,
+   "image": "2611.00592_page_8.png",
+   "width": 2480,
+   "height": 3508
+  },
+  {
+   "page_num": 9,
+   "image": "2611.00592_page_9.png",
+   "width": 2480,
+   "height": 3508
+  }
+ ],
+ "entities": [
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    496,
+    333,
+    1986,
+    453
+   ],
+   "reading_order": 1,
+   "text": "Saidzoda-Tajik-E5-Large: Fine-Tuning a 560M Embedder for Tajik Retrieval",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e1"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    544,
+    529,
+    1936,
+    690
+   ],
+   "reading_order": 2,
+   "text": "Tohir Saidzoda and Nekruz Maxudov and Bedil Karimov Abubakr Abdullozoda and Amin Jalilov and Jonibek Kishvarov Rahmonali Sharipov and Mariyamkhon Shodyeva",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e2"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    516,
+    705,
+    1964,
+    804
+   ],
+   "reading_order": 3,
+   "text": "Saidzoda AI Lab, Saidzoda Engineering Company, Dushanbe, Tajikistan tohir@saidzoda.com",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e3"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    657,
+    928,
+    843,
+    972
+   ],
+   "reading_order": 4,
+   "text": "Abstract",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e4"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    364,
+    1028,
+    1141,
+    2757
+   ],
+   "reading_order": 5,
+   "text": "Finding the passage that answers a question is the first step of most practical systems built on documents, and for Tajik we found no openly described model for it. We present SaidzodaTajik-E5-Large, a Tajik text embedder built frommultilingual-e5-large-instruct (560M parameters). We asked our own Tajik language model to write questions for passages from Tajik laws, tax documents, Wikipedia and web text, and trained on 235,140 question and passage pairs for one epoch, with hard negatives chosen by another embedder and English and Russian pairs mixed in so the model would not forget those languages. On laws the model had never seen, the right passage is among the top ten results for 93.6% of questions, up from 80.2%; on tax documents, 94.5% against 82.6%. On Belebele, the one test we have that was written by people, the gain is smaller and not confirmed (92.2% to 95.2%, with touching intervals), and Russian and English do not change. On law and tax questions written in the same style as its training questions, it is tied with Giga-Embeddings-3B, a model five times its size; on Belebele the 3B and 8B models score slightly higher, and only after we finetuned them on our data are they clearly ahead. We also report what failed: training in bfloat16 broke the model, and replacing Tajik letters with similar Russian ones did not help. Our law, tax and Wikipedia test questions come from the same model that wrote the training questions, so we treat those scores as an upper limit until questions written by Tajik speakers are available.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e5"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    295,
+    2815,
+    640,
+    2860
+   ],
+   "reading_order": 6,
+   "text": "1 Introduction",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e6"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    294,
+    2908,
+    1210,
+    3230
+   ],
+   "reading_order": 7,
+   "text": "Tajik, the state language of Tajikistan, is written in a Cyrillic alphabet with six letters that Russian does not have (ғ, ¯и, қ, ¯у, ҳ, ҷ). When a citizen asks which article of a law applies to them, or a small business owner asks how a tax is calculated, a useful system first has to find the right passage",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e7"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1276,
+    932,
+    2185,
+    1084
+   ],
+   "reading_order": 8,
+   "text": "among tens of thousands. That step is done by a text embedder, a model that places a question close to the passages that answer it.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e8"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1272,
+    1102,
+    2193,
+    1762
+   ],
+   "reading_order": 9,
+   "text": "Today's multilingual embedders treat Tajik as an afterthought. They learn mostly from high-resource languages, and the tokenizer shared by multilingual E5 (Wang et al., 2024), BGE-M3 (Chen et al., 2024) and other models built on XLM-RoBERTa (Conneau et al., 2020) does not even know 4 of the 12 Tajik letters (upper and lower case): ҷ ¯И ¯У Ҷ all become the same unknown token. We found no published work on Tajik retrieval or Tajik embedders. The nearest work is on Persian (Zinvandi et al., 2025; Sarmadi et al., 2025), which is written in a different script.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e9"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1274,
+    1779,
+    2193,
+    2213
+   ],
+   "reading_order": 10,
+   "text": "What has changed is that Tajik now has open language models (Liashkov et al., 2026) and large web corpora (Arabov, 2026), and a language model that writes Tajik well can produce training questions for any passage. We used our own Tajik language model for this, and in this report we describe the embedder we trained with its questions, how we tested it, and where it still falls short.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e10"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1321,
+    2231,
+    1722,
+    2270
+   ],
+   "reading_order": 11,
+   "text": "Our contributions are:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e11"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    1276,
+    2285,
+    2193,
+    2609
+   ],
+   "reading_order": 12,
+   "text": "The model and how we made it. A 560M embedder fine-tuned for Tajik in about 56 minutes on one GPU, with every step of the recipe: how the training pairs were made, how negatives were chosen, and the settings we used (Sections 3 and 4).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e12"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    1276,
+    2624,
+    2193,
+    2947
+   ],
+   "reading_order": 13,
+   "text": "A Tajik retrieval test. Questions on laws, tax documents and Wikipedia articles that were kept out of training as whole units, scored together with the Tajik part of Belebele retrieval (Bandarkar et al., 2024; Enevoldsen et al., 2025) (Section 3).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e13"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    1276,
+    2963,
+    2185,
+    3173
+   ],
+   "reading_order": 14,
+   "text": "A fair comparison. Nine embedders from 0.3B to 8B parameters used as released, and three more fine-tuned on our pairs, all scored on the same questions (Section 5).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e14"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    1276,
+    3189,
+    2193,
+    3230
+   ],
+   "reading_order": 15,
+   "text": "What did not work. Training in bfloat16, re-",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e15"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    348,
+    311,
+    1212,
+    463
+   ],
+   "reading_order": 1,
+   "text": "placing Tajik letters with Russian ones, and mixing the trained weights back with the original weights (Section 6).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e16"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    295,
+    528,
+    666,
+    573
+   ],
+   "reading_order": 2,
+   "text": "2 RelatedWork",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e17"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    294,
+    625,
+    1212,
+    1851
+   ],
+   "reading_order": 3,
+   "text": "Multilingual text embedders. Sentence-BERT (Reimers and Gurevych, 2019) established finetuning a pretrained encoder with a contrastive objective for retrieval. E5 (Wang et al., 2022b) and its multilingual successor (Wang et al., 2024) add large-scale weakly supervised pretraining and, in the instruct variant, a task instruction on the query side. BGE-M3 (Chen et al., 2024) and mGTE (Zhang et al., 2024) are other XLM-RoBERTabased multilingual embedders. A newer group of embedders is built on decoder language models: Qwen3-Embedding (Zhang et al., 2025a), F2LLM (Zhang et al., 2025b, 2026) and the GigaEmbeddings family (Kolodin and Ianina, 2025); EmbeddingGemma (Vera et al., 2025) is a small model of this kind. We found no report of Tajik retrieval results for these models beyond the Belebele task in MMTEB. MTEB and MMTEB (Muennighoff et al., 2023; Enevoldsen et al., 2025) are the standard benchmarks; for Tajik, MMTEB includes Belebele used as retrieval, which we also use, but no domain retrieval task such as law or tax.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e18"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    295,
+    1907,
+    1213,
+    2456
+   ],
+   "reading_order": 4,
+   "text": "Contrastive training details. We use the inbatch multiple-negatives loss, building on Henderson et al. (2017), with the gradient caching of Gao et al. (2021) so that a batch of 512 fits on one GPU. Hard negatives are mined with an existing embedder and filtered with the positive-aware margin of NV-Retriever (Moreira et al., 2024) to avoid false negatives. WiSE-FT (Wortsman et al., 2021) interpolates fine-tuned and original weights to keep general ability; we test it as an ablation.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e19"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    294,
+    2511,
+    1213,
+    3230
+   ],
+   "reading_order": 5,
+   "text": "Synthetic queries. Training retrievers on queries written by a language model for existing passages goes back to InPars, Promptagator and GPL (Boni- facio et al., 2022; Dai et al., 2022; Wang et al., 2022a), and has been applied to many languages (Thakur et al., 2024). Whether test collections built with LLMs favour systems close to the generator is debated: Rahmani et al. (2024) found little such bias, while Rahmani et al. (2025) report that it dis- torts absolute scores more than system rankings. Our law, tax and Wikipedia test queries come from the same generator as our training queries, so we read their absolute values as upper bounds and rely",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e20"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1276,
+    311,
+    1972,
+    350
+   ],
+   "reading_order": 6,
+   "text": "on Belebele for an independent check.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e21"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1274,
+    398,
+    2193,
+    946
+   ],
+   "reading_order": 7,
+   "text": "Tajik and nearby languages. Tajik language technology has recently gained web corpora (Arabov, 2026), NLP resources (Arabov et al., 2026) and large language models (Liashkov et al., 2026), but we found no Tajik retrieval benchmark or embedder. Persian, the closest major language, has a benchmark (Zinvandi et al., 2025) and dedicated embedders (Sarmadi et al., 2025); it is written in the Perso-Arabic script, so these do not transfer directly.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e22"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1276,
+    1002,
+    1807,
+    1047
+   ],
+   "reading_order": 8,
+   "text": "3 Data and Benchmark",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e23"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1273,
+    1093,
+    2193,
+    1755
+   ],
+   "reading_order": 9,
+   "text": "Sources. All Tajik passages come from four collections: a corpus of Tajik laws split into 72,920 chunks, a collection of tax-code and taxguidance documents split into 23,282 chunks, Tajik Wikipedia, and cleaned Tajik web and literature text. For each passage our Tajik fine-tune of Qwen3.6-27B wrote questions that the passage answers, and a second, independent call of the model checked each question against its passage; only checked questions were kept. We use these question and passage pairs both for training and, on held-out material, for testing.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e24"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1274,
+    1802,
+    2191,
+    2520
+   ],
+   "reading_order": 10,
+   "text": "Held-out split. Before any training pair was built, we froze the test material at the level of whole units, so that no test passage and no other passage from the same unit is seen in training or used as a negative. For law, 1,978 of 19,895 laws are held out; for tax, 22 of 233 documents; for Wikipedia, 750 articles. The choice is made by the SHA-1 hash of the unit's title (about one law or document in ten and one article in twenty), and the lists are stored with the benchmark; the test corpora also contain the non-held-out passages as distractors. In addition, any training query whose normalised text equals a test query is dropped.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e25"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1276,
+    2568,
+    1448,
+    2608
+   ],
+   "reading_order": 11,
+   "text": "Test sets.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e26"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    1276,
+    2624,
+    2193,
+    2834
+   ],
+   "reading_order": 12,
+   "text": "Law: 1,000 questions on held-out laws; the corpus is all 72,920 law chunks, so the model must find the right chunk among every law, not only the held-out ones.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e27"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    1276,
+    2850,
+    2186,
+    3004
+   ],
+   "reading_order": 13,
+   "text": "Tax: 109 questions on held-out documents, over all 23,282 tax chunks. This set is small, and its intervals are wide.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e28"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    1276,
+    3019,
+    2191,
+    3117
+   ],
+   "reading_order": 14,
+   "text": "Wikipedia: 500 questions on held-out articles, over 15,351 Wikipedia passages.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e29"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    1276,
+    3132,
+    2185,
+    3230
+   ],
+   "reading_order": 15,
+   "text": "Belebele (Bandarkar et al., 2024): the 900 human-written Tajik questions, each to be",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e30"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    294,
+    856,
+    1205,
+    941
+   ],
+   "reading_order": 1,
+   "text": "Table 1: Training pairs by domain, as counted by the training run. Replay pairs use in-batch negatives only.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e31"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    338,
+    316,
+    458,
+    348
+   ],
+   "reading_order": 2,
+   "text": "Domain",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e32"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    848,
+    316,
+    1162,
+    348
+   ],
+   "reading_order": 3,
+   "text": "Pairs With negative",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e33"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    338,
+    381,
+    476,
+    413
+   ],
+   "reading_order": 4,
+   "text": "Tajik law",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e34"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    819,
+    381,
+    922,
+    413
+   ],
+   "reading_order": 5,
+   "text": "52,758",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e35"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1059,
+    381,
+    1162,
+    413
+   ],
+   "reading_order": 6,
+   "text": "40,259",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e36"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    338,
+    422,
+    469,
+    454
+   ],
+   "reading_order": 7,
+   "text": "Tajik tax",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e37"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    838,
+    422,
+    922,
+    454
+   ],
+   "reading_order": 8,
+   "text": "1,033",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e38"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1106,
+    422,
+    1162,
+    454
+   ],
+   "reading_order": 9,
+   "text": "875",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e39"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    338,
+    464,
+    577,
+    496
+   ],
+   "reading_order": 10,
+   "text": "Tajik Wikipedia",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e40"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    819,
+    464,
+    922,
+    496
+   ],
+   "reading_order": 11,
+   "text": "21,123",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e41"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1059,
+    464,
+    1162,
+    496
+   ],
+   "reading_order": 12,
+   "text": "20,374",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e42"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    338,
+    505,
+    693,
+    537
+   ],
+   "reading_order": 13,
+   "text": "Tajik web and literature",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e43"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    819,
+    505,
+    922,
+    537
+   ],
+   "reading_order": 14,
+   "text": "59,985",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e44"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1059,
+    505,
+    1162,
+    537
+   ],
+   "reading_order": 15,
+   "text": "39,140",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e45"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    338,
+    547,
+    922,
+    579
+   ],
+   "reading_order": 16,
+   "text": "Customer service (synthetic) 15,744",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e46"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1078,
+    547,
+    1162,
+    579
+   ],
+   "reading_order": 17,
+   "text": "6,313",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e47"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    338,
+    611,
+    643,
+    643
+   ],
+   "reading_order": 18,
+   "text": "English replay (NQ)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e48"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    819,
+    611,
+    922,
+    643
+   ],
+   "reading_order": 19,
+   "text": "49,987",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e49"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1117,
+    611,
+    1162,
+    643
+   ],
+   "reading_order": 20,
+   "text": "n/a",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e50"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    338,
+    653,
+    737,
+    685
+   ],
+   "reading_order": 21,
+   "text": "Russian replay (MIRACL)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e51"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    838,
+    653,
+    922,
+    685
+   ],
+   "reading_order": 22,
+   "text": "4,664",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e52"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1117,
+    653,
+    1162,
+    685
+   ],
+   "reading_order": 23,
+   "text": "n/a",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e53"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    338,
+    694,
+    719,
+    726
+   ],
+   "reading_order": 24,
+   "text": "Russian replay (HNP set)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e54"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    819,
+    694,
+    922,
+    726
+   ],
+   "reading_order": 25,
+   "text": "29,846",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e55"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1117,
+    694,
+    1162,
+    726
+   ],
+   "reading_order": 26,
+   "text": "n/a",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e56"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    338,
+    758,
+    414,
+    790
+   ],
+   "reading_order": 27,
+   "text": "Total",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e57"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    801,
+    758,
+    922,
+    790
+   ],
+   "reading_order": 28,
+   "text": "235,140",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e58"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1041,
+    758,
+    1162,
+    790
+   ],
+   "reading_order": 29,
+   "text": "106,961",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e59"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    331,
+    1048,
+    1213,
+    1482
+   ],
+   "reading_order": 30,
+   "text": "matched with its own passage among the 488 distinct passages, as in the Belebele retrieval task of MMTEB (Enevoldsen et al., 2025), except that we report recall rather than nDCG. This is the only test set not produced by our generator. The Russian and English versions of the same set (900 questions each) check that the other languages are not lost.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e60"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    294,
+    1500,
+    1212,
+    2104
+   ],
+   "reading_order": 31,
+   "text": "The main metric is recall@10, the share of questions whose gold passage is among the ten nearest passages; we also report recall@1. Each recall comes with a 95% bootstrap interval over questions (1,000 resamples); the passages are held fixed, which matters for Belebele, where several questions share a passage. All models are scored with the same script (sentence-transformers 5.7), in bfloat16, with each model's own query instruction, and with its document instruction for passages where the model defines one.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e61"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    292,
+    2152,
+    1212,
+    2983
+   ],
+   "reading_order": 32,
+   "text": "Training pairs. Table 1 lists the training pairs by domain. The Tajik pairs come from the same generator on non-held-out material. A further 15,744 pairs teach the model to map short customerservice requests to topic descriptions; the requests were written by a language model in a simulation of our own customer-service line, and this set is not released. To keep the other languages, 36% of the pairs are replay: English Natural Questions (Kwiatkowski et al., 2019), Russian MIRACL (Zhang et al., 2023) and the Russian hardnegative set ru-HNP. The Russian MIRACL replay is smaller than planned (4,664 pairs) because rows with a repeated query are removed when the pairs are built.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e62"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    295,
+    3041,
+    711,
+    3085
+   ],
+   "reading_order": 33,
+   "text": "4 Training Recipe",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e63"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    295,
+    3132,
+    1212,
+    3230
+   ],
+   "reading_order": 34,
+   "text": "Starting model. We start from multilingual- e5-large-instruct (Wang et al., 2024), an XLM-",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e64"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1272,
+    311,
+    2193,
+    858
+   ],
+   "reading_order": 35,
+   "text": "RoBERTa-large encoder (24 layers, hidden size 1,024, vocabulary 250,002). We chose it in a first round in which it had the best mean recall among five small embedders (Table 3 shows all of them); that round used the same law and tax test sets re- ported here, plus an in-house customer-service set. The query instruction of the original model (“Given a web search query, retrieve relevant passages that answer the query”) is kept on the query side in training and at use time.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e65"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1272,
+    914,
+    2193,
+    1520
+   ],
+   "reading_order": 36,
+   "text": "Hard negatives. For every in-domain pair we searched the passage pool of its domain with BGEM3 and took one negative at random from ranks 10 to 50, under three conditions: it comes from a different law, document or article than the positive, it is not the positive text, and its score is below 0.95 times the score of the positive (Moreira et al., 2024). 106,961 pairs (71% of the in-domain pairs) received a negative; for the rest no candidate met all three conditions, and they train with in-batch negatives only, as do all replay pairs.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e66"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1274,
+    1575,
+    2193,
+    2632
+   ],
+   "reading_order": 37,
+   "text": "Loss and settings. We train with the cached multiple-negatives ranking loss of sentencetransformers (in-batch negatives plus the mined negative, gradient caching with mini-batches of 64, scale 20), with a global batch of 512 on one H100 GPU. Each batch is drawn from a single domain, so all in-batch negatives are in the same domain as the positive; domains are sampled in proportion to their size, and a batch never contains the same text twice. The learning rate is 2 × 10-5 with a linear schedule and 5% warm-up, for one epoch (466 steps, slightly more than the number of pairs divided by 512 because batches are filled per domain; about 56 minutes), with sequences up to 512 tokens and seed 42. Training runs in fp32 with TF32 matrix multiplication; bfloat16 failed (Section 6). The training loss falls from 4.60 at step 10 to a mean of 0.43 over the last five logged steps (Figure 1).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e67"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1276,
+    2697,
+    1505,
+    2742
+   ],
+   "reading_order": 38,
+   "text": "5 Results",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e68"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1274,
+    2794,
+    2193,
+    3230
+   ],
+   "reading_order": 39,
+   "text": "Gains over the starting model. Table 2 compares Saidzoda-Tajik-E5-Large with the model it was trained from. The clearest gain is on law: recall@10 rises from 80.2 to 93.6 (+13.4 points), and the 95% intervals, [77.6, 82.6] and [92.0, 95.1], do not overlap. Tax rises by +11.9 points; with only 109 questions the intervals meet at their ends, so we read this as a likely but not certain gain.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e69"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    294,
+    916,
+    2185,
+    1051
+   ],
+   "reading_order": 1,
+   "text": "Table 2: Recall@10 (top block, with 95% bootstrap intervals) and recall@1 (bottom block) in percent, for the starting model and our fine-tuned model. Change is in percentage points. Law, tax and Wikipedia queries were written by an LLM on held-out documents; only the Belebele sets are human-written.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e70"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    724,
+    316,
+    978,
+    348
+   ],
+   "reading_order": 2,
+   "text": "Test set (queries)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e71"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1221,
+    316,
+    1332,
+    348
+   ],
+   "reading_order": 3,
+   "text": "e5 base",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e72"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1520,
+    316,
+    1757,
+    348
+   ],
+   "reading_order": 4,
+   "text": "Ours Change",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e73"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    724,
+    381,
+    908,
+    413
+   ],
+   "reading_order": 5,
+   "text": "Law (1,000)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e74"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1122,
+    381,
+    1757,
+    413
+   ],
+   "reading_order": 6,
+   "text": "80.2 [77.6, 82.6] 93.6 [92.0, 95.1] +13.4",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e75"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    724,
+    422,
+    869,
+    454
+   ],
+   "reading_order": 7,
+   "text": "Tax (109)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e76"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1122,
+    422,
+    1757,
+    454
+   ],
+   "reading_order": 8,
+   "text": "82.6 [75.2, 89.9] 94.5 [89.9, 98.2] +11.9",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e77"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    724,
+    464,
+    968,
+    496
+   ],
+   "reading_order": 9,
+   "text": "Wikipedia (500)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e78"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1122,
+    464,
+    1593,
+    496
+   ],
+   "reading_order": 10,
+   "text": "96.4 [94.8, 97.8] 97.4 [96.0, 98.6]",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e79"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1689,
+    464,
+    1757,
+    496
+   ],
+   "reading_order": 11,
+   "text": "+1.0",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e80"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    724,
+    505,
+    1030,
+    537
+   ],
+   "reading_order": 12,
+   "text": "Belebele Tajik (900)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e81"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1122,
+    505,
+    1593,
+    537
+   ],
+   "reading_order": 13,
+   "text": "92.2 [90.4, 93.9] 95.2 [93.9, 96.6]",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e82"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1689,
+    505,
+    1757,
+    537
+   ],
+   "reading_order": 14,
+   "text": "+3.0",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e83"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    724,
+    547,
+    1593,
+    579
+   ],
+   "reading_order": 15,
+   "text": "Belebele Russian (900) 97.9 [96.8, 98.8] 98.6 [97.8, 99.2]",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e84"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1689,
+    547,
+    1757,
+    579
+   ],
+   "reading_order": 16,
+   "text": "+0.7",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e85"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    724,
+    588,
+    1593,
+    620
+   ],
+   "reading_order": 17,
+   "text": "Belebele English (900) 98.9 [98.2, 99.6] 98.9 [98.1, 99.6]",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e86"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1689,
+    588,
+    1757,
+    620
+   ],
+   "reading_order": 18,
+   "text": "+0.0",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e87"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    724,
+    652,
+    872,
+    684
+   ],
+   "reading_order": 19,
+   "text": "Recall@1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e88"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    724,
+    694,
+    790,
+    726
+   ],
+   "reading_order": 20,
+   "text": "Law",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e89"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1267,
+    694,
+    1332,
+    726
+   ],
+   "reading_order": 21,
+   "text": "52.0",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e90"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1527,
+    694,
+    1757,
+    726
+   ],
+   "reading_order": 22,
+   "text": "68.8 +16.8",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e91"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    724,
+    736,
+    779,
+    768
+   ],
+   "reading_order": 23,
+   "text": "Tax",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e92"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1267,
+    736,
+    1332,
+    768
+   ],
+   "reading_order": 24,
+   "text": "43.1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e93"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1527,
+    736,
+    1757,
+    768
+   ],
+   "reading_order": 25,
+   "text": "58.7 +15.6",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e94"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    724,
+    777,
+    878,
+    809
+   ],
+   "reading_order": 26,
+   "text": "Wikipedia",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e95"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1267,
+    777,
+    1332,
+    809
+   ],
+   "reading_order": 27,
+   "text": "89.4",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e96"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1527,
+    777,
+    1593,
+    809
+   ],
+   "reading_order": 28,
+   "text": "93.2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e97"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1689,
+    777,
+    1757,
+    809
+   ],
+   "reading_order": 29,
+   "text": "+3.8",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e98"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    724,
+    819,
+    940,
+    851
+   ],
+   "reading_order": 30,
+   "text": "Belebele Tajik",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e99"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1267,
+    819,
+    1332,
+    851
+   ],
+   "reading_order": 31,
+   "text": "79.1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e100"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1527,
+    819,
+    1593,
+    851
+   ],
+   "reading_order": 32,
+   "text": "83.6",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e101"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1689,
+    819,
+    1757,
+    851
+   ],
+   "reading_order": 33,
+   "text": "+4.4",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e102"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    294,
+    2132,
+    1205,
+    2367
+   ],
+   "reading_order": 34,
+   "text": "Figure 1: Top: training loss of Saidzoda-Tajik-E5-Large (logged every 10 steps). Bottom: two short test runs with the same settings; in bfloat16 the logged loss drops to exactly zero at step 8 and stays there, in fp32 it does not.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e103"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    293,
+    2500,
+    1213,
+    2764
+   ],
+   "reading_order": 35,
+   "text": "Wikipedia, which the starting model already handles well, changes by +1.0 point, within the noise. We repeat that these three sets were produced by the same generator as the training queries, so their absolute values are optimistic.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e104"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    294,
+    2795,
+    1213,
+    3230
+   ],
+   "reading_order": 36,
+   "text": "On Belebele Tajik, which is human-written and was not used to build any training pair, recall@10 rises by +3.0 points and recall@1 by +4.4 points. The recall@10 intervals touch ([90.4, 93.9] and [93.9, 96.6]), and we did not store per-question ranks, so we cannot run a paired test. As with tax, we read this as a likely small gain rather than a confirmed one, and it is much smaller than on our",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e105"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1276,
+    1157,
+    2185,
+    1365
+   ],
+   "reading_order": 37,
+   "text": "own sets. Russian and English are unchanged (97.9 to 98.6 and 98.9 to 98.9). We did not train without replay, so we cannot say how much of this is due to the replay pairs.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e106"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1274,
+    1385,
+    2193,
+    1875
+   ],
+   "reading_order": 38,
+   "text": "The same pairs and settings applied to BGE-M3 give similar gains on law (+14.0) and tax (+13.8) and a larger one on Belebele Tajik (+8.4 points, with intervals that do not overlap), while Russian and English fall by less than one point (Table 3). The recipe is therefore not tied to one starting model; BGE-M3 starts lower than E5 and ends slightly lower, though not by more than the intervals on law and tax.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e107"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1274,
+    1928,
+    2193,
+    3042
+   ],
+   "reading_order": 39,
+   "text": "Comparison with other embedders. Table 3 places the model among nine embedders used as released and three more trained on our pairs. Used as released, the small embedders are weak on Tajik law: EmbeddingGemma-300M reaches 49.3 and Qwen3-Embedding-0.6B 35.9, even though their tokenizers cover every Tajik letter. Size alone does not fix this: Qwen3-Embedding-8B reaches 76.3 on law [73.7, 78.9], well below our 93.6. The strongest model used as released is Giga-Embeddings-instruct-3B 1 : on law (92.2, [90.5, 93.8]) and tax (89.9) its intervals overlap ours, so the two are tied there. On Belebele Tajik it scores higher than ours (97.1 against 95.2), as does Qwen3-Embedding-8B (96.8), but the intervals overlap ([96.0, 98.2] and [95.7, 97.9] against [93.9, 96.6]), so we cannot call this a difference. The comparison also favours our model on law and tax, because its training questions share the style of the test questions and the other models' did not.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e108"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1321,
+    3061,
+    2185,
+    3100
+   ],
+   "reading_order": 40,
+   "text": "When the two large models are fine-tuned on",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e109"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    294,
+    1290,
+    1213,
+    2232
+   ],
+   "reading_order": 1,
+   "text": "our pairs with LoRA (on 40% of the pairs, because of their training cost), Giga-Embeddings-3B gives the best law, tax and Wikipedia scores in the table and Qwen3-Embedding-8B the best Belebele score. This comparison is like for like, since all three models saw the same kind of questions. On law and tax their intervals overlap ours; on Belebele both are clearly ahead ([96.8, 98.7] and [97.3, 99.1]). In short, the tuned 560M model is as good as models 5 to 14 times larger on the in-domain Tajik tasks, and a larger model trained the same way is better at the human-written reading questions. At one query at a time, Saidzoda-Tajik-E5-Large needed about 12 ms per query on an H100 and the 3B and 8B models about 35 to 38 ms; these timings were taken on a shared machine and vary, so we give them only as a rough guide.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e110"
+  },
+  {
+   "type": "text_block",
+   "subtype": "footnote",
+   "bbox": [
+    1276,
+    3147,
+    2185,
+    3228
+   ],
+   "reading_order": 41,
+   "text": "1 ai-sage/Giga-Embeddings-instruct-3B-0826 on the Hugging Face Hub.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e111"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    294,
+    999,
+    2185,
+    1184
+   ],
+   "reading_order": 2,
+   "text": "Table 3: Recall@10 (percent) of every embedder we scored on the same frozen test sets. Bold marks the highest value in each column, not a significant difference. Rows above the line are used as released; rows below were trained on our pairs (the LoRA runs used 40% of them). Belebele Russian and English check that the other languages are not lost.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e112"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    378,
+    316,
+    476,
+    348
+   ],
+   "reading_order": 3,
+   "text": "Model",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e113"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    889,
+    316,
+    953,
+    348
+   ],
+   "reading_order": 4,
+   "text": "Size",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e114"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1174,
+    316,
+    2102,
+    348
+   ],
+   "reading_order": 5,
+   "text": "Used as Law Tax Wiki Bel. tg Bel. ru Bel. en",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e115"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    378,
+    381,
+    979,
+    413
+   ],
+   "reading_order": 6,
+   "text": "EmbeddingGemma-300M 0.31B",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e116"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1153,
+    381,
+    1645,
+    413
+   ],
+   "reading_order": 7,
+   "text": "zero-shot 49.3 45.9 89.6",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e117"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1729,
+    381,
+    1795,
+    413
+   ],
+   "reading_order": 8,
+   "text": "69.8",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e118"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1881,
+    381,
+    1946,
+    413
+   ],
+   "reading_order": 9,
+   "text": "98.6",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e119"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2037,
+    381,
+    2102,
+    413
+   ],
+   "reading_order": 10,
+   "text": "99.2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e120"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    378,
+    422,
+    698,
+    454
+   ],
+   "reading_order": 11,
+   "text": "gte-multilingual-base",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e121"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    889,
+    422,
+    979,
+    454
+   ],
+   "reading_order": 12,
+   "text": "0.31B",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e122"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1153,
+    422,
+    1645,
+    454
+   ],
+   "reading_order": 13,
+   "text": "zero-shot 62.2 66.1 92.0",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e123"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1729,
+    422,
+    1795,
+    454
+   ],
+   "reading_order": 14,
+   "text": "81.3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e124"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1881,
+    422,
+    1946,
+    454
+   ],
+   "reading_order": 15,
+   "text": "97.3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e125"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2037,
+    422,
+    2102,
+    454
+   ],
+   "reading_order": 16,
+   "text": "98.8",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e126"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    378,
+    464,
+    755,
+    496
+   ],
+   "reading_order": 17,
+   "text": "Qwen3-Embedding-0.6B",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e127"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    889,
+    464,
+    960,
+    496
+   ],
+   "reading_order": 18,
+   "text": "0.6B",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e128"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1153,
+    464,
+    1645,
+    496
+   ],
+   "reading_order": 19,
+   "text": "zero-shot 35.9 51.4 86.6",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e129"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1729,
+    464,
+    1795,
+    496
+   ],
+   "reading_order": 20,
+   "text": "66.1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e130"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1881,
+    464,
+    1946,
+    496
+   ],
+   "reading_order": 21,
+   "text": "97.7",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e131"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2037,
+    464,
+    2102,
+    496
+   ],
+   "reading_order": 22,
+   "text": "98.9",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e132"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    378,
+    505,
+    517,
+    537
+   ],
+   "reading_order": 23,
+   "text": "BGE-M3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e133"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    889,
+    505,
+    979,
+    537
+   ],
+   "reading_order": 24,
+   "text": "0.57B",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e134"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1153,
+    505,
+    1645,
+    537
+   ],
+   "reading_order": 25,
+   "text": "zero-shot 77.6 78.9 95.0",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e135"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1729,
+    505,
+    1795,
+    537
+   ],
+   "reading_order": 26,
+   "text": "83.8",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e136"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1881,
+    505,
+    1946,
+    537
+   ],
+   "reading_order": 27,
+   "text": "98.9",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e137"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2037,
+    505,
+    2102,
+    537
+   ],
+   "reading_order": 28,
+   "text": "99.0",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e138"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    378,
+    547,
+    979,
+    579
+   ],
+   "reading_order": 29,
+   "text": "multilingual-e5-large-instruct 0.56B",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e139"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1153,
+    547,
+    1645,
+    579
+   ],
+   "reading_order": 30,
+   "text": "zero-shot 80.2 82.6 96.4",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e140"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1729,
+    547,
+    1795,
+    579
+   ],
+   "reading_order": 31,
+   "text": "92.2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e141"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1881,
+    547,
+    1946,
+    579
+   ],
+   "reading_order": 32,
+   "text": "97.9",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e142"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2037,
+    547,
+    2102,
+    579
+   ],
+   "reading_order": 33,
+   "text": "98.9",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e143"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    378,
+    588,
+    602,
+    620
+   ],
+   "reading_order": 34,
+   "text": "F2LLM-v2-4B",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e144"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    889,
+    588,
+    932,
+    620
+   ],
+   "reading_order": 35,
+   "text": "4B",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e145"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1153,
+    588,
+    1645,
+    620
+   ],
+   "reading_order": 36,
+   "text": "zero-shot 69.7 69.7 94.8",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e146"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1729,
+    588,
+    1795,
+    620
+   ],
+   "reading_order": 37,
+   "text": "94.0",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e147"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1881,
+    588,
+    1946,
+    620
+   ],
+   "reading_order": 38,
+   "text": "98.3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e148"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2037,
+    588,
+    2102,
+    620
+   ],
+   "reading_order": 39,
+   "text": "99.0",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e149"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    378,
+    630,
+    727,
+    662
+   ],
+   "reading_order": 40,
+   "text": "Qwen3-Embedding-4B",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e150"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    889,
+    630,
+    932,
+    662
+   ],
+   "reading_order": 41,
+   "text": "4B",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e151"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1153,
+    630,
+    1645,
+    662
+   ],
+   "reading_order": 42,
+   "text": "zero-shot 76.4 77.1 95.4",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e152"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1729,
+    630,
+    1795,
+    662
+   ],
+   "reading_order": 43,
+   "text": "88.8",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e153"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1881,
+    630,
+    1946,
+    662
+   ],
+   "reading_order": 44,
+   "text": "99.0",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e154"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2037,
+    630,
+    2102,
+    662
+   ],
+   "reading_order": 45,
+   "text": "99.1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e155"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    378,
+    671,
+    932,
+    703
+   ],
+   "reading_order": 46,
+   "text": "Giga-Embeddings-instruct-3B 3B",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e156"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1153,
+    671,
+    1645,
+    703
+   ],
+   "reading_order": 47,
+   "text": "zero-shot 92.2 89.9 98.6",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e157"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1729,
+    671,
+    1795,
+    703
+   ],
+   "reading_order": 48,
+   "text": "97.1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e158"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1881,
+    671,
+    1946,
+    703
+   ],
+   "reading_order": 49,
+   "text": "98.8",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e159"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2037,
+    671,
+    2102,
+    703
+   ],
+   "reading_order": 50,
+   "text": "98.9",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e160"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    378,
+    713,
+    727,
+    745
+   ],
+   "reading_order": 51,
+   "text": "Qwen3-Embedding-8B",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e161"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    889,
+    713,
+    932,
+    745
+   ],
+   "reading_order": 52,
+   "text": "8B",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e162"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1153,
+    713,
+    1645,
+    745
+   ],
+   "reading_order": 53,
+   "text": "zero-shot 76.3 83.5 96.4",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e163"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1729,
+    713,
+    1795,
+    745
+   ],
+   "reading_order": 54,
+   "text": "96.8",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e164"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1881,
+    713,
+    1946,
+    745
+   ],
+   "reading_order": 55,
+   "text": "99.7",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e165"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2037,
+    713,
+    2102,
+    745
+   ],
+   "reading_order": 56,
+   "text": "99.8",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e166"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    378,
+    777,
+    713,
+    809
+   ],
+   "reading_order": 57,
+   "text": "BGE-M3, same recipe",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e167"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    889,
+    777,
+    979,
+    809
+   ],
+   "reading_order": 58,
+   "text": "0.57B",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e168"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1187,
+    777,
+    1645,
+    809
+   ],
+   "reading_order": 59,
+   "text": "full FT 91.6 92.7 97.2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e169"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1729,
+    777,
+    1795,
+    809
+   ],
+   "reading_order": 60,
+   "text": "92.2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e170"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1881,
+    777,
+    1946,
+    809
+   ],
+   "reading_order": 61,
+   "text": "98.1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e171"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2037,
+    777,
+    2102,
+    809
+   ],
+   "reading_order": 62,
+   "text": "98.1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e172"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    378,
+    817,
+    1645,
+    851
+   ],
+   "reading_order": 63,
+   "text": "Giga-Embeddings-3B, LoRA 3B LoRA, 40% pairs 94.6 96.3 99.0",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e173"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1729,
+    819,
+    1795,
+    851
+   ],
+   "reading_order": 64,
+   "text": "97.8",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e174"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1881,
+    819,
+    1946,
+    851
+   ],
+   "reading_order": 65,
+   "text": "99.3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e175"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2037,
+    819,
+    2102,
+    851
+   ],
+   "reading_order": 66,
+   "text": "99.2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e176"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    378,
+    860,
+    1645,
+    892
+   ],
+   "reading_order": 67,
+   "text": "Qwen3-Embedding-8B, LoRA 8B LoRA, 40% pairs 92.8 92.7 97.2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e177"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1729,
+    859,
+    1795,
+    892
+   ],
+   "reading_order": 68,
+   "text": "98.2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e178"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1881,
+    859,
+    1946,
+    892
+   ],
+   "reading_order": 69,
+   "text": "99.7",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e179"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2037,
+    859,
+    2102,
+    892
+   ],
+   "reading_order": 70,
+   "text": "99.8",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e180"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    378,
+    902,
+    691,
+    934
+   ],
+   "reading_order": 71,
+   "text": "Ours (e5, fine-tuned)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e181"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    889,
+    902,
+    979,
+    934
+   ],
+   "reading_order": 72,
+   "text": "0.56B",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e182"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1187,
+    902,
+    1645,
+    934
+   ],
+   "reading_order": 73,
+   "text": "full FT 93.6 94.5 97.4",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e183"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1729,
+    902,
+    1795,
+    934
+   ],
+   "reading_order": 74,
+   "text": "95.2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e184"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1881,
+    902,
+    1946,
+    934
+   ],
+   "reading_order": 75,
+   "text": "98.6",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e185"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2037,
+    902,
+    2102,
+    934
+   ],
+   "reading_order": 76,
+   "text": "98.9",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e186"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    294,
+    2275,
+    1212,
+    2655
+   ],
+   "reading_order": 77,
+   "text": "Other Central Asian languages. Although we trained on Tajik only, recall@1 on Belebele Kazakh, Uzbek and Kyrgyz also moved slightly upward (Kazakh 82.4 to 85.4, Uzbek 86.0 to 86.6, Kyrgyz 84.4 to 85.7). We note this as an observation and make no claim of transfer; we did not test whether these changes are larger than the noise.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e187"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    295,
+    2707,
+    802,
+    2751
+   ],
+   "reading_order": 78,
+   "text": "6 What Did Not Work",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e188"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    294,
+    2794,
+    1213,
+    3230
+   ],
+   "reading_order": 79,
+   "text": "bfloat16 training collapsed for these models. Our first test runs used bfloat16. In two short test runs of a few dozen steps, one with the loss scale (inverse temperature) at 33.3 and one at 20, the value used later, the logged loss fell to exactly zero at step 8 and stayed there (Figure 1); the same settings in fp32 trained normally. A loss of exactly zero in a contrastive objective is not a real value.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e189"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1274,
+    1834,
+    2192,
+    1970
+   ],
+   "reading_order": 80,
+   "text": "Table 4: Recall@10 (percent) for the variants we tried. Folding maps the Tajik letters ҷ, ¯и, ¯у (and capitals) to the Russian letters ч, и, у before encoding.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e190"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1295,
+    1408,
+    1327
+   ],
+   "reading_order": 81,
+   "text": "Variant",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e191"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1758,
+    1295,
+    2211,
+    1327
+   ],
+   "reading_order": 82,
+   "text": "Law Tax Wiki Bel. tg",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e192"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1359,
+    1411,
+    1391
+   ],
+   "reading_order": 83,
+   "text": "e5 base",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e193"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1758,
+    1359,
+    2062,
+    1391
+   ],
+   "reading_order": 84,
+   "text": "80.2 82.6 96.4",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e194"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2146,
+    1359,
+    2211,
+    1391
+   ],
+   "reading_order": 85,
+   "text": "92.2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e195"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1400,
+    1626,
+    1433
+   ],
+   "reading_order": 86,
+   "text": "e5 base, letters folded",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e196"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1758,
+    1400,
+    2062,
+    1433
+   ],
+   "reading_order": 87,
+   "text": "78.0 78.9 96.2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e197"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2146,
+    1400,
+    2211,
+    1433
+   ],
+   "reading_order": 88,
+   "text": "92.0",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e198"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1465,
+    1517,
+    1497
+   ],
+   "reading_order": 89,
+   "text": "Ours, step 300",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e199"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1758,
+    1465,
+    2062,
+    1497
+   ],
+   "reading_order": 90,
+   "text": "93.6 95.4 97.0",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e200"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2146,
+    1465,
+    2211,
+    1497
+   ],
+   "reading_order": 91,
+   "text": "95.7",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e201"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1506,
+    1517,
+    1538
+   ],
+   "reading_order": 92,
+   "text": "Ours, step 400",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e202"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1758,
+    1506,
+    2062,
+    1538
+   ],
+   "reading_order": 93,
+   "text": "93.5 94.5 97.4",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e203"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2146,
+    1506,
+    2211,
+    1538
+   ],
+   "reading_order": 94,
+   "text": "96.1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e204"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1548,
+    1618,
+    1580
+   ],
+   "reading_order": 95,
+   "text": "Ours, final (step 466)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e205"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1758,
+    1548,
+    2062,
+    1580
+   ],
+   "reading_order": 96,
+   "text": "93.6 94.5 97.4",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e206"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2146,
+    1548,
+    2211,
+    1580
+   ],
+   "reading_order": 97,
+   "text": "95.2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e207"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1589,
+    2062,
+    1621
+   ],
+   "reading_order": 98,
+   "text": "WiSE, 0.7 tuned + 0.3 base 93.2 92.7 97.2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e208"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2146,
+    1589,
+    2211,
+    1621
+   ],
+   "reading_order": 99,
+   "text": "95.3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e209"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1631,
+    2062,
+    1663
+   ],
+   "reading_order": 100,
+   "text": "WiSE, 0.5 tuned + 0.5 base 92.1 91.7 96.8",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e210"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2146,
+    1631,
+    2211,
+    1663
+   ],
+   "reading_order": 101,
+   "text": "95.1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e211"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1695,
+    1440,
+    1727
+   ],
+   "reading_order": 102,
+   "text": "BGE-M3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e212"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1758,
+    1695,
+    2062,
+    1727
+   ],
+   "reading_order": 103,
+   "text": "77.6 78.9 95.0",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e213"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2146,
+    1695,
+    2211,
+    1727
+   ],
+   "reading_order": 104,
+   "text": "83.8",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e214"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1737,
+    1654,
+    1769
+   ],
+   "reading_order": 105,
+   "text": "BGE-M3, letters folded",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e215"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1758,
+    1737,
+    2062,
+    1769
+   ],
+   "reading_order": 106,
+   "text": "76.8 77.1 95.2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e216"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2146,
+    1737,
+    2211,
+    1769
+   ],
+   "reading_order": 107,
+   "text": "82.9",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e217"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1274,
+    2079,
+    2193,
+    2627
+   ],
+   "reading_order": 108,
+   "text": "The run log shows a non-finite gradient norm one step earlier, and we believe the training framework reports the resulting non-finite losses as zero; we did not confirm this further, but the weights of the bfloat16 run were no longer usable. We did not see this with the two decoder-based embedders, which we trained with LoRA in bfloat16 without problems. We therefore trained the XLM-RoBERTabased embedders in fp32 and recommend checking the loss of the first steps before any long run.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e218"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1274,
+    2681,
+    2193,
+    3230
+   ],
+   "reading_order": 109,
+   "text": "Folding Tajik letters did not help. Because the tokenizer reads ҷ ¯И ¯У Ҷ as unknown, we tried replacing Tajik letters with their Russian look-alikes before encoding, at test time and without retraining: ҷ to ч, and also ¯и to и and ¯у to у, whose lower-case forms the tokenizer does know, with their capitals. This made both XLM-RoBERTabased models slightly worse (Table 4): the mean recall@10 over law, tax, Wikipedia and Belebele went from 87.8 to 86.3 for E5 and from 83.8 to",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e219"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    294,
+    311,
+    1212,
+    633
+   ],
+   "reading_order": 1,
+   "text": "83.0 for BGE-M3. The differences are small and we did not test them, but folding did not help in this setting, and we keep the original spelling. We did not test why the folded text scores lower; one possibility is that folded words coincide with unrelated Russian words.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e220"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    295,
+    684,
+    1213,
+    725
+   ],
+   "reading_order": 2,
+   "text": "Weight interpolation and earlier checkpoints.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e221"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    294,
+    742,
+    1212,
+    1177
+   ],
+   "reading_order": 3,
+   "text": "Averaging the fine-tuned weights with the original ones (Wortsman et al., 2021) at 0.7 and 0.5 gave slightly lower law and tax recall, within the intervals, and left Belebele, Russian and English where they were (Table 4), so we saw no benefit. Checkpoints at steps 300 and 400 score within noise of the final model on every set. We did not run a second epoch.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e222"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    295,
+    1237,
+    530,
+    1282
+   ],
+   "reading_order": 4,
+   "text": "7 Release",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e223"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    294,
+    1331,
+    1211,
+    1993
+   ],
+   "reading_order": 5,
+   "text": "What we release. The model is on the Hugging Face Hub as Tohirju/Saidzoda-Tajik-E5-Large, in sentence-transformers format, together with the training log and the result files behind the scores in this report. Access is given on request: the repository is public, and each request is approved by us. The training pairs, the code and the full test questions are available on request; Table 5 shows examples of the test questions. The customer-service pairs used in training are not released.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e224"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    294,
+    2044,
+    1212,
+    2537
+   ],
+   "reading_order": 6,
+   "text": "Licence. The starting model, multilingual-e5large-instruct, is released under the MIT licence, and its notice is kept with our weights. Our fine-tuned model is offered under the Saidzoda model licence: organisations with revenue need a paid licence, while startups and individuals without revenue may use it free of charge until they earn from it. Access requests go through ai.saidzoda.com/access.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e225"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    295,
+    2588,
+    1212,
+    2911
+   ],
+   "reading_order": 7,
+   "text": "How to use it. Load the model with sentencetransformers, put the original query instruction in front of each question, encode the passages without an instruction, and rank passages by cosine similarity. The model was trained and tested with inputs of up to 512 tokens.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e226"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    294,
+    2963,
+    1212,
+    3230
+   ],
+   "reading_order": 8,
+   "text": "Intended use. The model is meant for finding Tajik passages that answer a Tajik question, for example as the first step of a question-answering system over laws or official documents. The re- trieved text should be checked before an answer",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e227"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1276,
+    311,
+    2193,
+    463
+   ],
+   "reading_order": 9,
+   "text": "reaches a user. Its training included short customer- service requests, but we do not report a test on spoken or informal Tajik.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e228"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1276,
+    532,
+    1588,
+    577
+   ],
+   "reading_order": 10,
+   "text": "8 Conclusion",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e229"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1274,
+    634,
+    2186,
+    1463
+   ],
+   "reading_order": 11,
+   "text": "A single epoch of training on questions written by our own Tajik language model turned a 560M multilingual embedder into a Tajik search model that finds the right law or tax passage much more often than before, probably does slightly better on questions written by people, and keeps its Russian and English. On our in-domain Tajik tests it is tied with models several times its size, which matters for anyone who has to run it on a single modest server; a larger model trained the same way is better on general reading questions. The most useful next step is not more training but a set of questions written by Tajik speakers about real laws and tax rules, which will show how much of the gain holds outside our generated tests.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e230"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1276,
+    1532,
+    1522,
+    1577
+   ],
+   "reading_order": 12,
+   "text": "Limitations",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e231"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1276,
+    1632,
+    2193,
+    1673
+   ],
+   "reading_order": 13,
+   "text": "Same generator for training and test queries.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e232"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1274,
+    1690,
+    2193,
+    2238
+   ],
+   "reading_order": 14,
+   "text": "The law, tax and Wikipedia questions in both training and test were written by the same model, on disjoint laws, documents and articles. A retriever can learn the style of the generator's questions, so these scores are upper bounds. Belebele is independent, but it consists of reading-comprehension questions about short news and travel texts, not the questions people ask about laws. A set of questions written by Tajik speakers about our law and tax collections is the most important missing evaluation.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e233"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1272,
+    2298,
+    2191,
+    2677
+   ],
+   "reading_order": 15,
+   "text": "Statistics. The intervals are per-model bootstrap intervals; we did not store per-question ranks and so could not run paired tests. The tax set has only 109 questions. Each configuration was trained once, with one seed. The starting model was chosen on the same law and tax test sets that we report, which slightly favours it in Table 3.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e234"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1274,
+    2737,
+    2193,
+    3230
+   ],
+   "reading_order": 16,
+   "text": "Unequal comparisons. The two larger models were fine-tuned with LoRA on 40% of the pairs, in bfloat16, while our model was fully fine-tuned on all pairs in fp32. Their results are a lower bound on what those models can reach with our data. Their LoRA adapters had rank 32 and alpha 64 on all attention and feed-forward projections, with a learning rate of 10-4 . Latencies were measured on a shared GPU and are only indicative.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e235"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    295,
+    310,
+    1205,
+    633
+   ],
+   "reading_order": 1,
+   "text": "Scope. We tested retrieval only, not reranking or end-to-end question answering, and only text up to 512 tokens. The customer-service training pairs come from a simulation and are not released, so that part of the training data cannot be reproduced by others.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e236"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    295,
+    685,
+    720,
+    730
+   ],
+   "reading_order": 2,
+   "text": "Use of AI Assistants",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e237"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    293,
+    775,
+    1212,
+    1491
+   ],
+   "reading_order": 3,
+   "text": "We used AI assistants (Anthropic Claude models) to write data-processing, training and analysis scripts, to search for and check references, and to draft parts of the text. The training questions were generated by our own Tajik language model, as described in Section 3. The authors designed the study, ran the training, checked every number against the recorded files, and take full responsibility for the content. Every number in this report is generated by a script from logged files, and each reference was checked against its arXiv, ACL Anthology or DOI record. AI assistants are not authors.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e238"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    295,
+    1544,
+    707,
+    1588
+   ],
+   "reading_order": 4,
+   "text": "Acknowledgements",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e239"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    293,
+    1633,
+    1212,
+    1785
+   ],
+   "reading_order": 5,
+   "text": "We thank NVIDIA for access to the NVIDIA Inception programme, through which the training compute for this work was provided.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e240"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    295,
+    1891,
+    527,
+    1935
+   ],
+   "reading_order": 6,
+   "text": "References",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e241"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    295,
+    1969,
+    1205,
+    2142
+   ],
+   "reading_order": 7,
+   "text": "Mullosharaf K. Arabov. 2026. Benchmarking Parameter-Efficient Fine-Tuning of Large Language Models for Low-Resource Tajik Text Generation with the Tajik Web Corpus. Preprint, arXiv:2605.03742.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e242"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    295,
+    2184,
+    1212,
+    2356
+   ],
+   "reading_order": 8,
+   "text": "Mullosharif K. Arabov, Karomatullo Habibullozoda, and Nurali Shirinov. 2026. TajikNLP: An OpenSource Toolkit for Comprehensive Text Processing of Tajik (Cyrillic Script). Preprint, arXiv:2605.04583.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e243"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    295,
+    2398,
+    1212,
+    2845
+   ],
+   "reading_order": 9,
+   "text": "Lucas Bandarkar, Davis Liang, Benjamin Muller, Mikel Artetxe, Satya Narayan Shukla, Donald Husa, Naman Goyal, Abhinandan Krishnan, Luke Zettlemoyer, and Madian Khabsa. 2024. The belebele benchmark: a parallel reading comprehension dataset in 122 language variants. In Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers), pages 749-775, Bangkok, Thailand. Association for Computational Linguistics.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e244"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    295,
+    2887,
+    1212,
+    3060
+   ],
+   "reading_order": 10,
+   "text": "Luiz Bonifacio, Hugo Abonizio, Marzieh Fadaee, and Rodrigo Nogueira. 2022. InPars: Data Augmentation for Information Retrieval using Large Language Models. arXiv:2202.05144. Preprint, arXiv:2202.05144.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e245"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    295,
+    3102,
+    1212,
+    3229
+   ],
+   "reading_order": 11,
+   "text": "Jianlyu Chen, Shitao Xiao, Peitian Zhang, Kun Luo, Defu Lian, and Zheng Liu. 2024. M3Embedding: Multi-Linguality, Multi-Functionality,",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e246"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1321,
+    314,
+    2192,
+    532
+   ],
+   "reading_order": 12,
+   "text": "Multi-Granularity Text Embeddings Through SelfKnowledge Distillation. In Findings of the Association for Computational Linguistics: ACL 2024, pages 2318-2335, Bangkok, Thailand. Association for Computational Linguistics. ArXiv:2402.03216.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e247"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1276,
+    577,
+    2192,
+    978
+   ],
+   "reading_order": 13,
+   "text": "Alexis Conneau, Kartikay Khandelwal, Naman Goyal, Vishrav Chaudhary, Guillaume Wenzek, Francisco Guzmán, Edouard Grave, Myle Ott, Luke Zettlemoyer, and Veselin Stoyanov. 2020. Unsupervised Cross-lingual Representation Learning at Scale. In Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics, pages 84408451, Online. Association for Computational Linguistics.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e248"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1276,
+    1022,
+    2192,
+    1241
+   ],
+   "reading_order": 14,
+   "text": "Zhuyun Dai, Vincent Y. Zhao, Ji Ma, Yi Luan, Jianmo Ni, Jing Lu, Anton Bakalov, Kelvin Guu, Keith B. Hall, and Ming-Wei Chang. 2022. Promptagator: Few-shot Dense Retrieval From 8 Examples. arXiv:2209.11755. Preprint, arXiv:2209.11755.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e249"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1276,
+    1285,
+    2192,
+    1686
+   ],
+   "reading_order": 15,
+   "text": "Kenneth Enevoldsen, Isaac Chung, Imene Kerboua, Márton Kardos, Ashwin Mathur, David Stap, Jay Gala, Wissam Siblini, Dominik Krzemi´nski, Genta Indra Winata, Saba Sturua, Saiteja Utpala, Mathieu Ciancone, Marion Schaeffer, Gabriel Sequeira, Diganta Misra, Shreeya Dhakal, Jonathan Rystrøm, Roman Solomatin, et al. 2025. MMTEB: Massive Multilingual Text Embedding Benchmark. arXiv:2502.13595. Preprint, arXiv:2502.13595.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e250"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1276,
+    1731,
+    2192,
+    1903
+   ],
+   "reading_order": 16,
+   "text": "Luyu Gao, Yunyi Zhang, Jiawei Han, and Jamie Callan. 2021. Scaling Deep Contrastive Learning Batch Size under Memory Limited Setup. arXiv:2101.06983. Preprint, arXiv:2101.06983.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e251"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1276,
+    1948,
+    2192,
+    2212
+   ],
+   "reading_order": 17,
+   "text": "Matthew Henderson, Rami Al-Rfou, Brian Strope, Yun-hsuan Sung, Laszlo Lukacs, Ruiqi Guo, Sanjiv Kumar, Balint Miklos, and Ray Kurzweil. 2017. Efficient Natural Language Response Suggestion for Smart Reply. arXiv:1705.00652. Preprint, arXiv:1705.00652.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e252"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1276,
+    2256,
+    2192,
+    2520
+   ],
+   "reading_order": 18,
+   "text": "Egor Kolodin and Anastasia Ianina. 2025. GigaEmbeddings - Efficient Russian Language Embedding Model. In Proceedings of the 10th Workshop on Slavic Natural Language Processing (Slavic NLP 2025), pages 17-24, Vienna, Austria. Association for Computational Linguistics.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e253"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1276,
+    2565,
+    2192,
+    2966
+   ],
+   "reading_order": 19,
+   "text": "Tom Kwiatkowski, Jennimaria Palomaki, Olivia Redfield, Michael Collins, Ankur Parikh, Chris Alberti, Danielle Epstein, Illia Polosukhin, Jacob Devlin, Kenton Lee, Kristina Toutanova, Llion Jones, Matthew Kelcey, Ming-Wei Chang, Andrew M. Dai, Jakob Uszkoreit, Quoc Le, and Slav Petrov. 2019. Natural Questions: A Benchmark for Question Answering Research. Transactions of the Association for Computational Linguistics, 7:452-466.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e254"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1276,
+    3010,
+    2192,
+    3229
+   ],
+   "reading_order": 20,
+   "text": "Stanislav Liashkov, Haitz Sáez de Ocáriz Borde, Azizjon Azimi, Khushbakht Shoymardonov, Shuhratjon Khalilbekov, and Bonu Boboeva. 2026. Soro: A Lightweight Foundation Model and Chatbot for Tajik. Preprint, arXiv:2605.27379.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e255"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    295,
+    314,
+    1212,
+    532
+   ],
+   "reading_order": 1,
+   "text": "Gabriel de Souza P. Moreira, Radek Osmulski, Mengyao Xu, Ronay Ak, Benedikt Schifferer, and Even Oldridge. 2024. NV-Retriever: Improving text embedding models with effective hard-negative mining. arXiv:2407.15831. Preprint, arXiv:2407.15831.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e256"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    295,
+    582,
+    1212,
+    892
+   ],
+   "reading_order": 2,
+   "text": "Niklas Muennighoff, Nouamane Tazi, Loic Magne, and Nils Reimers. 2023. MTEB: Massive Text Embedding Benchmark. In Proceedings of the 17th Conference of the European Chapter of the Association for Computational Linguistics, pages 2014-2037, Dubrovnik, Croatia. Association for Computational Linguistics.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e257"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    295,
+    942,
+    1212,
+    1115
+   ],
+   "reading_order": 3,
+   "text": "Hossein A. Rahmani, Nick Craswell, Emine Yilmaz, Bhaskar Mitra, and Daniel Campos. 2024. Synthetic Test Collections for Retrieval Evaluation. arXiv:2405.07767. Preprint, arXiv:2405.07767.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e258"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    295,
+    1165,
+    1212,
+    1338
+   ],
+   "reading_order": 4,
+   "text": "Hossein A. Rahmani, Varsha Ramineni, Emine Yilmaz, Nick Craswell, and Bhaskar Mitra. 2025. Towards Understanding Bias in Synthetic Data for Evaluation. arXiv:2506.10301. Preprint, arXiv:2506.10301.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e259"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    295,
+    1388,
+    1212,
+    1743
+   ],
+   "reading_order": 5,
+   "text": "Nils Reimers and Iryna Gurevych. 2019. SentenceBERT: Sentence Embeddings using Siamese BERTNetworks. In Proceedings of the 2019 Conference on Empirical Methods in Natural Language Processing and the 9th International Joint Conference on Natural Language Processing (EMNLP-IJCNLP), pages 3982-3992, Hong Kong, China. Association for Computational Linguistics.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e260"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    295,
+    1794,
+    1210,
+    1966
+   ],
+   "reading_order": 6,
+   "text": "Mehran Sarmadi, Morteza Alikhani, Erfan Zinvandi, and Zahra Pourbahman. 2025. Hakim: Farsi Text Embedding Model. arXiv:2505.08435. Preprint, arXiv:2505.08435.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e261"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    295,
+    2017,
+    1212,
+    2463
+   ],
+   "reading_order": 7,
+   "text": "Nandan Thakur, Jianmo Ni, Gustavo Hernandez Abrego, John Wieting, Jimmy Lin, and Daniel Cer. 2024. Leveraging LLMs for Synthesizing Training Data Across Many Languages in Multilingual Dense Retrieval. In Proceedings of the 2024 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies (Volume 1: Long Papers), pages 7699-7724, Mexico City, Mexico. Association for Computational Linguistics.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e262"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    295,
+    2514,
+    1212,
+    2915
+   ],
+   "reading_order": 8,
+   "text": "Henrique Schechter Vera, Sahil Dua, Biao Zhang, Daniel Salz, Ryan Mullins, Sindhu Raghuram Panyam, Sara Smoot, Iftekhar Naim, Joe Zou, Feiyang Chen, Daniel Cer, Alice Lisak, Min Choi, Lucas Gonzalez, Omar Sanseviero, Glenn Cameron, Ian Ballantyne, Kat Black, Kaifeng Chen, and 70 others. 2025. EmbeddingGemma: Powerful and Lightweight Text Representations. arXiv:2509.20354. Preprint, arXiv:2509.20354.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e263"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    295,
+    2965,
+    1212,
+    3228
+   ],
+   "reading_order": 9,
+   "text": "Kexin Wang, Nandan Thakur, Nils Reimers, and Iryna Gurevych. 2022a. GPL: Generative Pseudo Labeling for Unsupervised Domain Adaptation of Dense Retrieval. In Proceedings of the 2022 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e264"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1319,
+    313,
+    2192,
+    441
+   ],
+   "reading_order": 10,
+   "text": "Technologies, pages 2345-2360, Seattle, United States. Association for Computational Linguistics. ArXiv:2112.07577.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e265"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1276,
+    483,
+    2192,
+    701
+   ],
+   "reading_order": 11,
+   "text": "Liang Wang, Nan Yang, Xiaolong Huang, Binxing Jiao, Linjun Yang, Daxin Jiang, Rangan Majumder, and Furu Wei. 2022b. Text Embeddings by Weakly-Supervised Contrastive Pre-training. arXiv:2212.03533. Preprint, arXiv:2212.03533.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e266"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1276,
+    744,
+    2192,
+    916
+   ],
+   "reading_order": 12,
+   "text": "Liang Wang, Nan Yang, Xiaolong Huang, Linjun Yang, Rangan Majumder, and Furu Wei. 2024. Multilingual E5 Text Embeddings: A Technical Report. arXiv:2402.05672. Preprint, arXiv:2402.05672.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e267"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1276,
+    958,
+    2192,
+    1222
+   ],
+   "reading_order": 13,
+   "text": "Mitchell Wortsman, Gabriel Ilharco, Jong Wook Kim, Mike Li, Simon Kornblith, Rebecca Roelofs, Raphael Gontijo-Lopes, Hannaneh Hajishirzi, Ali Farhadi, Hongseok Namkoong, and Ludwig Schmidt. 2021. Robust fine-tuning of zero-shot models. arXiv:2109.01903. Preprint, arXiv:2109.01903.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e268"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1276,
+    1265,
+    2192,
+    1711
+   ],
+   "reading_order": 14,
+   "text": "Xin Zhang, Yanzhao Zhang, Dingkun Long, Wen Xie, Ziqi Dai, Jialong Tang, Huan Lin, Baosong Yang, Pengjun Xie, Fei Huang, Meishan Zhang, Wenjie Li, and Min Zhang. 2024. mGTE: Generalized LongContext Text Representation and Reranking Models for Multilingual Text Retrieval. In Proceedings of the 2024 Conference on Empirical Methods in Natural Language Processing: Industry Track, pages 13931412, Miami, Florida, US. Association for Computational Linguistics. ArXiv:2407.19669.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e269"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1276,
+    1753,
+    2192,
+    2063
+   ],
+   "reading_order": 15,
+   "text": "Xinyu Zhang, Nandan Thakur, Odunayo Ogundepo, Ehsan Kamalloo, David Alfonso-Hermelo, Xiaoguang Li, Qun Liu, Mehdi Rezagholizadeh, and Jimmy Lin. 2023. MIRACL: A Multilingual Retrieval Dataset Covering 18 Diverse Languages. Transactions of the Association for Computational Linguistics, 11:1114-1131.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e270"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1276,
+    2105,
+    2192,
+    2369
+   ],
+   "reading_order": 16,
+   "text": "Yanzhao Zhang, Mingxin Li, Dingkun Long, Xin Zhang, Huan Lin, Baosong Yang, Pengjun Xie, An Yang, Dayiheng Liu, Junyang Lin, Fei Huang, and Jingren Zhou. 2025a. Qwen3 Embedding: Advancing Text Embedding and Reranking Through Foundation Models. arXiv:2506.05176. Preprint, arXiv:2506.05176.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e271"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1276,
+    2411,
+    2192,
+    2630
+   ],
+   "reading_order": 17,
+   "text": "Ziyin Zhang, Zihan Liao, Hang Yu, Peng Di, and Rui Wang. 2025b. F2LLM Technical Report: Matching SOTA Embedding Performance with 6 Million Open-Source Data. arXiv:2510.02294. Preprint, arXiv:2510.02294.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e272"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1276,
+    2672,
+    2192,
+    2845
+   ],
+   "reading_order": 18,
+   "text": "Ziyin Zhang, Zihan Liao, Hang Yu, Peng Di, and Rui Wang. 2026. F2LLM-v2: Inclusive, Performant, and Efficient Embeddings for a Multilingual World. arXiv:2603.19223. Preprint, arXiv:2603.19223.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e273"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1276,
+    2887,
+    2192,
+    3105
+   ],
+   "reading_order": 19,
+   "text": "Erfan Zinvandi, Morteza Alikhani, Mehran Sarmadi, Zahra Pourbahman, Sepehr Arvin, Reza Kazemi, and Arash Amini. 2025. FaMTEB: Massive Text Embedding Benchmark in Persian Language. arXiv:2502.11571. Preprint, arXiv:2502.11571.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e274"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1276,
+    3148,
+    1872,
+    3192
+   ],
+   "reading_order": 20,
+   "text": "A Example Test Questions",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e275"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    294,
+    2065,
+    2190,
+    2250
+   ],
+   "reading_order": 1,
+   "text": "Table 5: Example test questions from the frozen law, tax and Wikipedia sets, exactly as written by the generator, without editing. The English glosses are ours. The law collection holds Tajik laws and codes, including the Tax Code; the tax collection holds tax-service orders, decrees and declaration forms. The full sets are available on request.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e276"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    348,
+    1280,
+    396,
+    1312
+   ],
+   "reading_order": 2,
+   "text": "Set",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e277"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    552,
+    1280,
+    797,
+    1312
+   ],
+   "reading_order": 3,
+   "text": "Question (Tajik)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e278"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1414,
+    1280,
+    1615,
+    1312
+   ],
+   "reading_order": 4,
+   "text": "English gloss",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e279"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    348,
+    1343,
+    1364,
+    1377
+   ],
+   "reading_order": 5,
+   "text": "Law Мувофиқи моддаи 43-и Кодекси",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e280"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    552,
+    1385,
+    1364,
+    1418
+   ],
+   "reading_order": 6,
+   "text": "андози Тоҷикистон, объектҳои муоинаи",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e281"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    551,
+    1426,
+    1044,
+    1460
+   ],
+   "reading_order": 7,
+   "text": "хронометраж¯и кадомҳоянд?",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e282"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1414,
+    1345,
+    2137,
+    1377
+   ],
+   "reading_order": 8,
+   "text": "Under Article 43 of the Tax Code of Tajikistan,",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e283"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1413,
+    1386,
+    2132,
+    1418
+   ],
+   "reading_order": 9,
+   "text": "what are the objects of a timekeeping inspection?",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e284"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    348,
+    1469,
+    414,
+    1501
+   ],
+   "reading_order": 10,
+   "text": "Law",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e285"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    550,
+    1468,
+    1364,
+    1501
+   ],
+   "reading_order": 11,
+   "text": "Тибқи Моддаи 346-и Кодекси андози",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e286"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    552,
+    1509,
+    1364,
+    1542
+   ],
+   "reading_order": 12,
+   "text": "Ҷумҳурии Тоҷикистон, манбаи андоз ч¯и",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e287"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    552,
+    1551,
+    1065,
+    1584
+   ],
+   "reading_order": 13,
+   "text": "тавр муайян карда мешавад?",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e288"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1414,
+    1469,
+    2132,
+    1501
+   ],
+   "reading_order": 14,
+   "text": "Under Article 346 of the Tax Code, how is the",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e289"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1414,
+    1511,
+    1730,
+    1543
+   ],
+   "reading_order": 15,
+   "text": "tax base determined?",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e290"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    348,
+    1594,
+    403,
+    1626
+   ],
+   "reading_order": 16,
+   "text": "Tax",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e291"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    552,
+    1592,
+    1364,
+    1625
+   ],
+   "reading_order": 17,
+   "text": "Муқаррароти Кодекси одоби касбии мақомоти",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e292"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    552,
+    1634,
+    1364,
+    1667
+   ],
+   "reading_order": 18,
+   "text": "андоз ба кадом категорияи кормандон татбиқ",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e293"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    552,
+    1675,
+    728,
+    1709
+   ],
+   "reading_order": 19,
+   "text": "мегардад?",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e294"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1413,
+    1594,
+    2133,
+    1626
+   ],
+   "reading_order": 20,
+   "text": "To which categories of staff do the rules of the tax",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e295"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1414,
+    1635,
+    2102,
+    1667
+   ],
+   "reading_order": 21,
+   "text": "authorities' code of professional ethics apply?",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e296"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    348,
+    1718,
+    403,
+    1750
+   ],
+   "reading_order": 22,
+   "text": "Tax",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e297"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    552,
+    1717,
+    1364,
+    1750
+   ],
+   "reading_order": 23,
+   "text": "Корманди андоз бояд ч¯и гуна амал кунад, то",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e298"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    552,
+    1758,
+    1333,
+    1792
+   ],
+   "reading_order": 24,
+   "text": "ба ошкоркунии сирри давлат¯и роҳ надиҳад?",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e299"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1414,
+    1718,
+    2132,
+    1750
+   ],
+   "reading_order": 25,
+   "text": "How must a tax officer act so as not to disclose",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e300"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1414,
+    1760,
+    1610,
+    1792
+   ],
+   "reading_order": 26,
+   "text": "state secrets?",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e301"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    348,
+    1800,
+    1364,
+    1833
+   ],
+   "reading_order": 27,
+   "text": "Wikipedia Дар замони Имперотурии Юан ҳокимияти",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e302"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    552,
+    1842,
+    1364,
+    1874
+   ],
+   "reading_order": 28,
+   "text": "имперотур¯и дар ҳар як вилоят аз ҷониби",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e303"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    552,
+    1883,
+    1295,
+    1916
+   ],
+   "reading_order": 29,
+   "text": "кадом намояндагон ташкил карда мешуд?",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e304"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1414,
+    1801,
+    2139,
+    1833
+   ],
+   "reading_order": 30,
+   "text": "In the Yuan Empire, which representatives exer-",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e305"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1414,
+    1843,
+    2041,
+    1875
+   ],
+   "reading_order": 31,
+   "text": "cised imperial authority in each province?",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e306"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    348,
+    1925,
+    1364,
+    1958
+   ],
+   "reading_order": 32,
+   "text": "Wikipedia Чаро дар интихоботи соли 1924 Ҳизби Милл¯и",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e307"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    552,
+    1966,
+    1144,
+    1999
+   ],
+   "reading_order": 33,
+   "text": "ва ҳизби Меҳнат¯и пир¯уз шуданд?",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e308"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1413,
+    1926,
+    2134,
+    1958
+   ],
+   "reading_order": 34,
+   "text": "Why did the National Party and the Labour Party",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e309"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1413,
+    1967,
+    1752,
+    1999
+   ],
+   "reading_order": 35,
+   "text": "win the 1924 election?",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e310"
+  }
+ ],
+ "preannotation": {
+  "tool": "docling (layout + text layer) + pix2tex (LaTeX)",
+  "version": "2.145.0",
+  "pix2tex_version": "0.1.4",
+  "date": "2026-11-16T02:25:46+00:00",
+  "options": {
+   "do_ocr": false,
+   "do_table_structure": false,
+   "do_formula_enrichment": false
+  },
+  "dpi": 300,
+  "pages_total": 9,
+  "pages_kept": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "max_pages": 0,
+  "dropped_labels": {
+   "table": 5,
+   "picture": 1
+  },
+  "suspect_equations": [],
+  "status": "needs_human_correction"
+ }
+}

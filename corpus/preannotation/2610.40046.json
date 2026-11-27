@@ -1,0 +1,5205 @@
+{
+ "arxiv_id": "2610.40046",
+ "metadata": {
+  "title": "EPC-RawDC: Equivariant Physics Constrained 3D Diffusion with Raw Data Consistency for CBCT to CT Image Synthesis",
+  "category": "cs.CV",
+  "queried_category": "physics",
+  "date": "2026-10-29T13:42:56+00:00",
+  "link": "https://arxiv.org/abs/2610.40046"
+ },
+ "split": "train",
+ "pages": [
+  {
+   "page_num": 1,
+   "image": "2610.40046_page_1.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 2,
+   "image": "2610.40046_page_2.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 3,
+   "image": "2610.40046_page_3.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 4,
+   "image": "2610.40046_page_4.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 5,
+   "image": "2610.40046_page_5.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 6,
+   "image": "2610.40046_page_6.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 7,
+   "image": "2610.40046_page_7.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 8,
+   "image": "2610.40046_page_8.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 9,
+   "image": "2610.40046_page_9.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 10,
+   "image": "2610.40046_page_10.png",
+   "width": 2550,
+   "height": 3300
+  }
+ ],
+ "entities": [
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    220,
+    255,
+    2330,
+    573
+   ],
+   "reading_order": 1,
+   "text": "EPC-RawDC: Equivariant Physics Constrained 3D Diffusion with Raw Data Consistency for CBCT to CT Image Synthesis",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e1"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    770,
+    620,
+    1667,
+    659
+   ],
+   "reading_order": 2,
+   "text": "Alzahra Altalib, Chunhui Li, Alessandro Perelli",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e2"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    203,
+    840,
+    1256,
+    2119
+   ],
+   "reading_order": 3,
+   "text": "Abstract-Cone beam computed tomography (CBCT) is widely used for image guided and adaptive radiotherapy, but scatter, noise, reconstruction artifacts, and inaccurate Hounsfield units limit its quantitative use. Recent diffusion approaches for CBCT to CT synthesis remain largely image driven, with limited use of the underlying acquisition physics. We propose EPCRawDC, a conditional 3D latent diffusion framework that combines volumetric generative modeling with two complementary constraints derived from the same scanner specific CBCT forward model. First, geometry equivariant projection constraint exploits the rotational equivariance of the CBCT forward operator by supervising the synthesized CT through correspondingly transformed reference projections. Second, raw data consistency uses noisy projection measurements of the individual acquisition as scan specific supervision during training. The framework was evaluated on two independent clinical cohorts with distinct scanner geometries and projection sources. For JUST, the physics constraints used measured clinical raw CBCT projections acquired with an Elekta system, whereas for SynthRAD2025 the projection data were simulated from the reference CT using a Varian geometry with Poisson photon statistics. EPCRawDC achieved an SSIM of 0.97 in both cohorts and improved PSNR over DDPM by 2.66 dB on SynthRAD2025 and 2.10 dB on JUST, while reducing mean MAE by 20.3% and 19.0%, respectively. On SynthRAD2025, projection consistency and equivariant errors were reduced by 55.0% and 41.4% relative to DDPM. These results demonstrate that combining a volumetric diffusion prior with scanner geometry and scan specific projection measurements improves quantitative CBCT to CT synthesis across both simulated and measured projection domains. Code available: https://github.com/ALZAHRAALTALIB/EPC-RawDC.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e3"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2151,
+    1256,
+    2267
+   ],
+   "reading_order": 4,
+   "text": "Index Terms-CBCT to CT Image Synthesis, Conditional Diffusion models, Equivariant Imaging, Physics consistent optimization, head and neck, Radiotherapy",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e4"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    565,
+    2351,
+    889,
+    2387
+   ],
+   "reading_order": 5,
+   "text": "I. INTRODUCTION",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e5"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    203,
+    2415,
+    1251,
+    2550
+   ],
+   "reading_order": 6,
+   "text": "Cone beam computed tomography (CBCT) is widely used for image guidance and adaptive radiotherapy because it provides volumetric information directly at the treatment position. Its",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e6"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2601,
+    1250,
+    2704
+   ],
+   "reading_order": 7,
+   "text": "This work involved human subjects in its research. All ethical and experimental procedures for the JUST dataset were approved with protocol Mar2026/191-38 at King Abdullah University Hospital (Jordan).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e7"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2713,
+    1252,
+    2816
+   ],
+   "reading_order": 8,
+   "text": "A. Altalib was supported by the Jordan University of Science and Technology PhD scholarship and A. Perelli by the Royal Academy of Engineering / Leverhulme Trust Research Fellowship LTRF-2324-20-160.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e8"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2825,
+    1250,
+    2891
+   ],
+   "reading_order": 9,
+   "text": "A. Altalib and C. Li are with the Faculty of Science, Engineering and Business, University of Dundee, DD1 4HN, UK.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e9"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2899,
+    1251,
+    2965
+   ],
+   "reading_order": 10,
+   "text": "A. Altalib is with the Faculty of Applied Medical Sciences, Jordan University of Science and Technology, Irbid, 21410, Jordan",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e10"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2974,
+    1254,
+    3040
+   ],
+   "reading_order": 11,
+   "text": "A. Perelli is with the School of Cardiovascular and Metabolic Health, University of Glasgow, G12 8TA (UK).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e11"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    201,
+    3049,
+    724,
+    3077
+   ],
+   "reading_order": 12,
+   "text": "Corresponding author: Alzahra Altalib",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e12"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1298,
+    839,
+    2353,
+    1572
+   ],
+   "reading_order": 13,
+   "text": "quantitative use, however, remains limited by scatter, beam hardening, photon noise, truncation, detector effects, and reconstruction artifacts. These degradations reduce soft tissue contrast and disturb the relationship between reconstructed intensity and tissue attenuation, resulting in inaccurate Hounsfield units (HU) and limiting applications such as dose calculation and online treatment adaptation. Synthetic CT (sCT) generation from CBCT has therefore become an important approach for obtaining CT like quantitative information from daily treatment imaging. The SynthRAD2025 challenge demonstrated substantial progress in this area using large multicenter datasets, while also showing that image similarity alone does not necessarily predict dosimetric accuracy [1]. This motivates methods that preserve image quality while incorporating stronger knowledge of the underlying acquisition process.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e13"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1586,
+    2353,
+    2569
+   ],
+   "reading_order": 14,
+   "text": "Early learning based CBCT to CT methods relied primarily on convolutional networks and generative adversarial models. Cycle consistent architectures enabled unpaired image translation and substantially improved HU accuracy over uncorrected CBCT [2], while more recent approaches have incorporated transformer architectures, anatomical constraints, and uncertainty estimation [3]. Diffusion models have subsequently emerged as a powerful alternative because of their stable denoising objective and ability to model complex conditional image distributions. Peng et al. demonstrated conditional denoising diffusion for CBCT based CT generation with improved image quality and HU fidelity [4]. More recent studies have explored anatomical guidance, frequency information, patient adaptation, latent representations, and external clinical validation [5]. 3D latent diffusion has also been investigated for volumetric CBCT to CT synthesis [6], while multicenter conditional diffusion studies have shown the feasibility of validation across independent clinical populations [7]. Consequently, neither latent diffusion nor multicenter evaluation alone constitutes the principal novelty of the present work.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e14"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2583,
+    2353,
+    3116
+   ],
+   "reading_order": 15,
+   "text": "Despite these advances, most CBCT to CT synthesis methods remain predominantly image driven. A generated CT can be anatomically plausible and visually realistic without necessarily satisfying the physical relationships imposed by the CBCT acquisition system or remaining compatible with the projection measurements from which the input CBCT was reconstructed. Latent diffusion provides an efficient mechanism for modeling complete three dimensional volumes [8], but the learned gener- ative prior alone does not guarantee consistency with scanner geometry or patient specific measurements. This limitation is particularly relevant to CBCT, where the acquisition trajectory",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e15"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    241,
+    1250,
+    327
+   ],
+   "reading_order": 1,
+   "text": "and forward projection model provide strong physical structure that is known independently of the training data.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e16"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    343,
+    1257,
+    1076
+   ],
+   "reading_order": 2,
+   "text": "Equivariance provides one mechanism for incorporating this information. Equivariant imaging demonstrated that symmetries of an imaging operator can constrain learned inverse problems beyond conventional image domain objectives [9]. In CBCT to CT synthesis, EqDiff-CT introduced rotational equivariance at the network representation level [10]. Our previous EPC-3DDiff framework instead derived a projection domain constraint from the rotational equivariance of the CBCT acquisition operator [11]. An in plane rotation of the three dimensional object about the scanner axis produces a corresponding angular displacement of its projections. EPC-3D-Diff used this scanner derived transformation law to construct geometry transformed projection supervision within a conditional three dimensional latent diffusion model, rather than generic image domain rotation augmentation.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e17"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1091,
+    1255,
+    1824
+   ],
+   "reading_order": 3,
+   "text": "The geometry derived term in EPC-3D-Diff uses a noise free reference projection transformed according to the deterministic symmetry of the scanner operator; it does not incorporate the noisy projection realization measured for an individual scan. The present work addresses this limitation by introducing raw data consistency (RawDC). Both terms use the same scanner specific forward model, but RawDC adds patient and scan specific measurement supervision that is absent from the geometry transformed reference projection term. The acquired photon counts originate from Poisson statistics, while the RawDC objective uses the corresponding post-log quadratic Gaussian approximation developed in Section II-A. Importantly, the implemented forward model preserves scanner specificity by evaluating projections at the native detector resolution of the corresponding acquisition system.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e18"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    204,
+    1917,
+    898,
+    1952
+   ],
+   "reading_order": 4,
+   "text": "A. Positioning Against Existing Methods",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e19"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1986,
+    1257,
+    2569
+   ],
+   "reading_order": 5,
+   "text": "Existing CBCT to CT synthesis methods based on GANs, transformers, and conditional diffusion primarily learn image domain mappings [2]-[5] and volumetric latent diffusion improves the efficiency of three dimensional modeling [6]. Projection consistency has also been incorporated into tomographic reconstruction methods [12], [13], but these approaches reconstruct images directly from projection data rather than perform conditional CBCT to CT synthesis. EPC-RawDC combines a volumetric latent diffusion prior, geometry transformed projection supervision derived from scanner equivariance, and scan specific raw projection consistency within a single synthesis framework.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e20"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    203,
+    2585,
+    1250,
+    2770
+   ],
+   "reading_order": 6,
+   "text": "Relative to EqDiff and EPC-3D-Diff [10], [11], the present work introduces scan specific raw data consistency that directly constrains the synthesized CT using the projection measurements of the corresponding acquisition.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e21"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    204,
+    2862,
+    593,
+    2898
+   ],
+   "reading_order": 7,
+   "text": "B. Main Contributions",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e22"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2931,
+    1251,
+    3116
+   ],
+   "reading_order": 8,
+   "text": "The principal novelty of EPC-RawDC is the integration of an equivariance derived projection constraint with scan specific raw projection consistency within a common acquisition CBCT forward model for the conditional 3D latent diffusion.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e23"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    241,
+    2353,
+    925
+   ],
+   "reading_order": 9,
+   "text": "The contributions are threefold. First, we formulate conditional 3D latent diffusion for volumetric CBCT to CT synthesis. Second, we impose geometry transformed projection supervision using the physical relationship between object rotation and projection angle shift induced by the scanner operator. Third, RawDC constrains the predicted CT during training using the projection measurements of the corresponding acquisition. Both physics terms use the same acquisition faithful forward operator while encoding complementary reference geometry and scan specific measurement information. The framework is evaluated on independent datasets with distinct scanner geometries using controlled ablations of volumetric diffusion, geometry derived projection supervision, and raw data consistency.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e24"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    944,
+    2346,
+    1179
+   ],
+   "reading_order": 10,
+   "text": "Together, these contributions establish EPC-RawDC as a measurement grounded generative framework in which the sCT is constrained jointly by the learned CT distribution, the known scanner geometry, and the projection measurements of the individual acquisition.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e25"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1509,
+    1290,
+    2137,
+    1325
+   ],
+   "reading_order": 11,
+   "text": "II. PHYSICS BASED FORMULATION",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e26"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1300,
+    1381,
+    2142,
+    1417
+   ],
+   "reading_order": 12,
+   "text": "A. Statistical CT and CBCT Measurement Model",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e27"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1457,
+    2353,
+    1696
+   ],
+   "reading_order": 13,
+   "text": "Following the notation of EPC-3D-Diff, let xr denote the attenuation volume and Ar the corresponding X-ray forward operator, with r ∈ {0, c} indicating CT and CBCT, respectively. Under the Beer-Lambert model, the detected photon counts are modeled as",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e28"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1480,
+    1756,
+    2349,
+    1800
+   ],
+   "reading_order": 14,
+   "text": null,
+   "latex": "\\mathbf{p}_{r}\\mid\\mathbf{x}_{r}\\sim\\mathrm{Poisson}\\left(\\mathbf{1}_{r}\\left(\\hat{\\bf x}\\right)\\mathrm{exp}(-\\mathbf{A}_{r}\\mathbf{x}_{r})\\right),",
+   "eq_number": "(1)",
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e29"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1298,
+    1855,
+    2346,
+    1945
+   ],
+   "reading_order": 15,
+   "text": "where Ir denotes the incident photon fluence and ⊙ denotes elementwise multiplication. After logarithmic normalization,",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e30"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1632,
+    2004,
+    2349,
+    2049
+   ],
+   "reading_order": 16,
+   "text": null,
+   "latex": "{\\bf y}_{r}\\stackrel{\\_}{=}-\\L_{0}^{\\mathrm{os}}(\\bf p,\\otimes\\L_{r}^{})\\,,\\qquad\\L^{\\L}\\qquad\\L^{\\L}\\qquad\\L^{\\L}\\qquad\\L^{\\L}",
+   "eq_number": "(2)",
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e31"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1298,
+    2106,
+    2346,
+    2293
+   ],
+   "reading_order": 17,
+   "text": "where ⊘ denotes elementwise division. For sufficiently high photon counts, applying the Gaussian approximation to the Poisson distribution together with a first order approximation of the logarithmic transform gives",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e32"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1479,
+    2352,
+    2349,
+    2397
+   ],
+   "reading_order": 18,
+   "text": null,
+   "latex": "{\\bf y}_{r}\\approx{\\bf A}_{r}{\\bf x}_{r}+{\\bf n}_{r},\\qquad{\\bf n}_{r}\\sim\\mathcal{N}({\\bf0},{\\bf\\tilde{\\bf x}}_{r})\\,,",
+   "eq_number": "(3)",
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e33"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1298,
+    2446,
+    2353,
+    2641
+   ],
+   "reading_order": 19,
+   "text": "with approximately signal dependent variance σ2 r,j ≃ 1/¯ pr,j . Defining Wr = Σ-1 r , the corresponding Gaussian negative log likelihood reduces, up to additive and multiplicative constants, to the weighted least squares data fidelity",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e34"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1535,
+    2667,
+    2349,
+    2872
+   ],
+   "reading_order": 20,
+   "text": null,
+   "latex": "\\begin{array}{l l}{{\\mathcal{L}\\mathrm{w}\\mathrm{LS}=\\left|\\left|\\mathbf{W}_{r}^{1/2}\\left(\\mathbf{y}_{r}-\\mathbf{A}_{r}\\mathbf{x}_{r}\\right)\\right|\\right|_{2}^{2}.}}&{{(4)}}\\\\ {{\\mathrm{ou\\!\\lae}\\ \\mathrm{un}\\mathrm{at}\\mathrm{s}\\ \\mathrm{pla}\\mathrm{s}\\ \\mathrm{pla}\\ \\mathrm{s}\\mathrm{s}\\ \\mathrm{pla}\\mathrm{s}\\mathrm{s}\\ \\mathrm{ar}\\ \\mathrm{ps}\\ \\mathrm{s}\\ \\mathrm{s}\\ \\mathrm{s}\\ \\mathrm{s}\\ \\mathrm{s}\\ \\mathrm{s}\\ \\mathrm{s}\\ \\mathrm{s}\\ \\mathrm{s}\\ \\mathrm{s}\\ \\mathrm{s}\\ \\mathrm{s}\\ \\mathrm{s}\\ \\mathrm{s}\\mathrm{s}\\ \\mathrm{s}\\ \\mathrm{s}\\mathrm{s}\\ \\mathrm{s}\\ \\mathrm{s}\\ \\mathrm{s}\\ \\mathrm{s}\\ \\ \\ \\ \\ \\ \\right.}}\\end{array}",
+   "eq_number": "(4)",
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e35"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2832,
+    2351,
+    3116
+   ],
+   "reading_order": 21,
+   "text": "Thus, although the underlying photon statistics are Poisson, the post-log measurements admit a convenient heteroscedastic Gaussian approximation, providing the statistical basis for quadratic projection domain consistency terms [14], [15]. When uniform weighting is adopted Wr = I, Eq. (4) reduces to the standard least squares objective.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e36"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    204,
+    241,
+    1117,
+    277
+   ],
+   "reading_order": 1,
+   "text": "B. CBCT Geometry Induced Projection Equivariance",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e37"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    314,
+    1257,
+    698
+   ],
+   "reading_order": 2,
+   "text": "Equivariance in the proposed framework is not introduced as a generic image augmentation prior. Instead, it follows directly from the rotational symmetry of the CBCT acquisition geometry. In a circular CBCT scan, the X-ray source and detector rotate around a fixed scanner axis while maintaining their relative source, isocenter, and detector geometry [9]. Consequently, rotating the object around the axis produces an equivalent angular displacement of its projection data.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e38"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    203,
+    711,
+    1251,
+    950
+   ],
+   "reading_order": 3,
+   "text": "Let Rϕ denote a three dimensional rotation of an attenuation volume by angle ϕ about the CBCT rotation axis, and let Ac denote the CBCT forward projector at the native detector resolution. For a projection acquired at gantry angle η, the continuous circular acquisition geometry satisfies",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e39"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    382,
+    999,
+    1253,
+    1044
+   ],
+   "reading_order": 4,
+   "text": null,
+   "latex": "\\left[\\mathbf{A}_{c}\\mathbf{R}_{\\phi}\\mathbf{x}\\right](\\eta,u,v)=\\left[\\mathbf{A}_{c}\\mathbf{x}\\right](\\eta-\\phi,u,v),",
+   "eq_number": "(5)",
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e40"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    203,
+    1089,
+    1253,
+    1228
+   ],
+   "reading_order": 5,
+   "text": "where (u, v) are detector coordinates. Defining the angular translation operator [Tϕy] (η, u, v) := y(η -ϕ, u, v), Eq. (5) gives the scanner geometry induced relation",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e41"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    584,
+    1278,
+    1253,
+    1323
+   ],
+   "reading_order": 6,
+   "text": null,
+   "latex": "\\Delta_{\\mathrm{c}}\\mathrm{M}_{\\phi}\\stackrel{\\mathrm{M}}{\\longrightarrow}_{\\theta}\\Lambda_{\\mathrm{c}}^{0}\\cdot",
+   "eq_number": "(6)",
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e42"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1372,
+    1251,
+    1706
+   ],
+   "reading_order": 7,
+   "text": "Equation (6) is an intertwining relation between rotations in the image domain and angular translations in the projection domain. It characterizes equivariance of the CBCT acquisition operator, is determined by the circular scanner geometry rather than learned from the training data, and forms the physical basis of the geometry derived projection constraint introduced in Section III-B.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e43"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1723,
+    1250,
+    2008
+   ],
+   "reading_order": 8,
+   "text": "In the ideal continuous circular geometry, Eq. (6) is exact. In the discrete implementation it is satisfied approximately because the projection angles, detector grid, volume and rotational interpolation are discretized. Accordingly, Tϕ is implemented as an integer angular shift when ϕ coincides with the acquisition sampling and by fractional angular interpolation otherwise.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e44"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2024,
+    1251,
+    2409
+   ],
+   "reading_order": 9,
+   "text": "Importantly, Eq. (6) describes the acquisition operator and does not by itself imply equivariance of the learned CBCT to CT mapping. In the proposed training objective, this operator relation is used to construct geometry transformed reference projection supervision, while RawDC introduces scan specific measurement supervision. The two terms therefore use the same scanner model but constrain the prediction with different projection domain targets.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e45"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    341,
+    2501,
+    1115,
+    2537
+   ],
+   "reading_order": 10,
+   "text": "III. PROPOSED EPC-RAWDC FRAMEWORK",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e46"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2580,
+    1257,
+    2964
+   ],
+   "reading_order": 11,
+   "text": "Building on the statistical measurement model and the scanner geometry induced equivariance established in Section II-B, EPC-RawDC combines conditional 3D latent diffusion with two complementary projection domain physics terms. The first provides geometry transformed reference projection supervision derived from the rotational equivariance of the acquisition operator, whereas RawDC uses the noisy projection measurements of the individual scan as training supervision.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e47"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2977,
+    1252,
+    3116
+   ],
+   "reading_order": 12,
+   "text": "Let x0 denote the reference CT volume, xc the spatially aligned CBCT volume, and Ac the scanner specific CBCT forward projector at the native detector resolution.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e48"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1300,
+    241,
+    2030,
+    277
+   ],
+   "reading_order": 13,
+   "text": "A. Conditional 3D Latent Diffusion Model",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e49"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    303,
+    2353,
+    588
+   ],
+   "reading_order": 14,
+   "text": "Direct diffusion on full resolution 3D volumes is computationally demanding. We therefore perform the generative process in a compact volumetric latent space, following the latent diffusion principle [8] and the conditional formulation introduced in EPC-3D-Diff. A shared encoder Eψ maps the paired CT and CBCT volumes to",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e50"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1550,
+    621,
+    2349,
+    666
+   ],
+   "reading_order": 15,
+   "text": null,
+   "latex": "{\\bf Z}_{0}={\\mathcal{E}}_{\\psi}({\\bf x}_{0}),\\;\\;\\;\\;\\;\\;\\;\\;\\;{\\bf z}_{c}={\\mathcal{E}}_{\\psi}({\\bf x}_{c}),",
+   "eq_number": "(7)",
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e51"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1298,
+    685,
+    2347,
+    990
+   ],
+   "reading_order": 16,
+   "text": "with z0, zc ∈ RC×N ′×M′×S , N ′ < N, M ′ < M, and C the number of latent channels. The in plane dimensions are compressed while volumetric depth is retained, allowing the diffusion model to exploit inter slice context at lower memory cost. After autoencoder pretraining, the encoder Eψ and decoder Dω are fixed during diffusion training.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e52"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    998,
+    2351,
+    1183
+   ],
+   "reading_order": 17,
+   "text": "A variance preserving diffusion process [16] is applied to the target CT latent z0. Defining αt = 1-βt and ¯αt = ∏ts=1 αs, the forward process is q(zt | z0) =N (√ ¯αtz0, (1- ¯αt)I), or equivalently,",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e53"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1446,
+    1186,
+    2349,
+    1261
+   ],
+   "reading_order": 18,
+   "text": null,
+   "latex": "\\mathbf{z}_{t}=\\sqrt{\\vec{\\alpha}_{t}}\\mathbf{z}_{0}+\\sqrt{1-\\vec{\\alpha}_{t}}\\,\\epsilon,\\qquad\\epsilon\\sim\\Lambda(\\mathbf{0},\\mathbf{I}).",
+   "eq_number": "(8)",
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e54"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1293,
+    2346,
+    1478
+   ],
+   "reading_order": 19,
+   "text": "The reverse process is parameterized by a conditional 3D UNet ϵθ that receives the noisy CT latent, the diffusion time step, and the CBCT latent condition, ˆ ϵ = ϵθ (zt, t, zc). The corresponding estimate of the clean CT latent is",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e55"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1546,
+    1476,
+    2349,
+    1606
+   ],
+   "reading_order": 20,
+   "text": null,
+   "latex": "\\begin{array}{l l}{{}}&{{\\quad\\quad}}\\\\ {{\\dot{\\bf z}_{0}=\\frac{{\\bf z}_{t}-\\sqrt{1-\\tilde{\\alpha}_{t}}\\,\\epsilon_{\\theta}({\\bf z}_{t},t,{\\bf z}_{c})},}}\\\\ {{\\dot{\\bf z}_{0}=\\frac{{\\bf z}_{t}-\\sqrt{1-\\tilde{\\alpha}_{t}}\\,\\epsilon_{\\theta}({\\bf z}_{t},t,{\\bf z}_{c})},}}\\\\ {{\\dot{\\bf z}_{0}=\\frac{{\\bf z}_{t}}{\\sqrt{\\tilde{\\alpha}_{t}}}}\\end{array}",
+   "eq_number": "(9)",
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e56"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1298,
+    1626,
+    2353,
+    1716
+   ],
+   "reading_order": 21,
+   "text": "which is decoded to the predicted synthetic CT, ˆx0 = Dω (ˆz0). The conditional denoising objective is",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e57"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1838,
+    2353,
+    2073
+   ],
+   "reading_order": 22,
+   "text": "Importantly, the physics constraints introduced below are evaluated on ˆx0 rather than directly on the noisy latent zt. Consequently, the acquisition model acts on a physical image domain estimate of the attenuation volume while the generative prior is learned efficiently in latent space.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e58"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1477,
+    1709,
+    2349,
+    1864
+   ],
+   "reading_order": 23,
+   "text": null,
+   "latex": "\\begin{array}{l l}{{}}&{{\\mathrm{^{topul~extylis}}\\sim\\sqrt{9}\\rightarrow\\sqrt{9}\\rightarrow\\sqrt{1}\\rightarrow\\sqrt{2}\\int\\qquad(10)\\qquad}}&{{\\qquad}}\\\\ {{\\mathcal{Z}_{\\mathrm{DDPM}}=\\left|\\bar{\\mathbb{E}}_{t,Z_{0},\\epsilon}\\left[\\left|\\left|\\left|\\left|\\left|\\epsilon-\\epsilon\\theta(\\mathbf{z}_{t},t,z_{c})\\right|\\right|^{2}\\right].\\qquad}}&{{\\qquad(10)\\qquad}}\\\\ {{}}&{{\\mathrm{^{th}}\\mathrm{{\\smallDiysics~~constraints~~int{1ats~1ate}}~~b e l o w~\\ a r e}}}\\end{array}",
+   "eq_number": "(10)",
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e59"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1300,
+    2135,
+    2286,
+    2171
+   ],
+   "reading_order": 24,
+   "text": "B. Geometry Derived Equivariance Projection Constraint",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e60"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1298,
+    2193,
+    2351,
+    2707
+   ],
+   "reading_order": 25,
+   "text": "As established in Section II-B, a rotation Rϕ of the attenuation volume about the CBCT scanner axis induces a corresponding angular translation Tϕ in the projection domain. This property is inherited from the circular source detector trajectory and is therefore a deterministic property of the acquisition operator, rather than an image augmentation heuristic. To distinguish the geometry transformed reference target from the noisy CBCT measurements used by RawDC, we define the noise free projection of the reference CT under the CBCT geometry as ¯y0→c :=Acx0.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e61"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2693,
+    2347,
+    2830
+   ],
+   "reading_order": 26,
+   "text": "For an admissible rotation ϕi, the forward projection of the rotated prediction should agree with the corresponding angular translation of this reference projection",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e62"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1626,
+    2863,
+    2349,
+    2928
+   ],
+   "reading_order": 27,
+   "text": null,
+   "latex": "\\begin{array}{c c c}{{\\mathbf{A}_{c}\\mathbf{\\Lambda}_{\\phi_{i}}\\mathbf{\\hat{x}}_{0}\\,\\to\\,\\prod_{\\begin{\\ddots}{\\textbf{\\phi_{i}}}\\mathbf{\\tilde{y}}_{0\\to c}.}}&{{}}&{{}}&{{}}\\\\ {{\\mathbf{\\Lambda}_{\\textbf{\\Lambda}}}}&{{}}&{{}}\\\\ {{\\mathbf{\\bar{\\begin{array}{l}{\\ddots}}}}&{{}}&{{\\ddots}}\\end{array}}}&{{}}&{{}}\\end{array}\\begin{array}{c}{{}}&{{}}\\\\ {{\\mathbf{\\Lambda}_{\\mathrm{\\Lambda}}\\mathrm{\\rangle}}}\\end{array}",
+   "eq_number": "(11)",
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e63"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1341,
+    2940,
+    2245,
+    2975
+   ],
+   "reading_order": 28,
+   "text": "The geometry equivariant projection loss is therefore",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e64"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1466,
+    3001,
+    2349,
+    3163
+   ],
+   "reading_order": 29,
+   "text": null,
+   "latex": "\\mathcal{L}_{\\mathrm{eq}}=\\frac{1}{N_{\\phi}}\\sum_{i=1}^{N_{\\phi}}\\|\\mathbf{A}_{c}\\mathbf{R}_{\\phi_{i}}{\\hat{\\mathbf{x}}}_{0}-\\mathbf{T}_{\\phi_{i}}\\bar{\\mathbf{y}}_{0\\rightarrow c}||_{2}^{2}\\,,",
+   "eq_number": "(12)",
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e65"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    203,
+    1245,
+    2346,
+    1355
+   ],
+   "reading_order": 1,
+   "text": "Fig. 1. Overview of the proposed EPC-RawDC framework. The reference CT x0 and input CBCT xc are encoded into volumetric latent representations, and conditional 3D diffusion produces the synthesized CT ˆx0. Geometry equivariance links an image domain rotation Rϕ to the corresponding angular translation Tϕ in projection space, while RawDC constrains ˆx0 using the measured CBCT projections.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e66"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    203,
+    1454,
+    1250,
+    1596
+   ],
+   "reading_order": 2,
+   "text": "where Nϕ is the number of sampled rotations. To make the role of Eq. (12) explicit, define the discrete operator residual δϕ(x) =AcRϕx-TϕAcx. Then",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e67"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    258,
+    1623,
+    1253,
+    1668
+   ],
+   "reading_order": 3,
+   "text": null,
+   "latex": "\\mathbf{A}_{c}\\mathbf{R}_{\\phi}{\\dot{\\mathbf{x}}}_{0}-\\mathbf{T}_{\\phi}\\mathbf{A}_{c}\\mathbf{x}_{0}=\\mathbf{T}_{\\phi}\\mathbf{A}_{c}({\\hat{\\mathbf{x}}}_{0}-\\mathbf{x}_{0})+\\delta_{\\phi}({\\hat{\\mathbf{x}}}_{0}).",
+   "eq_number": "(13)",
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e68"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1697,
+    1257,
+    2235
+   ],
+   "reading_order": 4,
+   "text": "In the ideal continuous circular geometry, δϕ = 0; if Tϕ is norm preserving, Eq. (12) reduces to reference projection supervision ∥Ac(ˆx0 - x0)∥22 . Accordingly, we interpret Leq as geometry transformed projection supervision derived from equivariance of the CBCT forward operator, rather than as a direct constraint on equivariance of the learned synthesis mapping. In the discrete implementation, finite angular and detector sampling together with spatial and angular interpolation give δϕ ̸= 0. Therefore, the transformed formulation is not exactly equivalent to unrotated projection matching. The notation Leq is retained for continuity with EPC-3D-Diff.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e69"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    204,
+    2296,
+    841,
+    2332
+   ],
+   "reading_order": 5,
+   "text": "C. Raw Data Consistency Constraint",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e70"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2358,
+    1252,
+    2842
+   ],
+   "reading_order": 6,
+   "text": "The equivariant term uses a transformed reference projection target. Therefore, the predicted sCT volume is not necessarily consistent with the raw noisy measurements observed for a particular patient. To introduce scan specific information, we additionally constrain ˆx0 using the measured CBCT projection data yc. Following the model in Section II-A, the underlying photon counts obey Poisson statistics, while the post-log measurements are approximated by yc = Acx + nc, nc ∼ N(0,Σc). The corresponding general weighted least squares RawDC data fidelity term is",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e71"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    203,
+    2980,
+    1257,
+    3116
+   ],
+   "reading_order": 7,
+   "text": "where Mc denotes the number of projection samples used in the loss. The normalization makes the magnitude of the loss less dependent on the number of views and detector elements.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e72"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    242,
+    2842,
+    1253,
+    3047
+   ],
+   "reading_order": 8,
+   "text": null,
+   "latex": "\\begin{array}{l l}{{\\hookrightarrow\\cdots\\sim\\cdots\\cdots\\cdots\\cdots\\cdots\\cdots\\cdots\\cdots\\sum_{c}\\sum_{}}}&{{}}\\\\ {{\\mathcal{Z}_{\\mathrm{RawDC}}=\\frac{1}{M_{c}}\\left|\\left|\\mathbf{W}_{c}^{1/2}\\left(\\mathbf{y}_{c}-\\mathbf{A}_{c}\\hat{\\mathbf{x}}_{0}\\right)\\right|_{x}^{2},\\;\\;\\!\\!\\!\\!\\!\\!\\!\\!\\!\\!\\!\\!\\!\\!\\!\\!\\!\\!\\!\\!\\!\\!\\!\\!\\!\\!\\!\\!\\!\\!\\!\\!\\!\\!\\!\\!\\!\\!\\!\\!\\!\\!\\!\\!\\!\\!\\!\\!\\!\\!\\!\\!\\!\\!\\left|4\\right)}^{2},\\;\\;\\!\\!\\!\\!\\!\\!\\!\\!\\!\\!\\!\\!\\!\\!\\!\\!\\!\\!\\!\\!\\!\\!\\!\\!\\!\\!\\!\\!\\!\\!\\!\\!\\!\\!\\!\\!\\!\\!\\!\\!\\!\\!\\!\\!\\!\\!\\!\\!\\!\\!\\!\\!\\!\\!\\!\\!\\!\\!\\!\\!\\!\\!\\slash_{c}=\\Sigma_{c}^{-1}\\mathrm{\\boldmath~\\begin{array}{c}{{}}\\\\ {{}}\\\\ {{\\left|\\mathrm{ex}",
+   "eq_number": "(14)",
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e73"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1455,
+    2346,
+    1790
+   ],
+   "reading_order": 9,
+   "text": "RawDC therefore complements Eq. (12) by changing the projection domain target from the transformed noise free reference projection to the particular noisy realization yc. Both terms use the same scanner specific forward model, but the geometry derived term provides reference based projection supervision whereas RawDC introduces patient and scan specific measurement evidence.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e74"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1300,
+    1859,
+    1818,
+    1895
+   ],
+   "reading_order": 10,
+   "text": "D. Overall Training Objective",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e75"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1922,
+    2347,
+    2112
+   ],
+   "reading_order": 11,
+   "text": "In addition to the conditional diffusion objective, image domain regularization is retained from EPC-3D-Diff to preserve quantitative voxel accuracy and local anatomical structure. For the predicted clean CT ˆx0, we use",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e76"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1372,
+    2142,
+    2349,
+    2255
+   ],
+   "reading_order": 12,
+   "text": null,
+   "latex": "\\left.\\mathcal{L}_{1}=\\|\\hat{\\bf x}_{0}-{\\bf x_{0}}\\|_{1}\\,,\\quad\\mathcal{L}_{\\mathrm{lap}}=\\|\\Delta\\hat{\\bf x}_{0}-\\Delta{\\bf x}_{0}\\|_{1}\\,,",
+   "eq_number": "(15)",
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e77"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1298,
+    2280,
+    2346,
+    2369
+   ],
+   "reading_order": 13,
+   "text": "where ∇ and ∆ denote the 3D finite difference gradient and Laplacian operators, respectively.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e78"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1341,
+    2383,
+    2161,
+    2418
+   ],
+   "reading_order": 14,
+   "text": "The complete EPC-RawDC training objective is",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e79"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1430,
+    2448,
+    2349,
+    2555
+   ],
+   "reading_order": 15,
+   "text": null,
+   "latex": "\\begin{array}{c}{{{\\mathcal Z}_{\\mathrm{total}}={\\mathcal Z}_{\\mathrm{DDPM}}+\\lambda_{1}{\\mathcal Z}_{1}+\\lambda_{2}{\\mathcal Z}_{\\mathrm{edge}}+\\lambda_{3}{\\mathcal Z}_{\\mathrm{lap}}}}\\\\ {{{}}}\\\\ {{+\\,\\lambda_{\\mathrm{eq}}{\\mathcal Z}_{\\mathrm{eq}}+\\lambda_{\\mathrm{RawDC}}{\\mathcal Z}_{\\mathrm{RawDC}},}}\\end{array}",
+   "eq_number": "(16)",
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e80"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1298,
+    2582,
+    2346,
+    2669
+   ],
+   "reading_order": 16,
+   "text": "where λ1, λ2, λ3, λeq, and λRawDC control the relative contribution of the corresponding constraints.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e81"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2681,
+    2351,
+    3116
+   ],
+   "reading_order": 17,
+   "text": "The terms in Eq. (16) act at complementary levels. LDDPM learns the conditional latent CT distribution, the image domain losses preserve voxel and structural fidelity, Leq provides geometry transformed reference projection supervision derived from scanner equivariance, and LRawDC provides scan specific supervision from noisy projection measurements. Consequently, EPC-RawDC combines a learned 3D generative prior with scanner derived geometry and patient specific measurement information within a single training objective.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e82"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    237,
+    1250,
+    576
+   ],
+   "reading_order": 1,
+   "text": "During inference, only the reconstructed CBCT volume xc is required as conditioning input. Sampling is performed in latent space and the final latent estimate is decoded to obtain ˆx0. The projection operators and raw measurements are used only as training supervision; therefore, projection agreement for a new patient is encouraged by the learned conditional model rather than explicitly enforced at inference.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e83"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    219,
+    650,
+    1237,
+    686
+   ],
+   "reading_order": 2,
+   "text": "IV. EXPERIMENTAL DATA AND ACQUISITION GEOMETRY",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e84"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    203,
+    715,
+    1257,
+    1050
+   ],
+   "reading_order": 3,
+   "text": "The framework was evaluated on two independent head and neck cohorts SynthRAD2025 [17] and JUST with distinct clinical populations and CBCT geometries as in Table I. All volumes were resampled to a common grid of 50×256×256 voxels with 1 × 1 × 3 mm spacing. Image intensities were clipped to [-1000, 2000] HU and linearly mapped to [-1, 1]. Training and testing were separated at the patient level.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e85"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    205,
+    1122,
+    1249,
+    1225
+   ],
+   "reading_order": 4,
+   "text": "TABLE I SUMMARY OF THE CLINICAL DATASETS AND CBCT ACQUISITION MODELS USED IN THE STUDY.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e86"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    566,
+    1271,
+    787,
+    1301
+   ],
+   "reading_order": 5,
+   "text": "SynthRAD2025",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e87"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    999,
+    1271,
+    1080,
+    1301
+   ],
+   "reading_order": 6,
+   "text": "JUST",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e88"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    252,
+    1317,
+    344,
+    1346
+   ],
+   "reading_order": 7,
+   "text": "Source",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e89"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    517,
+    1317,
+    1198,
+    1346
+   ],
+   "reading_order": 8,
+   "text": "Multicenter clinical CT Clinical CT and CBCT",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e90"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    252,
+    1360,
+    356,
+    1389
+   ],
+   "reading_order": 9,
+   "text": "Patients",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e91"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    562,
+    1360,
+    791,
+    1389
+   ],
+   "reading_order": 10,
+   "text": "96 train / 24 test",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e92"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    933,
+    1360,
+    1146,
+    1389
+   ],
+   "reading_order": 11,
+   "text": "32 train / 8 test",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e93"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    252,
+    1403,
+    358,
+    1432
+   ],
+   "reading_order": 12,
+   "text": "3D grid",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e94"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    563,
+    1402,
+    790,
+    1431
+   ],
+   "reading_order": 13,
+   "text": "50 × 256 × 256",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e95"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    926,
+    1402,
+    1153,
+    1431
+   ],
+   "reading_order": 14,
+   "text": "50 × 256 × 256",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e96"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    252,
+    1446,
+    441,
+    1475
+   ],
+   "reading_order": 15,
+   "text": "Voxel spacing",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e97"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    575,
+    1445,
+    778,
+    1475
+   ],
+   "reading_order": 16,
+   "text": "1 × 1 × 3 mm",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e98"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    938,
+    1445,
+    1141,
+    1475
+   ],
+   "reading_order": 17,
+   "text": "1 × 1 × 3 mm",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e99"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    252,
+    1489,
+    476,
+    1518
+   ],
+   "reading_order": 18,
+   "text": "CBCT geometry",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e100"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    633,
+    1489,
+    720,
+    1518
+   ],
+   "reading_order": 19,
+   "text": "Varian",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e101"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    997,
+    1489,
+    1082,
+    1518
+   ],
+   "reading_order": 20,
+   "text": "Elekta",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e102"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    252,
+    1532,
+    366,
+    1560
+   ],
+   "reading_order": 21,
+   "text": "Detector",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e103"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    593,
+    1531,
+    760,
+    1560
+   ],
+   "reading_order": 22,
+   "text": "768 × 1024",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e104"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    965,
+    1531,
+    1114,
+    1560
+   ],
+   "reading_order": 23,
+   "text": "512 × 512",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e105"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    252,
+    1575,
+    455,
+    1603
+   ],
+   "reading_order": 24,
+   "text": "Projection data",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e106"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    553,
+    1568,
+    1202,
+    1606
+   ],
+   "reading_order": 25,
+   "text": "Poisson I0 = 104 Clinical raw projections",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e107"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    204,
+    1736,
+    649,
+    1772
+   ],
+   "reading_order": 26,
+   "text": "A. SynthRAD2025 Cohort",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e108"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    203,
+    1802,
+    1251,
+    2337
+   ],
+   "reading_order": 27,
+   "text": "SynthRAD2025 provides multicenter clinical CT and CBCT data for synthetic CT generation in radiotherapy [17]. Because raw projection measurements are not distributed with the dataset, the reference CT volumes were used to generate a controlled CBCT acquisition domain using a Varian cone beam geometry. The scanner forward operator was implemented with the ASTRA Toolbox [18]. Projection measurements were generated from the CT attenuation volumes using Poisson photon statistics with an incident fluence of I0 = 104 photons per ray, followed by FDK reconstruction. The native simulated detector consisted of 768×1024 elements.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e109"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    204,
+    2418,
+    633,
+    2454
+   ],
+   "reading_order": 28,
+   "text": "B. JUST Clinical Cohort",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e110"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    203,
+    2483,
+    1255,
+    3116
+   ],
+   "reading_order": 29,
+   "text": "The JUST cohort consists of paired clinical CT and CBCT examinations acquired at King Abdullah University Hospital, Jordan, with ethical approval Mar2026/191-38. In contrast to SynthRAD2025, the projection measurements used for the physics constraints were obtained from the clinical raw CBCT data. Therefore, the noise characteristics of the measured acquisition were retained. The corresponding Elekta acquisition model contains 220 projection views and a native 512 × 512 detector. The ASTRA Toolbox was used to implement the scanner specific forward operator employed by the geometry derived projection and RawDC constraints. The paired JUST CT and CBCT volumes were spatially aligned and resampled to the same grid to ensure voxelwise correspondence. Using a",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e111"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1298,
+    241,
+    2353,
+    427
+   ],
+   "reading_order": 30,
+   "text": "common image representation, while retaining the correspond- ing Varian and Elekta forward operators, allowed the same 3D diffusion architecture to be evaluated across both cohorts, without removing differences in scanner acquisition physics.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e112"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1714,
+    489,
+    1932,
+    524
+   ],
+   "reading_order": 31,
+   "text": "V. RESULTS",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e113"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    551,
+    2353,
+    1085
+   ],
+   "reading_order": 32,
+   "text": "We evaluated EPC-RawDC through four complementary experiments assessing: 1) component contributions under matched training and testing conditions; 2) generalization across independent clinical datasets and acquisition geometries; 3) joint multi domain training; and 4) volumetric 3D versus corresponding 2D modeling. Quantitative metrics were computed for each patient within the experiment. Images were clipped to [-1000, 2000] HU and normalized to [0, 1] for SSIM and PSNR, using a data range of 1, while MAE was reported in HU. One value per metric was obtained for each patient, and cohort results are reported as mean ± standard deviation.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e114"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1300,
+    1156,
+    1751,
+    1191
+   ],
+   "reading_order": 33,
+   "text": "A. Implementation Details",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e115"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1298,
+    1219,
+    2353,
+    1906
+   ],
+   "reading_order": 34,
+   "text": "The same network and optimization configuration was used for SynthRAD2025 and JUST, with the dataset and scanner specific geometry changed accordingly. Input volumes were encoded into 4 channel latent representations of size 4×50× 128×128, preserving the complete through plane dimension. The pretrained encoder and decoder, implemented with 4 latent, 32 hidden channels and 500 epochs, were fixed during diffusion training. The conditional 3D UNet used 64 base channels and a 256 dimensional sinusoidal time embedding. Diffusion was performed over 1000 time steps using a linear variance schedule from β1 = 10-4 to βT = 5×10-3 . Training used Adam with a learning rate of 5×10-6 and batch size one. The rotational projection constraint used one randomly signed rotation of 2◦ -10◦ . Validation sampling used a 100 step DDIM procedure.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e116"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1300,
+    1973,
+    2277,
+    2008
+   ],
+   "reading_order": 35,
+   "text": "B. Single Domain Performance and Component Ablation",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e117"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1298,
+    2036,
+    2353,
+    2271
+   ],
+   "reading_order": 36,
+   "text": "We first evaluated all methods in the single domain setting, where training and testing were performed on the same clinical cohort using the same CBCT acquisition geometry. This experiment assesses reconstruction performance before introducing scanner or domain mismatch.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e118"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2284,
+    2353,
+    2669
+   ],
+   "reading_order": 37,
+   "text": "For the JUST cohort, the models were trained using the Elekta acquisition geometry and evaluated on eight independent patients that were not included during training. For SynthRAD2025, training and testing were performed using the corresponding acquisition setting, with 24 independent patients included in the final evaluation. In both cohorts, the data split was defined at the patient level to prevent information leakage between training and testing.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e119"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1298,
+    2682,
+    2353,
+    3116
+   ],
+   "reading_order": 38,
+   "text": "The ablation study included four diffusion based variants: DDPM [4], EPC-3D-Diff [11], RawDC and the complete EPCRawDC model. The comparison models included a volumetric residual UNet (3D ResUNet), implemented as a 3D extension of residual UNet architectures previously investigated for CBCT based synthetic CT generation [19]. A volumetric CycleGAN was also implemented using 3D convolutional generators and discriminators, consistent with recent applications in medical image synthesis [20].",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e120"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    204,
+    247,
+    2350,
+    350
+   ],
+   "reading_order": 1,
+   "text": "TABLE II AVERAGE AND STANDARD DEVIATION QUANTITATIVE COMPARISON AT PATIENT LEVEL: DDPM, EPC-3D-DIFF, RAWDC, EPC-RAWDC, 3D RESUNET, 3D CYCLEGAN, ON SINGLE DOMAIN SYNTHRAD2025 AND JUST TEST SETS FOR AXIAL ORIENTATION.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e121"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    283,
+    415,
+    566,
+    445
+   ],
+   "reading_order": 2,
+   "text": "Data Metrics",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e122"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    676,
+    415,
+    869,
+    445
+   ],
+   "reading_order": 3,
+   "text": "CBCT vs CT",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e123"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1177,
+    396,
+    1577,
+    426
+   ],
+   "reading_order": 4,
+   "text": "CT vs Synth CT (Ablation)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e124"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1885,
+    396,
+    2337,
+    426
+   ],
+   "reading_order": 5,
+   "text": "CT vs Synth CT (Comparison)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e125"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    964,
+    434,
+    2332,
+    464
+   ],
+   "reading_order": 6,
+   "text": "DDPM EPC-3D-Diff RawDC EPC-RawDC 3D ResUNet 3D CycleGAN",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e126"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    229,
+    520,
+    413,
+    550
+   ],
+   "reading_order": 7,
+   "text": "SynthRAD25",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e127"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    458,
+    484,
+    535,
+    513
+   ],
+   "reading_order": 8,
+   "text": "SSIM",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e128"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    683,
+    483,
+    851,
+    512
+   ],
+   "reading_order": 9,
+   "text": "0.66 ± 0.03",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e129"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    929,
+    481,
+    2063,
+    514
+   ],
+   "reading_order": 10,
+   "text": "0.84±0.04 0.96±0.02 0.96±0.02 0.97±0.02 0.91±0.02",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e130"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2145,
+    483,
+    2314,
+    512
+   ],
+   "reading_order": 11,
+   "text": "0.95 ± 0.02",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e131"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    458,
+    518,
+    2322,
+    551
+   ],
+   "reading_order": 12,
+   "text": "PSNR (dB) 27.65±0.96 36.52±1.18 37.94±1.64 39.12±1.72 39.18±1.82 34.74±0.83 35.91±1.59",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e132"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    458,
+    555,
+    2322,
+    589
+   ],
+   "reading_order": 13,
+   "text": "MAE (HU) 37.53±3.50 10.88±2.65 8.71±3.20 8.70±2.80 8.67±2.81 13.81±1.59 12.00±3.31",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e133"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    277,
+    644,
+    358,
+    674
+   ],
+   "reading_order": 14,
+   "text": "JUST",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e134"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    458,
+    608,
+    535,
+    636
+   ],
+   "reading_order": 15,
+   "text": "SSIM",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e135"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    683,
+    604,
+    2063,
+    638
+   ],
+   "reading_order": 16,
+   "text": "0.60±0.02 0.92±0.005 0.96±0.01 0.96±0.02 0.97±0.01 0.95±0.01",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e136"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2145,
+    607,
+    2314,
+    636
+   ],
+   "reading_order": 17,
+   "text": "0.95 ± 0.01",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e137"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    458,
+    642,
+    2322,
+    675
+   ],
+   "reading_order": 18,
+   "text": "PSNR (dB) 25.50±0.54 35.90±1.09 37.90±3.65 37.99±3.78 38.00±3.68 35.59±1.03 36.06±0.82",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e138"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    458,
+    679,
+    2322,
+    712
+   ],
+   "reading_order": 19,
+   "text": "MAE (HU) 49.26±3.73 11.46±3.31 9.83±2.80 9.65±2.92 9.28±2.91 11.32±1.68 11.12±1.65",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e139"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    156,
+    1541,
+    397,
+    1569
+   ],
+   "reading_order": 20,
+   "text": "PSNR/SSIM",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e140"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    159,
+    2445,
+    399,
+    2474
+   ],
+   "reading_order": 21,
+   "text": "PSNR/SSIM",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e141"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    204,
+    2647,
+    2346,
+    2750
+   ],
+   "reading_order": 22,
+   "text": "Fig. 2. Qualitative comparison after single domain training for the SynthRAD2025 and JUST clinical test sets using (a) the full HU range and (b) the soft tissue window. Columns show the reference CT (x0), CBCT (xc), synthesized CT (ˆx0) for the ablation and comparison methods, and the corresponding absolute error maps.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e142"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2851,
+    1252,
+    3086
+   ],
+   "reading_order": 23,
+   "text": "Table II summarizes the patient level quantitative results for both cohorts. All synthesis methods substantially improved the input CBCT, with the physics informed diffusion variants showing the strongest overall performance. EPC-3D-Diff and RawDC both improved upon DDPM, indicating that geometry",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e143"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1299,
+    2851,
+    2353,
+    3087
+   ],
+   "reading_order": 24,
+   "text": "derived reference projection supervision and scan specific projection supervision each contribute to reconstruction quality. Their combination in EPC-RawDC provided the best overall results in both datasets, reaching an SSIM of 0.97 in both cohorts and the highest PSNR of 39.18 dB for SynthRAD2025",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e144"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    237,
+    1257,
+    378
+   ],
+   "reading_order": 1,
+   "text": "and 38.00 dB for JUST. Compared with DDPM, EPC-RawDC reduced the mean MAE by approximately 20.3% for SynthRAD2025 and 19.0% for JUST.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e145"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    392,
+    1257,
+    776
+   ],
+   "reading_order": 2,
+   "text": "The comparison models also improved substantially over the input CBCT, but their overall performance remained below EPC-RawDC. Across both datasets, EPC-RawDC achieved higher PSNR and lower MAE than 3D UNet and 3D CycleGAN, while also providing the highest SSIM. The consistent behaviour across SynthRAD2025 and JUST suggests that the benefit of combining equivariant projection supervision with RawDC is maintained across both acquisition settings.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e146"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    792,
+    1257,
+    1126
+   ],
+   "reading_order": 3,
+   "text": "These findings support the complementary use of the two projection domain terms. EPC-3D-Diff uses geometry transformed supervision from the reference CT, whereas RawDC uses the projection measurements of the acquisition. Their combination produced the best mean performance, although the patient level analysis below shows that some incremental differences relative to RawDC were not statistically significant.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e147"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    203,
+    1142,
+    1257,
+    1725
+   ],
+   "reading_order": 4,
+   "text": "Figure 2 presents representative axial examples from the JUST and SynthRAD2025 test cohorts. For each case, the reference CT, input CBCT, synthesized CT images, and absolute error maps are shown. The examples illustrate reconstruction behaviour in soft tissue, bone, air cavities, and regions affected by CBCT intensity artifacts. Images are displayed using both the full HU range [-1000, 2000] HU and the soft tissue range [-160, 240] HU. The full HU range provides an overall view of the reconstructed anatomy, whereas the soft tissue window enhances smaller intensity differences. MAE values computed within these windows are therefore not directly comparable, as the full HU range spans substantially larger intensity variations.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e148"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    204,
+    1815,
+    1161,
+    1851
+   ],
+   "reading_order": 5,
+   "text": "C. Cross Dataset Generalization under Fixed Geometry",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e149"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    203,
+    1883,
+    1251,
+    2317
+   ],
+   "reading_order": 6,
+   "text": "Cross dataset generalization was evaluated in both transfer directions while preserving the acquisition geometry used during training. The model trained on SynthRAD2025 with the Varian geometry was evaluated on 8 subjects from JUST dataset represented using the same Varian forward model, whereas the model trained on JUST with the Elekta geometry was evaluated on 24 SynthRAD2025 patients represented using the corresponding Elekta forward model. The results are reported in Tables III and IV.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e150"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2332,
+    1257,
+    2767
+   ],
+   "reading_order": 7,
+   "text": "For transfer from SynthRAD2025 to JUST, EPC-RawDC showed a clear improvement over DDPM, increasing SSIM by approximately 5.7%, increasing PSNR by 1.32 dB, and reducing MAE by 23.7%. Relative to RawDC, EPC-RawDC maintained the same SSIM at the reported precision, while improving PSNR by 0.47 dB and reducing MAE by approximately 5.6%. This indicates that the combined constraints remained beneficial when the model was applied to an independent clinical population.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e151"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2782,
+    1257,
+    3118
+   ],
+   "reading_order": 8,
+   "text": "The reverse transfer from JUST to SynthRAD2025 showed the same overall trend, although the improvement was smaller. Compared with DDPM, EPC-RawDC increased SSIM by approximately 5.6% and reduced MAE by 6.8%, while PSNR increased by 0.04 dB. Compared with RawDC, EPC-RawDC further improved SSIM by approximately 1.1% and reduced MAE by 2.5%. The consistent performance in both transfer",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e152"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    241,
+    2347,
+    377
+   ],
+   "reading_order": 9,
+   "text": "directions suggests that the physics constrained framework improves robustness to changes in patient population while the CBCT forward geometry is maintained.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e153"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1308,
+    447,
+    2338,
+    550
+   ],
+   "reading_order": 10,
+   "text": "TABLE III CROSS DATASET GENERALIZATION FROM SYNTHRAD2025 TRAINING TO THE JUST TEST COHORT USING VARIAN GEOMETRY.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e154"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1373,
+    596,
+    1484,
+    626
+   ],
+   "reading_order": 11,
+   "text": "Method",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e155"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1640,
+    596,
+    1751,
+    626
+   ],
+   "reading_order": 12,
+   "text": "SSIM ↑",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e156"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1832,
+    596,
+    2266,
+    626
+   ],
+   "reading_order": 13,
+   "text": "PSNR (dB) ↑ MAE (HU) ↓",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e157"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1373,
+    640,
+    2263,
+    670
+   ],
+   "reading_order": 14,
+   "text": "CBCT vs CT 0.63±0.02 27.88±0.66 38.84±3.11",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e158"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1373,
+    685,
+    1469,
+    713
+   ],
+   "reading_order": 15,
+   "text": "DDPM",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e159"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1611,
+    684,
+    2263,
+    713
+   ],
+   "reading_order": 16,
+   "text": "0.87±0.01 34.80±0.56 16.70±0.88",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e160"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1373,
+    728,
+    1480,
+    756
+   ],
+   "reading_order": 17,
+   "text": "RawDC",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e161"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1611,
+    726,
+    2263,
+    755
+   ],
+   "reading_order": 18,
+   "text": "0.92±0.02 35.65±0.64 13.51±1.27",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e162"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1373,
+    767,
+    2273,
+    800
+   ],
+   "reading_order": 19,
+   "text": "EPC-RawDC 0.92±0.02 36.12±0.63 12.75±1.31",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e163"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1391,
+    918,
+    2255,
+    1021
+   ],
+   "reading_order": 20,
+   "text": "TABLE IV CROSS DATASET GENERALIZATION FROM JUST TRAINING TO SYNTHRAD2025 TEST COHORT USING ELEKTA GEOMETRY.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e164"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1367,
+    1067,
+    1477,
+    1097
+   ],
+   "reading_order": 21,
+   "text": "Method",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e165"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1638,
+    1067,
+    1749,
+    1097
+   ],
+   "reading_order": 22,
+   "text": "SSIM ↑",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e166"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1834,
+    1067,
+    2272,
+    1097
+   ],
+   "reading_order": 23,
+   "text": "PSNR (dB) ↑ MAE (HU) ↓",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e167"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1367,
+    1111,
+    2270,
+    1141
+   ],
+   "reading_order": 24,
+   "text": "CBCT vs CT 0.57±0.06 25.74±0.82 47.89±7.16",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e168"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1367,
+    1156,
+    1463,
+    1184
+   ],
+   "reading_order": 25,
+   "text": "DDPM",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e169"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1609,
+    1155,
+    2270,
+    1184
+   ],
+   "reading_order": 26,
+   "text": "0.90±0.01 33.98±1.39 16.23±3.64",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e170"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1367,
+    1199,
+    1473,
+    1227
+   ],
+   "reading_order": 27,
+   "text": "RawDC",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e171"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1609,
+    1197,
+    2270,
+    1226
+   ],
+   "reading_order": 28,
+   "text": "0.94±0.01 33.98±1.48 15.51±3.91",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e172"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1367,
+    1238,
+    2279,
+    1271
+   ],
+   "reading_order": 29,
+   "text": "EPC-RawDC 0.95±0.01 34.02±1.51 15.13±4.04",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e173"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1300,
+    1394,
+    1853,
+    1430
+   ],
+   "reading_order": 30,
+   "text": "D. Joint Multi Domain Training",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e174"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1458,
+    2347,
+    1742
+   ],
+   "reading_order": 31,
+   "text": "To assess whether a single model could accommodate heterogeneous acquisition physics, EPC-RawDC was trained jointly using the SynthRAD2025 and JUST cohorts, with each sample retaining its corresponding scanner specific forward operator. The shared model was then evaluated independently on the held out test cohort from each domain.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e175"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1756,
+    2353,
+    2093
+   ],
+   "reading_order": 32,
+   "text": "As shown in Table V, EPC-RawDC consistently improved upon DDPM after joint training. On SynthRAD2025, EPCRawDC increased SSIM by approximately 1.1%, improved PSNR by 0.49 dB, and reduced MAE by 6.5%. A similar trend was observed on JUST, where SSIM increased by approximately 1.1%, PSNR improved by 0.35 dB, and MAE decreased by 5.8%.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e176"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1301,
+    2161,
+    2345,
+    2301
+   ],
+   "reading_order": 33,
+   "text": "TABLE V PERFORMANCE OF THE JOINTLY TRAINED MODELS ON THE HELD OUT SYNTHRAD2025 AND JUST TEST COHORTS. THE MODELS WERE TRAINED USING BOTH DATASETS AND EVALUATED ON EACH DOMAIN.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e177"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1421,
+    2350,
+    1532,
+    2380
+   ],
+   "reading_order": 34,
+   "text": "Method",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e178"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1681,
+    2350,
+    2299,
+    2380
+   ],
+   "reading_order": 35,
+   "text": "SSIM ↑ PSNR (dB) ↑ MAE (HU) ↓",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e179"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1354,
+    2402,
+    1380,
+    2523
+   ],
+   "reading_order": 36,
+   "text": "RAD2025",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e180"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1421,
+    2400,
+    2296,
+    2429
+   ],
+   "reading_order": 37,
+   "text": "CBCT vs CT 0.66±0.03 27.65±0.96 37.53±3.50",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e181"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1421,
+    2448,
+    1517,
+    2477
+   ],
+   "reading_order": 38,
+   "text": "DDPM",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e182"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1652,
+    2447,
+    2296,
+    2476
+   ],
+   "reading_order": 39,
+   "text": "0.94±0.02 34.08±1.03 16.86±3.36",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e183"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1421,
+    2492,
+    2306,
+    2526
+   ],
+   "reading_order": 40,
+   "text": "EPC-RawDC 0.95±0.02 34.57±1.06 15.76±3.16",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e184"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1353,
+    2569,
+    1379,
+    2640
+   ],
+   "reading_order": 41,
+   "text": "JUST",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e185"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1421,
+    2544,
+    2296,
+    2573
+   ],
+   "reading_order": 42,
+   "text": "CBCT vs CT 0.60±0.02 25.50±0.54 49.26±3.73",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e186"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1421,
+    2592,
+    1517,
+    2621
+   ],
+   "reading_order": 43,
+   "text": "DDPM",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e187"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1652,
+    2591,
+    2296,
+    2620
+   ],
+   "reading_order": 44,
+   "text": "0.94±0.01 34.19±1.19 16.65±2.60",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e188"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1421,
+    2636,
+    2306,
+    2670
+   ],
+   "reading_order": 45,
+   "text": "EPC-RawDC 0.95±0.01 34.54±1.41 15.68±2.76",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e189"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2732,
+    2346,
+    3118
+   ],
+   "reading_order": 46,
+   "text": "The comparison with domain specific training in Table VI showed a clear advantage for specialization to a single acquisition domain. Relative to the corresponding single domain EPC-RawDC models, joint training reduced SSIM by approximately 2.1% in both cohorts and decreased PSNR by 4.61 dB on SynthRAD2025 and 3.46 dB on JUST. MAE increased by approximately 81.8% on SynthRAD2025 and 69.0% on JUST. These results indicate that although a single",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e190"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    203,
+    241,
+    1252,
+    427
+   ],
+   "reading_order": 1,
+   "text": "EPC-RawDC model can accommodate heterogeneous scanner geometries, domain specific training provides greater structural similarity, contrast fidelity, and voxelwise intensity accuracy when sufficient scanner specific training data are available.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e191"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    242,
+    514,
+    1212,
+    617
+   ],
+   "reading_order": 2,
+   "text": "TABLE VI COMPARISON OF SINGLE DOMAIN AND JOINT DOMAIN EPC-RAWDC TRAINING ACROSS THE SYNTHRAD2025 AND JUST GEOMETRIES.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e192"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    234,
+    666,
+    448,
+    696
+   ],
+   "reading_order": 3,
+   "text": "Test Training",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e193"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    641,
+    666,
+    752,
+    696
+   ],
+   "reading_order": 4,
+   "text": "SSIM ↑",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e194"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    849,
+    666,
+    1181,
+    696
+   ],
+   "reading_order": 5,
+   "text": "PSNR ↑ MAE ↓",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e195"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    247,
+    720,
+    273,
+    783
+   ],
+   "reading_order": 6,
+   "text": "RAD",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e196"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    325,
+    715,
+    1220,
+    744
+   ],
+   "reading_order": 7,
+   "text": "JUST + RAD2025 0.95±0.02 34.57±1.06 15.76±3.16",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e197"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    325,
+    763,
+    532,
+    791
+   ],
+   "reading_order": 8,
+   "text": "RAD2025 only",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e198"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    613,
+    762,
+    1211,
+    791
+   ],
+   "reading_order": 9,
+   "text": "0.97±0.02 39.18±1.82 8.67±2.81",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e199"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    247,
+    813,
+    273,
+    884
+   ],
+   "reading_order": 10,
+   "text": "JUST",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e200"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    325,
+    810,
+    1220,
+    840
+   ],
+   "reading_order": 11,
+   "text": "JUST + RAD2025 0.95±0.01 34.54±1.41 15.68±2.76",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e201"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    325,
+    859,
+    471,
+    887
+   ],
+   "reading_order": 12,
+   "text": "JUST only",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e202"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    613,
+    858,
+    1211,
+    887
+   ],
+   "reading_order": 13,
+   "text": "0.97±0.01 38.00±3.68 9.28±2.91",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e203"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    204,
+    1079,
+    1055,
+    1114
+   ],
+   "reading_order": 14,
+   "text": "E. Volumetric 3D Versus Slice Wise 2D Modeling",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e204"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1164,
+    1257,
+    1648
+   ],
+   "reading_order": 15,
+   "text": "The contribution of volumetric context was evaluated by comparing the proposed 3D framework with corresponding slice wise 2D synthesis methods. The 2D EqDiff model employs rotational equivariance directly in the image domain through a C4 group equivariant denoising network [10], whereas EPC-3DDiff uses translated projection supervision derived from image rotational equivariance of the CBCT forward operator within a volumetric latent diffusion framework [11]. EPC-RawDC further incorporates patient specific projection consistency into the 3D formulation.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e205"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1668,
+    1250,
+    1803
+   ],
+   "reading_order": 16,
+   "text": "As summarized in Table VII, the coronal 2D versus 3D evaluation across all 24 SynthRAD2025 test subjects showed a clear advantage for volumetric 3D modeling.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e206"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    202,
+    1823,
+    1252,
+    2108
+   ],
+   "reading_order": 17,
+   "text": "Relative to 2D EqDiff, EPC-RawDC improved PSNR by 14.24 dB and reduced MAE by approximately 75.1%. Within the 3D physics constrained models, EPC-RawDC further improved PSNR by 1.32 dB and reduced MAE by 12.5% relative to EPC-3D-Diff, while reducing MAE by 32.9% relative to 3D DDPM.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e207"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    203,
+    2128,
+    1257,
+    2762
+   ],
+   "reading_order": 18,
+   "text": "The coronal examples in Fig. 3 further illustrate the effect of volumetric modeling on through plane consistency. The 2D approaches show stronger slice dependent intensity variation and discontinuity, particularly around the mandible, cervical spine, and surrounding soft tissue, whereas the 3D methods preserve more coherent anatomical structure across the coronal plane. EPC-RawDC provides the closest visual agreement with the reference CT in both the full HU and soft tissue displays. Across the displayed examples, EPC-RawDC achieved the highest PSNR and SSIM. Its error maps also showed the lowest MAE in every example compared with 2D and 3D DDPMs, with reduced residual errors around high contrast bone boundaries and soft tissue regions.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e208"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    203,
+    2782,
+    1250,
+    3116
+   ],
+   "reading_order": 19,
+   "text": "These findings indicate that the principal improvement arises from exploiting volumetric anatomical context, while RawDC provides a further gain beyond the geometry derived projection term alone. Such volumetric consistency is particularly relevant to radiotherapy applications requiring spatially coherent image volumes for registration, contour propagation, and dose related analysis.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e209"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1321,
+    247,
+    2325,
+    387
+   ],
+   "reading_order": 20,
+   "text": "TABLE VII PATIENT LEVEL COMPARISON OF 2D AND 3D CBCT TO CT SYNTHESIS ACROSS THE SYNTHRAD2025 TEST SUBJECTS UNDER THE CORONAL EVALUATION PROTOCOL.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e210"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1329,
+    429,
+    1440,
+    459
+   ],
+   "reading_order": 21,
+   "text": "Method",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e211"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1659,
+    429,
+    1770,
+    459
+   ],
+   "reading_order": 22,
+   "text": "SSIM ↑",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e212"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1864,
+    429,
+    2310,
+    459
+   ],
+   "reading_order": 23,
+   "text": "PSNR (dB) ↑ MAE (HU) ↓",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e213"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1329,
+    468,
+    1522,
+    498
+   ],
+   "reading_order": 24,
+   "text": "CBCT vs CT",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e214"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1630,
+    469,
+    2307,
+    498
+   ],
+   "reading_order": 25,
+   "text": "0.66±0.04 26.91±0.91 43.02±6.50",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e215"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1329,
+    507,
+    1477,
+    536
+   ],
+   "reading_order": 26,
+   "text": "2D DDPM",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e216"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1630,
+    506,
+    2316,
+    535
+   ],
+   "reading_order": 27,
+   "text": "0.66±0.12 21.81±12.69 58.35±26.91",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e217"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1329,
+    545,
+    1473,
+    573
+   ],
+   "reading_order": 28,
+   "text": "2D EqDiff",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e218"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1630,
+    543,
+    2307,
+    572
+   ],
+   "reading_order": 29,
+   "text": "0.73±0.05 24.28±1.03 41.27±7.57",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e219"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1329,
+    582,
+    1531,
+    610
+   ],
+   "reading_order": 30,
+   "text": "2D CycleGAN",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e220"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1630,
+    581,
+    2307,
+    610
+   ],
+   "reading_order": 31,
+   "text": "0.78±0.05 26.55±1.50 35.44±9.50",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e221"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1329,
+    621,
+    1477,
+    649
+   ],
+   "reading_order": 32,
+   "text": "3D DDPM",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e222"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1630,
+    620,
+    2307,
+    649
+   ],
+   "reading_order": 33,
+   "text": "0.89±0.02 36.37±1.19 15.28±1.92",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e223"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1329,
+    658,
+    1531,
+    687
+   ],
+   "reading_order": 34,
+   "text": "3D CycleGAN",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e224"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1630,
+    657,
+    2307,
+    686
+   ],
+   "reading_order": 35,
+   "text": "0.94±0.02 35.14±1.37 14.27±3.45",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e225"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1329,
+    696,
+    1560,
+    724
+   ],
+   "reading_order": 36,
+   "text": "3D EPC-3D-Diff",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e226"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1630,
+    695,
+    2307,
+    724
+   ],
+   "reading_order": 37,
+   "text": "0.95±0.02 37.20±1.37 11.72±3.10",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e227"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1329,
+    730,
+    2317,
+    763
+   ],
+   "reading_order": 38,
+   "text": "3D EPC-RawDC 0.97±0.02 38.52±1.55 10.26±2.75",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e228"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1300,
+    871,
+    1992,
+    906
+   ],
+   "reading_order": 39,
+   "text": "F. Physics Specific Consistency Analysis",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e229"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    939,
+    2353,
+    1124
+   ],
+   "reading_order": 40,
+   "text": "Since the main contribution of EPC-RawDC is the incorporation of acquisition physics into training, we evaluated both projection domain physics terms directly in addition to conventional image quality metrics.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e230"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1298,
+    1140,
+    2353,
+    1524
+   ],
+   "reading_order": 41,
+   "text": "Projection consistency was assessed using the same scanner specific forward model employed by RawDC during training. For each generated CT volume, the image was converted to attenuation coefficients and forward projected at the native detector resolution using Ac. The projection consistency error was defined as Eproj = 1 Mc ∥yc -Acˆx0∥22 , where Mc denotes the number of projection samples and lower values indicate greater agreement with the projection data.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e231"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1540,
+    2348,
+    1924
+   ],
+   "reading_order": 42,
+   "text": "As shown in Table VIII, DDPM produced a mean projection consistency error of 2.27×10-3 across the 24 SynthRAD2025 test cases. This decreased to 1.05 × 10-3 for EPC-3D-Diff and 1.02×10-3 for EPC-RawDC, corresponding to a 55.0% reduction relative to DDPM. The 3D CycleGAN achieved error of 1.11×10-3 . These results indicate that physics constrained models generate CT estimates that are more consistent with projection data than the unconstrained diffusion baseline.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e232"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1333,
+    1999,
+    2312,
+    2102
+   ],
+   "reading_order": 43,
+   "text": "TABLE VIII DIRECT EVALUATION OF THE PHYSICAL CONSISTENCY CONSTRAINTS ACROSS THE 24 SYNTHRAD2025 TEST CASES.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e233"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1417,
+    2163,
+    1527,
+    2193
+   ],
+   "reading_order": 44,
+   "text": "Method",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e234"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1668,
+    2144,
+    2229,
+    2174
+   ],
+   "reading_order": 45,
+   "text": "Projection error Equivariance error",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e235"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1711,
+    2176,
+    1860,
+    2214
+   ],
+   "reading_order": 46,
+   "text": "(10-3 ) ↓",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e236"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2016,
+    2176,
+    2165,
+    2214
+   ],
+   "reading_order": 47,
+   "text": "(10-2 ) ↓",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e237"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1417,
+    2224,
+    1513,
+    2252
+   ],
+   "reading_order": 48,
+   "text": "DDPM",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e238"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1701,
+    2222,
+    1870,
+    2251
+   ],
+   "reading_order": 49,
+   "text": "2.27 ± 0.34",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e239"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2006,
+    2222,
+    2175,
+    2251
+   ],
+   "reading_order": 50,
+   "text": "7.18 ± 1.69",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e240"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1417,
+    2260,
+    1870,
+    2289
+   ],
+   "reading_order": 51,
+   "text": "3D CycleGAN 1.11±0.72",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e241"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2006,
+    2260,
+    2175,
+    2289
+   ],
+   "reading_order": 52,
+   "text": "7.38 ± 1.59",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e242"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1417,
+    2298,
+    1595,
+    2327
+   ],
+   "reading_order": 53,
+   "text": "EPC-3D-Diff",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e243"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1701,
+    2297,
+    1870,
+    2326
+   ],
+   "reading_order": 54,
+   "text": "1.05 ± 0.71",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e244"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2006,
+    2297,
+    2175,
+    2326
+   ],
+   "reading_order": 55,
+   "text": "5.19 ± 1.70",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e245"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1417,
+    2336,
+    1595,
+    2364
+   ],
+   "reading_order": 56,
+   "text": "EPC-RawDC",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e246"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1693,
+    2332,
+    1878,
+    2366
+   ],
+   "reading_order": 57,
+   "text": "1.02 ± 0.50",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e247"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1998,
+    2332,
+    2183,
+    2366
+   ],
+   "reading_order": 58,
+   "text": "4.21 ± 1.67",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e248"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1298,
+    2430,
+    2353,
+    3118
+   ],
+   "reading_order": 59,
+   "text": "The geometry derived term was evaluated using the transformed projection residual. For each generated CT, the volume was rotated by a prescribed angle ϕ and forward projected using the same scanner specific operator Ac. The result was compared with the corresponding angular translation of the reference CT projection: Egeo = 1 Nϕ ∑Nϕ i=1 ∥AcRϕi ˆx0 - Tϕi ¯y0→c∥22 , where ¯y0→c = Acx0. This metric quantifies agreement with the geometry transformed reference projection and is not a direct measurement of equivariance of the learned synthesis mapping. DDPM produced a mean geometry transformed projection error of 7.18×10-2 . EPC-3D-Diff reduced this value to 5.19×10-2 , corresponding to a 27.7% reduction, while EPC-RawDC further reduced it to 4.21×10-2 , corresponding to reductions of 41.4% relative to DDPM and 18.9% relative to EPC-3D-Diff. The 3D",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e249"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    204,
+    1067,
+    2347,
+    1170
+   ],
+   "reading_order": 1,
+   "text": "Fig. 3. Coronal comparison of 2D and 3D CBCT to CT synthesis on representative SynthRAD2025 slices using full HU and soft tissue window. Columns show the reference CT, CBCT, 2D DDPM, 2D EqDiff, 2D CycleGAN, 3D DDPM, EPC-3D-Diff, 3D CycleGAN, and EPC-RawDC, and the absolute HU error for 2D DDPM, 3D DDPM, and EPC-RawDC. PSNR and SSIM are reported for the synthesis images and MAE for the error maps.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e250"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    204,
+    2556,
+    2350,
+    2696
+   ],
+   "reading_order": 2,
+   "text": "Fig. 4. Patient level distributions of SSIM, PSNR, and MAE for (a) SynthRAD2025 and (b) JUST. DDPM, EPC-3D-Diff, RawDC, and EPC-RawDC are compared using matched patient level measurements. Boxes indicate the median and interquartile range, whiskers extend to 1.5 times the interquartile range, and individual points denote test patients. The annotation \"EPC-RawDC vs DDPM\" indicates the number of patients for which EPC-RawDC outperformed DDPM for the corresponding metric.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e251"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2786,
+    1257,
+    2882
+   ],
+   "reading_order": 3,
+   "text": "CycleGAN produced 7.38×10-2 . Together, the two metrics assess complementary forms of projection domain consistency.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e252"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    204,
+    2965,
+    821,
+    3001
+   ],
+   "reading_order": 4,
+   "text": "G. Patient Level Statistical Analysis",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e253"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    3031,
+    1250,
+    3116
+   ],
+   "reading_order": 5,
+   "text": "Paired patient level comparisons used matched measurements from each test subject. Normality of paired differences was",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e254"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2797,
+    2353,
+    3086
+   ],
+   "reading_order": 6,
+   "text": "assessed using Shapiro Wilk test, followed by a two sided paired t test for normal differences or a two sided Wilcoxon signed rank test otherwise. Within each cohort, Holm Bonferroni correction was applied across 9 prespecified comparisons: EPC- RawDC vs DDPM, RawDC, and EPC-3D-Diff for SSIM, PSNR and MAE. Significance was defined as padj < 0.05.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e255"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    203,
+    241,
+    1257,
+    730
+   ],
+   "reading_order": 1,
+   "text": "As shown in Fig. 4, EPC-RawDC consistently improved upon DDPM across both cohorts. On SynthRAD2025, EPCRawDC outperformed DDPM in all 24 patients for SSIM, PSNR, and MAE, with all comparisons remaining significant after correction (padj < 0.001). EPC-RawDC also showed significant improvements over EPC-3D-Diff for all three metrics (padj < 0.001). Relative to RawDC, the improvement remained significant for SSIM (padj = 0.009), whereas the differences in PSNR and MAE were not significant (padj = 0.261 and padj = 0.584, respectively).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e256"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    203,
+    743,
+    1257,
+    1282
+   ],
+   "reading_order": 2,
+   "text": "The JUST cohort showed a similar but more conservative pattern. EPC-RawDC outperformed DDPM in all 8 patients for all three metrics; however, after correction, the improvement was significant for SSIM (padj < 0.001) and MAE (padj = 0.002), but not for PSNR (padj = 0.073). Compared with the physics constrained alternatives, EPC-RawDC achieved significantly higher SSIM than both EPC-3D-Diff and RawDC (both padj < 0.001) and significantly lower MAE than both methods (both padj = 0.039), while the corresponding PSNR differences were not significant (padj = 0.073 versus EPC-3DDiff and padj = 0.275 versus RawDC).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e257"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    203,
+    1295,
+    1257,
+    1629
+   ],
+   "reading_order": 3,
+   "text": "Overall, the patient level analysis confirms that the improvement over the unconstrained DDPM baseline is highly consistent across subjects. The smaller differences relative to EPC-3D-Diff and RawDC indicate that the incremental benefit of combining equivariant projection supervision with raw data consistency is most evident in structural similarity and, for the JUST cohort, in absolute intensity accuracy.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e258"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    567,
+    1730,
+    887,
+    1765
+   ],
+   "reading_order": 4,
+   "text": "VI. CONCLUSION",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e259"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    203,
+    1814,
+    1257,
+    2746
+   ],
+   "reading_order": 5,
+   "text": "This work introduced EPC-RawDC, a conditional 3D latent diffusion framework that integrates equivariance derived projection supervision with raw data consistency through a common acquisition CBCT forward operator. Across SynthRAD2025 and JUST, EPC-RawDC provided the best mean performance among the evaluated diffusion and comparison methods, reducing MAE relative to DDPM by 20.3% and 19.0%, respectively. Direct physics evaluation further demonstrated improved agreement with the projection measurements and geometry transformed reference projections. Cross dataset, joint domain, and volumetric experiments further characterized the generalization and multi domain behaviour of the framework, while domain specific training remained advantageous for quantitative accuracy. These findings support measurement grounded diffusion as a promising approach for quantitative CBCT to CT synthesis. Future work will investigate broader multicenter validation and the impact of the synthesized CT on downstream radiotherapy tasks, including dose calculation and adaptive treatment workflows.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e260"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    535,
+    2847,
+    920,
+    2883
+   ],
+   "reading_order": 6,
+   "text": "ACKNOWLEDGEMENT",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e261"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    203,
+    2931,
+    1250,
+    3116
+   ],
+   "reading_order": 7,
+   "text": "The authors thank Prof. Haytham Alewaidat, Prof. Khaled Alawneh, Eng. Ahmad Qandeel for help to collect the clinical JUST data and Mr. Mohammad Alhyari for the manuscript review.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e262"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1707,
+    241,
+    1939,
+    277
+   ],
+   "reading_order": 8,
+   "text": "REFERENCES",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e263"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1317,
+    307,
+    2352,
+    411
+   ],
+   "reading_order": 9,
+   "text": "E. M. C. Huijben, M. L. Terpstra, A. J. Galapon et al., \"Generating synthetic computed tomography for radiotherapy: SynthRAD2023 challenge report,\" Medical Image Analysis, vol. 97, p. 103276, 2024.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e264"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1317,
+    419,
+    2350,
+    560
+   ],
+   "reading_order": 10,
+   "text": "X. Liang, L. Chen, D. Nguyen, Z. Zhou, X. Gu, M. Yang, J. Wang, and S. Jiang, \"Generating synthesized computed tomography (CT) from cone-beam computed tomography (CBCT) using CycleGAN for adaptive radiation therapy,\" Physics in Medicine and Biology, vol. 64, 2019.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e265"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1317,
+    569,
+    2350,
+    709
+   ],
+   "reading_order": 11,
+   "text": "B. Rusanov, G. M. Hassan, M. Reynolds, M. Sabet, P. Rowshanfarzad, N. Bucknell, S. Gill, J. Dass, and M. Ebert, \"Transformer CycleGAN with uncertainty estimation for CBCT based synthetic CT in adaptive radiotherapy,\" Physics in Medicine and Biology, vol. 69, no. 3, 2024.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e266"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1317,
+    718,
+    2350,
+    859
+   ],
+   "reading_order": 12,
+   "text": "J. Peng, R. L. J. Qiu, J. F. Wynne, C.-W. Chang, S. Pan, T. Wang, J. Roper, T. Liu, P. R. Patel, D. S. Yu, and X. Yang, \"CBCT-based synthetic CT image generation using conditional denoising diffusion probabilistic model,\" Medical Physics, vol. 51, pp. 1847-1859, 2024.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e267"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1317,
+    868,
+    2350,
+    971
+   ],
+   "reading_order": 13,
+   "text": "A. Altalib, C. Li, and A. Perelli, \"Conditional diffusion models for CT image synthesis from CBCT: A systematic review,\" Tomography, vol. 12, no. 5, p. 64, 2026.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e268"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1317,
+    980,
+    2352,
+    1120
+   ],
+   "reading_order": 14,
+   "text": "M. Al-Shalabi, M. A. Mahdi, R. Elbarougy, E. T. Alnfrawy, M. U. Hadi, and R. F. Ali, \"Cone-beam CT to synthetic CT translation using conditional 3d latent diffusion-based model,\" IEEE Access, vol. 14, pp. 12680-12693, 2026.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e269"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1317,
+    1129,
+    2352,
+    1270
+   ],
+   "reading_order": 15,
+   "text": "H. Xie, H. Chen, Q. Li, Z. Chen, Y. Sun, and T. Tan, \"Conditional diffusion models for high-fidelity synthetic CT generation from CBCT in nasopharyngeal carcinoma adaptive radiotherapy: a multi-center study,\" Physics in Medicine and Biology, vol. 71, no. 18, p. 185013, 2026.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e270"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1317,
+    1279,
+    2350,
+    1419
+   ],
+   "reading_order": 16,
+   "text": "R. Rombach, A. Blattmann, D. Lorenz, P. Esser, and B. Ommer, \"High-resolution image synthesis with latent diffusion models,\" in Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, 2022, pp. 10684-10695.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e271"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1317,
+    1428,
+    2346,
+    1531
+   ],
+   "reading_order": 17,
+   "text": "D. Chen, J. Tachella, and M. E. Davies, \"Equivariant imaging: Learning beyond the range space,\" in Proceedings of the IEEE/CVF International Conference on Computer Vision, 2021, pp. 4379-4388.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e272"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    1540,
+    2350,
+    1643
+   ],
+   "reading_order": 18,
+   "text": "A. Altalib, C. Li, and A. Perelli, \"Equivariant conditional diffusion model for head and neck CT image synthesis from CBCT,\" Medical Physics, vol. 53, no. 8, p. e70617, 2026.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e273"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    1652,
+    2350,
+    1756
+   ],
+   "reading_order": 19,
+   "text": "A. Altalib, C. Li, H. Al Ewaidat, K. Alawneh, A. Qendel, and A. Perelli, \"EPC-3D-Diff: Equivariant physics consistent conditional 3D latent diffusion for CBCT to CT synthesis,\" MICCAI Proceedings, 2026.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e274"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    1764,
+    2352,
+    1905
+   ],
+   "reading_order": 20,
+   "text": "B. Zhou, S. K. Zhou, J. S. Duncan, and C. Liu, \"Limited view tomographic reconstruction using a cascaded residual dense spatialchannel attention network with projection data fidelity layer,\" IEEE Transactions on Medical Imaging, vol. 40, no. 7, pp. 1792-1804, 2021.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e275"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    1914,
+    2350,
+    2054
+   ],
+   "reading_order": 21,
+   "text": "H. Chen, Z. Hao, L. Guo, and L. Xiao, \"Mitigating data consistency induced discrepancy in cascaded diffusion models for sparse-view CT reconstruction,\" IEEE Transactions on Medical Imaging, vol. 44, no. 7, pp. 3012-3024, 2025.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e276"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    2063,
+    2352,
+    2167
+   ],
+   "reading_order": 22,
+   "text": "J. Nuyts, B. De Man, J. A. Fessler, W. Zbijewski, and F. J. Beekman, \"Modelling the physics in iterative reconstruction for transmission computed tomography,\" Physics in Medicine and Biology, vol. 58, 2013.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e277"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    2175,
+    2347,
+    2316
+   ],
+   "reading_order": 23,
+   "text": "J. Wang, T. Li, H. Lu, and Z. Liang, \"Penalized weighted least-squares approach to sinogram noise reduction and image reconstruction for low-dose x-ray computed tomography,\" IEEE Transactions on Medical Imaging, vol. 25, no. 10, pp. 1272-1283, 2006.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e278"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    2325,
+    2352,
+    2391
+   ],
+   "reading_order": 24,
+   "text": "J. Ho, A. Jain, and P. Abbeel, \"Denoising diffusion probabilistic models,\" Advances in neural information processing systems, vol. 33, 2020.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e279"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    2400,
+    2352,
+    2615
+   ],
+   "reading_order": 25,
+   "text": "A. Thummerer, E. van der Bijl, A. J. Galapon, F. Kamp, M. Savenije, C. Muijs, S. Aluwini, R. J. H. M. Steenbakkers, S. Beuel, M. P. W. Intven, J. A. Langendijk, S. Both, S. Corradini, V. Rogowski, M. Terpstra, N. Wahl, C. Kurz, G. Landry, and M. Maspero, \"Synthrad2025 grand challenge dataset: Generating synthetic CTs for radiotherapy from head to abdomen,\" Medical Physics, vol. 52, no. 7, p. e17981, 2025.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e280"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    2624,
+    2350,
+    2764
+   ],
+   "reading_order": 26,
+   "text": "W. Van Aarle, W. J. Palenstijn, J. Cant, E. Janssens, F. Bleichrodt, A. Dabravolski, J. De Beenhouwer, K. Joost Batenburg, and J. Sijbers, \"Fast and flexible X-ray tomography using the ASTRA toolbox,\" Optics express, vol. 24, no. 22, pp. 25129-25147, 2016.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e281"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    2773,
+    2352,
+    2876
+   ],
+   "reading_order": 27,
+   "text": "M. C. Caglar, K. S. Ertas, M. S. Cebe, I. Kara, N. Kheradmand, and E. Metcalfe, \"Synthetic CT generation from CBCT using deep learning for adaptive radiotherapy in prostate cancer,\" Front. Radiol., vol. 5, 2025.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e282"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    2885,
+    2352,
+    3101
+   ],
+   "reading_order": 28,
+   "text": "J. M. Molina-Maza, D. Viar-Hernandez, B. Rodriguez-Gonzalez, J. Sequeiro-Gonzalez, J. A. Vera-Sanchez, A. Mazal, N. Malpica, A. Torrado-Carvajal, J. M. Perez-Moreno, and B. Rodriguez-Vila, \"Enhancing CBCT-based CT synthesis using planning MRI in adaptive proton therapy for head cancer: A deep learning approach,\" J. Appl. Clin. Med. Phys., vol. 26, no. 12, p. e70367, 2025.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e283"
+  }
+ ],
+ "preannotation": {
+  "tool": "docling (layout + text layer) + pix2tex (LaTeX)",
+  "version": "2.145.0",
+  "pix2tex_version": "0.1.4",
+  "date": "2026-11-16T02:38:50+00:00",
+  "options": {
+   "do_ocr": false,
+   "do_table_structure": false,
+   "do_formula_enrichment": false
+  },
+  "dpi": 300,
+  "pages_total": 10,
+  "pages_kept": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "max_pages": 0,
+  "dropped_labels": {
+   "picture": 4,
+   "table": 8
+  },
+  "suspect_equations": [
+   "e35",
+   "e56",
+   "e73"
+  ],
+  "status": "needs_human_correction"
+ }
+}

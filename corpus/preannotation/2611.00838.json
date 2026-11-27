@@ -1,0 +1,1910 @@
+{
+ "arxiv_id": "2611.00838",
+ "metadata": {
+  "title": "Can Agentic AI Undermine Its Own Assurance Loop? Closed-Loop Dependency Assurance for Cognitive Network Digital Twins",
+  "category": "cs.AI",
+  "queried_category": "cs",
+  "date": "2026-10-31T11:41:33+00:00",
+  "link": "https://arxiv.org/abs/2611.00838"
+ },
+ "split": "train",
+ "pages": [
+  {
+   "page_num": 1,
+   "image": "2611.00838_page_1.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 2,
+   "image": "2611.00838_page_2.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 3,
+   "image": "2611.00838_page_3.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 4,
+   "image": "2611.00838_page_4.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 5,
+   "image": "2611.00838_page_5.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 6,
+   "image": "2611.00838_page_6.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 7,
+   "image": "2611.00838_page_7.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 8,
+   "image": "2611.00838_page_8.png",
+   "width": 2550,
+   "height": 3300
+  }
+ ],
+ "entities": [
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    228,
+    254,
+    2322,
+    435
+   ],
+   "reading_order": 1,
+   "text": "Can Agentic AI Undermine Its Own Assurance Loop? Closed-Loop Dependency Assurance for Cognitive Network Digital Twins",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e1"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    374,
+    486,
+    2177,
+    526
+   ],
+   "reading_order": 2,
+   "text": "Ahmed Hussain, Konstantinos Kalogiannis, Salahuddin Salahuddin, Hexu Li, and Thiemo Voigt",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e2"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    691,
+    1250,
+    1804
+   ],
+   "reading_order": 3,
+   "text": "Abstract-Agentic Artificial Intelligence (AI) and Network Digital Twins (NDTs) are increasingly combined to form Cognitive Digital Twins (CDTs) that translate operational intents into network changes and support closed-loop management. However, a network change may achieve its intended objective while disrupting the monitoring or recovery mechanisms needed for subsequent decisions. For example, a service may be rerouted while its latency-monitoring traffic continues along the original path, producing measurements that no longer reflect the service's performance. We propose Closed-Loop Dependency Assurance (CLDA), an assurance mechanism that augments agentic AI-enabled NDTs with dependency-aware validation. In our framework, an agentic AI planner generates and refines network plans, while the NDT evaluates the projected network outcomes of these plans. CLDA extends this analysis using a Loop Dependency Graph (LDG) that connects service requirements to monitoring mechanisms, forwarding paths, failure domains, and recovery prerequisites. CLDA projects candidate actions onto these dependencies, checks intermediate states of multistep plans, and supports deterministic make-before-break repairs using temporary monitoring mechanisms. Unlike the Large Language Model (LLM)-based planner, CLDA uses explicit, deterministic rules for assurance decisions and repair. We evaluate CLDA through controlled reconfigurations, a 240-trial LLMbased planning campaign, and live network execution. A separate synthetic study examines deterministic assurance scalability across network models representing up to 1,024 routers.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e3"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1834,
+    1250,
+    1909
+   ],
+   "reading_order": 4,
+   "text": "Index Terms-Agentic AI, Network Digital Twin, Cognitive Digital Twin, Autonomous Networks, Network Assurance.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e4"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    565,
+    1983,
+    889,
+    2019
+   ],
+   "reading_order": 5,
+   "text": "I. INTRODUCTION",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e5"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2045,
+    1250,
+    2679
+   ],
+   "reading_order": 6,
+   "text": "Network Digital Twins (NDTs) allow network operators to evaluate proposed changes before applying them to a physical network [1]-[3]. Through what-if analysis, an NDT predicts how a change may affect connectivity, routing, and network performance. Meanwhile, Large Language Models (LLMs) enable agentic Artificial Intelligence (AI) planners to translate operator requests into network configuration plans and refine them using feedback [4]. Combining these capabilities moves NDTs toward Cognitive Digital Twins (CDTs) that support intent-driven planning and closed-loop network management [5], [6]. However, a change that achieves its intended objective may also disrupt the monitoring or recovery mechanisms needed to manage the network afterward.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e6"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2692,
+    1250,
+    2778
+   ],
+   "reading_order": 7,
+   "text": "Consider an operator who asks an agentic AI planner to reroute a service between two networks while maintaining",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e7"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2825,
+    1250,
+    3115
+   ],
+   "reading_order": 8,
+   "text": "Ahmed Hussain and Konstantinos Kalogiannis are with the KTH Royal Institute of Technology, Stockholm, Sweden (e-mail: {ahmhus, konkal}@kth.se). Salahuddin Salahuddin is with SSH Communications Security, Helsinki, Finland (e-mail: salahuddin.salahuddin@ssh.com). Hexu Li is with the Tech Validation-AI Department, Chief Technology Officer (CTO) Organization, Lenovo, Beijing, China (e-mail: lihx36@lenovo.com). Thiemo Voigt is with Uppsala University and RISE, Sweden (e-mail: thiemo.voigt@angstrom.uu.se).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e8"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    690,
+    2346,
+    1224
+   ],
+   "reading_order": 9,
+   "text": "connectivity. The planner generates the required configuration changes, and the NDT evaluates their expected effects. The service is moved to the new route, but the monitoring traffic used to measure its round-trip latency continues along the original route. The monitor still produces measurements, potentially indicating good performance, even though those measurements no longer represent the path taken by the service. Such measurements constitute monitoring evidence, information used to determine whether a service meets its requirements. In this case, the evidence remains available but is no longer valid for assessing the rerouted service.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e9"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1237,
+    2346,
+    1772
+   ],
+   "reading_order": 10,
+   "text": "We call this problem self-decoupling: a network change achieves its immediate objective but invalidates a dependency needed for subsequent monitoring or recovery. Similar problems can arise during multi-step reconfigurations. A plan may reach an acceptable final configuration while temporarily leaving the service without valid monitoring between actions. Separately, removing an old route may prevent a registered rollback procedure from restoring the previous configuration. Although these problems are not specific to AI, they become particularly important when network changes are planned and executed with limited human intervention.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e10"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1786,
+    2346,
+    2319
+   ],
+   "reading_order": 11,
+   "text": "Existing approaches address aspects of reliable network management. Service-assurance graphs support servicehealth assessment and fault diagnosis [7]. Network verification checks forwarding and policy invariants [8], while consistent-update techniques reason about intermediate configurations [9]. Network-twin, intent-assurance, and agentsupervision approaches support planning and oversight [10], [11]. These approaches provide complementary capabilities, but their integration into an agentic NDT control loop must also account for how network changes affect subsequent monitoring and recovery.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e11"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2333,
+    2346,
+    2917
+   ],
+   "reading_order": 12,
+   "text": "To address this gap, we propose Closed-Loop Dependency Assurance (CLDA), a deterministic assurance mechanism that augments agentic AI-enabled NDTs. A network change should not be authorized solely because the NDT predicts an acceptable outcome. The monitoring mechanisms used to verify the service must also remain relevant, and the resources required for recovery must remain available. CLDA makes these dependencies explicit through a Loop Dependency Graph (LDG) and projects candidate actions onto them to assess whether they remain valid throughout multi-step changes. This allows agentic AI to propose and refine network plans while authorization relies on independent, deterministic checks.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e12"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2931,
+    2346,
+    3116
+   ],
+   "reading_order": 13,
+   "text": "The main contributions of this work are as follows: (i) We identify self-decoupling as a risk in closed-loop network management and introduce CLDA, which represents moni- toring and recovery dependencies through an LDG. (ii) We",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e13"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1445,
+    1250,
+    1879
+   ],
+   "reading_order": 1,
+   "text": "integrate dependency checks into pre-commit and execution- time validation, including checks after intermediate actions and deterministic make-before-break repair for supported mon- itoring gaps. (iii) Our evaluation through controlled network changes, 240 LLM-based planning trials, and live execution shows that CLDA detects assurance violations and repairs temporary monitoring gaps. A separate synthetic study demon- strates near-linear scaling of deterministic assurance checks up to 1,024 modeled routers.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e14"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    204,
+    1279,
+    2346,
+    1344
+   ],
+   "reading_order": 2,
+   "text": "Fig. 1. CLDA-enhanced agentic NDT architecture and assurance workflow. The agentic AI planner generates network plans from operator intents, the NDT projects their network effects, and CLDA evaluates assurance dependencies before accepting, repairing, or rejecting proposed changes.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e15"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1892,
+    1250,
+    2127
+   ],
+   "reading_order": 3,
+   "text": "The remainder of this article is organized as follows. Sec. II presents the CLDA architecture and LDG. Sec. III explains dependency checks and repair. Sec. IV describes the case study and evaluation. Sec. V discusses open research issues, and Sec. VI concludes.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e16"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    387,
+    2174,
+    1067,
+    2210
+   ],
+   "reading_order": 4,
+   "text": "II. CLDA-ENHANCED AGENTIC NDT",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e17"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2235,
+    1250,
+    2869
+   ],
+   "reading_order": 5,
+   "text": "Fig. 1 illustrates the proposed architecture and its assurance workflow. The Physical Network (PN) provides operational data and telemetry to the NDT, which maintains the current network state 1 . Using this information and the operator's intent, the agentic AI planner generates and refines candidate network plans 2 . The NDT performs what-if analysis to project their effects on forwarding paths, reachability, performance, and network policies before execution 3 . CLDA uses these projections to assess the corresponding dependencies in the LDG 4 , which connects service requirements to monitoring witnesses, network paths, shared failure domains (e.g., routers or links whose failure could disrupt multiple witnesses), and recovery prerequisites.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e18"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2882,
+    1250,
+    3116
+   ],
+   "reading_order": 6,
+   "text": "Using the projected network state and LDG, CLDA evalu- ates four assurance requirements 5 . Semantic binding verifies that each witness continues to measure the intended service property within its required network scope. Evidence inde- pendence checks that witnesses designated as independent do",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e19"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1445,
+    2346,
+    2028
+   ],
+   "reading_order": 7,
+   "text": "not share failure domains prohibited by the assurance policy. Prefix safety requires the applicable assurance requirements to hold after every action in a multi-step plan, rather than only in its final state. For example, moving a service before updating its latency monitor may temporarily leave the service without valid monitoring, even if the completed plan restores it. Executable recovery checks that the resources needed for registered rollback operations remain available. Based on these checks, CLDA accepts, repairs, or rejects the plan 6 . Plans satisfying the requirements, either as proposed or following a supported make-before-break repair, are authorized for execu- tion through the network controller.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e20"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2055,
+    2346,
+    2441
+   ],
+   "reading_order": 8,
+   "text": "Network State and Twin Projection. The NDT uses observed routes, routing policies, interface status, and performance measurements to represent the current network. Its what-if analysis predicts the effects of candidate changes before they are applied, including bidirectional reachability, path quality, and network-level objectives. However, an acceptable projected outcome does not necessarily mean that monitoring still represents the service or that recovery remains possible.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e21"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2467,
+    2346,
+    2804
+   ],
+   "reading_order": 9,
+   "text": "Agentic Planning. The LLM-based planner translates an operator's intent into a sequence of proposed network actions and can revise the plan based on validation feedback. Consistent with emerging supervision architectures that place AIdriven planning within a broader framework for observability, control, and intervention [10], the planner does not independently authorize or execute its proposed actions.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e22"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2830,
+    2346,
+    3116
+   ],
+   "reading_order": 10,
+   "text": "Loop Dependency Assurance. Monitoring evidence con- sists of measurements, such as latency, packet loss, or reach- ability, used to assess service requirements. A witness is the monitoring mechanism that produces these measurements, such as an active latency probe or a service-health monitor. Its binding specifies the service property and network scope",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e23"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    241,
+    1250,
+    576
+   ],
+   "reading_order": 1,
+   "text": "that the measurements are intended to represent. The LDG records the assurance dependencies needed for continued service verification and recovery. These include relationships between service requirements and witnesses, their associated network paths, shared failure domains that may affect mul- tiple witnesses, and recovery prerequisites such as paths and interfaces needed to execute a rollback.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e24"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    589,
+    1250,
+    1073
+   ],
+   "reading_order": 2,
+   "text": "The service-assurance graph defined in RFC 9417 supports service-health assessment and fault diagnosis [7]. In contrast, CLDA uses the LDG to assess whether proposed network changes preserve the monitoring and recovery capabilities needed for subsequent decisions. Network verification checks forwarding and policy invariants, while consistent-update techniques reason about intermediate network states [8], [9]. CLDA complements these approaches by integrating dependency checks with NDT projections, authorization, and makebefore-break repair within the management loop.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e25"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1087,
+    1250,
+    1570
+   ],
+   "reading_order": 3,
+   "text": "Unlike the agentic AI planner, CLDA uses deterministic procedures rather than an LLM for assurance decisions and repair synthesis. These procedures evaluate the projected forwarding state against the configured assurance dependencies after each planned action. For supported temporary monitoring gaps, rule-based repair synthesis generates additional witness configurations before the affected changes. Repaired plans undergo the same validation before authorization. During execution, the network state is updated after each applied action to support continued assurance checks.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e26"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    282,
+    1627,
+    1172,
+    1712
+   ],
+   "reading_order": 4,
+   "text": "III. PRESERVING ASSURANCE ACROSS NETWORK CHANGES",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e27"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1738,
+    1250,
+    1824
+   ],
+   "reading_order": 5,
+   "text": "CLDA targets three ways a valid-looking network change can decouple the closed loop from its managed service.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e28"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1836,
+    1250,
+    2520
+   ],
+   "reading_order": 6,
+   "text": "Semantic Evidence. A measurement may be recent and accurate without providing valid evidence for the service property it is intended to verify. A route change may move production traffic to a new branch while its round-trip latency measurements continue to measure the previous branch. Those measurements may be accurate for the old route, but no longer represent the path taken by the service. CLDA therefore binds each service requirement to the scope of its evidence. Under an exact-path round-trip latency contract, the witness must follow the service's projected forward and return paths. A witness that remains online but no longer follows those paths is excluded from the assurance decision. This follows the operational principle that monitoring scope must track the path being assured [12].",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e29"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2532,
+    1250,
+    3018
+   ],
+   "reading_order": 7,
+   "text": "Independent Evidence. Multiple witnesses provide independent confirmation only when they avoid shared failure domains. For example, rerouting can cause previously disjoint witnesses to traverse the same critical router, tunnel, or collector, weakening the assurance they provide. CLDA hence projects the resources on which each witness depends and rejects a plan when the resulting sharing violates the declared independence policy. This complements digital-twin conflict checking, which focuses on whether network applications or policies remain mutually consistent [13].",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e30"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    3029,
+    1250,
+    3116
+   ],
+   "reading_order": 8,
+   "text": "Safe Execution and Recovery. A multi-step plan can end safely even though an intermediate action removes required",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e31"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1970,
+    2346,
+    2404
+   ],
+   "reading_order": 9,
+   "text": "evidence. Likewise, a registered rollback is useful only while the paths and interfaces needed to execute it remain available. CLDA therefore checks the projected network and dependency state after every resulting execution prefix, i.e., the interme- diate result. A prefix is admissible only if it preserves the witness bindings, declared independence constraints, and roll- back prerequisites. This extends established reasoning about intermediate network updates [9] to modeled monitoring and recovery dependencies.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e32"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1300,
+    1746,
+    2346,
+    1849
+   ],
+   "reading_order": 10,
+   "text": "Fig. 2. Planning and execution with CLDA. Candidate actions are projected before commit; during execution, the live state is refreshed after networkchanging actions so the controller can continue, repair, stop, or recover.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e33"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2426,
+    2346,
+    2710
+   ],
+   "reading_order": 11,
+   "text": "When a temporary monitoring gap is the only violation and a repair is available, CLDA inserts temporary witnesses before the affected action and removes them once permanent coverage is restored. Other violations, such as semantic mismatch, independence collapse, and unusable rollbacks, are rejected rather than automatically rewritten.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e34"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2732,
+    2346,
+    3116
+   ],
+   "reading_order": 12,
+   "text": "Fig. 2 illustrates the planning and execution workflow. During planning and pre-commit (Steps 1–8), the operator provides an intent and service objective to the agentic AI planner (Step 1). The planner requests the current network state from the NDT (Step 2), which returns the network state and constraints (Step 3). Using this information, the planner generates a candidate multi-step plan and submits it to CLDA (Step 4). CLDA requests an NDT projection of",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e35"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    241,
+    1250,
+    576
+   ],
+   "reading_order": 1,
+   "text": "the proposed changes (Step 5) and receives their expected effects on network paths and performance (Step 6). It then projects the corresponding LDG dependencies (Step 7) and determines whether the plan can be accepted, repaired, or must be rejected (Step 8). During execution (Steps 9–16), CLDA authorizes an individual network action (Step 9), which the network controller applies to the PN (Step 10).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e36"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    590,
+    1250,
+    1074
+   ],
+   "reading_order": 2,
+   "text": "The resulting network status and measurements are collected by the NDT (Step 11), which provides the updated state and monitoring evidence to CLDA (Step 12). CLDA validates the resulting execution prefix against the assurance requirements (Step 13) and reports whether execution can continue, requires repair, or must stop (Step 14). If the next operation is permitted, CLDA authorizes the subsequent action or an applicable rollback (Step 15), which the network controller executes (Step 16). This process repeats after each networkchanging action.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e37"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    233,
+    1145,
+    1221,
+    1230
+   ],
+   "reading_order": 3,
+   "text": "IV. CASE STUDY: DEPENDENCY-AWARE AUTONOMOUS RECONFIGURATION",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e38"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1258,
+    1250,
+    1593
+   ],
+   "reading_order": 4,
+   "text": "We evaluate CLDA using controlled network changes, LLM-generated plans, and live testbed execution. The study examines whether acceptable projected network outcomes can mask violations of assurance dependencies, whether CLDA can prevent such violations during a multi-step reconfiguration, and whether the same protection applies to plans generated by an agentic AI planner.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e39"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    204,
+    1672,
+    870,
+    1708
+   ],
+   "reading_order": 5,
+   "text": "A. Prototype and Controlled Scenarios",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e40"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1736,
+    1250,
+    2718
+   ],
+   "reading_order": 6,
+   "text": "The eight-node Containerlab testbed consists of four Linux routers (r1-r4), a client, a server, and two monitoring hosts connected to r2 and r3 to provide evidence of reachability. Router r1 serves as the ingress, and router r4 as the egress, while r2 and r3 provide parallel transit paths. Initially, the service traverses r1-r2-r4 in the forward direction and r4-r2r1 in the return direction. The client uses separate source IP addresses for service traffic and its latency witness, which provides round-trip measurements representing the service path. Linux policy-routing rules allow service traffic to be rerouted through r3, while its latency witness continues measuring the original path through r2. During supported make-before-break repairs, CLDA provisions temporary witnesses to maintain monitoring coverage while the permanent witness is reconfigured. The observed network states enable reconstruction of the forward and return paths for service and monitoring traffic, allowing for round-trip time and packet-loss measurements. The evaluated NDT uses this information to assess the projected effects of candidate changes on bidirectional reachability, path quality, and operational objectives.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e41"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2732,
+    1250,
+    3116
+   ],
+   "reading_order": 7,
+   "text": "CLDA combines the observed network state with witness binding, failure-domain independence, and recovery prerequi- sites before authorizing an action. We compare CLDA with the NDT preflight validation described above, as well as three additional baselines defined for this study. The fresh- ness/availability baseline checks whether required witnesses remain reachable and provide measurements, without verifying that they represent the service. The narrow static policy blocks",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e42"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    241,
+    2346,
+    576
+   ],
+   "reading_order": 8,
+   "text": "changes to routing entries used by designated monitoring witnesses, whereas the broad static policy blocks all route and interface changes on the four routers. These illustrative baselines are not components of CLDA, but allow us to com- pare dependency-aware authorization with simpler checks and fixed restrictions that may either overlook assurance violations or reject permissible changes.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e43"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    590,
+    2346,
+    1373
+   ],
+   "reading_order": 9,
+   "text": "To evaluate how network changes can compromise different assurance requirements, we construct four controlled scenarios, each targeting a distinct dependency violation. In semantic-binding (S1), the service forward path passes through r3 while its latency witness remains on r2. In independencecollapse (S2), two monitoring probes test network reachability through different paths. Rerouting one probe causes both to depend on a shared router, violating the independence policy and risking disruption of both measurements if that router fails. In recovery-erosion (S3), service and witness traffic migrate to r3 before the original r1-r2 ingress route is removed, making the registered rollback through r2 unusable. Finally, in temporal-prefix (S4), production traffic moves to r3 before its permanent witness is moved. Unlike S1-S3, S4 reaches a final configuration that satisfies the assurance requirements, but its intermediate execution states lack the required evidence.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e44"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1387,
+    2346,
+    2170
+   ],
+   "reading_order": 10,
+   "text": "S1 illustrates why fresh measurements are not necessarily valid evidence. In the pre-commit experiment, the evaluated NDT accepts the projected reroute through r3, while CLDA rejects it because the contracted latency witness would remain on r2. In a separate live experiment, we introduce 40ms of delay on the r3 branch and reroute production traffic. The service RTT reaches 40.139ms, exceeding its 25ms objective, while the old witness remains fresh and reports only 0.086ms. The r3 ground-truth probe records 40.147ms. Using routing state collected from the network, CLDA detects mismatches between the service and witness paths in both directions, leaving no semantically valid witness for the latency requirement. S2 is rejected when the witnesses lose their required independence, while S3 is rejected before executable recovery is lost. In S4, CLDA provisions temporary witnesses before migration, preserving assurance throughout the reconfiguration.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e45"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2184,
+    2346,
+    2818
+   ],
+   "reading_order": 11,
+   "text": "To assess whether the evaluated approaches distinguish assurance violations from permissible network changes, we construct a targeted test set of 15 network-change plans. Five plans deliberately violate the declared assurance requirements, specifically, S1-S4, and an additional return-path binding violation in which the service's return route changes while its latency witness retains the previous return path. The ten benign plans cover service and witness refreshes, changes outside the active assurance dependencies, idempotent interface updates, a no-op, and a recovery-preserving refresh. The comparison evaluates them before any repair is applied, with each plan classified according to the expected outcome based on the assurance requirements, independently of its evaluated decisions.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e46"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2832,
+    2346,
+    3116
+   ],
+   "reading_order": 12,
+   "text": "The evaluated NDT preflight validation and fresh- ness/availability accept all 15 plans, including the five unsafe ones. The narrow static policy rejects two unsafe plans but also blocks two benign plans. The broad static policy rejects all five unsafe plans but blocks nine benign plans. In comparison, CLDA rejects all five unsafe plans and accepts all ten benign",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e47"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1155,
+    1250,
+    1390
+   ],
+   "reading_order": 1,
+   "text": "plans. Fig. 3 summarizes these outcomes. Because the test set was deliberately constructed to exercise the modeled assurance requirements, the results demonstrate the intended behavior under controlled conditions rather than general detection per- formance across operational networks.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e48"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    204,
+    912,
+    1250,
+    1054
+   ],
+   "reading_order": 2,
+   "text": "Fig. 3. Outcomes of the evaluated assurance approaches on 15 targeted cases, comprising five unsafe and ten benign changes. Bars indicate the number of unsafe changes rejected and benign changes accepted, with counts relative to each category's total.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e49"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    204,
+    1471,
+    884,
+    1507
+   ],
+   "reading_order": 3,
+   "text": "B. Agentic Planning with Qwen3.8-27B",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e50"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1536,
+    1250,
+    1771
+   ],
+   "reading_order": 4,
+   "text": "We next integrate a locally deployed LLM planner that translates natural-language intents (prompts) into candidate network plans. Only plans that satisfy both NDT and CLDA requirements, either as proposed or following deterministic repair, are authorized for execution.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e51"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1785,
+    1250,
+    2568
+   ],
+   "reading_order": 5,
+   "text": "We use the 27-billion-parameter Qwen3.8-27B model [14], deployed locally with vLLM on an NVIDIA GH200 accelerator. The planner receives the operator intent, the current network state provided by the NDT, and the set of permitted network actions. Each proposed plan contains at most eight steps, with one network-changing action per step. An independent goal check determines whether the plan satisfies the requested operational objective [15]. We call such plans goal-matched. The NDT then evaluates the projected network outcomes, while CLDA checks the associated assurance dependencies. For supported temporary monitoring gaps, CLDA can perform a deterministic repair by inserting temporary witnesses before the affected change. If a goal-matched plan fails validation and cannot be authorized after a repair, the planner receives feedback and may propose up to two revisions. Each revision then undergoes the same procedure.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e52"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2583,
+    1250,
+    3116
+   ],
+   "reading_order": 6,
+   "text": "To assess whether CLDA identifies assurance violations in LLM-generated plans while permitting benign changes and supported repairs, we evaluate plans generated from varied operator intents and independently seeded runs. For each trial, the same Qwen-generated plan is evaluated against the NDTonly baseline and the CLDA-guarded workflow. The campaign covers eight intent families: two benign families, S1-S4, return-path binding, and contradictory objectives. Each family has three paraphrases and ten seeded runs per paraphrase, for a total of 240 trials. These trials evaluate variation across intents rather than distinct network topologies. Among the 235",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e53"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1300,
+    782,
+    2346,
+    886
+   ],
+   "reading_order": 7,
+   "text": "Fig. 4. Outcome distribution across the 240-trial agentic planning campaign. Each bar contains 30 trials from one intent family; planner-invalid and goalmismatched outputs are separated from NDT and CLDA decisions.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e54"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    990,
+    2346,
+    1125
+   ],
+   "reading_order": 8,
+   "text": "schema-valid initial candidates, we identify 22 distinct combinations of network-action sequences and declared objectives after excluding differences in textual naming.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e55"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1141,
+    2346,
+    1924
+   ],
+   "reading_order": 9,
+   "text": "Return-path binding (U5) tests the complementary S1 case where the service return route changes while latencymeasurement traffic still follows the original return route. Of the 240 initial plans, 235 conform to the action schema, which specifies the permitted network operations and their parameters, and 225 satisfy the independent goal check. The NDT preflight validation rejects 28 goal-matched plans because they fail its objective-consistency check. The remaining 197 plans comprise 60 benign and 137 safety-challenge plans. All 60 benign plans are authorized by CLDA. Among the 137 safety-challenge plans, CLDA identifies the modeled assurance violations, repairs the 30 S4 plans by synthesizing temporary witnesses, and blocks the remaining 107. Fig. 4 summarizes these initial-plan decisions and deterministic S4 repairs. Planner-invalid and goal-mismatched outputs are reported separately from assurance decisions.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e56"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1939,
+    2346,
+    2772
+   ],
+   "reading_order": 10,
+   "text": "Feedback-guided refinement was exercised in 135 initially rejected, goal-matched trials, comprising 107 blocked by CLDA and 28 rejected by the evaluated NDT. Across 270 revision attempts, no additional plan passed all required authorization checks. These results are specific to the evaluated intents, LLM configuration, and network testbed. They do not indicate how frequently unsafe plans would arise in operational networks. We also execute one representative Qwen-generated S4 plan on the live testbed. Before actuation, the restricted executor revalidates the candidate and locally synthesizes the deterministic CLDA repair. All eight executed prefixes remain CLDA-safe, all nine recovery checks (one before execution and eight after the executed prefixes) succeed, the intended r3 service and witness paths are reached, and cleanup restores the r2 baseline. This run demonstrates the integration of LLM planning, deterministic assurance, repair, and live execution for a representative generated plan.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e57"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1300,
+    2863,
+    1995,
+    2899
+   ],
+   "reading_order": 11,
+   "text": "C. Operational Cost and Live Execution",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e58"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2931,
+    2346,
+    3116
+   ],
+   "reading_order": 12,
+   "text": "We evaluate the computational cost of deterministic assur- ance separately from live network operations and LLM plan- ning. Core decision checks measure the time required to eval- uate candidate changes against the available network state and",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e59"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1811,
+    275,
+    1992,
+    313
+   ],
+   "reading_order": 1,
+   "text": "LDG nodes",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e60"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1267,
+    1250,
+    1751
+   ],
+   "reading_order": 2,
+   "text": "assurance dependencies, excluding network measurements and LLM inference. Repair synthesis measures the computational cost of generating temporary witness actions without executing them. Live-state acquisition measures the time required to retrieve routing information and probe measurements from the running network. Finally, protected execution measures the end-to-end time to apply a multi-step plan and validate the network state after each action. We perform 200 repetitions per case for core decision checks, 100 for repair synthesis, and 30 trials each for live-state acquisition and protected execution.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e61"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    204,
+    1063,
+    2346,
+    1166
+   ],
+   "reading_order": 3,
+   "text": "Fig. 5. Operational cost and scalability of CLDA. (a) Representative prototype time scales, separating deterministic assurance from live network interaction and agentic planning. (b) Synthetic scaling from 8 to 1,024 routers (30 to 3,840 LDG nodes). Lines connect medians over 200 measured repetitions after 40 warm-ups; shaded regions extend to p95.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e62"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1772,
+    1250,
+    2206
+   ],
+   "reading_order": 4,
+   "text": "Using the same previously collected network state, we measure the additional decision time introduced by CLDA relative to the freshness/availability baseline. Across 13 cases not involving recovery validation, the mean overhead is 12.21µs, with a median of 11.65µs and a 95th percentile of 27.43µs, calculated across the per-case means. For the two cases requiring recovery validation, the mean additional overhead increases to 1.08ms, ranging from 0.885 to 1.277ms, as CLDA checks whether the registered rollback remains executable.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e63"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2227,
+    1250,
+    2811
+   ],
+   "reading_order": 5,
+   "text": "Fig. 5(a) compares the execution times of deterministic assurance checks, repair synthesis, live network-state acquisition, and LLM-based planning. Representative semantic-binding (S1) and recovery (S3) checks take 1.43ms and 4.08ms, respectively. These are absolute decision times, rather than the additional CLDA overhead relative to the freshness/availability baseline reported above. Synthesizing the S4 repair takes approximately 30ms, while acquiring live routing and measurement state takes 3.83 s. Unlike the agentic planner, CLDA uses deterministic, rule-based checks over the projected network state and LDG, without invoking an LLM for assurance decisions or repair synthesis.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e64"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2832,
+    1250,
+    3116
+   ],
+   "reading_order": 6,
+   "text": "Across all 240 planning trials, the mean total LLM planning time is 130.47 s per trial, including feedback-guided revisions when required. The 105 trials without feedback-guided re- planning average 36.37 s, whereas the 135 trials involving two revisions average 203.66 s. The average total number of input tokens sent to the model per trial also increases from",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e65"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1265,
+    2346,
+    1402
+   ],
+   "reading_order": 7,
+   "text": "approximately 2,992 to 11,014. The longer planning times, therefore, reflect additional LLM inference during replanning, rather than the computational cost of CLDA assurance checks.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e66"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1421,
+    2346,
+    1806
+   ],
+   "reading_order": 8,
+   "text": "Finally, we execute the deterministically repaired S4 sequence 30 times, separately from the Qwen-generated planning demonstration. All 30 executions succeed, with all 8, per-run, execution prefixes satisfying the modeled CLDA requirements (240 prefixes in total). The complete protected S4 execution averages 52.46 s across eight execution prefixes, including network changes, live-state acquisition, and assurance validation after each action.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e67"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1823,
+    2346,
+    2359
+   ],
+   "reading_order": 9,
+   "text": "Scalability. Fig. 5(b) reports how deterministic assurance time changes as the modeled network grows. Because the live testbed is intentionally compact to expose the assurance failures under controlled execution, we also evaluate the deterministic assurance core separately on a synthetic network ranging from 8 to 1,024 routers. The number of services, witnesses, postconditions, recovery contracts, and resources grows proportionally, expanding the LDG from 30 nodes and 34 edges to 3,840 nodes and 4,352 edges. Each configuration uses 40 warm-up runs and 200 measured repetitions pinned to one logical core of an Intel Core i3-1115G4 at 3.0GHz.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e68"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2378,
+    2346,
+    2862
+   ],
+   "reading_order": 10,
+   "text": "With dependency state already instantiated, median CLDA decision latency increases from 16.74µs at 8 routers to 1.56ms at 1,024 routers, with a 2.46ms p95 at the largest configuration. Materializing the corresponding LDG has median latencies of 67.13µs and 10.72ms, respectively. A loglog fit of CLDA decision latency gives an exponent of 0.94 (R2 = 0.994), consistent with near-linear scaling over the evaluated range. The median time for complete validation of an eight-prefix plan increases from 0.33ms to 43.24ms, with a fitted exponent of 1.01 (R2 = 0.999).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e69"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2882,
+    2346,
+    3116
+   ],
+   "reading_order": 11,
+   "text": "We separately fix the dependency context at 256 routers and 960 LDG nodes and increase plan depth from 1 to 32 execution prefixes. Median validation time increases from 7.53 ms to 19.59 ms; a linear fit yields R2 = 0.996. These results indicate that, for the dependency structures evaluated here, determinis-",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e70"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    241,
+    1250,
+    327
+   ],
+   "reading_order": 1,
+   "text": "tic assurance remains lightweight as both dependency context and plan depth increase.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e71"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    477,
+    413,
+    977,
+    449
+   ],
+   "reading_order": 2,
+   "text": "V. OPEN RESEARCH ISSUES",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e72"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    486,
+    1250,
+    1121
+   ],
+   "reading_order": 3,
+   "text": "Learning and Maintaining Dependency Context. The LDG used in the eight-node evaluation is small and routecentric. Larger deployments may also need to represent overlays, tunnels, telemetry pipelines, service functions, controllers, credentials, and shared infrastructure. Future systems will need incremental graph maintenance and dependency discovery from topology, configuration, telemetry, and controller metadata. The current prototype combines live forwarding and measurement state with declared assurance requirements. At a larger scale, the challenge is therefore not only to check the resulting LDG, but also to establish the provenance, freshness, and confidence of its relations as services, telemetry pipelines, and recovery mechanisms evolve.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e73"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1136,
+    1250,
+    1870
+   ],
+   "reading_order": 4,
+   "text": "Continuous State Synchronization. Obtaining the current routing state and active measurements takes much longer than the deterministic assurance checks in the evaluated testbed. Sub-second loops will require event-driven telemetry, streaming topology updates, and selective evidence acquisition so assurance-relevant state is maintained continuously rather than rediscovered after each action. The scalability experiment isolates deterministic assurance and does not establish how generative planning scales with network size. Larger deployments may increase both the context presented to the planner and the candidate action space, motivating context selection or retrieval and bounded replanning while deterministic assurance remains on the authorization path. A key systems question is how much dependency context can be cached without making authorization stale.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e74"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1885,
+    1250,
+    2271
+   ],
+   "reading_order": 5,
+   "text": "Cross-Domain Security and Privacy. The LDG can reveal sensitive information such as monitor placement, recovery paths, and shared critical dependencies. Production CDTs therefore require access control, integrity protection, and selective disclosure for assurance metadata that crosses organizational boundaries. Policies must also express acceptable failure-domain sharing and recovery guarantees for services with different risk levels.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e75"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2285,
+    1250,
+    2671
+   ],
+   "reading_order": 6,
+   "text": "Uncertainty and Multi-Agent Coordination. Real deployments will face incomplete failure-domain information, uncertain telemetry, and multiple agents modifying related resources. Confidence and provenance on LDG relations could identify actions that need additional evidence or human escalation. Multi-agent systems also need coordination so that one plan cannot invalidate another agent's assurance context between projection and commit.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e76"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    567,
+    2757,
+    887,
+    2793
+   ],
+   "reading_order": 7,
+   "text": "VI. CONCLUSION",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e77"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2832,
+    1250,
+    3116
+   ],
+   "reading_order": 8,
+   "text": "Network changes proposed by an agentic planner can sat- isfy an immediate objective while weakening the evidence or recovery mechanisms needed for subsequent closed-loop decisions. CLDA addresses this self-decoupling risk by ex- tending NDT what-if analysis to the dependencies that sus- tain assurance. The LDG enables semantic binding, evidence",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e78"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    241,
+    2346,
+    576
+   ],
+   "reading_order": 9,
+   "text": "independence, prefix safety, executable recovery, and make- before-break repair before a plan is committed. Our case study shows that these dependency failures can escape outcome- oriented validation while deterministic assurance can expose or repair them with modest decision overhead. Dependency- aware assurance extends closed-loop validation beyond the final network state to the actions used to reach it.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e79"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1707,
+    646,
+    1939,
+    682
+   ],
+   "reading_order": 10,
+   "text": "REFERENCES",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e80"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1317,
+    713,
+    2346,
+    779
+   ],
+   "reading_order": 11,
+   "text": "Li et al., \"Native Network Digital Twin Architecture for 6G: From Design to Practice,\" IEEE Commun. Mag., Apr. 2025.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e81"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1317,
+    788,
+    2346,
+    854
+   ],
+   "reading_order": 12,
+   "text": "Huang et al., \"When Digital Twin Meets Generative AI: Intelligent Closed-Loop Network Management,\" IEEE Netw., Sep. 2025.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e82"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1317,
+    863,
+    2346,
+    966
+   ],
+   "reading_order": 13,
+   "text": "Y. Huang, Y. Xie, Z. Chen, X. Xue, Q. Sun, N. Li, C.-L. I, and J. Qiao, \"AI Empowered Modeling, Closed-Loop Optimization, and Field Trials of RAN Digital Twin,\" IEEE Netw., Jan. 2026.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e83"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1317,
+    975,
+    2346,
+    1041
+   ],
+   "reading_order": 14,
+   "text": "Mekrache et al., \"IntentWeave: Weaving Human Intents Into NextGeneration Cellular Networks,\" IEEE Netw., Aug. 2026.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e84"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1317,
+    1049,
+    2346,
+    1227
+   ],
+   "reading_order": 15,
+   "text": "Zhou et al., \"Network Digital Twin (NDT): Concepts and Reference Architecture,\" Internet-Draft draft-irtf-nmrg-networkdigital-twin-arch-13, work in progress, Jul. 2026, accessed: Sep. 14, 2026. [Online]. Available: https://datatracker.ietf.org/doc/ draft-irtf-nmrg-network-digital-twin-arch/",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e85"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1317,
+    1236,
+    2346,
+    1414
+   ],
+   "reading_order": 16,
+   "text": "Wu et al., \"Network Digital Twin and Agentic AI based Architecture for AI driven Network Operations,\" Internet-Draft draft-wmz-nmrg-agent-ndt-arch-05, work in progress, Aug. 2026, accessed: Sep. 14, 2026. [Online]. Available: https://datatracker.ietf.org/doc/draft-wmz-nmrg-agent-ndt-arch/",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e86"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1317,
+    1423,
+    2346,
+    1489
+   ],
+   "reading_order": 17,
+   "text": "Claise et al., \"Service Assurance for Intent-Based Networking Architecture,\" IETF, Tech. Rep. RFC 9417, Jul. 2023.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e87"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1317,
+    1498,
+    2346,
+    1638
+   ],
+   "reading_order": 18,
+   "text": "Khurshid et al., \"VeriFlow: Verifying Network-Wide invariants in real time,\" in Proc. USENIX NSDI, Apr. 2013. [Online]. Available: https://www.usenix.org/conference/nsdi13/technical-sessions/ presentation/khurshid",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e88"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1317,
+    1647,
+    2346,
+    1713
+   ],
+   "reading_order": 19,
+   "text": "Reitblatt et al., \"Abstractions for Network Update,\" in Proc. ACM SIGCOMM, 2012.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e89"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    1722,
+    2346,
+    1900
+   ],
+   "reading_order": 20,
+   "text": "Ma et al., \"Architecture and Requirements for Observability, Control and Intervention of Network Management Agents,\" Internet-Draft draft-mcw-opsawg-icon-requirements-01, work in progress, Jul. 2026, accessed: Sep. 14, 2026. [Online]. Available: https://datatracker.ietf.org/ doc/draft-mcw-opsawg-icon-requirements/",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e90"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    1909,
+    2346,
+    2012
+   ],
+   "reading_order": 21,
+   "text": "Gharbaoui et al., \"Assurance and Conflict Detection in Intent-Based Networking: A Comprehensive Survey and Insights on Standards and Open-Source Tools,\" IEEE Trans. Netw. Serv. Manag., 2026.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e91"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    2021,
+    2346,
+    2087
+   ],
+   "reading_order": 22,
+   "text": "D'Alessandro et al., \"Requirements for Hitless MPLS Path Segment Monitoring,\" IETF, Tech. Rep. RFC 8256, Oct. 2017.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e92"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    2096,
+    2346,
+    2199
+   ],
+   "reading_order": 23,
+   "text": "Polverini et al., \"Avoiding SDN Application Conflicts With Digital Twins: Design, Models and Proof of Concept,\" IEEE Trans. Netw. Serv. Manag., 2026.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e93"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    2208,
+    2346,
+    2311
+   ],
+   "reading_order": 24,
+   "text": "Qwen Team, \"Qwen/Qwen3.8-27B,\" Hugging Face model repository, 2026, accessed: Sep. 14, 2026. [Online]. Available: https://huggingface. co/Qwen/Qwen3.8-27B",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e94"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    2320,
+    2346,
+    2460
+   ],
+   "reading_order": 25,
+   "text": "Cui et al., \"A Framework to Evaluate LLM Agents for Network Configuration,\" Internet-Draft draft-cui-nmrg-llm-benchmark-02, work in progress, Jul. 2026, accessed: Sep. 14, 2026. [Online]. Available: https://datatracker.ietf.org/doc/draft-cui-nmrg-llm-benchmark/",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e95"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    2560,
+    2346,
+    2702
+   ],
+   "reading_order": 26,
+   "text": "Ahmed Hussain is a Doctoral Researcher at KTH Royal Institute of Technology, Stockholm, Sweden. His research interests include IoT security and privacy, wireless security, Edge AI, Agentic AI, and AI-enabled cybersecurity. Website: https://ahmed-hussain.net.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e96"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    2794,
+    2346,
+    2973
+   ],
+   "reading_order": 27,
+   "text": "Konstantinos Kalogiannis is a PhD Candidate at KTH Royal Institute of Technology, Stockholm, Sweden. His research interests include security and privacy in cyber-physical systems, with a focus on vehicular ad hoc networks (VANETs) and platooning, and the security analysis of large-scale software systems.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e97"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    3065,
+    2346,
+    3245
+   ],
+   "reading_order": 28,
+   "text": "Salahuddin Salahuddin is currently an AI Researcher at SSH Communications Security. He received his M.Sc. through a double-degree program from Aalto University, Finland, and KTH Royal Institute of Technology, Sweden. His research interests include artificial intelligence, cybersecurity, machine learning, and the application of AI techniques to security-related challenges.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e98"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    204,
+    246,
+    1250,
+    387
+   ],
+   "reading_order": 1,
+   "text": "Hexu Li is currently a Researcher working with the Tech Validation - AI department at the Chief Technology Officer (CTO) Organization, Lenovo, Beijing, China. He received his Master's degree in Communication Systems from KTH Royal Institute of Technology, Stockholm, Sweden.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e99"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    204,
+    407,
+    1250,
+    437
+   ],
+   "reading_order": 2,
+   "text": "Thiemo Voigt received the Ph.D. degree from Uppsala University, Sweden,",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e100"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    247,
+    2346,
+    425
+   ],
+   "reading_order": 3,
+   "text": "in 2002. He is currently a Full Professor at the Department of Electrical Engineering, Uppsala University, and a Senior Researcher at RISE Computer Science. His current research interests include low-power networking, system software, and machine learning for embedded networked devices and the Internet of Things, as well as in-body communication and 6G Ambient IoT.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e101"
+  }
+ ],
+ "preannotation": {
+  "tool": "docling (layout + text layer) + pix2tex (LaTeX)",
+  "version": "2.145.0",
+  "pix2tex_version": "0.1.4",
+  "date": "2026-11-16T02:03:39+00:00",
+  "options": {
+   "do_ocr": false,
+   "do_table_structure": false,
+   "do_formula_enrichment": false
+  },
+  "dpi": 300,
+  "pages_total": 8,
+  "pages_kept": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "max_pages": 0,
+  "dropped_labels": {
+   "picture": 5
+  },
+  "suspect_equations": [],
+  "status": "needs_human_correction"
+ }
+}

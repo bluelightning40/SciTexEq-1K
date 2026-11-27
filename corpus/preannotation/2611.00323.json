@@ -1,0 +1,4849 @@
+{
+ "arxiv_id": "2611.00323",
+ "metadata": {
+  "title": "Beyond Semantic IDs: Atomic Creator Tokens for Large-Scale Generative Recommendation",
+  "category": "cs.AI",
+  "queried_category": "cs",
+  "date": "2026-10-30T19:43:04+00:00",
+  "link": "https://arxiv.org/abs/2611.00323"
+ },
+ "split": "train",
+ "pages": [
+  {
+   "page_num": 1,
+   "image": "2611.00323_page_1.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 2,
+   "image": "2611.00323_page_2.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 3,
+   "image": "2611.00323_page_3.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 4,
+   "image": "2611.00323_page_4.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 5,
+   "image": "2611.00323_page_5.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 6,
+   "image": "2611.00323_page_6.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 7,
+   "image": "2611.00323_page_7.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 8,
+   "image": "2611.00323_page_8.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 9,
+   "image": "2611.00323_page_9.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 10,
+   "image": "2611.00323_page_10.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 11,
+   "image": "2611.00323_page_11.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 12,
+   "image": "2611.00323_page_12.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 13,
+   "image": "2611.00323_page_13.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 14,
+   "image": "2611.00323_page_14.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 15,
+   "image": "2611.00323_page_15.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 16,
+   "image": "2611.00323_page_16.png",
+   "width": 2550,
+   "height": 3300
+  }
+ ],
+ "entities": [
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    366,
+    347,
+    2131,
+    494
+   ],
+   "reading_order": 1,
+   "text": "Beyond Semantic IDs: Atomic Creator Tokens for Large-Scale Generative Recommendation",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e1"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    364,
+    523,
+    2184,
+    616
+   ],
+   "reading_order": 2,
+   "text": "ZhuoshengLiu1 , YihanWu1 , ZiyunXu1 , XiaoxuanLiu1 , Longfei Yun1 , KevinHan1 , MingzeGao1 , Pengfei Wang1 , JunfengPan1 , WenjieFu1 , HaoranLiu1,†",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e2"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    364,
+    647,
+    1101,
+    690
+   ],
+   "reading_order": 3,
+   "text": "1Meta Platforms, Menlo Park, CA, USA",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e3"
+  },
+  {
+   "type": "text_block",
+   "subtype": "footnote",
+   "bbox": [
+    366,
+    699,
+    751,
+    739
+   ],
+   "reading_order": 4,
+   "text": "†Corresponding author",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e4"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    361,
+    812,
+    2191,
+    1596
+   ],
+   "reading_order": 5,
+   "text": "Recommending creators that a user does not yet follow is a cold-start problem: from hundreds of thousands of popular creators and only a short trail of prior engagements, the system must predict the next creator worth surfacing. The prevailing generative recommendation recipe tokenizes each creator into a Semantic ID (SID) by quantizing a frozen embedding and trains a language model to generate SIDs. We show that this SID layer, not the language model, is the binding constraint. The creatorto-SID map is many-to-one, so colliding creators must be resolved by a popularity tie-break that caps creator-level recall and favors already-popular creators, and the frozen quantizer stops the training gradient from reaching the creator representation. We propose Atomic Creator Token (ACT), which gives every creator its own vocabulary token trained end-to-end. The map is bijective, so collisions are impossible and inference is a direct top-k over creator logits. In a controlled comparison on production data in which the token layer is the only variable, ACT improves creator-level Recall@15 by 19.8 points (1.84×) over a matched SID baseline, still leads when the SID codebook is enlarged 64×, and serves at ∼2.7× lower per-user latency. The advantage carries over to the public KuaiRand dataset, where ACT is the only method that beats a global-popularity baseline, provided each creator token sees enough training examples. In a live A/B test, ACT is directionally positive on every reported metric against both the SID-enhanced and the classic production rankers.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e5"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    366,
+    1671,
+    769,
+    1704
+   ],
+   "reading_order": 6,
+   "text": "Date: November 3, 2026",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e6"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    366,
+    1720,
+    1247,
+    1755
+   ],
+   "reading_order": 7,
+   "text": "Correspondence: Haoran Liu at ryan0814@meta.com",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e7"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    295,
+    1917,
+    690,
+    1963
+   ],
+   "reading_order": 8,
+   "text": "1 Introduction",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e8"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    295,
+    2021,
+    2255,
+    2407
+   ],
+   "reading_order": 9,
+   "text": "Recommending creators that a user does not already follow, i.e., unconnected creator recommendation, is a cold-start problem at ecosystem scale. Out of a multi-million catalog, the system must pick from hundreds of thousands of popular creators the few a user will enjoy, with no follower connection and only a short, sparse trail of prior engagements (opens, dwells, follows) on previously suggested creators. Because this signal is so limited, how the model represents creators largely determines what it can recommend. We focus on the head of the catalog, the creators above a follower threshold that a platform can realistically promote and where engagement concentrates: as the head vocabulary grows it covers a rapidly rising share of engagement, so a larger head vocabulary delivers more effective recall (Section 4.4).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e9"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    294,
+    2445,
+    2256,
+    2730
+   ],
+   "reading_order": 10,
+   "text": "The dominant generative recipe, exemplified by OneRec (Deng et al., 2025) and the Transformer Index for Generative Recommenders (TIGER) (Rajput et al., 2023), recasts recommendation as sequence generation over Semantic IDs (SIDs). A pretrained graph neural network (GNN) or two-tower model produces a frozen creator embedding, which residual quantization (Douze et al., 2025) compresses into a short sequence of codebook indices; a language model is then fine-tuned to generate the next SID, and the generated SIDs are decoded back to creators through a codebook join and a popularity rerank.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e10"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    293,
+    2768,
+    2260,
+    3004
+   ],
+   "reading_order": 11,
+   "text": "We argue that this SID layer, not the language model, is the binding constraint, for two compounding reasons. First, the creator-to-SID map is surjective: the used code space is far smaller than the catalog, so many creators share one SID. Even a model that predicts the right SID must still guess which of its creators the user wants, and the popularity tie-break that resolves this guess caps creator-level recall and favors already-famous creators, the opposite of what surfacing fresh creators requires. Second, the quantizer",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e11"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    295,
+    1297,
+    2256,
+    1434
+   ],
+   "reading_order": 1,
+   "text": "is frozen and non-differentiable: the next-token gradient never reaches the creator representation, so the tokenizer and the language model optimize mismatched objectives. The same design also forces a codebook rebuild for every new creator and a multi-step decode-and-join at serving time.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e12"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    295,
+    971,
+    2260,
+    1187
+   ],
+   "reading_order": 2,
+   "text": "Figure 1 Overview of ACT. (01) Each candidate creator gets one dedicated vocabulary token through a bijection ϕ, instead of a many-to-one Semantic ID. (02) The creator embeddings are warmed up with the backbone frozen and then fine-tuned end-to-end with Low-Rank Adaptation (LoRA), so the gradient reaches them. (03) At inference, a single decode step per creator yields a top-k over creator tokens, decoded by an O(1) lookup without a codebook join or popularity rerank.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e13"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    293,
+    1472,
+    2256,
+    1807
+   ],
+   "reading_order": 3,
+   "text": "We therefore propose Atomic Creator Token (ACT), which removes the SID layer entirely (Figure 1). ACT expands the language model's vocabulary with one dedicated token per candidate creator, up to 30Y tokens in our study, and trains the model end-to-end to generate the next creator token. Because the creator-token map is bijective, collisions are impossible and inference reduces to a direct top-k over creator logits with no codebook join or popularity rerank. Because the creator embeddings are model parameters, the next-token gradient trains them directly, which also makes on-policy alignment from engagement feasible. The added capacity is modest: a 10Y ×3072 embedding table in bf16 adds ≈0.6GB.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e14"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    294,
+    1845,
+    2262,
+    2131
+   ],
+   "reading_order": 4,
+   "text": "ACT is not a drop-in replacement for arbitrarily large catalogs. One token per creator needs enough engagement examples per token to learn a useful embedding, and the output softmax grows with the vocabulary, so we position ACT as the head component of a routed recommender: ACT covers every above-threshold creator, whereas a frozen SID codebook reaches only the 86.3% with a GNN embedding, and conventional retrieval serves the sparse long tail. Our public-data study makes this premise explicit (Section 4.5). Our contributions are:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e15"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    295,
+    2169,
+    2260,
+    2256
+   ],
+   "reading_order": 5,
+   "text": "a diagnosis of the SID bottleneck in cold-start creator recommendation: a surjective creator-to-SID map imposes a collision-limited recall ceiling, and a frozen quantizer blocks end-to-end representation learning;",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e16"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    295,
+    2269,
+    2255,
+    2355
+   ],
+   "reading_order": 6,
+   "text": "ACT, a generative recommender with a bijective per-creator vocabulary trained end-to-end, which is collision-free and join-free at inference and fits in a single-host memory budget at 30Y creators;",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e17"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    295,
+    2368,
+    2260,
+    2505
+   ],
+   "reading_order": 7,
+   "text": "a controlled evaluation on production data in which the token layer is the only variable: ACT improves creator-level Recall@15 by +19.8 points (1.84×) over a matched SID baseline at a 10Y -creator vocabulary, still leads when the SID codebook is enlarged to (4X)3 at 30Y creators, and is cheaper to serve;",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e18"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    295,
+    2518,
+    2255,
+    2654
+   ],
+   "reading_order": 8,
+   "text": "a replication on the public KuaiRand dataset, together with an analysis of when ACT helps: it wins once each creator token has enough training examples, and a live A/B test that is directionally positive on every reported metric.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e19"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    295,
+    2747,
+    579,
+    2793
+   ],
+   "reading_order": 9,
+   "text": "2 Method",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e20"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    293,
+    2853,
+    2262,
+    2940
+   ],
+   "reading_order": 10,
+   "text": "We first define the task and the SID baseline that ACT replaces (Section 2.1), then describe ACT's tokenization and objective (Section 2.2) and its training pipeline (Section 2.3).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e21"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    295,
+    277,
+    1100,
+    315
+   ],
+   "reading_order": 1,
+   "text": "2.1 Task andSemantic-IDGeneration",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e22"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    290,
+    355,
+    2255,
+    654
+   ],
+   "reading_order": 2,
+   "text": "Task. Let U be the set of users and A the set of candidate creators. Each user u ∈ U has profile features xu (country, language, gender, age) and a chronological engagement history Hu t = ((a1, τ1), . . . , (at, τt)), where ai ∈ A is the i-th engaged creator and τi its engagement type (open, like, share, follow, or long dwell). An engagement-value function v(τ) ≥ 0 scores these types, increasing from a brief open to a follow; we use it to weight NDCG and to shape rewards. The task is next-creator prediction: a model Pθ(at+1 | Hu t , xu) with parameters θ returns the K highest-scoring creators ̂ AKi for each test instance i, and we report",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e23"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    973,
+    698,
+    2260,
+    824
+   ],
+   "reading_order": 3,
+   "text": null,
+   "latex": "\\mathrm{Recalli}\\bar{\\Omega}K=\\frac{1}{N}\\sum_{i=1}^{N}|z\\biggl[a_{i}^{\\star}\\in\\tilde{A}_{i}^{K}\\biggr]\\,,",
+   "eq_number": "(1)",
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e24"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    294,
+    862,
+    2255,
+    955
+   ],
+   "reading_order": 4,
+   "text": "where N is the number of test instances, a⋆i is the ground-truth next creator of instance i = 1, . . . ,N, and ⊮[·] is the indicator function.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e25"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    295,
+    1026,
+    2256,
+    1162
+   ],
+   "reading_order": 5,
+   "text": "Semantic IDs. The SID baseline maps each creator to an embedding with a pretrained, frozen encoder E : A→RdE (a GNN) and quantizes it with L codebooks, each holding M centroids {eℓ,k}Mk=1 , by greedily quantizing successive residuals:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e26"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    569,
+    1208,
+    2260,
+    1279
+   ],
+   "reading_order": 6,
+   "text": null,
+   "latex": "r^{(0)}=E(a),\\qquad s_{t}(a)=\\arg\\operatorname*{min}_{k\\in|k|}\\left\\|r^{(t-1)}-\\mathrm{{e}}_{t,k}|_{2},\\qquad r^{(t)}=r^{(t-1)}-\\mathrm{{e}}_{t,s_{t}(a)},",
+   "eq_number": "(2)",
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e27"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    294,
+    1332,
+    2255,
+    1428
+   ],
+   "reading_order": 7,
+   "text": "where dE is the embedding dimension, r(ℓ) is the residual left after level ℓ = 1, . . . ,L, eℓ,k is the k-th centroid of codebook ℓ, and [M] = {1, . . . ,M}. The SID of creator a is s(a) = (s1(a), . . . , sL(a)) ∈ [M]L, and",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e28"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1031,
+    1470,
+    2260,
+    1522
+   ],
+   "reading_order": 8,
+   "text": null,
+   "latex": "\\nu(s)=\\left|\\{a\\in A:s(a)=s\\}\\right|",
+   "eq_number": "(3)",
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e29"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    295,
+    1570,
+    2255,
+    1656
+   ],
+   "reading_order": 9,
+   "text": "is the collision count of code s, the number of creators that share it. Because the reachable code space is effectively far smaller than |A|, the map s is surjective and ν(s) > 1 for many codes.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e30"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    295,
+    1727,
+    2260,
+    1963
+   ],
+   "reading_order": 10,
+   "text": "Generation and inference. A language model generates the L code tokens of the next SID autoregressively, Pθ(s | H, x) = ∏Lℓ=1 Pθ(sℓ | s<ℓ,H, x), and is trained with supervised fine-tuning (SFT). Its gradient stops at the SID-token embeddings, so neither E nor the codebooks adapt to the recommendation objective. At inference, beam search produces candidate SIDs, each SID is expanded to its ν(s) creators by a codebook join, and a popularity score breaks the ties before the top-K creators are returned.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e31"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    295,
+    2041,
+    885,
+    2079
+   ],
+   "reading_order": 11,
+   "text": "2.2 AtomicCreator Tokens",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e32"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    294,
+    2119,
+    2256,
+    2360
+   ],
+   "reading_order": 12,
+   "text": "ACT keeps this generative setup but removes the SID layer. It assigns each creator a unique token through a bijection ϕ : A→ {0, 1, . . . ,NA -1}, where NA = |A|, and expands the base vocabulary V of the language model with the creator tokens {⟨aj⟩}NA-1 j=0 . Whereas the SID map has ν(s) ≥ 1, ACT has ν ≡ 1: no two creators share a token, and decoding a token back to a creator is an O(1) lookup ϕ-1 instead of a one-to-many codebook join.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e33"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    295,
+    2432,
+    2256,
+    2717
+   ],
+   "reading_order": 13,
+   "text": "Model. We use a Llama-3.2-3B backbone (Grattafiori et al., 2024) with hidden size d = 3072. Each creator token adds one ordinary vocabulary embedding wϕ(a) ∈ Rd , no different in kind from the model's word-piece embeddings. A context z = (xu,Hu t ) is serialized into a prompt, with the profile as text and the history as the sequence of the engaged creators' tokens, and the backbone fθ produces the hidden state h = fθ(z) ∈ Rd at the position that predicts the next creator. With decoding restricted to creator tokens, the next-creator distribution is the usual next-token softmax over A:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e34"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    974,
+    2754,
+    2260,
+    2877
+   ],
+   "reading_order": 14,
+   "text": null,
+   "latex": "P_{\\theta}(a\\mid z)=\\frac{\\exp\\left({\\bf w}_{\\phi(a)}^{\\top}{\\bf h}\\right)}{\\sum_{a^{\\prime}\\in A}\\exp\\left({\\bf w}_{\\phi(a^{\\prime}}^{\\top}{\\bf h}\\right)},",
+   "eq_number": "(4)",
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e35"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    294,
+    2920,
+    2255,
+    3013
+   ],
+   "reading_order": 15,
+   "text": "where a′ ranges over all candidate creators. A creator is thus emitted as a single token rather than an L-token SID.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e36"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    295,
+    279,
+    1702,
+    315
+   ],
+   "reading_order": 1,
+   "text": "Objective. We train with the next-token cross-entropy on the target creator,",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e37"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    981,
+    362,
+    2260,
+    412
+   ],
+   "reading_order": 2,
+   "text": null,
+   "latex": "{\\mathcal{Z}}_{\\mathrm{SFT}}=-\\mathbb{E}_{(z,a\\ast)}\\left[\\log P_{\\theta}(a\\ast\\mid z)\\right],",
+   "eq_number": "(5)",
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e38"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    294,
+    455,
+    2263,
+    598
+   ],
+   "reading_order": 3,
+   "text": "where the expectation E is over training pairs of a context z and its ground-truth next creator a⋆ . There is no separate creator encoder: assigning each creator a vocabulary token is the entire representational change. Because the creator embeddings live inside the model, the loss updates each of them directly,",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e39"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    727,
+    644,
+    2260,
+    695
+   ],
+   "reading_order": 4,
+   "text": null,
+   "latex": "\\nabla_{\\mathbf{w}_{i}}\\bar{z}_{\\mathrm{SFT}}=(p_{j}-\\|z\\|)\\d^{}\\,\\d t\\,\\d t\\,=\\phi(a^{*})\\,\\d t\\,)\\d t\\,,\\qquad p_{j}=P_{\\theta}(\\phi^{-1}(j)\\mid z),",
+   "eq_number": "(6)",
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e40"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    294,
+    737,
+    2255,
+    830
+   ],
+   "reading_order": 5,
+   "text": "where j = 0, . . . ,NA-1 indexes the creator tokens and pj is the predicted probability of creator ϕ-1 (j). The SID pipeline, in contrast, has a zero gradient with respect to its frozen encoder E.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e41"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    295,
+    901,
+    2260,
+    1087
+   ],
+   "reading_order": 6,
+   "text": "Why direct tokens dominate. An SID is a deterministic, lossy function of its creator, so by the data processing inequality an SID history carries no more information about the next SID than a creator history carries about the next creator. The best next-token loss ACT can reach is therefore no worse than that of any SID scheme, for any vocabulary size.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e42"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    295,
+    1159,
+    2262,
+    1295
+   ],
+   "reading_order": 7,
+   "text": "Contrastive auxiliary loss (optional). To sharpen the discriminability of creator tokens, an in-batch contrastive term can be added over a batch B of context-creator pairs, treating the other creators in the batch as negatives:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e43"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    866,
+    1299,
+    2260,
+    1423
+   ],
+   "reading_order": 8,
+   "text": null,
+   "latex": "Z_{\\mathrm{con}}=-\\frac{1}{|B|}\\sum_{i\\in B}\\log\\frac{\\exp\\bigl({\\bf h}_{i}^{\\top}{\\bf w}_{\\phi(a_{i}^{*})/\\kappa}\\bigr)}{\\sum_{j\\in B}\\exp\\bigl({\\bf h}_{i}^{\\top}{\\bf w}_{\\phi(a_{j}^{*})/\\kappa}\\bigr)},",
+   "eq_number": "(7)",
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e44"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    294,
+    1446,
+    2256,
+    1589
+   ],
+   "reading_order": 9,
+   "text": "where hi and a⋆i are the hidden state and target creator of pair i, the index j runs over the pairs in B, and κ > 0 is a temperature; training then minimizes LSFT + λLcon with weight λ > 0. Our ablation finds that this term does not help (Section 4.7).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e45"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    295,
+    1667,
+    751,
+    1705
+   ],
+   "reading_order": 10,
+   "text": "2.3 TrainingPipeline",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e46"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    295,
+    1744,
+    2255,
+    1937
+   ],
+   "reading_order": 11,
+   "text": "Initialization. By default the new creator rows are initialized randomly, wϕ(a) ∼ N(0, σ2 0 I) with standard deviation σ0 = 0.02. Optionally, they can be warm-started from the GNN embedding through a learned linear projection P, wϕ(a) = PE(a); unlike the SID codebook, this serves only as an initialization and the embedding remains fully trainable. Creators added later receive new rows without a codebook rebuild.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e47"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    295,
+    2008,
+    2256,
+    2095
+   ],
+   "reading_order": 12,
+   "text": "Stage 1: creator-token warm-up. With the backbone frozen, we train only the new creator rows on creator descriptions and co-engagement sequences, so that the tokens are grounded before sequential training.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e48"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    295,
+    2166,
+    2255,
+    2256
+   ],
+   "reading_order": 13,
+   "text": "Stage 2: sequential SFT. We adapt the backbone with Low-Rank Adaptation (LoRA) (Hu et al., 2022) and train the creator rows jointly with LSFT on (profile, history)→next-creator examples.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e49"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    295,
+    2324,
+    2260,
+    2460
+   ],
+   "reading_order": 14,
+   "text": "Stage 3: post-training (optional). Because the creator tokens are part of θ, the policy πθ(a | z) = Pθ(a | z) is differentiable over the true action space A, so it can be aligned from engagement with a value-weighted reward",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e50"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    998,
+    2460,
+    2260,
+    2555
+   ],
+   "reading_order": 15,
+   "text": null,
+   "latex": "r(a)=\\sum_{\\tau}v(\\tau)\\}^{|z}\\bigl[(a,\\tau)\\in{\\mathcal{F}}_{u}\\bigr],",
+   "eq_number": "(8)",
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e51"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    294,
+    2585,
+    2261,
+    2771
+   ],
+   "reading_order": 16,
+   "text": "where Fu is the set of future (creator, engagement-type) pairs of user u and the sum runs over engagement types τ. We evaluate Direct Preference Optimization (DPO) (Rafailov et al., 2023), Group Relative Policy Optimization (GRPO) (Shao et al., 2024), and Self-Distillation Policy Optimization (SDPO) (Hübotter et al., 2026) from the SFT model in Section C; none improves on it, so the served model is the Stage-2 SFT model.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e52"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    295,
+    282,
+    721,
+    327
+   ],
+   "reading_order": 1,
+   "text": "3 RelatedWork",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e53"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    290,
+    388,
+    2261,
+    1172
+   ],
+   "reading_order": 2,
+   "text": "Generative recommendation. Generative recommendation (Yun et al., 2026; Rajput et al., 2023) has become a compelling alternative to multi-stage filtering pipelines. It builds on a long line of sequential recommenders that model user histories with recurrent, self-attentive, bidirectional, and self-supervised encoders (Hidasi et al., 2016; Kang and McAuley, 2018; Sun et al., 2019; Zhou et al., 2020) and, more recently, on large-scale generative transducers that recast ranking as sequence generation (Zhai et al., 2024). A foundational design choice is the item identifier, which must carry both semantic content and collaborative signal (Rajput et al., 2023; Singh et al., 2024). The dominant recipe tokenizes each item into a Semantic ID by discretizing a pretrained embedding into a hierarchy of codes and training a language model to generate them (Rajput et al., 2023; Hou et al., 2023; Jin et al., 2024; Zheng et al., 2024; Hou et al., 2025). MusicRec (Zhao et al., 2026b) and FusID (Kim et al., 2026) further fuse textual and acoustic signals into the embedding before quantization (Zhu et al., 2026). To make these continuous embeddings usable by a large language model (LLM), vector-quantization techniques (van den Oord et al., 2017; Razavi et al., 2019; Défossez et al., 2023) such as the residual quantized variational autoencoder (RQ-VAE) (Lee et al., 2022) and residual quantization with k-means (RQ-KMeans) (Douze et al., 2025) map each embedding to a tuple of codebook indices. All of these methods place a many-to-one quantizer, fixed while the language model trains, between the item and the language model; ACT removes it.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e54"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    294,
+    1243,
+    2262,
+    1728
+   ],
+   "reading_order": 3,
+   "text": "Preference optimization. Reinforcement learning (RL) is the standard tool for post-training alignment of LLMs (Guo et al., 2025; Team et al., 2025; Olmo et al., 2025; Jaech et al., 2024; Lambert et al., 2024). Methods that learn from verifiable rewards, such as GRPO (Shao et al., 2024), optimize policy gradients on outcomelevel rewards, but sparse scalar feedback complicates credit assignment, and process reward models (Setlur et al., 2024) that supply step-level supervision require an auxiliary model. In recommendation, DPO (Rafailov et al., 2023) contrasts preferred and rejected items at the item level, which does not decompose over multitoken SIDs; self-distillation methods (Zhao et al., 2026a; Hübotter et al., 2026; Li et al., 2026; Yang et al., 2026) instead let the policy, conditioned on realized feedback, act as its own teacher. Because an ACT creator is a single token, all three apply to ACT directly over the true action space; we find, however, that none improves on SFT in our setting (Section C).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e55"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    295,
+    1821,
+    703,
+    1867
+   ],
+   "reading_order": 4,
+   "text": "4 Experiments",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e56"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    290,
+    1925,
+    2256,
+    2161
+   ],
+   "reading_order": 5,
+   "text": "We compare ACT with the SID pipeline on production unconnected-creator data and on the public KuaiRand dataset. We ask whether ACT improves creator-level recall (Section 4.2), why (Section 4.3), how vocabulary size trades conditional recall against coverage (Section 4.4), whether the result transfers to public data and when it holds (Section 4.5), what each token layer costs to serve (Section 4.6), which design choices matter (Section 4.7), and whether the offline gain carries over online (Section 4.8).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e57"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    295,
+    2239,
+    817,
+    2277
+   ],
+   "reading_order": 6,
+   "text": "4.1 Experimental Setup",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e58"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    290,
+    2317,
+    2256,
+    2752
+   ],
+   "reading_order": 7,
+   "text": "Production data. Next-creator examples come from engagements with suggested, non-followed creators (opens, likes, shares, follows, and dwell), with auxiliary cross-surface engagement as additional context and each history truncated to the most recent engaged creators. We split by day so that no test interaction is seen in training, and the target is the next unconnected creator on any surface. We evaluate three nested candidate sets by decreasing follower threshold: top (NA=Y ), mid (NA=10Y ), and broad (NA=30Y ), so a larger vocabulary adds coverage rather than replacing creators. Vocabulary and codebook sizes are reported in relative units: Y is the smallest vocabulary and X the base per-level codebook size, so the SID codebooks are X3 , (2X)3 , and (4X)3 . The 10Y setting trains on ∼10M engagement events and tests on ∼1M; the other settings use a test set of the same scale.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e59"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    295,
+    2824,
+    2256,
+    3010
+   ],
+   "reading_order": 8,
+   "text": "Public data. To test transfer, we use KuaiRand-27K (Gao et al., 2022): the task is to predict the next clicked creator from a user’s 20 most recent creators. We restrict the candidate set to the top-50k creators by training clicks (90.4% of training clicks), giving 27,065 users, 16.52M training and 100k test examples. Both token schemes use identical samples in identical order and differ only in the creator token; both are trained",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e60"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    294,
+    272,
+    2255,
+    465
+   ],
+   "reading_order": 1,
+   "text": "with Stage 2 only (no warm-up) for one epoch at learning rate 10−4. We add two heuristic baselines, global popularity (the most-clicked creators in training) and recent history (the user’s most recent creators). To probe how much data ACT needs, we also train ACT on the smaller KuaiRand-1K, both on all of its creators and on its top creators.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e61"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    295,
+    536,
+    2256,
+    672
+   ],
+   "reading_order": 2,
+   "text": "SID baseline. The SID baseline follows OneRec (Deng et al., 2025): a frozen GNN embedding quantized by RQ-KMeans (L=3, M=X unless stated) on the same creators, generated by the same backbone, and decoded by codebook join and popularity rerank. Only the token layer differs from ACT.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e62"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    293,
+    744,
+    2263,
+    1079
+   ],
+   "reading_order": 3,
+   "text": "Metrics. Because the served unit is a creator, we score both methods by creator-level Recall@K (K ∈ {1, 5, 10, 15, 50, 200}), i.e., whether the true creator is in the top-K, and by normalized discounted cumulative gain (NDCG@200) weighted by the engagement value v(τ). For ACT a token is a creator. For SID we expand each predicted SID into its member creators, ranked by beam order and then by follower count within a SID. We also report SID cluster-level recall, which counts a hit whenever the predicted SID equals the target's SID; it overstates delivered recall because one SID stands for ν(s) creators, so only creator-level recall is comparable to ACT.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e63"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    290,
+    1144,
+    2256,
+    1386
+   ],
+   "reading_order": 4,
+   "text": "Implementation. Stage 1 trains the creator rows for one epoch at learning rate 10-4 ; Stage 2 applies LoRA (rank r=64, scaling α=128, dropout 0.05) with the creator rows trainable, at learning rate 2 × 10-5 with a cosine schedule. Training runs in bf16 with fully sharded data parallelism (FSDP) on 4 hosts × 8 graphics processing units (GPUs); inference uses vLLM over the expanded vocabulary with beam width 15 for K≤15 and 200 for the deeper cutoffs.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e64"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    295,
+    1464,
+    677,
+    1502
+   ],
+   "reading_order": 5,
+   "text": "4.2 MainResults",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e65"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    290,
+    1542,
+    2263,
+    2625
+   ],
+   "reading_order": 6,
+   "text": "ACT outperforms the SID baseline on every reported production metric at the 10Y scale with the base X3 codebook. Creator-level Recall@15 rises from 23.58% to 43.41%, Recall@50 from 34.33% to 60.27%, and Recall@200 from 47.62% to 79.30%. The corresponding absolute gains are 19.83, 25.94, and 31.68 percentage points: ACT's lead is present for short candidate lists and remains substantial for deeper ones. NDCG@200 also increases from 0.187 to 0.343, a relative gain of 83.4%, indicating that the recall improvement is accompanied by better performance under the rank-sensitive, engagement-weighted metric. The advantage holds across the vocabulary and codebook settings in Figure 2, where ACT leads at every plotted cutoff (K ∈ {1, 5, 10, 15}) in all four production settings. With the SID codebook fixed at X3 , ACT achieves Recall@15 of 59.80% versus 40.81% for SID at Y , and 43.41% versus 23.58% at 10Y (Table 1). Both methods have lower conditional recall in the larger vocabulary, but the absolute advantage of ACT stays close to 19-20 points. Its relative gain consequently widens from 46.5% to 84.1%. Enlarging the SID codebook improves the baseline but does not close this gap: at 10Y , increasing the per-level size from X to 2X expands the nominal code space eightfold and raises SID Recall@15 from 23.58% to 29.21%. ACT still reaches 43.41%, retaining a 14.20-point advantage. At the broadest 30Y tier, even the (4X)3 codebook, with 64 times the nominal capacity of X3 , yields 30.15% Recall@15 against ACT's 38.87%. ACT also leads at every smaller plotted cutoff in this setting, so its advantage persists beyond the smallest, most popular creator tier and against codebooks with substantially more capacity. Section 4.3 examines the collision losses behind this pattern, and Section A details the broadest-scale comparison and its differing embedding coverage. All these recalls are scored at the creator level, after expanding SID predictions into ranked creators, and thus measure retrieval of the actual target rather than its semantic cluster. Since recall is conditional on the target belonging to each vocabulary, the lower values at larger tiers do not by themselves establish which catalog size is best for all engagement; Section 4.4 evaluates that tradeoff by combining conditional recall with engagement coverage.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e66"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    295,
+    1496,
+    2256,
+    1574
+   ],
+   "reading_order": 1,
+   "text": "Figure 2 Creator-level Recall@K of ACT and SID on production data at each vocabulary scale and SID codebook size. ACT leads at every K in every setting.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e67"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    295,
+    1681,
+    1387,
+    1719
+   ],
+   "reading_order": 2,
+   "text": "4.3 WhyAtomicCreator TokensBeat Semantic IDs",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e68"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    295,
+    1759,
+    2256,
+    1846
+   ],
+   "reading_order": 3,
+   "text": "SID predictions must identify a creator after identifying its semantic code, and collisions introduce a loss at this second step. Creator-level recall factorizes as",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e69"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    942,
+    1886,
+    2260,
+    1939
+   ],
+   "reading_order": 4,
+   "text": null,
+   "latex": "R_{\\mathrm{creetor}}^{\\mathrm{SD}}=R_{\\mathrm{cluster}}^{\\mathrm{SD}}\\times\\rho,\\qquad\\rho\\in(0,1],",
+   "eq_number": "(9)",
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e70"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    295,
+    1998,
+    2263,
+    2241
+   ],
+   "reading_order": 5,
+   "text": "Here, RSID creator is SID's creator-level Recall@15, which counts a hit only when the true creator appears in the final top-15 list. RSID cluster is its cluster-level Recall@15, which counts a hit when the target's SID is retrieved. ρ = RSID creator /RSID cluster is the resolution efficiency: the fraction of cluster-level hits retained after expanding the predicted SIDs into creators and applying the popularity tie-break. A value of ρ = 1 means that this resolution step loses no hits, while a smaller value indicates a larger loss.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e71"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    293,
+    2279,
+    2263,
+    3013
+   ],
+   "reading_order": 6,
+   "text": "Whenever ν > 1 and the tie-break is not user-specific, ρ < 1, roughly ρ ≲ 1/¯ ν for mean collision count ¯ ν; ACT has ν ≡ 1 and hence ρ ≡ 1. Thus, even with identical cluster-level accuracy, SID loses a (1 - ρ) fraction of its hits, the collision tax. This is also why SID cluster-level recall can exceed ACT's creator-level recall while SID is the weaker system: hitting the code does not identify the creator. The measured recalls in Table 1 show that ρ falls from Y to 10Y as ¯ ν rises under a fixed X3 codebook. SID is therefore doubly penalized at scale: the code is harder to predict and the tax is heavier, whereas ACT pays only the first cost, which helps explain why its relative advantage widens with the catalog. Increasing the codebook size partly recovers these lost hits. Holding the creators, data, and decoding fixed and varying only the per-level size, (2X)3 at 10Y substantially raises ρ and SID recall, supporting collisions as an important source of the gap, yet ACT still leads (Figure 3). Pushed to 30Y creators with a 64× larger (4X)3 codebook, collisions fall monotonically with codebook size but never reach zero, because the frozen GNN embeddings cluster intrinsically (Section A). ACT keeps a clear lead even though SID is scored only on the creators that have a GNN embedding, while ACT is scored on all of them. Enlarging the codebook buys diminishing returns; only ν ≡ 1 removes the tax outright. The learned representations provide a complementary view of the remaining gap. The data processing inequality discussed in Section 2.2 relates SID's fixed quantization to information loss, while ACT",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e72"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    295,
+    279,
+    2256,
+    465
+   ],
+   "reading_order": 1,
+   "text": "learns its creator embeddings directly under the sequential objective. Consistent with this distinction, the learned creator embeddings are largely decoupled from the frozen GNN prior: global, local, and layout-level agreement measures indicate little shared structure (Section D). ACT thus learns a task-specific geometry rather than simply re-deriving the collaborative geometry encoded by the SID quantizer.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e73"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    294,
+    562,
+    2260,
+    687
+   ],
+   "reading_order": 2,
+   "text": "Table 1 Recall@15 and collision statistics as the vocabulary and the SID codebook grow. ¯ ν: mean creators per SID; ρ = Rcreator/Rcluster for SID; tax = Rcluster -Rcreator (points); ∆: gain of ACT over SID. ACT has ¯ ν = ρ = 1 and no tax at every scale.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e74"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    587,
+    756,
+    1214,
+    792
+   ],
+   "reading_order": 3,
+   "text": "Vocabulary SID codebook ¯",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e75"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1191,
+    756,
+    1211,
+    792
+   ],
+   "reading_order": 4,
+   "text": "ν",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e76"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1315,
+    756,
+    1917,
+    792
+   ],
+   "reading_order": 5,
+   "text": "ρ Tax SID ACT ∆",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e77"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    587,
+    820,
+    916,
+    863
+   ],
+   "reading_order": 6,
+   "text": "Y (top) X3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e78"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1165,
+    826,
+    1963,
+    863
+   ],
+   "reading_order": 7,
+   "text": "2.35 0.61 25.9 40.81 59.80 +18.99",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e79"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    587,
+    870,
+    916,
+    913
+   ],
+   "reading_order": 8,
+   "text": "10Y (mid) X3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e80"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1165,
+    876,
+    1963,
+    913
+   ],
+   "reading_order": 9,
+   "text": "3.79 0.47 26.8 23.58 43.41 +19.83",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e81"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    587,
+    926,
+    777,
+    963
+   ],
+   "reading_order": 10,
+   "text": "10Y (mid)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e82"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    861,
+    920,
+    969,
+    963
+   ],
+   "reading_order": 11,
+   "text": "(2X)3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e83"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1165,
+    926,
+    1963,
+    963
+   ],
+   "reading_order": 12,
+   "text": "1.75 0.64 16.7 29.21 43.41 +14.20",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e84"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    587,
+    970,
+    969,
+    1013
+   ],
+   "reading_order": 13,
+   "text": "30Y (broad) (4X)3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e85"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1165,
+    976,
+    1953,
+    1013
+   ],
+   "reading_order": 14,
+   "text": "1.37 0.74 10.4 30.15 38.87 +8.72",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e86"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    295,
+    2064,
+    2256,
+    2143
+   ],
+   "reading_order": 15,
+   "text": "Figure 3 Creator-level Recall@15 of SID and ACT per setting, with the fraction of creators that share their SID. A larger codebook reduces collisions and narrows the gap, but the gap never closes.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e87"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    295,
+    2294,
+    1032,
+    2332
+   ],
+   "reading_order": 16,
+   "text": "4.4 VocabularySize andCoverage",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e88"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    294,
+    2372,
+    2256,
+    2608
+   ],
+   "reading_order": 17,
+   "text": "A larger vocabulary makes each prediction harder but covers more of what users engage with. As the ACT vocabulary grows from Y to 30Y , recall conditional on the target being in the vocabulary falls, while the share of engagement the vocabulary covers rises faster, so the effective recall over all engagement increases at every step (Figure 4). Within the head regime, a larger ACT vocabulary is therefore strictly better in delivered recall, which motivates scaling ACT up to the point where per-token data runs out (Section 4.5).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e89"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    295,
+    1100,
+    2255,
+    1179
+   ],
+   "reading_order": 1,
+   "text": "Figure4 ACT across vocabulary tiers: conditional Recall@15 falls as the vocabulary grows, but engagement coverage c rises faster, so effective Recall@15 (c×conditional) rises monotonically.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e90"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    295,
+    1288,
+    876,
+    1326
+   ],
+   "reading_order": 2,
+   "text": "4.5 PublicData: KuaiRand",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e91"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    294,
+    1366,
+    2263,
+    2598
+   ],
+   "reading_order": 3,
+   "text": "ACT's advantage over SID also appears on KuaiRand-27K, where both models use identical training and test samples, the same sample order, and one epoch of Stage 2 training without vocabulary warm-up. ACT leads SID at every evaluated cutoff from K=5 (Figure 5): Recall@5 is 1.138% versus 0.903%, and Recall@15 is 2.763% versus 1.859%, corresponding to relative gains of 26.0% and 48.6%. The absolute gap also grows from 0.235 to 0.904 percentage points, so the benefit extends beyond selecting a single creator. The two heuristic baselines provide a useful check on what the models learn. Global popularity is competitive on this task, reaching 2.351% Recall@15, while recent history reaches 1.982%. ACT exceeds both and is the only method above global popularity at every evaluated cutoff; its relative lift over popularity is 33.7% at K=5, 21.8% at K=10, and 17.5% at K=15. SID, in contrast, falls below global popularity from K=10 and also below recent history at K=15. Its only advantage over ACT is at K=1, where recall is 0.332% versus 0.294%. This small top-1 lead is consistent with the popularity prior introduced by returning the most popular creator within each predicted SID, but it does not persist as the candidate list grows. The public-data codebook has 1.30 creators per SID and a 36.2% colliding fraction, close to the collision profile of the production (4X)3 codebook. The result therefore holds with a substantially less colliding quantizer than the base production codebook. The learned ACT vocabulary is also used broadly: top-1 predictions span 12,260 distinct creators, compared with 4,399 distinct codes predicted by SID on the same test set. However, the smaller KuaiRand-1K experiments show that atomic tokens do not automatically outperform simple retrieval heuristics. With all creators included, ACT achieves 0.75% Recall@15 against 1.76% for the best heuristic; restricting the vocabulary to top creators raises ACT recall to 1.86%, still below the heuristic's 3.78%. These settings provide about 5 and 34 training samples per creator token on average, compared with about 331 in the KuaiRand-27K top-50k setting. The larger dataset also supplies more total training data, so this comparison does not isolate a universal samples-per-token threshold. It does show that the public-data gain depends on the available supervision, rather than following from the one-token representation alone. Together, these results support the routed design of Section 1: use ACT for well-observed creators in the head and conventional retrieval where creator-level training data remains sparse.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e92"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    295,
+    1192,
+    2256,
+    1362
+   ],
+   "reading_order": 1,
+   "text": "Figure 5 KuaiRand-27K (top-50k creators), with identical samples for ACT and SID. ACT is the only method that beats global popularity at every cutoff; SID falls below it from K=10. The SID codebook has 1.30 creators per SID and a 36.2% colliding fraction. Top-1 predictions cover 12,260 distinct creators for ACT versus 4,399 distinct SIDs for SID.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e93"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    295,
+    1471,
+    716,
+    1509
+   ],
+   "reading_order": 2,
+   "text": "4.6 InferenceCost",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e94"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    294,
+    1549,
+    2256,
+    1885
+   ],
+   "reading_order": 3,
+   "text": "ACT is also cheaper to serve at every scale (Figure 6). Under the same hardware (32×A100-80GB), beam width 15, and ∼1M-user test set, ACT needs less GPU memory per card, serves more concurrent requests at a fixed memory budget, and has lower per-user latency. The driver is one token versus five: SID emits a five-token block (⟨bos⟩ s1s2s3 ⟨eos⟩), which multiplies the decode steps and the key-value (KV) cache held by every beam, whereas the only extra cost of ACT is a wider softmax over the expanded vocabulary, a single bandwidth-friendly matrix multiplication. The token-layer choice is therefore a Pareto improvement in both accuracy and serving cost.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e95"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    294,
+    2771,
+    2262,
+    2850
+   ],
+   "reading_order": 4,
+   "text": "Figure 6 Inference cost of ACT and SID across vocabulary tiers (32×A100-80GB, beam width 15, ∼1M-user test). Throughput is concurrent requests at fixed memory, relative to SID.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e96"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    295,
+    277,
+    718,
+    315
+   ],
+   "reading_order": 1,
+   "text": "4.7 AblationStudy",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e97"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    295,
+    355,
+    2255,
+    591
+   ],
+   "reading_order": 2,
+   "text": "GNN warm-starting yields modest recall gains over random initialization (Table 2). Adding the in-batch contrastive auxiliary loss to the warm-started variant reduces recall at every reported cutoff. We use the simpler model with randomly initialized, trainable creator embeddings for serving. Although ACT makes on-policy alignment feasible, none of DPO, GRPO, or SDPO improves on the SFT model (Section C), which keeps reinforcement learning off the serving critical path.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e98"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    294,
+    689,
+    2255,
+    767
+   ],
+   "reading_order": 3,
+   "text": "Table 2 Ablations of ACT design choices (SFT, 10Y ; creator-level Recall@K with beam width 200; best per column in bold).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e99"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    785,
+    837,
+    920,
+    873
+   ],
+   "reading_order": 4,
+   "text": "Variant",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e100"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1331,
+    837,
+    1765,
+    873
+   ],
+   "reading_order": 5,
+   "text": "R@15 R@50 R@200",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e101"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    785,
+    907,
+    1200,
+    944
+   ],
+   "reading_order": 6,
+   "text": "Random init, trainable",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e102"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1336,
+    907,
+    1750,
+    944
+   ],
+   "reading_order": 7,
+   "text": "43.91 60.96 80.01",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e103"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    785,
+    957,
+    1757,
+    994
+   ],
+   "reading_order": 8,
+   "text": "GNN warm-start, trainable 44.66 61.62 80.44",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e104"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    826,
+    1007,
+    1149,
+    1044
+   ],
+   "reading_order": 9,
+   "text": "+ contrastive loss",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e105"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1336,
+    1007,
+    1750,
+    1044
+   ],
+   "reading_order": 10,
+   "text": "43.39 59.54 77.22",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e106"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    295,
+    1205,
+    644,
+    1243
+   ],
+   "reading_order": 11,
+   "text": "4.8 Online Test",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e107"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    287,
+    1283,
+    2255,
+    1519
+   ],
+   "reading_order": 12,
+   "text": "We evaluate ACT in a live four-arm A/B test against the SID-enhanced production arm (prod+SID) and the classic production ranker (prod). The ACT arm has a positive directional lift for every reported metric against both controls (Table 3). The largest change is in product engagement: +0.29% over prod+SID and +0.66% over prod, with the latter approaching statistical significance (p ≈ 0.05). The other changes are small and are best interpreted as directional evidence that the offline recall gain transfers online.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e108"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    294,
+    1617,
+    2255,
+    1696
+   ],
+   "reading_order": 13,
+   "text": "Table 3 Online relative change (%) of ACT against the SID-enhanced production arm (prod+SID) and the classic production ranker (prod). The product-engagement change against prod approaches statistical significance (p ≈ 0.05).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e109"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    756,
+    1765,
+    875,
+    1801
+   ],
+   "reading_order": 14,
+   "text": "Metric",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e110"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1346,
+    1765,
+    1794,
+    1801
+   ],
+   "reading_order": 15,
+   "text": "vs. prod+SID vs. prod",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e111"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    756,
+    1835,
+    1524,
+    1872
+   ],
+   "reading_order": 16,
+   "text": "Overall consumption metric 1 +0.11",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e112"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1667,
+    1836,
+    1773,
+    1872
+   ],
+   "reading_order": 17,
+   "text": "+0.05",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e113"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    756,
+    1885,
+    1524,
+    1922
+   ],
+   "reading_order": 18,
+   "text": "Overall consumption metric 2 +0.01",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e114"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1667,
+    1885,
+    1773,
+    1922
+   ],
+   "reading_order": 19,
+   "text": "+0.01",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e115"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    756,
+    1935,
+    1277,
+    1972
+   ],
+   "reading_order": 20,
+   "text": "Product consumption metric",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e116"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1418,
+    1935,
+    1524,
+    1972
+   ],
+   "reading_order": 21,
+   "text": "+0.02",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e117"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1667,
+    1935,
+    1773,
+    1972
+   ],
+   "reading_order": 22,
+   "text": "+0.03",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e118"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    756,
+    1985,
+    1260,
+    2021
+   ],
+   "reading_order": 23,
+   "text": "Product engagement metric",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e119"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1418,
+    1985,
+    1524,
+    2021
+   ],
+   "reading_order": 24,
+   "text": "+0.29",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e120"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1667,
+    1985,
+    1773,
+    2021
+   ],
+   "reading_order": 25,
+   "text": "+0.66",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e121"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    295,
+    2198,
+    659,
+    2244
+   ],
+   "reading_order": 26,
+   "text": "5 Conclusion",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e122"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    295,
+    2302,
+    2262,
+    2737
+   ],
+   "reading_order": 27,
+   "text": "In cold-start unconnected creator recommendation, the binding constraint is the SID layer, not the language model: a surjective creator-to-SID map imposes a collision-limited recall ceiling, and a frozen quantizer blocks end-to-end learning. ACT removes this layer with a bijective per-creator vocabulary trained end-toend. Under a controlled comparison, ACT improves creator-level Recall@15 by +19.8 points (1.84×) over a matched SID baseline, keeps its lead as the catalog and the codebook grow, transfers to the public KuaiRand dataset, and is cheaper to serve. Its premise is that every creator token sees enough training data, so ACT is best deployed as the head of a routed system, with the long tail served by conventional retrieval. Multiinterest decoding, hierarchical tokens for latency-critical settings, and on-policy alignment for objectives that SFT cannot express are natural next steps.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e123"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    295,
+    282,
+    581,
+    327
+   ],
+   "reading_order": 1,
+   "text": "References",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e124"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    295,
+    386,
+    2259,
+    464
+   ],
+   "reading_order": 2,
+   "text": "Alexandre Défossez, Jade Copet, Gabriel Synnaeve, and Yossi Adi. High fidelity neural audio compression. Transactions on Machine Learning Research (TMLR), 2023.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e125"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    295,
+    502,
+    2260,
+    626
+   ],
+   "reading_order": 3,
+   "text": "Jiaxin Deng, Shiyao Wang, Kuo Cai, Lejian Ren, Qigen Hu, Weifeng Ding, Qiang Luo, and Guorui Zhou. Onerec: Unifying retrieve and rank with generative recommender and iterative preference alignment. arXiv preprint arXiv:2502.18965, 2025.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e126"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    295,
+    664,
+    2255,
+    742
+   ],
+   "reading_order": 4,
+   "text": "Matthijs Douze, Alexandr Guzhva, Chengqi Deng, Jeff Johnson, Gergely Szilvasy, Pierre-Emmanuel Mazaré, Maria Lomeli, Lucas Hosseini, and Hervé Jégou. The faiss library. IEEE Transactions on Big Data, 2025.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e127"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    295,
+    780,
+    2260,
+    904
+   ],
+   "reading_order": 5,
+   "text": "Chongming Gao, Shijun Li, Yuan Zhang, Jiawei Chen, Biao Li, Wenqiang Lei, Peng Jiang, and Xiangnan He. Kuairand: An unbiased sequential recommendation dataset with randomly exposed videos. In Proceedings of the 31st ACM International Conference on Information and Knowledge Management (CIKM), pages 3953-3957, 2022.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e128"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    295,
+    942,
+    2255,
+    1066
+   ],
+   "reading_order": 6,
+   "text": "Aaron Grattafiori, Abhimanyu Dubey, Abhinav Jauhri, Abhinav Pandey, Abhishek Kadian, Ahmad Al-Dahle, Aiesha Letman, Akhil Mathur, Alan Schelten, Alex Vaughan, et al. The llama 3 herd of models. arXiv preprint arXiv:2407.21783, 2024.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e129"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    295,
+    1104,
+    2255,
+    1228
+   ],
+   "reading_order": 7,
+   "text": "Daya Guo, Dejian Yang, Haowei Zhang, Junxiao Song, Peiyi Wang, Qihao Zhu, Runxin Xu, Ruoyu Zhang, Shirong Ma, Xiao Bi, et al. Deepseek-r1: Incentivizing reasoning capability in llms via reinforcement learning. arXiv preprint arXiv:2501.12948, 2025.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e130"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    295,
+    1266,
+    2255,
+    1344
+   ],
+   "reading_order": 8,
+   "text": "Balázs Hidasi, Alexandros Karatzoglou, Linas Baltrunas, and Domonkos Tikk. Session-based recommendations with recurrent neural networks. In International Conference on Learning Representations (ICLR), 2016.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e131"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    295,
+    1382,
+    2255,
+    1461
+   ],
+   "reading_order": 9,
+   "text": "Yupeng Hou, Zhankui He, Julian McAuley, and Wayne Xin Zhao. Learning vector-quantized item representation for transferable sequential recommenders. In Proceedings of the ACM Web Conference (WWW), 2023.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e132"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    295,
+    1498,
+    2260,
+    1623
+   ],
+   "reading_order": 10,
+   "text": "Yupeng Hou, Jiacheng Li, Ashley Shin, Jinsung Jeon, Abhishek Santhanam, Wei Shao, Kaveh Hassani, Ning Yao, and Julian McAuley. Generating long semantic ids in parallel for recommendation. In Proceedings of the 31st ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD), 2025.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e133"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    295,
+    1660,
+    2260,
+    1739
+   ],
+   "reading_order": 11,
+   "text": "Edward J Hu, Yelong Shen, Phillip Wallis, Zeyuan Allen-Zhu, Yuanzhi Li, Shean Wang, Liang Wang, Weizhu Chen, et al. Lora: Low-rank adaptation of large language models. Iclr, 1(2):3, 2022.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e134"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    295,
+    1776,
+    2255,
+    1901
+   ],
+   "reading_order": 12,
+   "text": "Jonas Hübotter, Frederike Lübeck, Lejs Behric, Anton Baumann, Marco Bagatella, Daniel Marta, Ido Hakimi, Idan Shenfeld, Thomas Kleine Buening, Carlos Guestrin, et al. Reinforcement learning via self-distillation. arXiv preprint arXiv:2601.20802, 2026.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e135"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    295,
+    1938,
+    2255,
+    2017
+   ],
+   "reading_order": 13,
+   "text": "Aaron Jaech, Adam Kalai, Adam Lerer, Adam Richardson, Ahmed El-Kishky, Aiden Low, Alec Helyar, Aleksander Madry, Alex Beutel, Alex Carney, et al. Openai o1 system card. arXiv preprint arXiv:2412.16720, 2024.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e136"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    295,
+    2054,
+    2260,
+    2179
+   ],
+   "reading_order": 14,
+   "text": "Bowen Jin, Hansi Zeng, Guoyin Wang, Xiusi Chen, Tianxin Wei, Ruirui Li, Zhengyang Wang, Zheng Li, Yang Li, Hanqing Lu, Suhang Wang, Jiawei Han, and Xianfeng Chen. Language models as semantic indexers. In Proceedings of the 41st International Conference on Machine Learning (ICML), 2024.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e137"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    295,
+    2216,
+    2255,
+    2295
+   ],
+   "reading_order": 15,
+   "text": "Wang-Cheng Kang and Julian McAuley. Self-attentive sequential recommendation. In IEEE International Conference on Data Mining (ICDM), 2018.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e138"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    295,
+    2333,
+    2261,
+    2411
+   ],
+   "reading_order": 16,
+   "text": "Haven Kim, Yupeng Hou, and Julian McAuley. Fusid: Modality-fused semantic ids for generative music recommendation. arXiv preprint, 2026.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e139"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    295,
+    2449,
+    2262,
+    2573
+   ],
+   "reading_order": 17,
+   "text": "Nathan Lambert, Jacob Morrison, Valentina Pyatkin, Shengyi Huang, Hamish Ivison, Faeze Brahman, Lester James V Miranda, Alisa Liu, Nouha Dziri, Shane Lyu, et al. Tulu 3: Pushing frontiers in open language model post-training. arXiv preprint arXiv:2411.15124, 2024.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e140"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    295,
+    2611,
+    2260,
+    2735
+   ],
+   "reading_order": 18,
+   "text": "Doyup Lee, Chiheon Kim, Saehoon Kim, Minsu Cho, and Wook-Shin Han. Autoregressive image generation using residual quantization. In Proceedings of the IEEE/CVF conference on computer vision and pattern recognition, pages 11523-11532, 2022.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e141"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    295,
+    2773,
+    2260,
+    2897
+   ],
+   "reading_order": 19,
+   "text": "Yaxuan Li, Yuxin Zuo, Bingxiang He, Jinqian Zhang, Chaojun Xiao, Cheng Qian, Tianyu Yu, Huan-ang Gao, Wenkai Yang, Zhiyuan Liu, et al. Rethinking on-policy distillation of large language models: Phenomenology, mechanism, and recipe. arXiv preprint arXiv:2604.13016, 2026.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e142"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    295,
+    282,
+    2260,
+    360
+   ],
+   "reading_order": 1,
+   "text": "Team Olmo, Allyson Ettinger, Amanda Bertsch, Bailey Kuehl, David Graham, David Heineman, Dirk Groeneveld, Faeze Brahman, Finbarr Timbers, Hamish Ivison, et al. Olmo 3. arXiv preprint arXiv:2512.13961, 2025.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e143"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    295,
+    398,
+    2256,
+    522
+   ],
+   "reading_order": 2,
+   "text": "Rafael Rafailov, Archit Sharma, Eric Mitchell, Christopher D Manning, Stefano Ermon, and Chelsea Finn. Direct preference optimization: Your language model is secretly a reward model. Advances in neural information processing systems, 36:53728-53741, 2023.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e144"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    295,
+    560,
+    2255,
+    638
+   ],
+   "reading_order": 3,
+   "text": "Shashank Rajput, Nikhil Mehta, Anima Singh, et al. Recommender systems with generative retrieval. arXiv preprint arXiv:2305.05065, 2023.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e145"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    295,
+    676,
+    2255,
+    755
+   ],
+   "reading_order": 4,
+   "text": "Ali Razavi, Aäron van den Oord, and Oriol Vinyals. Generating diverse high-fidelity images with vq-vae-2. In Advances in Neural Information Processing Systems (NeurIPS), 2019.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e146"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    295,
+    792,
+    2262,
+    916
+   ],
+   "reading_order": 5,
+   "text": "Amrith Setlur, Chirag Nagpal, Adam Fisch, Xinyang Geng, Jacob Eisenstein, Rishabh Agarwal, Alekh Agarwal, Jonathan Berant, and Aviral Kumar. Rewarding progress: Scaling automated process verifiers for llm reasoning. arXiv preprint arXiv:2410.08146, 2024.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e147"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    295,
+    954,
+    2260,
+    1078
+   ],
+   "reading_order": 6,
+   "text": "Zhihong Shao, Peiyi Wang, Qihao Zhu, Runxin Xu, Junxiao Song, Xiao Bi, Haowei Zhang, Mingchuan Zhang, YK Li, Yang Wu, et al. Deepseekmath: Pushing the limits of mathematical reasoning in open language models. arXiv preprint arXiv:2402.03300, 2024.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e148"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    295,
+    1116,
+    2255,
+    1286
+   ],
+   "reading_order": 7,
+   "text": "Anima Singh, Trung Vu, Nikhil Mehta, Raghunandan Keshavan, Maheswaran Sathiamoorthy, Yilin Zheng, Lichan Hong, Lukasz Heldt, Li Wei, Devansh Tandon, Ed H. Chi, and Xinyang Yi. Better generalization with semantic ids: A case study in ranking for recommendations. In Proceedings of the 18th ACM Conference on Recommender Systems (RecSys), 2024.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e149"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    295,
+    1323,
+    2261,
+    1448
+   ],
+   "reading_order": 8,
+   "text": "Fei Sun, Jun Liu, Jian Wu, Changhua Pei, Xiao Lin, Wenwu Ou, and Peng Jiang. Bert4rec: Sequential recommendation with bidirectional encoder representations from transformer. In Proceedings of the 28th ACM International Conference on Information and Knowledge Management (CIKM), 2019.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e150"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    295,
+    1485,
+    2260,
+    1610
+   ],
+   "reading_order": 9,
+   "text": "Kimi Team, Angang Du, Bofei Gao, Bowei Xing, Changjiu Jiang, Cheng Chen, Cheng Li, Chenjun Xiao, Chenzhuang Du, Chonghua Liao, et al. Kimi k1. 5: Scaling reinforcement learning with llms. arXiv preprint arXiv:2501.12599, 2025.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e151"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    295,
+    1647,
+    2255,
+    1726
+   ],
+   "reading_order": 10,
+   "text": "Aäron van den Oord, Oriol Vinyals, and Koray Kavukcuoglu. Neural discrete representation learning. In Advances in Neural Information Processing Systems (NeurIPS), 2017.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e152"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    295,
+    1763,
+    2255,
+    1842
+   ],
+   "reading_order": 11,
+   "text": "Chenxu Yang, Chuanyu Qin, Qingyi Si, Minghui Chen, Naibin Gu, Dingyu Yao, Zheng Lin, Weiping Wang, Jiaqi Wang, and Nan Duan. Self-distilled rlvr. arXiv preprint arXiv:2604.03128, 2026.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e153"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    295,
+    1880,
+    2262,
+    2004
+   ],
+   "reading_order": 12,
+   "text": "Longfei Yun, Yihan Wu, Haoran Liu, Xiaoxuan Liu, Ziyun Xu, Yi Wang, Yang Xia, Pengfei Wang, Mingze Gao, Yunxiang Wang, et al. Decoding ml decision: An agentic reasoning framework for large-scale ranking system. arXiv preprint arXiv:2602.18640, 2026.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e154"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    295,
+    2042,
+    2260,
+    2166
+   ],
+   "reading_order": 13,
+   "text": "Jiaqi Zhai, Lucy Liao, Xing Liu, Yu Wang, Rui Li, Xuan Cao, Leon Gao, Zhaojie Gong, Fangda Gu, Jiayuan He, Yinghai Lu, and Yue Shi. Actions speak louder than words: Trillion-parameter sequential transducers for generative recommendations. In Proceedings of the 41st International Conference on Machine Learning (ICML), 2024.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e155"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    295,
+    2203,
+    2255,
+    2282
+   ],
+   "reading_order": 14,
+   "text": "Siyan Zhao, Zhihui Xie, Mengchen Liu, Jing Huang, Guan Pang, Feiyu Chen, and Aditya Grover. Self-distilled reasoner: On-policy self-distillation for large language models. arXiv preprint arXiv:2601.18734, 2026a.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e156"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    295,
+    2320,
+    2260,
+    2445
+   ],
+   "reading_order": 15,
+   "text": "Yuqiu Zhao, Lei Shi, Yan Zhong, Feifei Kou, Pengfei Zhang, Jiwei Zhang, Mingying Xu, and Yanchao Liu. Musicrec: Multi-modal semantic-enhanced identifier with collaborative signals for generative recommendation. In AAAI Conference on Artificial Intelligence, 2026b. https://api.semanticscholar.org/CorpusID:286700432.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e157"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    295,
+    2482,
+    2255,
+    2606
+   ],
+   "reading_order": 16,
+   "text": "Bowen Zheng, Yupeng Hou, Hongyu Lu, Yu Chen, Wayne Xin Zhao, Ming Chen, and Ji-Rong Wen. Adapting large language models by integrating collaborative semantics for recommendation. In IEEE 40th International Conference on Data Engineering (ICDE), 2024.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e158"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    295,
+    2643,
+    2262,
+    2768
+   ],
+   "reading_order": 17,
+   "text": "Kun Zhou, Hui Wang, Wayne Xin Zhao, Yutao Zhu, Sirui Wang, Fuzheng Zhang, Zhongyuan Wang, and Ji-Rong Wen. S3-rec: Self-supervised learning for sequential recommendation with mutual information maximization. In Proceedings of the 29th ACM International Conference on Information and Knowledge Management (CIKM), 2020.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e159"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    295,
+    2805,
+    2261,
+    2975
+   ],
+   "reading_order": 18,
+   "text": "Yiming Zhu, Xu Liu, Ziyun Xu, Zheng Wu, Joena Zhang, Sirius Chen, Chenheli Hua, Silvester Yao, Qichao Que, Wentao Shi, Junfeng Pan, and Linhong Zhu. A general framework for multimodal llm-based multimedia understanding in large-scale recommendation systems. In Proceedings of the 49th International ACM SIGIR Conference on Research and Development in Information Retrieval (SIGIR), Short Paper, 2026.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e160"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    292,
+    266,
+    637,
+    332
+   ],
+   "reading_order": 1,
+   "text": "Appendix",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e161"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    295,
+    416,
+    1296,
+    462
+   ],
+   "reading_order": 2,
+   "text": "A Largest-ScaleCodebookStress Test",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e162"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    290,
+    519,
+    2256,
+    761
+   ],
+   "reading_order": 3,
+   "text": "Table 4 details the stress test of Section 4.3: a 30Y -creator catalog with the SID codebook grown from X3 to (4X)3 . Collisions shrink monotonically with codebook size but never vanish: even the largest codebook leaves a large share of creators sharing a code, because the frozen GNN embeddings cluster intrinsically. Against the strongest SID, ACT still leads at every cutoff, and the comparison favors SID, which is scored only on the ∼76% of the 30Y creators that have a GNN embedding, whereas ACT is scored on all of them.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e163"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    294,
+    852,
+    2255,
+    930
+   ],
+   "reading_order": 4,
+   "text": "Table 4 Codebook stress test (30Y catalog, L=3). Top: collisions against codebook size. Bottom: creator-level Recall@K of the largest SID codebook and ACT (beam width 15, ∼1M test examples).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e164"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    518,
+    1000,
+    1087,
+    1036
+   ],
+   "reading_order": 5,
+   "text": "Collisions against codebook size",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e165"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    518,
+    1070,
+    700,
+    1107
+   ],
+   "reading_order": 6,
+   "text": "Codebook",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e166"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    855,
+    1070,
+    1507,
+    1107
+   ],
+   "reading_order": 7,
+   "text": "Reachable codes Used / reachable",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e167"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1600,
+    1071,
+    1621,
+    1107
+   ],
+   "reading_order": 8,
+   "text": "¯",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e168"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1598,
+    1070,
+    2032,
+    1107
+   ],
+   "reading_order": 9,
+   "text": "ν Colliding creators",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e169"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    518,
+    1135,
+    656,
+    1178
+   ],
+   "reading_order": 10,
+   "text": "SID X3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e170"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    974,
+    1135,
+    1029,
+    1178
+   ],
+   "reading_order": 11,
+   "text": "X3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e171"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1141,
+    1408,
+    1178
+   ],
+   "reading_order": 12,
+   "text": "88.7%",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e172"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1572,
+    1141,
+    1646,
+    1178
+   ],
+   "reading_order": 13,
+   "text": "8.06",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e173"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1818,
+    1141,
+    1926,
+    1178
+   ],
+   "reading_order": 14,
+   "text": "98.4%",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e174"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    518,
+    1184,
+    709,
+    1227
+   ],
+   "reading_order": 15,
+   "text": "SID (2X)3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e175"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    948,
+    1184,
+    1055,
+    1227
+   ],
+   "reading_order": 16,
+   "text": "(2X)3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e176"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1191,
+    1408,
+    1227
+   ],
+   "reading_order": 17,
+   "text": "43.5%",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e177"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1572,
+    1191,
+    1646,
+    1227
+   ],
+   "reading_order": 18,
+   "text": "2.06",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e178"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1818,
+    1191,
+    1926,
+    1227
+   ],
+   "reading_order": 19,
+   "text": "73.2%",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e179"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    518,
+    1234,
+    709,
+    1277
+   ],
+   "reading_order": 20,
+   "text": "SID (4X)3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e180"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    948,
+    1234,
+    1055,
+    1277
+   ],
+   "reading_order": 21,
+   "text": "(4X)3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e181"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1310,
+    1241,
+    1398,
+    1277
+   ],
+   "reading_order": 22,
+   "text": "8.2%",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e182"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1572,
+    1241,
+    1646,
+    1277
+   ],
+   "reading_order": 23,
+   "text": "1.37",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e183"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1818,
+    1241,
+    1926,
+    1277
+   ],
+   "reading_order": 24,
+   "text": "43.3%",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e184"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    518,
+    1290,
+    805,
+    1327
+   ],
+   "reading_order": 25,
+   "text": "ACT (bijective)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e185"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    992,
+    1290,
+    1013,
+    1327
+   ],
+   "reading_order": 26,
+   "text": "-",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e186"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1343,
+    1290,
+    1364,
+    1327
+   ],
+   "reading_order": 27,
+   "text": "-",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e187"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1572,
+    1290,
+    1646,
+    1327
+   ],
+   "reading_order": 28,
+   "text": "1.00",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e188"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1844,
+    1290,
+    1899,
+    1327
+   ],
+   "reading_order": 29,
+   "text": "0%",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e189"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    518,
+    1361,
+    1669,
+    1398
+   ],
+   "reading_order": 30,
+   "text": "Creator-level Recall@K (%): largest SID codebook against ACT",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e190"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    518,
+    1432,
+    631,
+    1468
+   ],
+   "reading_order": 31,
+   "text": "Model",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e191"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    961,
+    1432,
+    1044,
+    1468
+   ],
+   "reading_order": 32,
+   "text": "R@1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e192"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1312,
+    1432,
+    1396,
+    1468
+   ],
+   "reading_order": 33,
+   "text": "R@5",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e193"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1557,
+    1432,
+    1661,
+    1468
+   ],
+   "reading_order": 34,
+   "text": "R@10",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e194"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1820,
+    1432,
+    1924,
+    1468
+   ],
+   "reading_order": 35,
+   "text": "R@15",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e195"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    518,
+    1496,
+    709,
+    1539
+   ],
+   "reading_order": 36,
+   "text": "SID (4X)3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e196"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    955,
+    1502,
+    1050,
+    1539
+   ],
+   "reading_order": 37,
+   "text": "12.57",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e197"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1307,
+    1502,
+    1401,
+    1539
+   ],
+   "reading_order": 38,
+   "text": "21.80",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e198"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1562,
+    1502,
+    1657,
+    1539
+   ],
+   "reading_order": 39,
+   "text": "26.83",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e199"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1825,
+    1502,
+    1919,
+    1539
+   ],
+   "reading_order": 40,
+   "text": "30.15",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e200"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    518,
+    1552,
+    608,
+    1589
+   ],
+   "reading_order": 41,
+   "text": "ACT",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e201"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    955,
+    1556,
+    1050,
+    1587
+   ],
+   "reading_order": 42,
+   "text": "15.10",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e202"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1303,
+    1556,
+    1404,
+    1587
+   ],
+   "reading_order": 43,
+   "text": "27.39",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e203"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1558,
+    1556,
+    1660,
+    1587
+   ],
+   "reading_order": 44,
+   "text": "34.27",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e204"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1821,
+    1556,
+    1923,
+    1587
+   ],
+   "reading_order": 45,
+   "text": "38.87",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e205"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    295,
+    1756,
+    1277,
+    1801
+   ],
+   "reading_order": 46,
+   "text": "B Non-GenerativeRetrieval Baselines",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e206"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    290,
+    1860,
+    2260,
+    2195
+   ],
+   "reading_order": 47,
+   "text": "The main text compares ACT with a matched SID model, the representation the generative recipe directly replaces. For completeness, we also place ACT against the non-generative retrieval it would sit next to in a routed system: the deployed creator-to-creator (C2C) retrieval stack. We report two of its live sources (A and B, identities masked) and the reciprocal-rank-fusion (RRF) ensemble C that unions them and is the one actually served. All methods are scored on the same ∼1M-user test set by creator-level Recall@15, conditional on the target falling inside the vocabulary at each scale; the generative models decode with beam width 15, and the retrieval sources return their native ranked lists.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e207"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    294,
+    2233,
+    2255,
+    2469
+   ],
+   "reading_order": 48,
+   "text": "Table 5 shows a clean ladder at every scale. The C2C sources retrieve few in-vocabulary candidates for these unconnected creators, so their recall is coverage-limited by construction. They are general-purpose retrievers tuned for the broad catalog rather than the popularity-scoped head that ACT targets, so the comparison is directional rather than matched. Still, the matched SID model clearly outperforms the best retriever, and ACT leads throughout, which supports reserving conventional retrieval for the long tail.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e208"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    295,
+    2559,
+    722,
+    2605
+   ],
+   "reading_order": 49,
+   "text": "C Post-Training",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e209"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    295,
+    2666,
+    2255,
+    2808
+   ],
+   "reading_order": 50,
+   "text": "Because ACT's creator embeddings are policy parameters, the policy πθ(a | z) is differentiable over the true action space, so we ask whether on-policy alignment also helps. We apply three alignment methods to a shared SFT reference policy πref = πθSFT , with the value-weighted reward r(a) of Section 2.3.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e210"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    295,
+    2864,
+    2255,
+    2957
+   ],
+   "reading_order": 51,
+   "text": "DPO (Rafailov et al., 2023) uses item-level pairs of a preferred creator a+ and a rejected creator a- and minimizes",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e211"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    720,
+    2951,
+    2260,
+    3021
+   ],
+   "reading_order": 52,
+   "text": null,
+   "latex": "\\mathcal{L}_{\\mathrm{DPO}}=-\\mathrm{E}_{(z,a^{+},a^{-})}\\left[\\log\\sigma\\Bigl(\\beta\\log\\frac{\\pi_{\\theta}(a^{+}|z)}{\\pi_{\\mathrm{ref}}(a^{+}|z)}-\\beta\\log\\frac{\\pi_{\\theta}(a^{-}|z)}{\\pi_{\\mathrm{ref}}(a^{-}|z)}\\Bigr)\\right],",
+   "eq_number": "(10)",
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e212"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    294,
+    272,
+    2260,
+    351
+   ],
+   "reading_order": 1,
+   "text": "Table5 ACT against non-generative retrieval baselines: creator-level Recall@15 (%) on the in-vocabulary population, ∼1M test users; best per column in bold.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e213"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    754,
+    420,
+    895,
+    456
+   ],
+   "reading_order": 2,
+   "text": "Method",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e214"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1142,
+    420,
+    1796,
+    456
+   ],
+   "reading_order": 3,
+   "text": "Y (top) 10Y (mid) 30Y (broad)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e215"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    754,
+    490,
+    1007,
+    527
+   ],
+   "reading_order": 4,
+   "text": "C2C source A",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e216"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1174,
+    490,
+    1248,
+    527
+   ],
+   "reading_order": 5,
+   "text": "6.70",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e217"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1389,
+    490,
+    1463,
+    527
+   ],
+   "reading_order": 6,
+   "text": "5.58",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e218"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1646,
+    490,
+    1720,
+    527
+   ],
+   "reading_order": 7,
+   "text": "5.04",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e219"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    754,
+    540,
+    1006,
+    577
+   ],
+   "reading_order": 8,
+   "text": "C2C source B",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e220"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1174,
+    540,
+    1248,
+    577
+   ],
+   "reading_order": 9,
+   "text": "4.12",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e221"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1389,
+    540,
+    1463,
+    577
+   ],
+   "reading_order": 10,
+   "text": "5.30",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e222"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1646,
+    540,
+    1720,
+    577
+   ],
+   "reading_order": 11,
+   "text": "5.68",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e223"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    754,
+    590,
+    1248,
+    627
+   ],
+   "reading_order": 12,
+   "text": "C2C ensemble C 9.45",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e224"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1389,
+    590,
+    1463,
+    627
+   ],
+   "reading_order": 13,
+   "text": "9.53",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e225"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1646,
+    590,
+    1720,
+    627
+   ],
+   "reading_order": 14,
+   "text": "9.41",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e226"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    754,
+    661,
+    1259,
+    697
+   ],
+   "reading_order": 15,
+   "text": "SID (creator-level) 40.81",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e227"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1379,
+    661,
+    1473,
+    697
+   ],
+   "reading_order": 16,
+   "text": "23.58",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e228"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1636,
+    661,
+    1730,
+    697
+   ],
+   "reading_order": 17,
+   "text": "30.15",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e229"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    754,
+    711,
+    844,
+    747
+   ],
+   "reading_order": 18,
+   "text": "ACT",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e230"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1158,
+    714,
+    1264,
+    746
+   ],
+   "reading_order": 19,
+   "text": "59.80",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e231"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1376,
+    714,
+    1476,
+    746
+   ],
+   "reading_order": 20,
+   "text": "43.41",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e232"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1632,
+    714,
+    1734,
+    746
+   ],
+   "reading_order": 21,
+   "text": "38.87",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e233"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    294,
+    867,
+    2255,
+    954
+   ],
+   "reading_order": 22,
+   "text": "where σ is the logistic function, β > 0 controls the strength of the implicit KL constraint to πref, and the expectation is over contexts with a preference pair.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e234"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    290,
+    1018,
+    2256,
+    1314
+   ],
+   "reading_order": 23,
+   "text": "GRPO (Shao et al., 2024) samples a group of G on-policy creators {ai}Gi=1 ∼ πθold (· | z) from the previous policy πθold , scores each with reward ri = r(ai), and forms group-normalized advantages ˆ Ai = (ri -mean(r))/std(r) over the group rewards r = (r1, . . . , rG), updating θ with the clipped policy-gradient surrogate and a KL penalty to πref. Because an ACT creator is a single token, the diversity of a group is exactly the entropy of πθ(· | z): a low-entropy SFT model yields near-duplicate rollouts, std(r) → 0, and the advantages, hence the gradient, vanish.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e235"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    295,
+    1385,
+    2260,
+    1571
+   ],
+   "reading_order": 24,
+   "text": "SDPO (Zhao et al., 2026a; Hübotter et al., 2026; Li et al., 2026; Yang et al., 2026) needs no external reward model: it conditions the policy on its own realized engagement feedback f to form a self-teacher πθ(· | z, f) that supplies dense targets, and trains the student πθ(· | z) to match it. Its signal is proportional to the teacher-student gap, which collapses when conditioning on f barely changes the distribution.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e236"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    295,
+    1642,
+    2256,
+    1977
+   ],
+   "reading_order": 25,
+   "text": "Results. No recipe beats SFT (Table 6). DPO is compared against the main SFT model; GRPO and SDPO run through the on-policy evaluation flow and are compared against its own reference. The best DPO run only matches SFT, and GRPO and SDPO fall below their reference. The cause is structural rather than a tuning artifact: a single-token, low-entropy policy over a 10Y -way vocabulary yields near-duplicate rollouts and a sparse, low-variance reward, whereas ACT already casts recommendation as dense, exactly labeled token prediction that SFT optimizes directly. For a production system this outcome is welcome: reinforcement learning need not sit on the serving critical path.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e237"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    294,
+    2073,
+    2255,
+    2152
+   ],
+   "reading_order": 26,
+   "text": "Table 6 Post-training the ACT SFT model with DPO, GRPO, and SDPO (10Y ; creator-level Recall@K in %, beam width 15; best configuration per method). ∆@15 is relative to the applicable reference.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e238"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    731,
+    2221,
+    872,
+    2258
+   ],
+   "reading_order": 27,
+   "text": "Method",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e239"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1119,
+    2221,
+    1819,
+    2258
+   ],
+   "reading_order": 28,
+   "text": "R@1 R@5 R@10 R@15 ∆@15",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e240"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    731,
+    2292,
+    1018,
+    2328
+   ],
+   "reading_order": 29,
+   "text": "SFT (reference)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e241"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1113,
+    2292,
+    1659,
+    2328
+   ],
+   "reading_order": 30,
+   "text": "17.04 30.57 38.29 43.41",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e242"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1754,
+    2292,
+    1775,
+    2328
+   ],
+   "reading_order": 31,
+   "text": "-",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e243"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    773,
+    2341,
+    1818,
+    2378
+   ],
+   "reading_order": 32,
+   "text": "+ DPO (best) 17.07 30.49 38.20 43.26 -0.15",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e244"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    731,
+    2412,
+    1656,
+    2449
+   ],
+   "reading_order": 33,
+   "text": "RL-flow reference 13.88 23.83 29.56 33.47",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e245"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1754,
+    2412,
+    1775,
+    2449
+   ],
+   "reading_order": 34,
+   "text": "-",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e246"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    773,
+    2462,
+    1818,
+    2499
+   ],
+   "reading_order": 35,
+   "text": "+ GRPO (best) 14.44 23.37 28.61 32.20 -1.27",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e247"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    773,
+    2512,
+    1818,
+    2548
+   ],
+   "reading_order": 36,
+   "text": "+ SDPO (best) 11.19 18.98 23.59 26.71 -6.77",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e248"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    295,
+    2723,
+    1694,
+    2768
+   ],
+   "reading_order": 37,
+   "text": "D RepresentationAnalysis: ACT against theGNNPrior",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e249"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    290,
+    2827,
+    2262,
+    3013
+   ],
+   "reading_order": 38,
+   "text": "Section 4.3 argued that ACT learns a task-specific creator geometry rather than re-deriving the frozen GNN prior. We test this by comparing the 3072-dimensional creator-token rows of the 10Y model with the 128dimensional production GNN embeddings of the same 10,000 creators, using independent t-SNE projections (Figure 7) and three measures of structural agreement (Table 7).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e250"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    290,
+    279,
+    2256,
+    614
+   ],
+   "reading_order": 1,
+   "text": "We use three complementary measures because no single one is decisive. Linear centered kernel alignment (CKA) captures global alignment and is invariant to orthogonal transforms and isotropic scaling, so the dimensionality gap does not bias it. The k-nearest-neighbor overlap (kNN@10) probes local structure: the fraction of each creator's ten nearest GNN neighbors that stay among its ten nearest in ACT space. Procrustes disparity, computed on the two t-SNE layouts after the optimal rotation, reflection, and scaling, measures how far the layouts diverge once that freedom is removed. All three would sit near their \"identical\" end if ACT merely re-derived the GNN prior.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 16,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e251"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    295,
+    652,
+    2256,
+    988
+   ],
+   "reading_order": 2,
+   "text": "Instead, all three show that the two representations are largely decoupled (Table 7). Global agreement is close to zero; local overlap is well above chance, so a thin residue of collaborative locality survives, yet most of each creator's GNN neighborhood is reorganized; and after optimal alignment the same creator lands far apart in the two layouts. The two t-SNE panels look superficially similar, a known t-SNE artifact; the quantitative measures, not the pictures, carry the conclusion. The cause is architectural: the creator rows are randomly initialized and learn their own geometry under the sequential objective, whereas an SID model is confined to the geometry the frozen quantizer already encodes.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 16,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e252"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    295,
+    2007,
+    2255,
+    2086
+   ],
+   "reading_order": 3,
+   "text": "Figure 7 Independent t-SNE of the ACT creator embeddings (3072-d) and the production GNN prior (128-d) for the same 10,000 creators. The similar look is a t-SNE artifact; Table 7 shows the two spaces are largely decoupled.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 16,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e253"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    294,
+    2256,
+    2238,
+    2289
+   ],
+   "reading_order": 4,
+   "text": "Table 7 Structural agreement between the ACT creator embeddings and the frozen GNN prior (n=10,000 creators).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 16,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e254"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    355,
+    2358,
+    506,
+    2395
+   ],
+   "reading_order": 5,
+   "text": "Measure",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 16,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e255"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    928,
+    2358,
+    1228,
+    2395
+   ],
+   "reading_order": 6,
+   "text": "Value Reading",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 16,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e256"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    355,
+    2429,
+    578,
+    2466
+   ],
+   "reading_order": 7,
+   "text": "Linear CKA",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 16,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e257"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    942,
+    2429,
+    1958,
+    2466
+   ],
+   "reading_order": 8,
+   "text": "0.10 near-zero shared global structure (1 = identical)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 16,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e258"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    355,
+    2479,
+    657,
+    2515
+   ],
+   "reading_order": 9,
+   "text": "kNN@10 overlap",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 16,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e259"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    942,
+    2479,
+    2195,
+    2515
+   ],
+   "reading_order": 10,
+   "text": "0.07 ∼70× the random baseline of 0.001; 93% of neighbors change",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 16,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e260"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    355,
+    2529,
+    1926,
+    2565
+   ],
+   "reading_order": 11,
+   "text": "Procrustes disparity (t-SNE) 0.887 layouts nearly uncorrelated (1 = uncorrelated)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 16,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e261"
+  }
+ ],
+ "preannotation": {
+  "tool": "docling (layout + text layer) + pix2tex (LaTeX)",
+  "version": "2.145.0",
+  "pix2tex_version": "0.1.4",
+  "date": "2026-11-16T05:16:27+00:00",
+  "options": {
+   "do_ocr": false,
+   "do_table_structure": false,
+   "do_formula_enrichment": false
+  },
+  "dpi": 300,
+  "pages_total": 16,
+  "pages_kept": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16
+  ],
+  "max_pages": 0,
+  "dropped_labels": {
+   "picture": 7,
+   "table": 7
+  },
+  "suspect_equations": [
+   "e51"
+  ],
+  "status": "needs_human_correction"
+ }
+}

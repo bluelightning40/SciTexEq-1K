@@ -1,0 +1,3721 @@
+{
+ "arxiv_id": "2611.00652",
+ "metadata": {
+  "title": "Inference First, Training Underneath: Layer-Granular LoRA Co-Serving with LayerLoom",
+  "category": "cs.LG",
+  "queried_category": "cs",
+  "date": "2026-10-31T05:29:37+00:00",
+  "link": "https://arxiv.org/abs/2611.00652"
+ },
+ "split": "train",
+ "pages": [
+  {
+   "page_num": 1,
+   "image": "2611.00652_page_1.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 2,
+   "image": "2611.00652_page_2.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 3,
+   "image": "2611.00652_page_3.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 4,
+   "image": "2611.00652_page_4.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 5,
+   "image": "2611.00652_page_5.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 6,
+   "image": "2611.00652_page_6.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 7,
+   "image": "2611.00652_page_7.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 8,
+   "image": "2611.00652_page_8.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 9,
+   "image": "2611.00652_page_9.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 10,
+   "image": "2611.00652_page_10.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 11,
+   "image": "2611.00652_page_11.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 12,
+   "image": "2611.00652_page_12.png",
+   "width": 2550,
+   "height": 3300
+  }
+ ],
+ "entities": [
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    441,
+    384,
+    2046,
+    512
+   ],
+   "reading_order": 1,
+   "text": "INFERENCE FIRST, TRAINING UNDERNEATH: LAYER-GRANULAR LORA CO-SERVING WITH LAYERLOOM",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e1"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    848,
+    661,
+    1632,
+    704
+   ],
+   "reading_order": 2,
+   "text": "Zongpu Zhang 1 Yishu Yin 2 Xuehai Qian 2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e2"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1124,
+    805,
+    1363,
+    850
+   ],
+   "reading_order": 3,
+   "text": "ABSTRACT",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e3"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    313,
+    863,
+    2180,
+    1696
+   ],
+   "reading_order": 4,
+   "text": "Serving and fine-tuning a large language model on the same GPUs can turn the idle capacity between inference bursts into training progress, and low-rank adaptation (LoRA) makes this co-location cheap because both workloads read a single frozen copy of the base weights. The difficulty lies in the fine-tuning backward pass, which has no counterpart in inference. Current co-serving systems schedule backward work per serving iteration: each iteration carries a fixed backward budget, and requests that arrive in the meantime wait for it to finish, so fine-tuning dictates inference latency whenever load spikes. We observe that the backward pass of a LoRA microbatch decomposes into per-layer tasks over the same weights that the inference forward pass visits, which allows backward work to be scheduled at layer rather than iteration granularity. Building on this observation, LayerLoom attaches same-layer backward tasks to the inference forward pass and, at each layer, runs only as many of them as the latency slack of in-flight requests permits. To keep a ready task at every layer, LayerLoom maintains a wavefront of fine-tuning microbatches staggered across layers, and it bounds the wavefront's activation memory by offloading microbatch state to host memory and prefetching it ahead of the layer where the scheduler plans to use it. A fused kernel serves the paired forward and backward GEMMs from a single read of each base weight. Because all backward work of an iteration finishes within its forward pass, new requests join the next iteration as in continuous batching. On an RTX 4090 GPU running Llama-3.1-8B under a bursty production trace, LayerLoom raises joint SLO attainment by 13.5-21.8 points over prior works with fine-tuning throughput that is comparable or up to 12% higher, and it reaches the same training losses.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e4"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    232,
+    1777,
+    658,
+    1822
+   ],
+   "reading_order": 5,
+   "text": "1 INTRODUCTION",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e5"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    231,
+    1865,
+    1213,
+    2448
+   ],
+   "reading_order": 6,
+   "text": "LLM platforms increasingly serve a model online while also fine-tuning it, e.g., to adapt it to new domains or users. The two workloads have opposite performance objectives. Online inference must meet a latency target for every request, i.e., a time-to-first-token (TTFT) and a time-per-outputtoken (TPOT) target, whereas fine-tuning prefers sustained throughput. Since inference demand is bursty, serving GPUs are typically provisioned for demand peaks and remain underutilized between bursts (Wang et al., 2025b). Running fine-tuning on the same GPUs could turn this idle capacity into training progress, provided that fine-tuning yields the GPU as soon as inference needs it.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e6"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    230,
+    2488,
+    1213,
+    2872
+   ],
+   "reading_order": 7,
+   "text": "Low-rank adaptation (LoRA) (Hu et al., 2022) makes such co-serving particularly attractive. Since LoRA freezes the pretrained base weights and trains only small adapters, infer- ence and fine-tuning can share one resident copy of the base weights, and their forward passes apply the same operators to different tokens. Recent co-serving systems (He et al., 2025; Zhang et al., 2025b; Oliaro et al., 2026) exploit this sharing by merging fine-tuning tokens into the inference",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e7"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1281,
+    1784,
+    1794,
+    1820
+   ],
+   "reading_order": 8,
+   "text": "batch of each serving iteration.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e8"
+  },
+  {
+   "type": "text_block",
+   "subtype": "footnote",
+   "bbox": [
+    298,
+    2910,
+    1126,
+    2950
+   ],
+   "reading_order": 9,
+   "text": "1 Independent Researcher. 2 Tsinghua University, China.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e9"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1280,
+    1859,
+    2263,
+    2592
+   ],
+   "reading_order": 10,
+   "text": "The fine-tuning backward pass, however, has no counterpart in inference, and existing systems handle it at the granularity of a serving iteration. They attach a fixed amount of backward work to each iteration, e.g., after the merged forward pass or on a separate CUDA stream in FlexLLM (Oliaro et al., 2026), and form the next batch only after this work completes. A request that arrives during an iteration therefore waits for the attached backward work regardless of its latency target, which makes such iteration-level co-serving fine-tuning-prioritized in effect. Under bursty production traces, it lowers the joint SLO attainment of FlexLLM from at least 99% under inference alone to 1.5-19.0%, and attaching less backward work to each iteration restores responsiveness only by cutting fine-tuning throughput by up to 28×.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e10"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1279,
+    2631,
+    2263,
+    2965
+   ],
+   "reading_order": 11,
+   "text": "We instead observe that the backward work does not have to be decided once per iteration. An inference iteration tra- verses the transformer layers in order, and the backward pass of a LoRA microbatch is itself a sequence of per-layer tasks on the same base weights. If backward tasks are attached to the inference forward pass one layer at a time, the runtime can decide at every layer how much backward work to run,",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e11"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    231,
+    294,
+    1211,
+    429
+   ],
+   "reading_order": 1,
+   "text": "and no backward work remains when the forward pass ends, so a newly arrived request can join the next iteration just as in continuous batching (Yu et al., 2022).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e12"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    230,
+    468,
+    1213,
+    1102
+   ],
+   "reading_order": 2,
+   "text": "To this end, we present LayerLoom, an inference-prioritized co-serving runtime built on three key ideas. First, a forwardanchored backward pipeline pairs the inference forward pass of each layer with backward tasks of the same layer. Since a backward pass runs from the last layer to the first, LayerLoom keeps a wavefront of microbatches whose next tasks lie at different layers, so that every layer finds a ready backward task. Second, an SLO-aware scheduler decides, layer by layer, how many of these tasks to run within the latency headroom of active requests. Third, since the paired inference forward and fine-tuning backward read the same base weight, a shared-weight kernel reads this weight only once for both GEMMs.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e13"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    230,
+    1141,
+    1213,
+    1874
+   ],
+   "reading_order": 3,
+   "text": "Turning these ideas into a working system raises two challenges. First, each microbatch in the wavefront retains the activations of all layers it has not yet processed, so a full wavefront over the 32 layers of Llama-3.1-8B retains 16.5× the activations of a single microbatch, which competes with the KV cache for GPU memory. LayerLoom addresses this challenge with scheduler-guided offloading, which moves each microbatch's state to host memory and prefetches it ahead of the layer at which the scheduler plans to run it. Second, the two fused GEMMs reduce along opposite dimensions of the base weight, so any mapping of the weight onto GPU thread blocks must reduce one of the outputs across blocks. LayerLoom reduces this cost by completing the wide backward output within each thread block and reducing only the narrow inference output across blocks.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e14"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    229,
+    1913,
+    1213,
+    2447
+   ],
+   "reading_order": 4,
+   "text": "We implement LayerLoom on FlexLLM and evaluate it on an RTX 4090 GPU with Llama-3.1-8B under a bursty production trace at two loads. Compared with FlexLLM's co-serving mode, LayerLoom achieves 21.8 and 13.5 points higher joint SLO attainment at the two loads, while training 12% more tokens per second at the lower load and a comparable number at the higher one. Offloading lets the wavefront hold twice as many microbatches as no-offloading allows, and the fused kernel runs 1.21-1.58× faster than matched unfused kernels. LayerLoom also produces the same training losses as FlexLLM.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e15"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    231,
+    2486,
+    1068,
+    2521
+   ],
+   "reading_order": 5,
+   "text": "In summary, we make the following contributions.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e16"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    231,
+    2569,
+    1206,
+    2754
+   ],
+   "reading_order": 6,
+   "text": "We examine existing co-serving runtimes and observe that they commit to backward work once per iteration, which makes inference wait for fine-tuning under bursty demand (§2).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e17"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    231,
+    2768,
+    1206,
+    2903
+   ],
+   "reading_order": 7,
+   "text": "We design LayerLoom, a forward-anchored backward pipeline with a backward wavefront and an SLO-aware scheduler (§3).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e18"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    231,
+    2917,
+    1213,
+    2953
+   ],
+   "reading_order": 8,
+   "text": "We address the two resulting challenges with scheduler-",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e19"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    1315,
+    294,
+    2256,
+    379
+   ],
+   "reading_order": 9,
+   "text": "guided offloading (§4.1) and a shared-weight kernel (§4.2).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e20"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    1281,
+    394,
+    2263,
+    628
+   ],
+   "reading_order": 10,
+   "text": "We implement a prototype of LayerLoom and evaluate it on a bursty production trace, showing 13.5-21.8 points higher SLO attainment with comparable or up to 12% higher fine-tuning throughput than a state-of-the-art coserving runtime (§6).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e21"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1282,
+    704,
+    2088,
+    749
+   ],
+   "reading_order": 11,
+   "text": "2 BACKGROUND AND MOTIVATION",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e22"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1281,
+    791,
+    2071,
+    828
+   ],
+   "reading_order": 12,
+   "text": "2.1 LLM Inference and LoRA Fine-Tuning",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e23"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1280,
+    870,
+    2263,
+    1354
+   ],
+   "reading_order": 13,
+   "text": "Online LLM serving processes each request in two phases. The prefill phase encodes the prompt into the key-value (KV) cache, and the decode phase then generates one output token at a time from the cached state. Since the engine can form a new batch at every prefill or decode iteration, continuous batching (Yu et al., 2022) allows newly arrived request to join the batch as soon as the current iteration finishes. The latency of a request is accordingly characterized by its timeto-first-token (TTFT), which includes queueing and prefill, and its time-per-output-token (TPOT) during decode.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e24"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1279,
+    1393,
+    2263,
+    1927
+   ],
+   "reading_order": 14,
+   "text": "Low-rank adaptation (LoRA) (Hu et al., 2022) fine-tunes an LLM by freezing its pretrained base weights and training small low-rank adapters attached to selected linear layers. Because the base weights are shared, many adapted variants of an LLM can be served or fine-tuned on one resident copy of its base weights (Chen et al., 2024; Sheng et al., 2024; Wu et al., 2024; Xue et al., 2026). Consider a LoRA linear layer with frozen base weight W ∈ Rdout×din , adapters A ∈ Rr×din and B ∈ Rdout×r with r ≪ din, dout, and scaling factor γ. Given an input X ∈ Rdin×n , the layer computes",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e25"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1573,
+    1942,
+    2259,
+    1979
+   ],
+   "reading_order": 15,
+   "text": null,
+   "latex": "Y=W X+\\gamma B(A X),",
+   "eq_number": "(1)",
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e26"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1281,
+    2018,
+    2256,
+    2105
+   ],
+   "reading_order": 16,
+   "text": "and given the output gradient G = ∇Y L, backpropagation computes",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e27"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1391,
+    2152,
+    2259,
+    2270
+   ],
+   "reading_order": 17,
+   "text": null,
+   "latex": "\\begin{array}{l l}{{\\nabla_{X}\\mathcal{L}=W^{\\mathsf{T}}G+\\gamma A^{\\mathsf{T}}(B^{\\mathsf{T}}G),}}&{{}}\\\\ {{\\nabla_{B}\\mathcal{L}=\\gamma G(A X)^{\\mathsf{T}},}}&{{\\nabla_{A}\\mathcal{L}=\\gamma(B^{\\mathsf{T}}G)X^{\\mathsf{T}}.}}\\end{array}",
+   "eq_number": "(2)",
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e28"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1280,
+    2320,
+    2263,
+    2606
+   ],
+   "reading_order": 18,
+   "text": "Freezing W removes ∇WL and its optimizer state, but propagating the gradient to earlier layers still requires the dense product W TG in ∇XL. The base weight is therefore used both by the inference and fine-tuning forward passes, which compute WX for different tokens, and by the finetuning backward pass, which computes W TG.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e29"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1281,
+    2674,
+    2058,
+    2711
+   ],
+   "reading_order": 19,
+   "text": "2.2 Co-Serving Inference and Fine-Tuning",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e30"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1281,
+    2753,
+    2259,
+    2988
+   ],
+   "reading_order": 20,
+   "text": "Since inference GPUs are typically provisioned for demand peaks, they sit partly idle between bursts, and co-serving can use this idle capacity to fine-tune the same model. Unlike general GPU-sharing systems, which colocate independent jobs by time slicing or spatial partitioning (Strati et al., 2024;",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e31"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    229,
+    700,
+    2262,
+    869
+   ],
+   "reading_order": 1,
+   "text": "Figure 1. FlexLLM co-serving on an A800 GPU. (a)-(c) Joint SLO attainment, TTFT, and TPOT under the low-, median-, and highburstiness traces. (d) Fine-tuning throughput relative to the uncapped default (line), and TTFT SLO attainment (bars), when the fine-tuning microbatch is capped at various sizes, under the high burstiness trace. \"Def\" refers to FlexLLM's uncapped default microbatches, with a median of 3308 tokens.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e32"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    231,
+    936,
+    1207,
+    1121
+   ],
+   "reading_order": 2,
+   "text": "Zhang et al., 2025a; Wang et al., 2025a), LoRA co-serving runtimes such as FlexLLM (Oliaro et al., 2026) additionally merges the fine-tuning forward tokens into the inference batch of each iteration.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e33"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    230,
+    1160,
+    1213,
+    1744
+   ],
+   "reading_order": 3,
+   "text": "The LoRA fine-tuning backward pass, however, has no counterpart in inference and must be scheduled on its own. Existing runtimes attach a fixed amount of backward work, e.g., the backward of a few layers of one microbatch, to each serving iteration. FlexLLM offers three ways to execute this work. (1) Co-serving runs it inside the inference iteration, right after the merged forward pass, (2) spatial sharing runs it on a separate CUDA stream that overlaps the merged forward pass, while (3) temporal sharing alternates inference iterations with standalone fine-tuning forward and backward passes. In all three cases, the runtime forms the next inference batch only after this backward work completes.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e34"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    230,
+    1782,
+    1213,
+    2067
+   ],
+   "reading_order": 4,
+   "text": "Such iteration-level co-serving keeps scheduling simple, since each iteration is a self-contained unit that the runtime can launch. However, it also means that the runtime commits to the backward work when it forms an iteration and cannot revise this commitment when new requests arrive while the iteration runs.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e35"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    231,
+    2135,
+    520,
+    2172
+   ],
+   "reading_order": 5,
+   "text": "2.3 Motivation",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e36"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    231,
+    2213,
+    1213,
+    2947
+   ],
+   "reading_order": 6,
+   "text": "Setup. To examine whether iteration-level co-serving keeps inference within its latency SLOs when demand is bursty, we run the default co-serving mode of FlexLLM (Oliaro et al., 2026) on one A800-SXM4-80GB GPU with Llama-3.1-8B model and rank-16 LoRA on the MLP down-projection, fol- lowing the FlexLLM paper. Fine-tuning samples are drawn from Sky-T1 with up to 8K tokens, and inference requests take their prompt and decode lengths from ShareGPT (Chi- ang et al., 2023). To isolate the effect of burstiness, we cut BurstGPT (Wang et al., 2025b) into segments of 4K consec- utive requests, normalize them to a common duration, and pick the segments at the 10th, 50th, and 90th percentiles of the coefficient of variation of per-second arrivals as the low, median, and high-burstiness traces. They share the same sequence of prompt and output lengths and differ only in",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e37"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1281,
+    936,
+    1530,
+    971
+   ],
+   "reading_order": 7,
+   "text": "request timing.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e38"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1280,
+    1011,
+    2257,
+    1295
+   ],
+   "reading_order": 8,
+   "text": "Following FlexLLM's setting for 8B models, a request meets its SLO only if its TTFT is at most 5 s and its TPOT is at most 50 ms. We replay each trace three times at 2.75 requests/s, the highest rate at which inference alone attains at least 99% SLO attainment on all three traces, so that SLO violations reflect co-serving rather than overload.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e39"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1278,
+    1333,
+    2263,
+    2018
+   ],
+   "reading_order": 9,
+   "text": "Observation 1: Iteration-level co-serving violates inference SLOs under bursts. As shown in Fig. 1a, co-serving lowers the joint (TTFT and TPOT) SLO attainment from at least 99% under inference alone to 18.96%, 12.89%, and 1.51% under low, median, and high burstiness, respectively. Figs. 1b and 1c further show that the degradation comes almost entirely from the first token. The median TTFT rises from 36.2 s under low burstiness to 145.9 s and 175.8 s under median and high burstiness, and the P99 TTFT exceeds 296 s in every case, whereas the median TPOT stays near 46 ms. This is because a request that arrives during a burst waits behind the backward work of every iteration ahead of it, and the more requests arrive together, the longer this queue grows.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e40"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1280,
+    2055,
+    2261,
+    2640
+   ],
+   "reading_order": 10,
+   "text": "Observation 2: Attaching less backward work to each iteration sacrifices fine-tuning throughput. A natural remedy within iteration-level co-serving is to attach less backward work to each iteration, so that every iteration, and hence every wait, becomes shorter. Preempting backward work when a request arrives (Bai et al., 2020; Han et al., 2022) is an alternative, but the request would then still wait for the active unit or pay to save and restore its partial state. To quantify this trade-off, we cap the fine-tuning microbatch on the high-burstiness trace at 2048, 512, 128, 32, 8, and 1 tokens, whereas FlexLLM's uncapped default uses microbatches with a median of 3308 tokens.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e41"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1279,
+    2679,
+    2263,
+    2964
+   ],
+   "reading_order": 11,
+   "text": "We observe that smaller caps can raise the TTFT SLO attainment (Fig. 1d), from 1.59% without a cap to 35.29% at 512 tokens and 72.51% at 128 tokens, yet even a one-token cap reaches only 81.40%, compared with 99.89% for inference alone. Meanwhile, fine-tuning throughput drops much faster, as the 512- and 128-token caps retain only 38.76%",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e42"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    229,
+    847,
+    2256,
+    926
+   ],
+   "reading_order": 1,
+   "text": "Figure 2. One co-serving iteration of a four-layer model, with a request arriving at the same time in every panel. Fl and Bl are the forward and backward of layer l, and superscripts in (e) denote different microbatches.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e43"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    231,
+    1000,
+    1206,
+    1086
+   ],
+   "reading_order": 2,
+   "text": "and 13.28% of the default 2,392.7 tokens/s and the smallest caps retain at most 3.58%.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e44"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    230,
+    1123,
+    1213,
+    1609
+   ],
+   "reading_order": 3,
+   "text": "Key insight. The above results suggest that the amount of backward work per iteration determines both (a) how long a new request waits and (b) how efficiently the backward GEMMs run. A large amount delays every inference request that arrives during a burst until the work completes, whereas a small amount fragments the backward computation into narrow GEMMs that underutilize the GPU and throttle fine-tuning throughput. In short, an iteration-level runtime cannot shorten the queueing time without slowing fine-tuning significantly.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e45"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    229,
+    1648,
+    1213,
+    2132
+   ],
+   "reading_order": 4,
+   "text": "We argue that an inference-prioritized co-serving runtime should instead decide the backward work during the iteration rather than before it. Specifically, it should (a) leave no backward work at the iteration boundary, so that new requests start as soon as the forward pass ends, while (b) still letting fine-tuning use the capacity that active requests leave within their SLOs with microbatches of efficient size. Achieving both requires deciding how much backward work to run while the inference iteration executes, layer by layer, which motivates the LayerLoom pipeline design as follows.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e46"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    232,
+    2208,
+    831,
+    2253
+   ],
+   "reading_order": 5,
+   "text": "3 LAYERLOOM PIPELINE",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e47"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    231,
+    2294,
+    694,
+    2332
+   ],
+   "reading_order": 6,
+   "text": "3.1 Co-Serving Schedule",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e48"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    230,
+    2374,
+    1211,
+    2659
+   ],
+   "reading_order": 7,
+   "text": "LayerLoom divides the backward pass of each fine-tuning microbatch into one backward task per transformer layer, which applies Eq. 2 at that layer. As an inference iteration advances from layer 1 to layer L, the runtime may execute the inference forward of layer l with ready backward tasks of layer l from older microbatches.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e49"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    230,
+    2696,
+    1213,
+    2982
+   ],
+   "reading_order": 8,
+   "text": "Key properties. When the forward pass finishes the last layer L, this iteration ends without any outstanding back- ward task, so a request that arrived during the iteration is admitted immediately, which makes our schedule inference first. The runtime adds a backward task at a layer only if the task fits within the latency headroom of the active inference",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e50"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1281,
+    1857,
+    2256,
+    1992
+   ],
+   "reading_order": 9,
+   "text": "requests. During a burst, the runtime withholds backward tasks from every layer that it has not yet dispatched, which makes the backward tasks opportunistic.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e51"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1279,
+    1568,
+    2262,
+    1737
+   ],
+   "reading_order": 10,
+   "text": "Figure 3. Cross-microbatch backward wavefront. Each backward microbatch (i.e., BWD-I to BWD-V) follows reverse layer order (gray dashed arrows), while their next ready tasks (blue) collectively follow the forward traversal.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e52"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1280,
+    2031,
+    2263,
+    2365
+   ],
+   "reading_order": 11,
+   "text": "Fig. 2 compares our schedule with the three FlexLLM modes for a request that arrives during an iteration. In every FlexLLMmode, the request also waits for the backward work attached to the iteration. Whereas in LayerLoom, it waits only for the rest of the inference forward pass and the backward tasks already dispatched, since the runtime withholds backward tasks from the remaining layers.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e53"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1281,
+    2403,
+    2261,
+    2988
+   ],
+   "reading_order": 12,
+   "text": "Backward Wavefront. A single microbatch cannot feed this schedule, because its backward tasks become ready in reverse layer order while inference visits the layers in forward order. LayerLoom therefore keeps a wavefront of microbatches whose next tasks are staggered by one layer, so that every layer of an inference iteration finds a ready task (Fig. 3). Each iteration advances every microbatch by one layer, after which the oldest one completes and a new one enters at the last layer, restoring the same pattern. The runtime tracks the wavefront with a FIFO queue per layer and the backward pass of each microbatch spreads over at least L successive iterations.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e54"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    231,
+    292,
+    741,
+    330
+   ],
+   "reading_order": 1,
+   "text": "3.2 SLO-Aware Scheduling",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e55"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    229,
+    372,
+    1206,
+    557
+   ],
+   "reading_order": 2,
+   "text": "We propose an SLO-aware scheduler in LayerLoom that decides how many ready backward tasks to run before each layer. The scheduler follows a simple greedy rule based on the latency headroom of the active inference requests.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e56"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    230,
+    594,
+    1213,
+    1030
+   ],
+   "reading_order": 3,
+   "text": "The latency headroomHl is the time that backward tasks may still add to the current iteration at layer l without making any request miss its SLO. To calculate Hl, the scheduler (1) takes the time remaining until the earliest TTFT or TPOT deadline among unfinished requests, (2) subtracts the inference-only latency of the layers that remain in the iteration, i.e., layers l to L, and (3) if some requests are still waiting for their first token, subtracts the inference-only time to prefill them as well.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e57"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    230,
+    1068,
+    1213,
+    1404
+   ],
+   "reading_order": 4,
+   "text": "To estimate how much of Hl the backward tasks consume, the scheduler uses a profiled latency model C(nI , k). Given the number of inference tokens nI in the current batch and a number of backward tasks k, the model returns the latency that the k backward tasks add to the current layer, measured as the median increase over the same layer without backward tasks.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e58"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    229,
+    1443,
+    1207,
+    1877
+   ],
+   "reading_order": 5,
+   "text": "With these two quantities, the greedy rule picks the largest kl such that C(nI , kl) ≤ Hl and runs the backward tasks of the kl oldest microbatches queued at layer l, since they are closest to completing their backward pass. We prefer this greedy rule to planning all remaining layers jointly, because a backward task costs roughly the same at every layer of an iteration. Saving headroom for later layers would therefore not let more tasks run, whereas spending it immediately finishes the oldest microbatches first.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e59"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    230,
+    1916,
+    1207,
+    2250
+   ],
+   "reading_order": 6,
+   "text": "Finally, LayerLoom accumulates the gradients of multiple microbatches that all run against the same LoRA adapter weights, and it applies the optimizer update only after the last of them finishes its backward pass. Before the next group of microbatches starts, this optimizer barrier drains the wavefront, which takes at least L iterations, since a microbatch advances by one layer per iteration.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e60"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    232,
+    2326,
+    1068,
+    2429
+   ],
+   "reading_order": 7,
+   "text": "4 BOUNDING MEMORY AND FUSING SHARED-WEIGHT COMPUTATION",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e61"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    231,
+    2473,
+    1213,
+    2907
+   ],
+   "reading_order": 8,
+   "text": "Realizing the above pipeline exposes two new challenges. First, the wavefront keeps many microbatches paused in the middle of their backward passes, and each of them retains activations for the layers it has yet to process. Second, the pipeline pairs the inference forward and the fine-tuning backward on the same base weight, whose two GEMMs reduce along opposite dimensions. We address the first challenge with scheduler-guided offloading in §4.1 and the second with a shared-weight GEMM kernel in §4.2.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e62"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1281,
+    292,
+    1895,
+    330
+   ],
+   "reading_order": 9,
+   "text": "4.1 Scheduler-Guided Offloading",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e63"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1281,
+    370,
+    2263,
+    706
+   ],
+   "reading_order": 10,
+   "text": "Suppose that each layer retains a bytes of activations per microbatch and that each microbatch holds a boundary gradient of g bytes. Iteration-level co-serving, e.g., FlexLLM, runs the backward pass of one microbatch at a time and thus retains at most La + g bytes. A full wavefront, in contrast, holds one microbatch at each layer r, which still retains the activations of layers 1, . . . , r, so it occupies",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e64"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1402,
+    744,
+    2259,
+    869
+   ],
+   "reading_order": 11,
+   "text": null,
+   "latex": "M_{\\mathrm{wave}}=\\sum_{r=1}^{L}(r a+g)=\\frac{L(L+1)}{2}a+L g.\\qquad{\\mathrm{(3)}}",
+   "eq_number": "(3)",
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e65"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1281,
+    901,
+    2263,
+    1087
+   ],
+   "reading_order": 12,
+   "text": "For FP16 Llama-3.1-8B, where a is about 120 KiB per token, Mwave reaches 124.4 GiB for 2048-token microbatches, compared with 7.5 GiB under iteration-level co-serving. Keeping this state in GPU memory could be impractical.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e66"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1281,
+    1126,
+    2263,
+    1660
+   ],
+   "reading_order": 13,
+   "text": "LayerLoom therefore offloads the retained state to pinned host memory. As soon as the fine-tuning forward pass completes a layer, the offload manager copies the retained activations of that layer to a preallocated host memory region on a separate CUDA stream. It also offloads each boundary gradient right after the backward task that produces it. As a result, the GPU holds only the state of the microbatches that are currently being produced or consumed. When the host PCIe link becomes the offloading bottleneck, e.g., while training for long sequences, recomputing cheap tensors instead of offloading them could further reduce this traffic.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e67"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1281,
+    1699,
+    2261,
+    2382
+   ],
+   "reading_order": 14,
+   "text": "LayerLoom additionally ensures that offloading does not stall computation by prefetching each microbatch's state back to the GPU before its backward task runs. Since the scheduler's plan already determines which microbatches each upcoming layer will run, the offload manager uses this plan to time the prefetches. For each planned microbatch, it walks back from the layer at which the microbatch will run, accumulating profiled layer times until they cover the host-to-device transfer, and issues the prefetch at that layer, serving the earliest use first. When a new incoming request revises the scheduler's plan, both the old and new plans select FIFO prefixes of each layer's queue, so the offload manager keeps the prefetches they share and fetches only the newly selected state.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e68"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1281,
+    2450,
+    2134,
+    2487
+   ],
+   "reading_order": 15,
+   "text": "4.2 Shared-Weight Forward-Backward Kernel",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e69"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1280,
+    2528,
+    2256,
+    2714
+   ],
+   "reading_order": 16,
+   "text": "As established in §2.1, the inference forward computes WX while the fine-tuning backward computes W TG. A fused kernel can load each tile of W once for both GEMMs and thereby halve the base weight reads.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e70"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1280,
+    2753,
+    2263,
+    2988
+   ],
+   "reading_order": 17,
+   "text": "However, realizing this saving is not straightforward. A GEMM kernel assigns output tiles to thread blocks (CTAs) (NVIDIA Corporation, 2026), and since the two GEMMs reduce along opposite dimensions of W, a weight partition that completes one output within a CTA leaves",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e71"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    246,
+    556,
+    585,
+    590
+   ],
+   "reading_order": 1,
+   "text": "(a) Forward reduction.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e72"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    644,
+    556,
+    1182,
+    590
+   ],
+   "reading_order": 2,
+   "text": "(b) Cross-CTA backward reduction.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e73"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    229,
+    641,
+    1207,
+    719
+   ],
+   "reading_order": 3,
+   "text": "Figure 4. A row-wise weight partition completes forward locally but distributes backward across CTAs.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e74"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    230,
+    957,
+    1213,
+    1292
+   ],
+   "reading_order": 4,
+   "text": "partial sums of the other output spread across CTAs, as illustrated in Fig. 4. If the wide backward output is the one spread across CTAs, the reduction traffic erases the saving. For instance, for down_proj with 64-row panels and 128 backward tokens, a row-wise mapping writes about 470 MB of FP32 partial gradients to save a 117 MB weight read, which outweighs the saving four times over.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e75"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    230,
+    1331,
+    1213,
+    1914
+   ],
+   "reading_order": 5,
+   "text": "Since the two GEMMs reduce along different dimensions, one of their outputs must be reduced across CTAs. On commodity GPUs, this reduction can be costly, because CTAs cannot share registers or shared memory, so their partial sums must travel through global memory 1 . LayerLoom therefore assigns this cross-CTA reduction to the inference output, which spans far fewer tokens than the backward output. It partitions W into column panels, and each CTA processes all rows of its panel, so the backward output of a panel accumulates within a single CTA, while the CTAs add their partial inference outputs to a shared FP32 buffer with atomic operations.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e76"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    229,
+    1953,
+    1213,
+    2786
+   ],
+   "reading_order": 6,
+   "text": "We further improve Tensor Core utilization in the fused kernel with a software pipeline shared by both GEMMs. Specifically, we design a three-stage cp.async pipeline that prefetches the next tiles of W and G into shared memory while the current tile is being computed, which hides HBM latency, and maintains a swizzled layout that avoids sharedmemory bank conflicts. Each staged weight tile is consumed by both GEMMs before its stage is refilled. The fused kernel reads the tile into registers with ldmatrix, using its transposing variant for the backward GEMM, so both GEMMs obtain the operand layouts of the Tensor Cores without extra copies, and both execute mma.sync.m16n8k16 Tensor Core instructions. The inference input X stays in registers for a whole panel. Finally, the kernel launches one persistent CTA per SM and assigns each CTA the same number of weight rows to maximize SM utilization, following (Osama et al., 2023).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e77"
+  },
+  {
+   "type": "text_block",
+   "subtype": "footnote",
+   "bbox": [
+    231,
+    2823,
+    1206,
+    2987
+   ],
+   "reading_order": 7,
+   "text": "1 NVIDIA Hopper's distributed shared memory lets the CTAs of a thread-block cluster reduce partial sums in each other's shared memory, but the cost of cross-CTA reductions remains substantial compared with reductions in local shared memory.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e78"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1452,
+    1064,
+    2085,
+    1096
+   ],
+   "reading_order": 8,
+   "text": "Figure 5. LayerLoom system architecture.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e79"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1282,
+    1163,
+    1769,
+    1207
+   ],
+   "reading_order": 9,
+   "text": "5 IMPLEMENTATION",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e80"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1279,
+    1251,
+    2263,
+    1486
+   ],
+   "reading_order": 10,
+   "text": "We implement LayerLoom on top of FlexLLM (Oliaro et al., 2026), which builds on FlexFlow Serve and the Legion runtime (Bauer et al., 2012), with 2.9K lines of C++ and CUDA. We leave the operators, LoRA kernels, and optimizer of FlexLLM unchanged for fair comparison.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e81"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1280,
+    1525,
+    2263,
+    1959
+   ],
+   "reading_order": 11,
+   "text": "Fig. 5 shows the architecture of the LayerLoom system. The backward wavefront (§3.1) organizes ready tasks in per-layer FIFO queues, and the SLO-aware scheduler (§3.2) selects how many to run using latency headroom and a profiled cost model. The offload manager (§4.1) keeps retained state in host memory and prefetches it for the selected tasks. The shared-weight kernel (§4.2) fuses the inferenceforward and fine-tuning-backward GEMMs to reuse each base-weight tile.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e82"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1282,
+    2035,
+    1647,
+    2080
+   ],
+   "reading_order": 12,
+   "text": "6 EVALUATION",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e83"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1281,
+    2121,
+    1728,
+    2159
+   ],
+   "reading_order": 13,
+   "text": "6.1 Experimental Setup",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e84"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1278,
+    2201,
+    2263,
+    2535
+   ],
+   "reading_order": 14,
+   "text": "Our evaluation runs on one NVIDIA RTX 4090 GPU with Llama-3.1-8B in FP16, and we apply rank-16 LoRA to down_proj. Inference requests replay the high-burstiness trace of §2.3 at two loads, which we calibrate by the joint SLO attainment of inference alone so that neither load overloads the GPU by itself. Specifically, inference alone attains 100% at the Mid load and 98% at the High load.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e85"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1278,
+    2574,
+    2263,
+    2958
+   ],
+   "reading_order": 15,
+   "text": "In every evaluated system, fine-tuning uses microbatches of 128 tokens and accumulates gradients over 64 microbatches per optimizer update. A request meets its SLO if its TTFT is at most 5 s and its TPOT is at most 168 ms, which is 2.5× the median TPOT of inference alone on this GPU. We report (1) the joint SLO attainment, i.e., the fraction of requests that meet both TTFT and TPOT targets, and (2) the fine-tuning (FT) throughput in trained tokens per second.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e86"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    229,
+    1107,
+    1206,
+    1185
+   ],
+   "reading_order": 1,
+   "text": "Figure 6. Joint SLO attainment and fine-tuning throughput at the Mid (a, b) and High (c, d) loads.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e87"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    229,
+    1259,
+    1132,
+    1295
+   ],
+   "reading_order": 2,
+   "text": "We compare LayerLoom with the following baselines.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e88"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    231,
+    1341,
+    1213,
+    1478
+   ],
+   "reading_order": 3,
+   "text": "Inference-only runs FlexLLM without fine-tuning and gives the SLO attainment that other systems should approach.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e89"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    231,
+    1490,
+    1206,
+    1577
+   ],
+   "reading_order": 4,
+   "text": "FlexLLM (FLLM) runs its co-serving mode with the default backward setting.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e90"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    231,
+    1590,
+    1206,
+    1727
+   ],
+   "reading_order": 5,
+   "text": "FlexLLM-temporal (FLLM-T) and FlexLLM-spatial (FLLM-S) run FlexLLM's temporal and spatial sharing modes with their default settings.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e91"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    231,
+    1739,
+    1213,
+    1926
+   ],
+   "reading_order": 6,
+   "text": "FlexLLM-Backward-b (FLLM-Bb) limits co-serving to b backward layers per iteration, which represents the strategy of attaching less backward work to each iteration, and b = 1 is its most responsive setting.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e92"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    230,
+    1973,
+    1213,
+    2457
+   ],
+   "reading_order": 7,
+   "text": "All systems run the same cuBLAS kernels without Legion tracing (Bauer et al., 2012), because the per-layer graphs of LayerLoom change with every scheduling decision and cannot be replayed as one fixed trace. Unless noted otherwise, LayerLoom uses the greedy scheduler of §3.2 and a wavefront of at most 16 microbatches, and it enables offloading only when GPU memory is insufficient. LayerLoom and all baselines use the same configuration at both loads. Each experiment is repeated at least three times, and we report the mean results.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e93"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    231,
+    2525,
+    932,
+    2562
+   ],
+   "reading_order": 8,
+   "text": "6.2 End-to-End SLO and Throughput",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e94"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    229,
+    2604,
+    1213,
+    2739
+   ],
+   "reading_order": 9,
+   "text": "We first compare the end-to-end SLO attainment and finetuning throughput of LayerLoom with those of the baselines, and we make two observations.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e95"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    231,
+    2778,
+    1213,
+    2963
+   ],
+   "reading_order": 10,
+   "text": "First, LayerLoom achieves higher SLO attainment than FlexLLM at both loads without sacrificing fine-tuning throughput, as shown in Fig. 6. At the Mid load, LayerLoom attains 94.4% joint SLO attainment compared with",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e96"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1279,
+    742,
+    2220,
+    774
+   ],
+   "reading_order": 11,
+   "text": "Figure 7. Inference latency. Dotted lines mark the SLO targets.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e97"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1280,
+    848,
+    2263,
+    1232
+   ],
+   "reading_order": 12,
+   "text": "72.6% for FlexLLM, and it also trains 12% more tokens per second, i.e., 475 compared with 425. The High load shows a similar advantage, where LayerLoom attains 88.8% compared with 75.2% for FlexLLM while training a comparable 449 versus 463 tokens per second. In summary, LayerLoom improves SLO attainment by 21.8 and 13.5 points at the two loads while keeping fine-tuning throughput on par with or above FlexLLM.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e98"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1280,
+    1271,
+    2263,
+    2104
+   ],
+   "reading_order": 13,
+   "text": "Second, LayerLoom outperforms all other FlexLLM variants by at least 14.1 points in SLO attainment at both loads, while none of them trains more tokens per second. Specifically, (1) FLLM-B1, which attaches only one backward layer to each iteration, attains only 80.3% and 66.0% SLO attainment while training 28 and 27 tokens per second at the two loads, i.e., 16-17× less than LayerLoom. (2) FLLM-T performs worst, with 42.3% and 41.3% SLO attainment at about 77 tokens per second, because every request that arrives during a standalone fine-tuning pass waits for the whole pass. (3) FLLM-S trains 404 and 428 tokens per second but attains only 60.3% and 58.3% at the two loads, since the backward stream slows the forward pass and the next batch still waits for both streams. LayerLoom, in contrast, batches the backward tasks of each layer and withholds them only when the headroom is short, which keeps both its SLO attainment and its throughput high.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e99"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1280,
+    2142,
+    2263,
+    2328
+   ],
+   "reading_order": 14,
+   "text": "Tail latency. To understand where the higher SLO attainment of LayerLoom comes from, we further compare the P99 TTFT and TPOT of inference alone, FlexLLM, and LayerLoom in Fig. 7, and we make two observations.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e100"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1280,
+    2367,
+    2263,
+    2702
+   ],
+   "reading_order": 15,
+   "text": "First, LayerLoom lowers the P99 TTFT from 55.4 s to 14.2 s at Mid and from 54.8 s to 30.5 s at High, because a request that arrives during a burst no longer waits for backward work that was committed when the iteration started. It also keeps the P99 TPOT at 165 ms and 153 ms, below the 168ms target, whereas FlexLLM reaches 308 ms and 252 ms, respectively.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e101"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1281,
+    2741,
+    2263,
+    2976
+   ],
+   "reading_order": 16,
+   "text": "Second, LayerLoom still trails inference alone by 5.6 points at Mid and 9.2 points at High. Since its P99 TPOT meets the target, the remaining violations come from the first token. Its P99 TTFTs of 14.2 s and 30.5 s show that requests still queue during the largest bursts, when the 16-request",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e102"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    231,
+    1456,
+    1206,
+    1641
+   ],
+   "reading_order": 1,
+   "text": "batch is full, and the observed iteration latency exceeds the scheduler’s prediction in 18–23% of iterations, so the latency model occasionally admits more backward tasks than the headroom allows.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e103"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    229,
+    708,
+    1206,
+    832
+   ],
+   "reading_order": 2,
+   "text": "Figure 8. Saved fine-tuning state at the Mid load in GPU and pinned host memory. OOM marks configurations that run out of GPU memory.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e104"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    229,
+    1266,
+    1206,
+    1389
+   ],
+   "reading_order": 3,
+   "text": "Figure 9. Joint SLO attainment (bars) and fine-tuning throughput (line) versus the wavefront limit M at the Mid load, from single 300-s runs.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e105"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    231,
+    1708,
+    1032,
+    1746
+   ],
+   "reading_order": 4,
+   "text": "6.3 Wavefront Size andMemory Offloading",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e106"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    231,
+    1788,
+    1207,
+    1923
+   ],
+   "reading_order": 5,
+   "text": "Next, we evaluate how the offload manager of LayerLoom enables larger wavefronts and saves GPU memory, and how the wavefront size affects the two metrics.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e107"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    228,
+    1962,
+    1207,
+    2496
+   ],
+   "reading_order": 6,
+   "text": "Fig. 8 shows how the saved fine-tuning state grows with the wavefront at the Mid load. Without offloading, LayerLoom can only scale to 24 microbatches, and the runs with 32 and 48 microbatches run out of GPU memory. The saved state grows from 1.8 GiB with 4 microbatches to 9.7 GiB with 24, while the GPU also holds the LLM weights and the KV cache. With the offload manager, LayerLoom places the saved state of 32 and 48 microbatches in 16.0 GiB and 24.0 GiB of pinned host memory, respectively. Only 1.6-2.4 GiB of state remains on the GPU for staging and prefetching.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e108"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    230,
+    2535,
+    1206,
+    2770
+   ],
+   "reading_order": 7,
+   "text": "To examine how the wavefront size affects fine-tuning throughput and SLO attainment, we vary the wavefront limit from 4 to 48 microbatches at the Mid load, enabling offloading for 32 and 48 microbatches, and show the results in Fig. 9.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e109"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    230,
+    2809,
+    1213,
+    2944
+   ],
+   "reading_order": 8,
+   "text": "Fine-tuning throughput rises from 187 to 470 tokens per second as the wavefront grows from 4 to 16 microbatches, while SLO attainment falls only from 100% to 92%, be-",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e110"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1281,
+    775,
+    2263,
+    1110
+   ],
+   "reading_order": 9,
+   "text": "cause a larger wavefront places ready backward tasks at more layers and lets the scheduler spend more of the head- room. From 24 microbatches on, both metrics level off at about 80% SLO attainment and 400–440 tokens per second, including the runs with 32 and 48 microbatches that require offloading, which suggests that the headroom rather than the number of ready tasks then limits the backward work.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e111"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1279,
+    322,
+    2256,
+    400
+   ],
+   "reading_order": 10,
+   "text": "Table 1. Scheduling policies of LayerLoom with 48 backward microbatches, averaged over five runs.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e112"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1648,
+    424,
+    1784,
+    456
+   ],
+   "reading_order": 11,
+   "text": "Mid load",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e113"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2001,
+    424,
+    2149,
+    456
+   ],
+   "reading_order": 12,
+   "text": "High load",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e114"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1288,
+    485,
+    1383,
+    517
+   ],
+   "reading_order": 13,
+   "text": "Policy",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e115"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1552,
+    485,
+    2249,
+    517
+   ],
+   "reading_order": 14,
+   "text": "SLO (%) FT (tok/s) SLO (%) FT (tok/s)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e116"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1288,
+    546,
+    1510,
+    580
+   ],
+   "reading_order": 15,
+   "text": "Greedy (ours)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e117"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1622,
+    546,
+    1688,
+    580
+   ],
+   "reading_order": 16,
+   "text": "88.7",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e118"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1824,
+    546,
+    1880,
+    580
+   ],
+   "reading_order": 17,
+   "text": "511",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e119"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1992,
+    546,
+    2057,
+    580
+   ],
+   "reading_order": 18,
+   "text": "81.9",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e120"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2193,
+    546,
+    2249,
+    580
+   ],
+   "reading_order": 19,
+   "text": "478",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e121"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1288,
+    589,
+    1454,
+    621
+   ],
+   "reading_order": 20,
+   "text": "Lookahead",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e122"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1622,
+    589,
+    1688,
+    621
+   ],
+   "reading_order": 21,
+   "text": "86.9",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e123"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1824,
+    589,
+    1880,
+    621
+   ],
+   "reading_order": 22,
+   "text": "463",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e124"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1992,
+    589,
+    2057,
+    621
+   ],
+   "reading_order": 23,
+   "text": "77.3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e125"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2193,
+    589,
+    2249,
+    621
+   ],
+   "reading_order": 24,
+   "text": "437",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e126"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1288,
+    631,
+    1358,
+    663
+   ],
+   "reading_order": 25,
+   "text": "Split",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e127"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1622,
+    631,
+    1688,
+    663
+   ],
+   "reading_order": 26,
+   "text": "78.7",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e128"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1824,
+    631,
+    1880,
+    663
+   ],
+   "reading_order": 27,
+   "text": "485",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e129"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1992,
+    631,
+    2057,
+    663
+   ],
+   "reading_order": 28,
+   "text": "79.8",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e130"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2193,
+    631,
+    2249,
+    663
+   ],
+   "reading_order": 29,
+   "text": "466",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e131"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1281,
+    1149,
+    2256,
+    1284
+   ],
+   "reading_order": 30,
+   "text": "In summary, offloading allows the wavefront to grow beyond GPU memory, and the wavefront size provides a knob that trades SLO attainment for fine-tuning throughput.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e132"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1281,
+    1352,
+    1688,
+    1389
+   ],
+   "reading_order": 31,
+   "text": "6.4 Scheduling Policy",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e133"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1281,
+    1431,
+    2257,
+    1766
+   ],
+   "reading_order": 32,
+   "text": "In §3.2, we argued that the greedy rule of LayerLoom needs neither a plan for the remaining layers nor headroom saved for them. To test both arguments, we compare the greedy rule with two alternative policies that we also implement in LayerLoom. We run all three policies with 48 fine-tuning microbatches and offloading enabled, since this setting has the most microbatches competing for the headroom.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e134"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1278,
+    1804,
+    2263,
+    2239
+   ],
+   "reading_order": 33,
+   "text": "(1) The lookahead policy plans all remaining layers of the iteration at once. It chooses the number of tasks at each layer so that their total cost fits within the headroom, favoring layers whose queue is longer than that of the next layer in the spirit of MaxWeight scheduling (Tassiulas & Ephremides, 1992), and it solves this choice by dynamic programming before every layer. (2) The split policy instead saves headroom for later layers by giving each remaining layer a share of the headroom proportional to its queue length.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e135"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1281,
+    2278,
+    2263,
+    2961
+   ],
+   "reading_order": 34,
+   "text": "First, Table 1 shows that the greedy rule attains the highest SLO attainment and fine-tuning throughput at both loads. Specifically, it attains 1.8 and 4.6 points higher SLO attain- ment and 10% and 9% higher throughput than the lookahead policy at the Mid and High loads, and 10.0 and 2.1 points higher SLO attainment and 5% and 3% higher throughput than the split policy. Second, to understand why the greedy rule performs better, we replay 8,192 recorded scheduling decisions. Among the decisions in which a queued task fits within the headroom of the current layer, the greedy rule schedules a backward task every time, whereas the lookahead policy skips 14% of them because its plan re- serves headroom for later layers, and the split policy skips 35% because its share of the headroom often falls below",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e136"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    231,
+    1095,
+    1213,
+    1380
+   ],
+   "reading_order": 1,
+   "text": "the cost of a single task. These results suggest that hold- ing headroom back for later layers, whether by planning or by splitting, leaves headroom unused without letting more tasks run. Lastly, the greedy rule also has the lowest runtime overhead, taking 0.1 µs per decision, compared with 48 µs for the lookahead policy and 0.14 µs for the split policy.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e137"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    229,
+    897,
+    1207,
+    1021
+   ],
+   "reading_order": 2,
+   "text": "Figure 10. Shared-weight down_proj kernel. (a) Speedup over two unfused kernels on the same mainloop. (b) down_proj GPU time per iteration inside LayerLoom at the Mid load.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e138"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    231,
+    1447,
+    722,
+    1484
+   ],
+   "reading_order": 3,
+   "text": "6.5 Shared-Weight Kernel",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e139"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    230,
+    1526,
+    1211,
+    1711
+   ],
+   "reading_order": 4,
+   "text": "Next, we evaluate the shared-weight kernel by comparing it with two unfused kernels, one for WX and one for W TG, which isolates the effect of reading each base weight tile only once.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e140"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    229,
+    1751,
+    1213,
+    2185
+   ],
+   "reading_order": 5,
+   "text": "We run the fused kernel and the unfused pair on the down_proj shape of Llama-3.1-8B, with 1-64 inference tokens and one or two backward microbatches, i.e., 128 or 256 backward tokens. As shown in Fig. 10(a), the fused kernel is 1.42-1.58× faster than the unfused pair for one backward microbatch and 1.21-1.25× faster for two. The speedup decreases with more backward microbatches, because the saved weight read becomes a smaller share of the work.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e141"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    230,
+    2224,
+    1206,
+    2558
+   ],
+   "reading_order": 6,
+   "text": "To further measure the benefit inside the full runtime, we run LayerLoom with either kernel at the Mid load, with a wavefront of 24 microbatches, and measure the time of every down_proj invocation with CUDA events. The fused kernel reduces the GPU time of down_proj from 5.66 ms to 3.58 ms per iteration, a 1.58× reduction, as shown in Fig. 10(b).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e142"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    231,
+    2597,
+    1206,
+    2733
+   ],
+   "reading_order": 7,
+   "text": "In summary, reading each base weight once for both GEMMs speeds up down_proj by up to 1.58×, both in isolation and inside the full runtime.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e143"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    231,
+    2800,
+    700,
+    2837
+   ],
+   "reading_order": 8,
+   "text": "6.6 Training Correctness",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e144"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    230,
+    2879,
+    1206,
+    2965
+   ],
+   "reading_order": 9,
+   "text": "To verify the training correctness of LayerLoom, we feed LayerLoom and FlexLLM the same samples in the same",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e145"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1281,
+    1084,
+    2256,
+    1269
+   ],
+   "reading_order": 10,
+   "text": "order with the same learning rate, and we log the loss of every sample together with its adapter version, i.e., the number of updates applied at each of the 32 layers when its forward pass ran.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e146"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1279,
+    882,
+    2256,
+    1006
+   ],
+   "reading_order": 11,
+   "text": "Figure 11. Mean training loss per optimizer update (a) without inference load, where the two curves overlap, and (b) under the Mid load, with two runs per system.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e147"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1279,
+    1308,
+    2263,
+    1593
+   ],
+   "reading_order": 12,
+   "text": "Without inference load, LayerLoom and FlexLLM produce the same losses for all 1,280 samples of 20 updates, with a maximum relative difference of 3.1 × 10-5%, as shown in Fig. 11(a). The wavefront, the state transfers, and the optimizer barrier therefore preserve sequential gradient accumulation.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e148"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1281,
+    1632,
+    2257,
+    2315
+   ],
+   "reading_order": 13,
+   "text": "Co-serving makes the training numerics of both systems depend on which inference tokens share each GEMM with the fine-tuning tokens. Before the first update, when all forward passes use identical adapter weights, the per-sample losses of both LayerLoom and FlexLLM under the Mid load match training alone within 0.034%, so a co-served forward pass computes the same loss up to FP16 rounding. After the first update, these small rounding differences change the gradients slightly and accumulate, so even two runs of FlexLLM under the same load diverge, with a median per-sample loss difference of 0.15. The loss of LayerLoom differs from FlexLLM's by a median of 0.12-0.38 across pairs of runs, which is of the same order, and the per-update curves of all four runs follow the same trend in Fig. 11(b).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e149"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1281,
+    2354,
+    2263,
+    2539
+   ],
+   "reading_order": 14,
+   "text": "In summary, LayerLoom trains exactly like FlexLLM without inference load, and under load its losses deviate from FlexLLM's by the same order as two runs of FlexLLM deviate from each other.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e150"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1282,
+    2615,
+    2098,
+    2660
+   ],
+   "reading_order": 15,
+   "text": "7 DISCUSSION AND FUTURE WORK",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e151"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1280,
+    2702,
+    2263,
+    2988
+   ],
+   "reading_order": 16,
+   "text": "Trace-compatible execution. Our prototype runs all sys- tems without Legion tracing, because the per-layer task graphs of LayerLoom change with every scheduling deci- sion. However, since the set of distinct layer graphs is small, i.e., one graph per <inference size, number of backward tasks> combination, each graph could be captured once as",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e152"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    231,
+    294,
+    1213,
+    429
+   ],
+   "reading_order": 1,
+   "text": "a Legion trace and replayed thereafter. We take such trace- compatible execution to raise the throughput of LayerLoom as future work.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e153"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    230,
+    467,
+    1213,
+    1151
+   ],
+   "reading_order": 2,
+   "text": "More GPUs, models, and kernels. Extending the evaluation to other GPUs, larger models, multi-GPU serving, and LoRA on more projections is also future work. In particular, our shared-weight kernel could be improved by porting it to NVIDIA Hopper and newer GPUs, whose Tensor Memory Accelerator (TMA) and warpgroup-level MMA instructions change how weight tiles are staged and multiplied. We expect the benefit of LayerLoom to hold in these settings. This is because (1) the problem LayerLoom solves, i.e., inference waiting for backward work committed at the start of each iteration, arises from how existing runtimes schedule fine-tuning, not from a particular GPU or model, and (2) LayerLoom profiles its latency model on each target GPU and model, so its scheduler adapts to their speed.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e154"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    231,
+    1189,
+    1213,
+    1525
+   ],
+   "reading_order": 3,
+   "text": "Comparison with GPU preemption. GPU preemption systems (Ng et al., 2023; Chen et al., 2026) reduce the wait of inference by stopping already issued work, whereas LayerLoom largely avoids issuing backward work that would delay inference in the first place. These preemptive approaches are complementary to LayerLoom, and a comparison with them is future work.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e155"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    232,
+    1601,
+    683,
+    1646
+   ],
+   "reading_order": 4,
+   "text": "8 RELATED WORK",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e156"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    230,
+    1688,
+    1213,
+    2372
+   ],
+   "reading_order": 5,
+   "text": "Co-serving inference and fine-tuning. FlexLLM (Oliaro et al., 2026) merges fine-tuning tokens into the inference forward pass and attaches backward work to each serving iteration. Other systems multiplex tuning and serving across GPUs (He et al., 2025), unify multi-LoRA fine-tuning and serving in one virtualized model (Zhang et al., 2025b), harvest idle cycles through fine-grained preemption (Qiao et al., 2026), or suspend backward work at layer boundaries when inference demand appears (Chen et al., 2026). These systems decide when backward work may run or must stop. LayerLoom addresses a complementary question, namely which backward tasks are ready at each layer of an inference iteration, so that inference finds useful fine-tuning work during its forward pass.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e157"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    231,
+    2410,
+    1213,
+    2945
+   ],
+   "reading_order": 6,
+   "text": "GPU sharing and LLM serving. GPU-sharing systems colocate independent jobs (Yu & Chowdhury, 2020; Strati et al., 2024; Zhang et al., 2025a; Wang et al., 2025a) and preempt them at fine granularity (Bai et al., 2020; Han et al., 2022; Ng et al., 2023), but they treat the colocated jobs as independent graphs and cannot share their weights or com- putation. LLM serving systems reduce inference latency through continuous batching (Yu et al., 2022), paged KV memory (Kwon et al., 2023), chunked prefill (Agrawal et al., 2024), preemptive scheduling (Wu et al., 2026), disaggre- gation and migration (Zhong et al., 2024; Sun et al., 2024),",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e158"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1281,
+    294,
+    2261,
+    479
+   ],
+   "reading_order": 7,
+   "text": "layer-level scheduling (Lee et al., 2026), and multi-LoRA batching (Chen et al., 2024; Sheng et al., 2024; Wu et al., 2024; Xue et al., 2026). These techniques are orthogonal to LayerLoom, which inherits the batching of FlexLLM.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e159"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1280,
+    516,
+    2263,
+    1102
+   ],
+   "reading_order": 8,
+   "text": "Pipelined training and memory reduction. Pipelineparallel training interleaves microbatches across the stages of several GPUs (Huang et al., 2019; Narayanan et al., 2019). The wavefront of LayerLoom similarly interleaves microbatches, but across the layers of one GPU and clocked by the inference forward pass, and its gradient accumulation with an optimizer barrier gives it the synchronous semantics of GPipe. Activation recomputation (Chen et al., 2016) and offloading (Rhu et al., 2016; Ren et al., 2021) trade computation or host bandwidth for GPU memory, and LayerLoom applies offloading to the wavefront while timing its prefetches with the plan of the scheduler.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e160"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1282,
+    1178,
+    1659,
+    1222
+   ],
+   "reading_order": 9,
+   "text": "9 CONCLUSION",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e161"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1281,
+    1266,
+    2263,
+    2148
+   ],
+   "reading_order": 10,
+   "text": "Co-serving LLM inference with LoRA fine-tuning can turn the capacity that bursty inference leaves idle into fine-tuning progress, but existing runtimes fix the backward work before each serving iteration and make new requests wait for it. This paper presented LayerLoom, which instead anchors backward tasks to the inference forward pass at layer granularity. A wavefront of fine-tuning microbatches supplies ready backward tasks in forward layer order, an SLO-aware scheduler decides at every layer how many of them to run, offloading keeps the state of the wavefront off the GPU, and a shared-weight kernel reads each base weight once for both workloads. On an RTX 4090 GPU with the Llama3.1-8B architecture, LayerLoom achieves 13.5-21.8 points higher joint SLO attainment than FlexLLM with comparable or up to 12% higher fine-tuning throughput, outperforms FlexLLM's temporal and spatial sharing modes, and matches the training losses of FlexLLMwithout inference load.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e162"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1282,
+    2224,
+    1580,
+    2269
+   ],
+   "reading_order": 11,
+   "text": "REFERENCES",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e163"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1281,
+    2306,
+    2263,
+    2541
+   ],
+   "reading_order": 12,
+   "text": "Agrawal, A., Kedia, N., Panwar, A., Mohan, J., Kwatra, N., Gulavani, B., Tumanov, A., and Ramjee, R. Taming Throughput-Latency Tradeoff in LLM Inference with Sarathi-Serve. In 18th USENIX Symposium on Operating Systems Design and Implementation, pp. 117-134, 2024.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e164"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1281,
+    2604,
+    2263,
+    2790
+   ],
+   "reading_order": 13,
+   "text": "Bai, Z., Zhang, Z., Zhu, Y., and Jin, X. PipeSwitch: Fast Pipelined Context Switching for Deep Learning Applications. In 14th USENIX Symposium on Operating Systems Design and Implementation, pp. 499-514, 2020.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e165"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1281,
+    2853,
+    2263,
+    2988
+   ],
+   "reading_order": 14,
+   "text": "Bauer, M., Treichler, S., Slaughter, E., and Aiken, A. Legion: Expressing locality and independence with logical regions. In 2012 International Conference for High Per-",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e166"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    273,
+    293,
+    1211,
+    379
+   ],
+   "reading_order": 1,
+   "text": "formance Computing, Networking, Storage and Analysis, pp. 1-11, 2012.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e167"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    231,
+    435,
+    1213,
+    620
+   ],
+   "reading_order": 2,
+   "text": "Chen, J., She, J., Yuan, Y., Ghosh, R., Gupta, K., Ho, Q., Liu, X., and Balmau, O. DeltaServe: Host-Agnostic CoServing of Inference and Fine-Tuning for LLMs, 2026. arXiv preprint arXiv:2607.28848.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e168"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    231,
+    676,
+    1213,
+    861
+   ],
+   "reading_order": 3,
+   "text": "Chen, L., Ye, Z., Wu, Y., Zhuo, D., Ceze, L., and Krishnamurthy, A. Punica: Multi-Tenant LoRA Serving. In Proceedings of Machine Learning and Systems, volume 6, pp. 1-13, 2024.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e169"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    231,
+    917,
+    1206,
+    1052
+   ],
+   "reading_order": 4,
+   "text": "Chen, T., Xu, B., Zhang, C., and Guestrin, C. Training Deep Nets with Sublinear Memory Cost, 2016. arXiv preprint arXiv:1604.06174.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e170"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    231,
+    1108,
+    1211,
+    1343
+   ],
+   "reading_order": 5,
+   "text": "Chiang, W.-L., Li, Z., Lin, Z., Sheng, Y., Wu, Z., Zhang, H., Zheng, L., Zhuang, S., Zhuang, Y., Gonzalez, J. E., Stoica, I., and Xing, E. P. Vicuna: An Open-Source Chatbot Impressing GPT-4 with 90%* ChatGPT Quality, 2023.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e171"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    231,
+    1399,
+    1213,
+    1584
+   ],
+   "reading_order": 6,
+   "text": "Han, M., Zhang, H., Chen, R., and Chen, H. Microsecondscale Preemption for Concurrent GPU-accelerated DNN Inferences. In 16th USENIX Symposium on Operating Systems Design and Implementation, pp. 539-558, 2022.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e172"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    231,
+    1640,
+    1213,
+    1825
+   ],
+   "reading_order": 7,
+   "text": "He, Y., Yang, H., Lu, Y., Klimovic, A., and Alonso, G. Resource Multiplexing in Tuning and Serving Large Language Models. In 2025 USENIX Annual Technical Conference, pp. 1639-1655, 2025.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e173"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    231,
+    1881,
+    1211,
+    2066
+   ],
+   "reading_order": 8,
+   "text": "Hu, E. J., Shen, Y., Wallis, P., Allen-Zhu, Z., Li, Y., Wang, S., Wang, L., and Chen, W. LoRA: Low-Rank Adaptation of Large Language Models. In International Conference on Learning Representations, 2022.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e174"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    231,
+    2122,
+    1213,
+    2357
+   ],
+   "reading_order": 9,
+   "text": "Huang, Y., Cheng, Y., Bapna, A., Firat, O., Chen, M. X., Chen, D., Lee, H., Ngiam, J., Le, Q. V., Wu, Y., and Chen, Z. GPipe: Efficient Training of Giant Neural Networks using Pipeline Parallelism. In Advances in Neural Information Processing Systems, volume 32, 2019.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e175"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    231,
+    2413,
+    1213,
+    2697
+   ],
+   "reading_order": 10,
+   "text": "Kwon, W., Li, Z., Zhuang, S., Sheng, Y., Zheng, L., Yu, C. H., Gonzalez, J., Zhang, H., and Stoica, I. Efficient Memory Management for Large Language Model Serving with PagedAttention. In Proceedings of the 29th Symposium on Operating Systems Principles, pp. 611-626, 2023.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e176"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    231,
+    2753,
+    1211,
+    2988
+   ],
+   "reading_order": 11,
+   "text": "Lee, G., Kim, J., Park, J., Lee, Y., and Ahn, J. H. From Tokens to Layers: Redefining Stall-Free Scheduling for MoE Serving with Layered Prefill. In Proceedings of Machine Learning and Systems, volume 8, pp. 398-421, 2026.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e177"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1281,
+    294,
+    2263,
+    529
+   ],
+   "reading_order": 12,
+   "text": "Narayanan, D., Harlap, A., Phanishayee, A., Seshadri, V., Devanur, N. R., Ganger, G. R., Gibbons, P. B., and Zaharia, M. PipeDream: generalized pipeline parallelism for DNN training. In Proceedings of the 27th ACM Symposium on Operating Systems Principles, pp. 1-15, 2019.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e178"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1281,
+    578,
+    2262,
+    763
+   ],
+   "reading_order": 13,
+   "text": "Ng, K. K. W., Demoulin, H. M., and Liu, V. Paella: Low-latency Model Serving with Software-defined GPU Scheduling. In Proceedings of the 29th Symposium on Operating Systems Principles, pp. 595-610, 2023.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e179"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1281,
+    812,
+    2263,
+    948
+   ],
+   "reading_order": 14,
+   "text": "NVIDIA Corporation. Efficient GEMM in CUDA, 2026. NVIDIA CUTLASS Documentation. Accessed October 26, 2026.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e180"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1281,
+    997,
+    2261,
+    1282
+   ],
+   "reading_order": 15,
+   "text": "Oliaro, G., Miao, X., Cheng, X., Kada, V., Wu, M., Gao, R., Huang, Y., Delacourt, R., Yang, A., Wang, Y., Unger, C., and Jia, Z. FlexLLM: Token-Level Co-Serving of LLM Inference and Finetuning with SLOGuarantees. In 23rd USENIX Symposium on Networked Systems Design and Implementation, pp. 1359-1379, 2026.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e181"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1281,
+    1332,
+    2263,
+    1616
+   ],
+   "reading_order": 16,
+   "text": "Osama, M., Merrill, D., Cecka, C., Garland, M., and Owens, J. D. Stream-K: Work-Centric Parallel Decomposition for Dense Matrix-Matrix Multiplication on the GPU. In Proceedings of the 28th ACM SIGPLAN Annual Symposium on Principles and Practice of Parallel Programming, pp. 429-431, 2023.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e182"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1281,
+    1666,
+    2263,
+    2000
+   ],
+   "reading_order": 17,
+   "text": "Qiao, Y., Yu, S., Anzai, S., Ma, H., Yang, S., Wang, Y., Kim, M., Wu, Y., Zhou, Y., Xing, J., Gonzalez, J. E., Stoica, I., and Xu, H. ConServe: Fine-Grained GPU Harvesting for LLMOnline and Offline Co-Serving. In Proceedings of the 43rd International Conference on Machine Learning, volume 306 of Proceedings of Machine Learning Research, pp. 101429-101443, 2026.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e183"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1281,
+    2050,
+    2262,
+    2285
+   ],
+   "reading_order": 18,
+   "text": "Ren, J., Rajbhandari, S., Aminabadi, R. Y., Ruwase, O., Yang, S., Zhang, M., Li, D., and He, Y. ZeRO-Offload: Democratizing Billion-Scale Model Training. In 2021 USENIX Annual Technical Conference, pp. 551-564, 2021.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e184"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1281,
+    2334,
+    2256,
+    2569
+   ],
+   "reading_order": 19,
+   "text": "Rhu, M., Gimelshein, N., Clemons, J., Zulfiqar, A., and Keckler, S. W. vDNN: Virtualized deep neural networks for scalable, memory-efficient neural network design. In 2016 49th Annual IEEE/ACM International Symposium on Microarchitecture, pp. 1-13, 2016.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e185"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1281,
+    2618,
+    2261,
+    2853
+   ],
+   "reading_order": 20,
+   "text": "Sheng, Y., Cao, S., Li, D., Hooper, C., Lee, N., Yang, S., Chou, C., Zhu, B., Zheng, L., Keutzer, K., Gonzalez, J. E., and Stoica, I. SLoRA: Scalable Serving of Thousands of LoRA Adapters. In Proceedings of Machine Learning and Systems, volume 6, pp. 296-311, 2024.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e186"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1281,
+    2903,
+    2263,
+    2988
+   ],
+   "reading_order": 21,
+   "text": "Strati, F., Ma, X., and Klimovic, A. Orion: Interferenceaware, Fine-grained GPU Sharing for ML Applications.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e187"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    273,
+    293,
+    1206,
+    379
+   ],
+   "reading_order": 1,
+   "text": "In Proceedings of the Nineteenth European Conference on Computer Systems, pp. 1075-1092, 2024.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e188"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    231,
+    429,
+    1213,
+    664
+   ],
+   "reading_order": 2,
+   "text": "Sun, B., Huang, Z., Zhao, H., Xiao, W., Zhang, X., Li, Y., and Lin, W. Llumnix: Dynamic Scheduling for Large Language Model Serving. In 18th USENIX Symposium on Operating Systems Design and Implementation, pp. 173-191, 2024.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e189"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    231,
+    713,
+    1211,
+    948
+   ],
+   "reading_order": 3,
+   "text": "Tassiulas, L. and Ephremides, A. Stability properties of constrained queueing systems and scheduling policies for maximum throughput in multihop radio networks. IEEE Transactions on Automatic Control, 37(12):1936-1948, 1992.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e190"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    231,
+    997,
+    1213,
+    1182
+   ],
+   "reading_order": 4,
+   "text": "Wang, J., Wang, Y., Han, M., and Chen, R. Colocating ML Inference and Training with Fast GPU Memory Handover. In 2025 USENIX Annual Technical Conference, pp. 16571675, 2025a.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e191"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    231,
+    1232,
+    1212,
+    1566
+   ],
+   "reading_order": 5,
+   "text": "Wang, Y., Chen, Y., Li, Z., Kang, X., Fang, Y., Zhou, Y., Zheng, Y., Tang, Z., He, X., Guo, R., Wang, X., Wang, Q., Zhou, A. C., and Chu, X. BurstGPT: A Real-World Workload Dataset to Optimize LLM Serving Systems. In Proceedings of the 31st ACM SIGKDD Conference on Knowledge Discovery and Data Mining V.2, pp. 58315841, 2025b.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e192"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    231,
+    1616,
+    1213,
+    1851
+   ],
+   "reading_order": 6,
+   "text": "Wu, B., Zhu, R., Zhang, Z., Sun, P., Liu, X., and Jin, X. dLoRA: Dynamically Orchestrating Requests and Adapters for LoRA LLM Serving. In 18th USENIX Symposium on Operating Systems Design and Implementation, pp. 911-927, 2024.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e193"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    231,
+    1900,
+    1213,
+    2135
+   ],
+   "reading_order": 7,
+   "text": "Wu, B., Zhong, Y., Zhang, Z., Liu, S., Liu, F., Sun, Y., Huang, G., Liu, X., and Jin, X. FastServe: IterationLevel Preemptive Scheduling for Large Language Model Inference. In 23rd USENIX Symposium on Networked Systems Design and Implementation, pp. 57-74, 2026.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e194"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    231,
+    2185,
+    1213,
+    2469
+   ],
+   "reading_order": 8,
+   "text": "Xue, C., Pan, Y., Cui, W., Chen, Q., Zhang, S., He, B., and Guo, M. MuxTune: Efficient Multi-Task LLM FineTuning in Multi-Tenant Datacenters via Spatial-Temporal Backbone Multiplexing. In 23rd USENIX Symposium on Networked Systems Design and Implementation, pp. 1533-1552, 2026.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e195"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    231,
+    2519,
+    1213,
+    2754
+   ],
+   "reading_order": 9,
+   "text": "Yu, G.-I., Jeong, J. S., Kim, G.-W., Kim, S., and Chun, B.- G. Orca: A Distributed Serving System for TransformerBased Generative Models. In 16th USENIX Symposium on Operating Systems Design and Implementation, pp. 521-538, 2022.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e196"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    231,
+    2803,
+    1213,
+    2988
+   ],
+   "reading_order": 10,
+   "text": "Yu, P. and Chowdhury, M. Fine-Grained GPU Sharing Primitives for Deep Learning Applications. In Proceedings of Machine Learning and Systems, volume 2, pp. 98-111, 2020.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e197"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1281,
+    294,
+    2263,
+    529
+   ],
+   "reading_order": 11,
+   "text": "Zhang, S., Chen, Q., Cui, W., Zhao, H., Xue, C., Zheng, Z., Lin, W., and Guo, M. Improving GPU Sharing Performance through Adaptive Bubbleless Spatial-Temporal Sharing. In Proceedings of the Twentieth European Conference on Computer Systems, pp. 573-588, 2025a.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e198"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1281,
+    576,
+    2263,
+    811
+   ],
+   "reading_order": 12,
+   "text": "Zhang, Y., Du, H., Cao, C., and Xu, J. Loquetier: A Virtualized Multi-LoRA Framework for Unified LLM Fine-tuning and Serving. In Advances in Neural Information Processing Systems, volume 38, pp. 65600-65625, 2025b.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e199"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1281,
+    858,
+    2263,
+    1093
+   ],
+   "reading_order": 13,
+   "text": "Zhong, Y., Liu, S., Chen, J., Hu, J., Zhu, Y., Liu, X., Jin, X., and Zhang, H. DistServe: Disaggregating Prefill and Decoding for Goodput-optimized Large Language Model Serving. In 18th USENIX Symposium on Operating Systems Design and Implementation, pp. 193-210, 2024.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e200"
+  }
+ ],
+ "preannotation": {
+  "tool": "docling (layout + text layer) + pix2tex (LaTeX)",
+  "version": "2.145.0",
+  "pix2tex_version": "0.1.4",
+  "date": "2026-11-13T05:53:02+00:00",
+  "options": {
+   "do_ocr": false,
+   "do_table_structure": false,
+   "do_formula_enrichment": false
+  },
+  "dpi": 300,
+  "pages_total": 12,
+  "pages_kept": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "max_pages": 0,
+  "dropped_labels": {
+   "picture": 11,
+   "table": 1
+  },
+  "suspect_equations": [],
+  "status": "needs_human_correction"
+ }
+}

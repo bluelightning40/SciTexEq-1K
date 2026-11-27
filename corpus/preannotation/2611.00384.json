@@ -1,0 +1,5453 @@
+{
+ "arxiv_id": "2611.00384",
+ "metadata": {
+  "title": "Agent Stack for ML Training Lifecycle: Generation, Validation, and Optimization",
+  "category": "cs.SE",
+  "queried_category": "cs",
+  "date": "2026-10-30T21:05:50+00:00",
+  "link": "https://arxiv.org/abs/2611.00384"
+ },
+ "split": "train",
+ "pages": [
+  {
+   "page_num": 1,
+   "image": "2611.00384_page_1.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 2,
+   "image": "2611.00384_page_2.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 3,
+   "image": "2611.00384_page_3.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 4,
+   "image": "2611.00384_page_4.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 5,
+   "image": "2611.00384_page_5.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 6,
+   "image": "2611.00384_page_6.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 7,
+   "image": "2611.00384_page_7.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 8,
+   "image": "2611.00384_page_8.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 9,
+   "image": "2611.00384_page_9.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 10,
+   "image": "2611.00384_page_10.png",
+   "width": 2550,
+   "height": 3300
+  }
+ ],
+ "entities": [
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    539,
+    269,
+    2011,
+    436
+   ],
+   "reading_order": 1,
+   "text": "Agent Stack for ML Training Lifecycle: Generation, Validation, and Optimization",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e1"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    447,
+    472,
+    2107,
+    513
+   ],
+   "reading_order": 2,
+   "text": "Jaideep Ray∗ , Daniel Tang∗ , Zejun Lin∗ , Haoyue Tang∗ , Lijuan Zhang∗ , Tao Huang∗ , Tommy Li∗ ,",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e2"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    405,
+    526,
+    2149,
+    674
+   ],
+   "reading_order": 3,
+   "text": "Aditya Jain∗ , Ankit Goyal∗ , Harsh Jain∗ , Zhuo Zhi∗ , Youmin Han∗ , Santosh Jha∗ , Shuying Liang∗ , Yujie Ai∗ , Jonathan Hung∗ , Ethan Lyu∗ , Abi Liu∗ , Siddharth Singh∗ , Feng Wen∗ , Mahesh Ravindran∗ , Souvik Ray∗ , Yitong Zhou∗ , Animesh Singh∗",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e3"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    617,
+    701,
+    1933,
+    741
+   ],
+   "reading_order": 4,
+   "text": "LinkedIn · ∗Equal contribution · Correspondence: jaray@linkedin.com",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e4"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1130,
+    803,
+    1313,
+    840
+   ],
+   "reading_order": 5,
+   "text": "Abstract",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e5"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    216,
+    894,
+    2236,
+    1520
+   ],
+   "reading_order": 6,
+   "text": "Production model development requires repeated architecture design, platform integration, debugging, training, and evaluation. We present an agent stack deployed at LinkedIn with two independently usable agent loops: AutoTorch for model generation and migration, and AutoResearch for model optimization. AutoTorch generates PyTorch models and training pipelines for TensorFlow migration, XGBoost replacement, and new-model development. Executable validation hooks check platform API compliance, trainability, and conversion fidelity on sampled data, guiding iterative repair before engineer review and full-scale distributed training. AutoResearch explores architecture and training-configuration changes through expert-steered or autonomous experimentation. An external orchestrator manages parallel trials, experiment history, candidate selection, and wall-clock budgets across agent sessions. A shared runtime preserves execution state independently of agent reasoning and allocates GPUs separately from agent execution. Across ranking, content understanding, and recommendation workloads, AutoTorch completed generation and full-scale training in 92 of 115 workflow runs (80%). Of these, 77 (83.7%) produced models meeting post-training quality requirements. In a separate cohort, AutoResearch improved the primary task metric on held-out data for 28 of 100 production pipelines. Engineering teams estimate that the stack reduced elapsed end-to-end migration time from approximately eight weeks to two weeks, a 4× speedup.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e6"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    216,
+    1579,
+    687,
+    1631
+   ],
+   "reading_order": 7,
+   "text": "1 Introduction",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e7"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    216,
+    1698,
+    1246,
+    2084
+   ],
+   "reading_order": 8,
+   "text": "Developing production machine learning models remains a labor-intensive process. Engineers must design model architectures, integrate them with platform-specific training APIs, debug runtime failures, and repeatedly train and evaluate models to achieve target quality. Framework migrations add further complexity, requiring engineers to reproduce existing model behavior while adapting to a new training stack.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e8"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    216,
+    2097,
+    1246,
+    2532
+   ],
+   "reading_order": 9,
+   "text": "We introduce agent loops to automate this iterative process. Rather than generating model code in a single step, agents continuously generate, validate, repair, and optimize models using execution feedback. These loops operate across multiple agent sessions and GPU training jobs, with persistent state and validation mechanisms supporting long-running execution (Figure 1). We evaluate this approach at LinkedIn across model generation, distributed training, and offline evaluation.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e9"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    214,
+    2545,
+    1247,
+    2931
+   ],
+   "reading_order": 10,
+   "text": "We implement two independently usable agent loops. AutoTorch generates PyTorch models and training pipelines, including framework migration, and uses executable checks to guide repair before engineer review and full-scale training. AutoResearch starts from a validated pipeline and searches for improvements through budgeted experiments. Both can run independently or be composed for migration followed by optimization.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e10"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    216,
+    2944,
+    1239,
+    3080
+   ],
+   "reading_order": 11,
+   "text": "A shared runtime supports these loops with durable execution sandboxes, persistent task state, and brokered GPU and data access. Architecture-specific skills guide",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e11"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1311,
+    1591,
+    2341,
+    1777
+   ],
+   "reading_order": 12,
+   "text": "candidate generation, while executable validation and ex- periment records provide feedback to agents. Completion remains governed by explicit checks and engineer review, not by the LLM’s own assessment.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e12"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1311,
+    1791,
+    2341,
+    2126
+   ],
+   "reading_order": 13,
+   "text": "This paper describes three contributions: (1) modelgeneration and optimization loops with task-specific validation and search policies; (2) the shared runtime and execution controls supporting long-running tasks on production training infrastructure; and (3) deployment experience across model migration and optimization workloads at LinkedIn.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e13"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1311,
+    2214,
+    2165,
+    2267
+   ],
+   "reading_order": 14,
+   "text": "2 Background and Problem",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e14"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1311,
+    2320,
+    2059,
+    2364
+   ],
+   "reading_order": 15,
+   "text": "2.1 Production ML Pipelines",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e15"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1310,
+    2402,
+    2341,
+    2638
+   ],
+   "reading_order": 16,
+   "text": "Production ML pipelines combine model architectures with preprocessing, model-forward interfaces, data ingestion, distributed training configurations, and offline evaluation APIs. At LinkedIn, agents must follow these contracts to generate runnable training pipelines.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e16"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1311,
+    2712,
+    2039,
+    2756
+   ],
+   "reading_order": 17,
+   "text": "2.2 Migration as a Use Case",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e17"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1311,
+    2794,
+    2341,
+    3080
+   ],
+   "reading_order": 18,
+   "text": "LinkedIn is migrating models from TensorFlow and XG- Boost frameworks to a PyTorch-based training stack. The migration also involves framework-specific dependencies, including libraries such as TensorFlow Ranking. We use this migration to exercise the agent loops across model generation, validation, distributed training, and optimiza-",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e18"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    216,
+    751,
+    1246,
+    937
+   ],
+   "reading_order": 1,
+   "text": "tion. AutoTorch generates and validates PyTorch models and training pipelines, while AutoResearch searches for subsequent improvements. The loops can also run inde- pendently.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e19"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    216,
+    569,
+    2334,
+    648
+   ],
+   "reading_order": 2,
+   "text": "Figure 1: Model migration as a composition of independently usable agent loops. AutoTorch generates a training model bundle; AutoResearch can subsequently optimize the accepted model. Each loop also supports independent invocation.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e20"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    216,
+    1020,
+    868,
+    1064
+   ],
+   "reading_order": 3,
+   "text": "2.3 Problem Formulation",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e21"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    214,
+    1105,
+    1246,
+    1390
+   ],
+   "reading_order": 4,
+   "text": "We designed the system around two common ML engineering tasks. The first is to generate a PyTorch model that works within the production training platform and reaches the required task quality. The second is to improve an existing model without disrupting its training and evaluation pipeline.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e22"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    216,
+    1403,
+    1240,
+    1639
+   ],
+   "reading_order": 5,
+   "text": "Both workflows operate within the training and offline evaluation lifecycle. API compliance includes the required preprocessing and model-forward interfaces, but does not cover online serving integration, latency or throughput SLAs, or A/B testing.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e23"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    216,
+    1737,
+    922,
+    1790
+   ],
+   "reading_order": 6,
+   "text": "3 System Architecture",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e24"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    216,
+    1843,
+    1246,
+    2377
+   ],
+   "reading_order": 7,
+   "text": "Each of the two agent loops consists of a set of taskspecific skills and an agent harness, and can run on general-purpose coding agents such as GitHub Copilot and Claude Code. All agents run under LinkedIn enterprise agreements. Figure 1 shows the two loops composed for migration. The loops can also start independently from a task specification, an experimental training pipeline, or an accepted production model. Both run on a shared runtime (Section 4) and invoke the existing production ML platform rather than a separate agent-specific training stack.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e25"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    216,
+    2461,
+    1070,
+    2505
+   ],
+   "reading_order": 8,
+   "text": "3.1 AutoTorch Model Generation",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e26"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    214,
+    2545,
+    1246,
+    3030
+   ],
+   "reading_order": 9,
+   "text": "AutoTorch generates trainable PyTorch models and their training pipelines in two stages separated by engineer review (Figure 2). Stage 1 generates the model architecture and iteratively validates and repairs it on a single GPU using sampled data. Once an engineer approves the architecture, Stage 2 builds a Flyte training pipeline and runs distributed training on multiple GPUs using production configurations and the full-scale dataset. This separation allows agents to resolve generation and validation failures before committing to full-scale training.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e27"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    258,
+    3043,
+    1239,
+    3080
+   ],
+   "reading_order": 10,
+   "text": "For migration tasks, AutoTorch takes a source model",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e28"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1310,
+    751,
+    2342,
+    1235
+   ],
+   "reading_order": 11,
+   "text": "and featurized data. TensorFlow (TF) sources support weight transfer and parity checks, while XGBoost sources provide task-quality targets. For new models, AutoTorch uses a task specification and architecture-specific skills, in- cluding wide and deep models, generative recommenders, graph neural networks, TabM [7], and multi-task learning. The Stage 1 output is a pull request containing generated code (model.py, train.py, data.py, transforms.py, eval.py) and sampled validation results. The trained checkpoint is produced in Stage 2.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e29"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1306,
+    1305,
+    2341,
+    1940
+   ],
+   "reading_order": 12,
+   "text": "Stage 1: sampled generation and repair. For TensorFlow migration, the agent reconstructs the model in PyTorch, transfers compatible parameters using deterministic analyzers or agent-generated scripts, and applies lightweight output distillation when some parameters cannot be mapped. Each iteration evaluates the candidate on a sample of the featurized dataset. TensorFlow conversions are scored on five dimensions: output parity (35%), task-metric parity (20%), trainability (15%), code style (15%), and structural similarity (15%). API compliance and trainability are also mandatory checks. A high cloning match requires both checks and a composite score of at least 90:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e30"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1311,
+    1990,
+    2339,
+    2076
+   ],
+   "reading_order": 13,
+   "text": null,
+   "latex": "S_{\\mathrm{TF}}=0.35P_{\\mathrm{io}}+0.20P_{\\mathrm{task}}+0.15T+0.15T+0.15H\\geq90.",
+   "eq_number": "(1)",
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e31"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1310,
+    2090,
+    2340,
+    2276
+   ],
+   "reading_order": 14,
+   "text": "Here, Pio and Ptask denote output and task-metric parity, while T, C, and H denote trainability, code style, and structural similarity, respectively. Each component is scored from 0 to 100.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e32"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1309,
+    2289,
+    2341,
+    2674
+   ],
+   "reading_order": 15,
+   "text": "Failed checks return scores and diagnostic evidence to the agent for repair. For new models and XGBoost replacements, Stage 1 checks generated-code validity, API compliance, trainability on sampled data, and package/exportability before engineer review. Source-output parity and the TensorFlow conversion score do not apply to these models. Task-metric qualification follows full training, as described in Section 5.7.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e33"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1309,
+    2687,
+    2342,
+    2923
+   ],
+   "reading_order": 16,
+   "text": "Once the generated architecture passes its initial checks, AutoTorch opens a pull request for engineer review. Stage 2 begins after approval. Conversions scoring below 90 require explicit engineer approval and are not counted as high cloning matches.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e34"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1311,
+    2993,
+    2341,
+    3080
+   ],
+   "reading_order": 17,
+   "text": "Stage 2: full-scale training. The agent builds a Flyte- based trainer pipeline for the approved model architecture",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e35"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    214,
+    241,
+    1247,
+    676
+   ],
+   "reading_order": 1,
+   "text": "and iterates until the component runs. The pipeline is configured with the GPU count (n_gpus) and the full- scale dataset, and packages the result as a torch package. Warm-start training from transferred or distilled parame- ters can provide a fast check of task-metric parity. Before downstream deployment, the model is trained from a cold start using production configurations. The resulting checkpoint is evaluated through the standard offline Evals API.f",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e36"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    216,
+    689,
+    1243,
+    925
+   ],
+   "reading_order": 2,
+   "text": "These stages measure different properties. Stage 1 evaluates conversion fidelity by comparing the clone with the TF model on identical inputs. Stage 2 verifies task quality after full-scale training, with cold-start training establishing the final PyTorch model lineage.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e37"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    216,
+    1003,
+    1248,
+    1105
+   ],
+   "reading_order": 3,
+   "text": "3.2 AutoResearch: Hill Climb on Validated Model",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e38"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    214,
+    1144,
+    1246,
+    1380
+   ],
+   "reading_order": 4,
+   "text": "AutoResearch starts with a model that already has a working training and evaluation pipeline. The agent proposes changes to the architecture or training configuration, runs experiments, and compares the results against the current best model.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e39"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    216,
+    1393,
+    1240,
+    1678
+   ],
+   "reading_order": 5,
+   "text": "Each candidate runs in a separate Git worktree branched from the same incumbent, which remains fixed throughout the round. Experiments run in parallel, but incumbent updates and the next round wait until all trials in the current round have finished. Section 6.3 describes the selection policy.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e40"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    216,
+    1753,
+    1245,
+    2089
+   ],
+   "reading_order": 6,
+   "text": "Task. The input is a validated model plus a research plan. The model is supplied either as an existing Flyte training pipeline or as a GitHub repository with the model code. The output has three parts: a leaderboard of evaluated variants; a variant library of configurations, architectures, and code branches; and a final report of findings, dead ends, and a recommendation.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e41"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    214,
+    2163,
+    1247,
+    2748
+   ],
+   "reading_order": 7,
+   "text": "Research plan. The research_plan.md specifies the training entry point, data, primary metric, concurrency cap, and clock-hour budget. Engineers can provide freeform research directions, such as which architectures to explore, alternative losses or task-specific heads for multitask learning, and optimizer or training configurations. They can also specify changes to avoid, such as feature crosses restricted by downstream serving requirements. When no engineer-provided research focus is available, the agent examines the model repository, training configuration, and prior experiments to develop its own research directions.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e42"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    216,
+    2840,
+    927,
+    2892
+   ],
+   "reading_order": 8,
+   "text": "4 Agent Control Plane",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e43"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    216,
+    2944,
+    1240,
+    3080
+   ],
+   "reading_order": 9,
+   "text": "Coordinating agents is not the same as managing ML experiments. Delegation alone does not track which model revision produced a metric, enforce validation criteria, or",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e44"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1311,
+    241,
+    2334,
+    427
+   ],
+   "reading_order": 10,
+   "text": "preserve state across long-running GPU jobs. Our loops keep validation results, experiment history, and artifacts outside agent context, while a shared Kubernetes runtime brokers GPU resources separately (Figure 4).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e45"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1311,
+    503,
+    2341,
+    889
+   ],
+   "reading_order": 11,
+   "text": "Durable sandbox. Agents execute in isolated Kubernetes pods backed by CPU or GPU resources. Sandboxes provide network storage for plans, repositories, and artifacts, with terminal session persistence and a seven-day time-to-live (TTL). GPU jobs can be preempted when production workloads need capacity. The agent client is not preempted, and its files and experiment history remain available when GPU resources return.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e46"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1310,
+    964,
+    2335,
+    1300
+   ],
+   "reading_order": 12,
+   "text": "Elastic warm GPU pool. Agents release accelerators when idle, requesting experiment pods dynamically via a broker backed by a warm H100/H200 pool. The control plane borrows idle GPU capacity from production clusters under elastic quotas, yielding capacity when production demand increases. This decouples long-running agent lifecycles from accelerator allocation.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e47"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1311,
+    1376,
+    2340,
+    1662
+   ],
+   "reading_order": 13,
+   "text": "Controlled data and network access. Training jobs launched by agents read production training data through read-only, access-controlled paths; Member Data is not provided to the LLM agents' context. Operations such as trial submission and model export use brokered services; deploying a model requires engineer approval.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e48"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1310,
+    1738,
+    2341,
+    2074
+   ],
+   "reading_order": 14,
+   "text": "Memory. The agentic job control plane logs all execution events and exposes a unified memory interface. A shared console tracks runs, training jobs, and metrics, maintaining artifact lineage back to originating experiments. When human intervention is required, the runtime alerts the owning team via chat while pausing the task without holding GPU resources.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e49"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1310,
+    2150,
+    2341,
+    2586
+   ],
+   "reading_order": 15,
+   "text": "LLM and agent configuration. We run AutoTorch with coding and reasoning agents through Copilot. AutoTorch tasks must satisfy architecture, platform, and workflow constraints using task-specific skills, tools, and validation hooks. In AutoResearch, researcher, implementation, and evaluation roles can use different agent configurations. Experiment state, time-budget accounting, and candidate bookkeeping reside in the external orchestrator.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e50"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1311,
+    2679,
+    2345,
+    2806
+   ],
+   "reading_order": 16,
+   "text": "5 Model Generation and Validation",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e51"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1311,
+    2861,
+    1924,
+    2904
+   ],
+   "reading_order": 17,
+   "text": "5.1 Model Initialization",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e52"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1311,
+    2943,
+    2342,
+    3080
+   ],
+   "reading_order": 18,
+   "text": "TensorFlow models. For TensorFlow migrations, AutoTorch reconstructs preprocessing, feature ordering, embeddings, network blocks, and output heads in PyTorch.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e53"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    619,
+    458,
+    1604,
+    509
+   ],
+   "reading_order": 1,
+   "text": "Fresh generation and XGBoost replacement use code/export checks in Stage 1 and separate post-training task-metric scoring.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e54"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    215,
+    569,
+    2341,
+    648
+   ],
+   "reading_order": 2,
+   "text": "Figure 2: AutoTorch's two stages. Stage 1 clones a TF model or builds a new architecture, with sampled checks guiding repair. After engineer review, Stage 2 can use a warm start for a fast task-metric check before final cold-start training.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e55"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    215,
+    1464,
+    1239,
+    1589
+   ],
+   "reading_order": 3,
+   "text": "Figure 3: AutoResearch's synchronous hill climb. A round begins from a fixed incumbent, parallel trials run in separate worktrees, and selection occurs after all results return.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e56"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    216,
+    2161,
+    1245,
+    2286
+   ],
+   "reading_order": 4,
+   "text": "Figure 4: Durable agent sandboxes and independently allocated accelerators. Training data is available only through controlled paths and is not placed in LLM context.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e57"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    214,
+    2396,
+    1247,
+    2682
+   ],
+   "reading_order": 5,
+   "text": "Parameter transfer uses deterministic analyzers and agentgenerated scripts. The analyzers match parameters using variable names, layer types, indices, parameter roles, and tensor shapes, including layout transposition when needed. When deterministic matching fails, the agent generates custom transfer scripts to handle model-specific mappings.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e58"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    215,
+    2695,
+    1246,
+    3080
+   ],
+   "reading_order": 6,
+   "text": "When parameters cannot be mapped, AutoTorch falls back to lightweight output distillation. A structural sim- ilarity score at or below 90% indicates a low structural match. Distillation minimizes variance-normalized mean squared error between the TensorFlow teacher and Py- Torch student predictions. The teacher is evaluated with- out gradients, while the student’s BatchNorm layers are frozen and other parameters remain trainable. By default,",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e59"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1311,
+    750,
+    2340,
+    886
+   ],
+   "reading_order": 7,
+   "text": "distillation runs for up to 500 steps with batch size 32, stopping early when the loss falls below 0.001. The default conversion path uses synthetic inputs.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e60"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1309,
+    967,
+    2340,
+    1153
+   ],
+   "reading_order": 8,
+   "text": "No transferable state. For non-cloneable models (e.g., XGBoost or custom frameworks), AutoTorch constructs a PyTorch replacement and trains it directly on labeled data using the source model solely as a quality benchmark.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e61"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1311,
+    1234,
+    2340,
+    1421
+   ],
+   "reading_order": 9,
+   "text": "New models. For new model generation, AutoTorch uses task specifications, feature schemas, target metrics, and permitted architecture families to build and train candidate models using standard validation checks.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e62"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1311,
+    1504,
+    2081,
+    1548
+   ],
+   "reading_order": 10,
+   "text": "5.2 Platform API Compliance",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e63"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1311,
+    1588,
+    2341,
+    1824
+   ],
+   "reading_order": 11,
+   "text": "Candidates must utilize supported platform APIs for data loading, training, and evaluation. We verify compliance by executing generated code against these interfaces, returning failures for repair rather than relying on static inspection alone.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e64"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1311,
+    1908,
+    1891,
+    1952
+   ],
+   "reading_order": 12,
+   "text": "5.3 Trainability Probe",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e65"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1310,
+    1992,
+    2342,
+    2328
+   ],
+   "reading_order": 13,
+   "text": "The trainability probe performs a lightweight single-GPU optimization run to verify loss reduction and detect numerical issues, nonfinite gradients, or structural incompatibilities before allocating distributed training resources. By default, this consists of 30 training steps with batch size 256. The probe checks whether gradients flow, losses decrease, and model outputs remain numerically stable.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e66"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1311,
+    2341,
+    2340,
+    2577
+   ],
+   "reading_order": 14,
+   "text": "It also detects saturated or nearly constant outputs and unusually low initial losses. A decreasing loss trend with positive improvement passes the loss-reduction check. A 5% relative decrease earns full credit for this component; smaller positive decreases can still pass.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e67"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1311,
+    2660,
+    2199,
+    2704
+   ],
+   "reading_order": 15,
+   "text": "5.4 Full-Scale Distributed Training",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e68"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1309,
+    2745,
+    2341,
+    3080
+   ],
+   "reading_order": 16,
+   "text": "After engineer review, candidates advance to full-scale distributed training on multiple GPUs using production configurations. For TensorFlow migrations, a warm start from transferred or distilled parameters can verify taskmetric parity through faster convergence. This offers an early indication that the PyTorch model can recover the reference model's quality.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e69"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    216,
+    241,
+    1246,
+    626
+   ],
+   "reading_order": 1,
+   "text": "Before downstream deployment, models are trained from a cold start in the PyTorch pipeline to establish reproducible training lineage independent of transferred TensorFlow weights. Models with string features require cold starts because LinkedIn's TensorFlow and PyTorch training stacks use different hashing and tokenization transforms, making direct reuse of feature-dependent weights unreliable (Figure 2).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e70"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    216,
+    711,
+    1088,
+    755
+   ],
+   "reading_order": 2,
+   "text": "5.5 Output Predictions Validation",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e71"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    215,
+    795,
+    1246,
+    1230
+   ],
+   "reading_order": 3,
+   "text": "For high-fidelity model cloning, candidates must accurately reproduce the source model's prediction outputs on the same sampled inputs. The representation evaluated depends on task semantics: logits are compared for binary classification heads, softmax probabilities for multi-class heads, and raw prediction scores for ranking models. Evaluating prediction values rather than discrete class labels catches differences that label agreement alone would miss.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e72"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    215,
+    1244,
+    1246,
+    1629
+   ],
+   "reading_order": 4,
+   "text": "Output parity (Pio) compares predictions on identical inputs. For scalar outputs, output parity combines correlation (40%), tolerance-based agreement (40%; absolute tolerance 10-3 , relative tolerance 1-5%), and near-exact match (20%; absolute difference at most 10-3 ). Nearexact matching does not require bitwise equality. For vector outputs, cosine similarity and near-exact match contribute equally (50% each).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e73"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    216,
+    1642,
+    1247,
+    1978
+   ],
+   "reading_order": 5,
+   "text": "Stage 1 uses randomly sampled inputs for lightweight distillation and conversion scoring, without enforcing disjointness between the two samples. The resulting parity scores guide conversion and iterative repair rather than serving as independent estimates of model equivalence. Final task quality is evaluated separately after full-scale training using the standard offline evaluation pipeline.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e74"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    216,
+    2063,
+    999,
+    2106
+   ],
+   "reading_order": 6,
+   "text": "5.6 Primary-Metric Validation",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e75"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    215,
+    2147,
+    1246,
+    2582
+   ],
+   "reading_order": 7,
+   "text": "Task-metric parity (Ptask) compares the primary offline metric of a TensorFlow reference and its PyTorch candidate on the same data. For AUC, the score is zero if either model performs at or below chance (0.5). AUC values between 0.5 and 0.55 reduce the parity score to account for weak predictive signal. Once both AUCs reach 0.55, the parity score depends only on their closeness: each absolute AUC gap of 0.01 reduces the score by two points from 100, with a floor of zero.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e76"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    216,
+    2595,
+    1247,
+    3080
+   ],
+   "reading_order": 8,
+   "text": "The same principle applies to other task metrics, including NDCG@K, Precision@K, and Recall@K for ranking, or RMSE for regression. Source and candidate use the same offline data and metric definition, including ranking cutoff K. Metric direction and no-signal baselines are taskspecific; the AUC thresholds do not apply to these other metrics. Stage 1 uses task-metric parity to guide conversion repair. Final task quality is evaluated separately after full-scale training. For newly generated models without a source, the task specification provides the quality target.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e77"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1311,
+    923,
+    2334,
+    1047
+   ],
+   "reading_order": 9,
+   "text": "Figure 5: Skills propose architectures, and executable checks return failure evidence for repair. New-model generation uses separate scoring after full training.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e78"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1311,
+    1147,
+    2096,
+    1190
+   ],
+   "reading_order": 10,
+   "text": "5.7 Multi-Dimensional Scoring",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e79"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1310,
+    1230,
+    2342,
+    1615
+   ],
+   "reading_order": 11,
+   "text": "TensorFlow conversions use the composite score and mandatory checks defined in Equation 1. A conversion qualifies as a high cloning match when its score reaches 90 and the mandatory API and trainability checks pass. Lower-scoring conversions require explicit engineer approval before Stage 2. The weights and threshold are fixed in this deployment; we have not evaluated their sensitivity or calibration against full-training outcomes.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e80"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1311,
+    1628,
+    2341,
+    2163
+   ],
+   "reading_order": 12,
+   "text": "For new models, there is no reference implementation to compare against. We instead score trainability (35%), metric achievement (45%), and code quality (20%) after training. Before full-scale training, the generated code must pass validity and package/export checks. Posttraining qualification requires the generated model to be trainable, pass API compliance checks, and meet the taskmetric target supplied in its specification. The target is a minimum for higher-is-better metrics and a maximum for lower-is-better metrics; no task-independent metric cutoff is used.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e81"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1311,
+    2242,
+    2180,
+    2286
+   ],
+   "reading_order": 13,
+   "text": "5.8 Model Packaging and Handoff",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e82"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1309,
+    2325,
+    2340,
+    2511
+   ],
+   "reading_order": 14,
+   "text": "AutoTorch outputs a trainable model bundle containing implementation code, configurations, evaluation adapters, and export metadata for downstream productionization or review.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e83"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1311,
+    2604,
+    2187,
+    2657
+   ],
+   "reading_order": 15,
+   "text": "6 Budgeted Model Research",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e84"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1311,
+    2711,
+    2262,
+    2755
+   ],
+   "reading_order": 16,
+   "text": "6.1 Search Objective and Constraints",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e85"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1309,
+    2794,
+    2341,
+    3080
+   ],
+   "reading_order": 17,
+   "text": "AutoResearch searches for model improvements within a fixed wall-clock time budget. Starting from a vali- dated baseline c0, it evaluates candidate changes using the model’s existing training and evaluation pipeline. The current best model, or incumbent, is updated only after a round completes. The search returns this incumbent, or",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e86"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    216,
+    241,
+    990,
+    278
+   ],
+   "reading_order": 1,
+   "text": "the original model if no round improves it.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e87"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    216,
+    370,
+    990,
+    414
+   ],
+   "reading_order": 2,
+   "text": "6.2 Research Direction Search",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e88"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    214,
+    456,
+    1247,
+    841
+   ],
+   "reading_order": 3,
+   "text": "AutoResearch proposes model changes based on the existing code, configurations, and previous experiments (Figure 7). Engineers can also specify research directions. Each proposal identifies the components to change, the expected effect, the target metric, and a minimal experiment. When improvements plateau, a dedicated skill explores alternative directions. Search stops when the clock-hour budget or configured stopping criterion is reached.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e89"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    216,
+    934,
+    985,
+    977
+   ],
+   "reading_order": 4,
+   "text": "6.3 Experiment Orchestration",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e90"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    214,
+    1019,
+    1240,
+    1206
+   ],
+   "reading_order": 5,
+   "text": "We use an external Python orchestrator to manage the search. It tracks experiment history, submits parallel training jobs, records metrics, and maintains the current incumbent.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e91"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    216,
+    1219,
+    1247,
+    1704
+   ],
+   "reading_order": 6,
+   "text": "Each search has a wall-clock time budget and a configurable concurrency limit, typically four experiments. Results are recorded as trials finish, but no replacement trial is launched and the incumbent is not updated until the round completes. The orchestrator then selects the best candidate that improves the incumbent; otherwise, it keeps the incumbent. Candidates are selected as complete implementations, without automatically merging changes from sibling worktrees. Completed-round results guide the next proposals (Figure 6).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e92"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    216,
+    1717,
+    1247,
+    1903
+   ],
+   "reading_order": 7,
+   "text": "The time budget includes waiting for slower trials at the round barrier. This policy trades immediate reuse of idle slots for comparison against a fixed incumbent. Experiment history persists across agent sessions.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e93"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    216,
+    1995,
+    875,
+    2039
+   ],
+   "reading_order": 8,
+   "text": "6.4 Candidate Evaluation",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e94"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    216,
+    2081,
+    1246,
+    2417
+   ],
+   "reading_order": 9,
+   "text": "During search, candidates are ranked against the incumbent using the pipeline's primary metric. After search, the selected candidate is compared with the original baseline on held-out data reserved for final evaluation [3]. The held-out results do not guide proposals, incumbent updates, or selection of another candidate. The improvement results in Table 1 use this final held-out comparison.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e95"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    216,
+    2509,
+    904,
+    2553
+   ],
+   "reading_order": 10,
+   "text": "6.5 Self-Repairing Harness",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e96"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    216,
+    2595,
+    1246,
+    2731
+   ],
+   "reading_order": 11,
+   "text": "Not every failed experiment indicates a bad model. Some failures come from the training environment, dependencies, or the harness itself.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e97"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    216,
+    2745,
+    1247,
+    3080
+   ],
+   "reading_order": 12,
+   "text": "When this happens, the agent uses the error logs and execution context to diagnose the issue and propose a fix. Harness changes are submitted as pull requests and go through normal code review and integration tests. Successful repairs can also inform future runs through persistent memory, reducing the need to diagnose the same issue repeatedly.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e98"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1328,
+    746,
+    2317,
+    778
+   ],
+   "reading_order": 13,
+   "text": "Shared elapsed budget B; return incumbent at timeout",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e99"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1310,
+    842,
+    2334,
+    967
+   ],
+   "reading_order": 14,
+   "text": "Figure 6: Synchronous AutoResearch rounds. Each round waits for all trials, then retains or replaces the incumbent. All rounds share one elapsed-time budget.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e100"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1311,
+    1390,
+    2334,
+    1469
+   ],
+   "reading_order": 15,
+   "text": "Figure 7: Hyperparameter and architecture search share the same evaluation loop and round-end selection policy.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e101"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1311,
+    1565,
+    2133,
+    1618
+   ],
+   "reading_order": 16,
+   "text": "7 Evaluation Methodology",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e102"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1310,
+    1670,
+    2341,
+    2006
+   ],
+   "reading_order": 17,
+   "text": "Research questions. We organize deployment observations around three questions: (RQ1) Can agent loops generate, train, and evaluate models on production ML infrastructure? (RQ2) How do external control mechanisms enforce execution and completion constraints? (RQ3) Can agent loops like AutoResearch improve model quality under fixed clock-hour budgets?",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e103"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1311,
+    2092,
+    2229,
+    2136
+   ],
+   "reading_order": 18,
+   "text": "7.1 RQ1: ML Framework Migration",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e104"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1311,
+    2176,
+    2341,
+    2612
+   ],
+   "reading_order": 19,
+   "text": "Since May 2026, we have used AutoTorch for TensorFlow migration and XGBoost replacement. Operational completion requires generation and full-scale training. Quality qualification checks task quality and applicable cloning criteria only for completed runs. Table 1 reports completion over all attempts and quality passing over completions; neither rate measures engineer overrides. Engineers can reuse code from incomplete runs for debugging and further iteration.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e105"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1311,
+    2625,
+    2341,
+    2911
+   ],
+   "reading_order": 20,
+   "text": "Table 2 presents five AutoTorch cases spanning greenfield migration, TensorFlow-to-PyTorch porting, and treeto-neural replacement. The agents delivered PyTorch models and training pipelines, using validation feedback to repair data processing, evaluation, and architecture mismatches.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e106"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1311,
+    2993,
+    2335,
+    3080
+   ],
+   "reading_order": 21,
+   "text": "Execution latency. Stage 1 generation and repair took 6.3 hours at p50 and 32 hours at p90. Among exported",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e107"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    210,
+    1482,
+    2341,
+    1551
+   ],
+   "reading_order": 1,
+   "text": "Timing note. Recorded stage latencies and end-to-end latencies refer to distinct intervals and applicable run subsets, and their percentiles are not additive. Migration-project durations and component estimates are team reported; engineer-days measure labor, not elapsed time.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e108"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    214,
+    234,
+    2334,
+    313
+   ],
+   "reading_order": 2,
+   "text": "Table 1: Production outcomes and runtime. AutoTorch latencies refer to the indicated intervals; end-to-end time includes engineer review. The two denominator cohorts differ.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e109"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    216,
+    379,
+    626,
+    405
+   ],
+   "reading_order": 3,
+   "text": "1. Deployment outcomes",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e110"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1152,
+    379,
+    1258,
+    405
+   ],
+   "reading_order": 4,
+   "text": "Result",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e111"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1583,
+    379,
+    1679,
+    405
+   ],
+   "reading_order": 5,
+   "text": "Scope",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e112"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    216,
+    433,
+    258,
+    459
+   ],
+   "reading_order": 6,
+   "text": "1.1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e113"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    446,
+    433,
+    836,
+    459
+   ],
+   "reading_order": 7,
+   "text": "AutoTorch generation runs",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e114"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1152,
+    433,
+    1202,
+    459
+   ],
+   "reading_order": 8,
+   "text": "115",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e115"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1583,
+    433,
+    2334,
+    459
+   ],
+   "reading_order": 9,
+   "text": "Workflow executions; not necessarily distinct models",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e116"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    216,
+    466,
+    258,
+    492
+   ],
+   "reading_order": 10,
+   "text": "1.2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e117"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    446,
+    466,
+    788,
+    492
+   ],
+   "reading_order": 11,
+   "text": "Operational completion",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e118"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1152,
+    466,
+    1382,
+    492
+   ],
+   "reading_order": 12,
+   "text": "92 of 115 (80%)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e119"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1583,
+    466,
+    2340,
+    492
+   ],
+   "reading_order": 13,
+   "text": "Generation and full training; denominator: all at-",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e120"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1583,
+    499,
+    1777,
+    525
+   ],
+   "reading_order": 14,
+   "text": "tempted runs",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e121"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    216,
+    533,
+    258,
+    558
+   ],
+   "reading_order": 15,
+   "text": "1.3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e122"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    446,
+    533,
+    820,
+    558
+   ],
+   "reading_order": 16,
+   "text": "Post-training quality pass",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e123"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1152,
+    533,
+    1391,
+    558
+   ],
+   "reading_order": 17,
+   "text": "77 of 92 (83.7%)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e124"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1583,
+    533,
+    2335,
+    558
+   ],
+   "reading_order": 18,
+   "text": "Evaluated model artifacts from completed runs; TF",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e125"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1583,
+    566,
+    2201,
+    592
+   ],
+   "reading_order": 19,
+   "text": "clones also require a conversion score ≥ 90",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e126"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    216,
+    599,
+    258,
+    625
+   ],
+   "reading_order": 20,
+   "text": "1.4",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e127"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    446,
+    599,
+    920,
+    625
+   ],
+   "reading_order": 21,
+   "text": "Offline primary-metric difference",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e128"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1152,
+    599,
+    2334,
+    625
+   ],
+   "reading_order": 22,
+   "text": "Typically within 1-5% Relative to reference after full training; initialization",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e129"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1583,
+    632,
+    2288,
+    658
+   ],
+   "reading_order": 23,
+   "text": "modes not disaggregated; not a deployment gate",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e130"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    216,
+    666,
+    258,
+    691
+   ],
+   "reading_order": 24,
+   "text": "1.5",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e131"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    446,
+    666,
+    858,
+    691
+   ],
+   "reading_order": 25,
+   "text": "AutoResearch improvements",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e132"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1152,
+    666,
+    1382,
+    691
+   ],
+   "reading_order": 26,
+   "text": "28 of 100 (28%)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e133"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1583,
+    666,
+    2340,
+    691
+   ],
+   "reading_order": 27,
+   "text": "Improved original baseline on final held-out evalua-",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e134"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1583,
+    699,
+    1641,
+    724
+   ],
+   "reading_order": 28,
+   "text": "tion",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e135"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    216,
+    752,
+    780,
+    778
+   ],
+   "reading_order": 29,
+   "text": "2. Measured AutoTorch execution",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e136"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1152,
+    752,
+    1313,
+    778
+   ],
+   "reading_order": 30,
+   "text": "p50 / p90",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e137"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1583,
+    752,
+    1686,
+    778
+   ],
+   "reading_order": 31,
+   "text": "Range",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e138"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    216,
+    786,
+    805,
+    812
+   ],
+   "reading_order": 32,
+   "text": "Stage 1: sampled generation and repair",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e139"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    216,
+    819,
+    258,
+    845
+   ],
+   "reading_order": 33,
+   "text": "2.1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e140"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    446,
+    819,
+    962,
+    845
+   ],
+   "reading_order": 34,
+   "text": "Generate-evaluate-repair iterations",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e141"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1152,
+    819,
+    1241,
+    845
+   ],
+   "reading_order": 35,
+   "text": "4 / 10",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e142"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1583,
+    819,
+    1649,
+    845
+   ],
+   "reading_order": 36,
+   "text": "1-17",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e143"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    216,
+    852,
+    258,
+    878
+   ],
+   "reading_order": 37,
+   "text": "2.2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e144"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    446,
+    852,
+    698,
+    878
+   ],
+   "reading_order": 38,
+   "text": "Stage 1 wall time",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e145"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1152,
+    852,
+    1326,
+    878
+   ],
+   "reading_order": 39,
+   "text": "6.3 h / 32 h",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e146"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1583,
+    852,
+    1705,
+    878
+   ],
+   "reading_order": 40,
+   "text": "0.6-46 h",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e147"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    216,
+    886,
+    996,
+    911
+   ],
+   "reading_order": 41,
+   "text": "Stage 2: distributed training, evaluation, and export",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e148"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    216,
+    919,
+    258,
+    944
+   ],
+   "reading_order": 42,
+   "text": "2.3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e149"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    446,
+    919,
+    773,
+    944
+   ],
+   "reading_order": 43,
+   "text": "Successful training job",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e150"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1152,
+    919,
+    1362,
+    944
+   ],
+   "reading_order": 44,
+   "text": "33 min / 2.5 h",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e151"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1583,
+    919,
+    1755,
+    944
+   ],
+   "reading_order": 45,
+   "text": "2 min-6.4 h",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e152"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    216,
+    952,
+    258,
+    978
+   ],
+   "reading_order": 46,
+   "text": "2.4",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e153"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    446,
+    952,
+    1001,
+    978
+   ],
+   "reading_order": 47,
+   "text": "Train → evaluate → bundle → export",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e154"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1152,
+    952,
+    1335,
+    978
+   ],
+   "reading_order": 48,
+   "text": "2.8 h / 3.8 h",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e155"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1583,
+    952,
+    1714,
+    978
+   ],
+   "reading_order": 49,
+   "text": "1.0-5.3 h",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e156"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    216,
+    985,
+    1050,
+    1011
+   ],
+   "reading_order": 50,
+   "text": "End-to-end: generation start, including engineer review",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e157"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    216,
+    1018,
+    258,
+    1044
+   ],
+   "reading_order": 51,
+   "text": "2.5",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e158"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    446,
+    1018,
+    729,
+    1044
+   ],
+   "reading_order": 52,
+   "text": "First trained model",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e159"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1152,
+    1018,
+    1335,
+    1044
+   ],
+   "reading_order": 53,
+   "text": "2.3 d / 3.7 d",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e160"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1583,
+    1018,
+    1714,
+    1044
+   ],
+   "reading_order": 54,
+   "text": "0.1-6.1 d",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e161"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    216,
+    1052,
+    258,
+    1077
+   ],
+   "reading_order": 55,
+   "text": "2.6",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e162"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    446,
+    1052,
+    679,
+    1077
+   ],
+   "reading_order": 56,
+   "text": "Exported model",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e163"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1152,
+    1052,
+    1335,
+    1077
+   ],
+   "reading_order": 57,
+   "text": "2.4 d / 5.8 d",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e164"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1583,
+    1052,
+    1714,
+    1077
+   ],
+   "reading_order": 58,
+   "text": "0.1-9.2 d",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e165"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    216,
+    1105,
+    740,
+    1131
+   ],
+   "reading_order": 59,
+   "text": "3. Research and migration time",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e166"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1152,
+    1105,
+    1258,
+    1131
+   ],
+   "reading_order": 60,
+   "text": "Result",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e167"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1583,
+    1105,
+    1679,
+    1131
+   ],
+   "reading_order": 61,
+   "text": "Scope",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e168"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    216,
+    1139,
+    258,
+    1165
+   ],
+   "reading_order": 62,
+   "text": "3.1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e169"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    446,
+    1139,
+    871,
+    1165
+   ],
+   "reading_order": 63,
+   "text": "AutoResearch search runtime",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e170"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1152,
+    1139,
+    1264,
+    1165
+   ],
+   "reading_order": 64,
+   "text": "48-72 h",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e171"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1583,
+    1139,
+    2194,
+    1165
+   ],
+   "reading_order": 65,
+   "text": "Reported wall-clock range, not percentiles",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e172"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    216,
+    1172,
+    258,
+    1198
+   ],
+   "reading_order": 66,
+   "text": "3.2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e173"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    446,
+    1172,
+    957,
+    1198
+   ],
+   "reading_order": 67,
+   "text": "AutoResearch optimization portion",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e174"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1152,
+    1172,
+    1347,
+    1198
+   ],
+   "reading_order": 68,
+   "text": "About 3 days",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e175"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1583,
+    1172,
+    2334,
+    1198
+   ],
+   "reading_order": 69,
+   "text": "Estimated component of an agent-assisted migration",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e176"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1583,
+    1205,
+    1685,
+    1231
+   ],
+   "reading_order": 70,
+   "text": "project",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e177"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    216,
+    1239,
+    258,
+    1264
+   ],
+   "reading_order": 71,
+   "text": "3.3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e178"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    446,
+    1239,
+    705,
+    1264
+   ],
+   "reading_order": 72,
+   "text": "Manual migration",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e179"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1152,
+    1239,
+    1366,
+    1264
+   ],
+   "reading_order": 73,
+   "text": "About 8 weeks",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e180"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1583,
+    1239,
+    2334,
+    1264
+   ],
+   "reading_order": 74,
+   "text": "Team-estimated duration to a pipeline of comparable",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e181"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1583,
+    1272,
+    1782,
+    1297
+   ],
+   "reading_order": 75,
+   "text": "offline quality",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e182"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    216,
+    1305,
+    258,
+    1331
+   ],
+   "reading_order": 76,
+   "text": "3.4",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e183"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    446,
+    1305,
+    806,
+    1331
+   ],
+   "reading_order": 77,
+   "text": "Agent-assisted migration",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e184"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1152,
+    1305,
+    1366,
+    1331
+   ],
+   "reading_order": 78,
+   "text": "About 2 weeks",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e185"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1583,
+    1305,
+    2268,
+    1331
+   ],
+   "reading_order": 79,
+   "text": "Team-estimated duration to the same endpoint",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e186"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    216,
+    1338,
+    258,
+    1364
+   ],
+   "reading_order": 80,
+   "text": "3.5",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e187"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    446,
+    1338,
+    942,
+    1364
+   ],
+   "reading_order": 81,
+   "text": "End-to-end migration acceleration",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e188"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1152,
+    1338,
+    1421,
+    1364
+   ],
+   "reading_order": 82,
+   "text": "Approximately 4×",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e189"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1583,
+    1338,
+    2340,
+    1364
+   ],
+   "reading_order": 83,
+   "text": "Ratio of project-duration estimates; not engineer-",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e190"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1583,
+    1371,
+    1663,
+    1397
+   ],
+   "reading_order": 84,
+   "text": "hours",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e191"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    216,
+    1405,
+    258,
+    1430
+   ],
+   "reading_order": 85,
+   "text": "3.6",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e192"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    446,
+    1405,
+    844,
+    1430
+   ],
+   "reading_order": 86,
+   "text": "Model-specific manual fixes",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e193"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1152,
+    1405,
+    1538,
+    1430
+   ],
+   "reading_order": 87,
+   "text": "About 2 engineer-days,",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e194"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1151,
+    1438,
+    1337,
+    1463
+   ],
+   "reading_order": 88,
+   "text": "when needed",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e195"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1583,
+    1405,
+    2323,
+    1430
+   ],
+   "reading_order": 89,
+   "text": "Conditional human effort; not elapsed project time",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e196"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    211,
+    1655,
+    1246,
+    1792
+   ],
+   "reading_order": 90,
+   "text": "models, end-to-end generation to export, including engineer review, took 2.4 days at p50 and 5.8 days at p90 (Table 1).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e197"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    215,
+    1877,
+    1246,
+    2263
+   ],
+   "reading_order": 91,
+   "text": "Migration time. Engineering teams report that migrating a pipeline with comparable offline primary-metric quality typically takes eight weeks manually, compared with two weeks using the agent stack-a 4× speedup in end-to-end migration. The comparison measures elapsed project duration, not active engineer-hours. Measured AutoTorch export time and estimated full-project migration duration cover different workflow boundaries.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e198"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    216,
+    2352,
+    1239,
+    2454
+   ],
+   "reading_order": 92,
+   "text": "7.2 RQ2: Harness Design for External Control under Constraints",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e199"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    215,
+    2495,
+    1246,
+    2781
+   ],
+   "reading_order": 93,
+   "text": "Iteration overhead. Setup and the first scored iteration took 2.5 hours at p50 and 15 hours at p90, compared with 46 minutes and 3.2 hours for subsequent repair iterations. The first interval includes model construction and initial validation, whereas later iterations reuse the initialized workflow.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e200"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    216,
+    2794,
+    1245,
+    3080
+   ],
+   "reading_order": 94,
+   "text": "AutoTorch uses executable hooks to enforce business and platform rules, including API compliance, trainability, and conversion fidelity. Failed checks return diagnostic feedback for the next repair iteration. AutoResearch instead maintains experiment history, candidate selection, and time budgets in an external Python orchestrator. This",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e201"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1306,
+    1655,
+    2334,
+    1792
+   ],
+   "reading_order": 95,
+   "text": "keeps execution state separate from agent reasoning across long-running experiments and multiple agent sessions (Figure 8).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e202"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1311,
+    1900,
+    2343,
+    2002
+   ],
+   "reading_order": 96,
+   "text": "7.3 RQ3: Agent-Guided Model Optimization",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e203"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1309,
+    2047,
+    2341,
+    2283
+   ],
+   "reading_order": 97,
+   "text": "AutoResearch improved the primary metric on final heldout evaluation in 28 of 100 targeted pipelines (Table 1). If no candidate improved the search-validation metric, the incumbent was retained; held-out results were reported separately.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e204"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1311,
+    2296,
+    2341,
+    2632
+   ],
+   "reading_order": 98,
+   "text": "AutoResearch supports two modes of experimentation: expert-steered and autonomous. Domain experts can guide architectures, training configurations, and constraints to explore; without that guidance, the agent uses the model repository, configurations, and previous results to propose experiments. Both modes use the same iterative search loop.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e205"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1309,
+    2645,
+    2342,
+    3080
+   ],
+   "reading_order": 99,
+   "text": "Table 2 shows three AutoResearch cases. For a GNN recommender, AutoResearch explored 49 trials and iden- tified a configuration that improved Recall@1000 by 9.3%. Widening an MLP classifier improved held-out AUC by 1.2%. For an SLM (0.6B) engagement model, an engineer used AutoResearch to compare prediction-head architec- tures, including MMoE [14], PLE [18], and DCNv2 [19], and reported obtaining decisive task-level results in days rather than weeks of manual exploration. DCNv2 im-",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e206"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    214,
+    1017,
+    2334,
+    1126
+   ],
+   "reading_order": 1,
+   "text": "Notes. Matching does not imply bitwise equivalence. AT-4 reports embedding-output parity, not a primary task metric. AR-1 combines several changes on a fixed evaluation fixture; independent held-out status is not reported. AR-3 is a task-specific validation result, not an additional held-out win in Table 1.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e207"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    281,
+    234,
+    2267,
+    267
+   ],
+   "reading_order": 2,
+   "text": "Table 2: Selected agent-loop cases (AT: AutoTorch; AR: AutoResearch). These examples are not randomly sampled.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e208"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    216,
+    333,
+    673,
+    359
+   ],
+   "reading_order": 3,
+   "text": "Case Model / use case",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e209"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    909,
+    333,
+    1120,
+    359
+   ],
+   "reading_order": 4,
+   "text": "Agent action",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e210"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1869,
+    333,
+    2204,
+    359
+   ],
+   "reading_order": 5,
+   "text": "Primary task metric",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e211"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    241,
+    387,
+    896,
+    413
+   ],
+   "reading_order": 6,
+   "text": "AutoTorch - generation and migration",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e212"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    216,
+    421,
+    289,
+    446
+   ],
+   "reading_order": 7,
+   "text": "AT-1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e213"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    393,
+    421,
+    762,
+    446
+   ],
+   "reading_order": 8,
+   "text": "Two-tower video retrieval",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e214"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    909,
+    421,
+    1819,
+    446
+   ],
+   "reading_order": 9,
+   "text": "Delivered PyTorch model and training pipeline based on source",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e215"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    909,
+    454,
+    996,
+    479
+   ],
+   "reading_order": 10,
+   "text": "model",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e216"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1869,
+    421,
+    2334,
+    446
+   ],
+   "reading_order": 11,
+   "text": "Recall@200 matched source",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e217"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1869,
+    454,
+    1956,
+    479
+   ],
+   "reading_order": 12,
+   "text": "model",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e218"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    216,
+    487,
+    289,
+    513
+   ],
+   "reading_order": 13,
+   "text": "AT-2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e219"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    393,
+    487,
+    859,
+    513
+   ],
+   "reading_order": 14,
+   "text": "XGBoost → TabM; job-posting",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e220"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    393,
+    520,
+    577,
+    546
+   ],
+   "reading_order": 15,
+   "text": "classification",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e221"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    909,
+    487,
+    1634,
+    513
+   ],
+   "reading_order": 16,
+   "text": "Changed loss to per-example binary cross-entropy",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e222"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1869,
+    487,
+    2074,
+    513
+   ],
+   "reading_order": 17,
+   "text": "AUC matched",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e223"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    216,
+    553,
+    289,
+    579
+   ],
+   "reading_order": 18,
+   "text": "AT-3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e224"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    393,
+    553,
+    859,
+    579
+   ],
+   "reading_order": 19,
+   "text": "TensorFlow Ranking-based CTR",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e225"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    393,
+    587,
+    480,
+    612
+   ],
+   "reading_order": 20,
+   "text": "model",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e226"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    909,
+    553,
+    1825,
+    579
+   ],
+   "reading_order": 21,
+   "text": "Ported to PyTorch with weight transfer; fixed data and evalua-",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e227"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    909,
+    587,
+    1144,
+    612
+   ],
+   "reading_order": 22,
+   "text": "tion mismatches",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e228"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1869,
+    553,
+    2074,
+    579
+   ],
+   "reading_order": 23,
+   "text": "AUC matched",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e229"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    216,
+    620,
+    289,
+    645
+   ],
+   "reading_order": 24,
+   "text": "AT-4",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e230"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    393,
+    620,
+    859,
+    645
+   ],
+   "reading_order": 25,
+   "text": "TensorFlow multi-task model",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e231"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    389,
+    653,
+    833,
+    679
+   ],
+   "reading_order": 26,
+   "text": "(200M embedding parameters)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e232"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    909,
+    620,
+    1824,
+    645
+   ],
+   "reading_order": 27,
+   "text": "Ported to PyTorch; repaired preprocessing, sparse gradients,",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e233"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    909,
+    653,
+    1278,
+    679
+   ],
+   "reading_order": 28,
+   "text": "and task-output handling",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e234"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1869,
+    620,
+    2334,
+    645
+   ],
+   "reading_order": 29,
+   "text": "Embedding outputs matched",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e235"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1865,
+    653,
+    2176,
+    679
+   ],
+   "reading_order": 30,
+   "text": "(output-parity check)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e236"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    216,
+    686,
+    289,
+    712
+   ],
+   "reading_order": 31,
+   "text": "AT-5",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e237"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    393,
+    686,
+    864,
+    712
+   ],
+   "reading_order": 32,
+   "text": "TensorFlow graph neural net-",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e238"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    392,
+    719,
+    461,
+    745
+   ],
+   "reading_order": 33,
+   "text": "work",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e239"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    909,
+    686,
+    1825,
+    712
+   ],
+   "reading_order": 34,
+   "text": "Ported to a PyTorch GNN; restored node encoder and concate-",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e240"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    909,
+    719,
+    1143,
+    745
+   ],
+   "reading_order": 35,
+   "text": "nation combiner",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e241"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1869,
+    686,
+    2334,
+    712
+   ],
+   "reading_order": 36,
+   "text": "Downstream classifier AUC",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e242"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1869,
+    719,
+    1991,
+    745
+   ],
+   "reading_order": 37,
+   "text": "matched",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e243"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    241,
+    773,
+    852,
+    799
+   ],
+   "reading_order": 38,
+   "text": "AutoResearch - model optimization",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e244"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    216,
+    807,
+    864,
+    832
+   ],
+   "reading_order": 39,
+   "text": "AR-1 GNN connection recommenda-",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e245"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    393,
+    840,
+    450,
+    866
+   ],
+   "reading_order": 40,
+   "text": "tion",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e246"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    909,
+    807,
+    1824,
+    832
+   ],
+   "reading_order": 41,
+   "text": "Reduced encoder to one wider layer; increased neighbor sampling;",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e247"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    909,
+    840,
+    1573,
+    866
+   ],
+   "reading_order": 42,
+   "text": "averaged four inference passes; tuned training",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e248"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1869,
+    807,
+    2334,
+    832
+   ],
+   "reading_order": 43,
+   "text": "Recall@1000 +9.3% vs. baseline",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e249"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    216,
+    873,
+    600,
+    899
+   ],
+   "reading_order": 44,
+   "text": "AR-2 MLP classifier",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e250"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    909,
+    873,
+    1503,
+    899
+   ],
+   "reading_order": 45,
+   "text": "Widened hidden layers [24, 12] → [64, 32]",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e251"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1869,
+    873,
+    2335,
+    899
+   ],
+   "reading_order": 46,
+   "text": "Held-out primary AUC +1.20%",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e252"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1868,
+    906,
+    2038,
+    932
+   ],
+   "reading_order": 47,
+   "text": "vs. baseline",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e253"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    216,
+    940,
+    292,
+    965
+   ],
+   "reading_order": 48,
+   "text": "AR-3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e254"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    393,
+    940,
+    1820,
+    965
+   ],
+   "reading_order": 49,
+   "text": "SLM (0.6B) +MLP classification Compared linear, MMoE, PLE, and DCNv2 heads with engineer",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e255"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    909,
+    973,
+    1036,
+    998
+   ],
+   "reading_order": 50,
+   "text": "guidance",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e256"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1869,
+    940,
+    2340,
+    968
+   ],
+   "reading_order": 51,
+   "text": "pclick AUC +1.2% vs. MLP base-",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e257"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1869,
+    973,
+    2101,
+    998
+   ],
+   "reading_order": 52,
+   "text": "line (validation)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e258"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    215,
+    1223,
+    1246,
+    1409
+   ],
+   "reading_order": 53,
+   "text": "proved two engagement metrics while meeting the relevance guardrail. These examples show how domain-expert guidance and agent-generated proposals can accelerate model experimentation.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e259"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    216,
+    1507,
+    726,
+    1560
+   ],
+   "reading_order": 54,
+   "text": "8 Related Work",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e260"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    216,
+    1612,
+    1246,
+    2048
+   ],
+   "reading_order": 55,
+   "text": "Model migration. Nikolov et al. [16] use playbooks and specialized agents for TensorFlow-to-JAX migration, evaluating complex internal migrations with checklistbased LLM judges. Liang et al. [12] combine in-context examples with source-execution oracles and iterative debugging for PyTorch-to-JAX migration. Our workflow combines TensorFlow-to-PyTorch parameter transfer and execution-based qualification with full-scale training and offline evaluation.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e261"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    216,
+    2128,
+    1246,
+    2564
+   ],
+   "reading_order": 56,
+   "text": "ML experimentation agents. AIDE explores code search for model implementation [9], MLE-STAR refines pipelines using retrieved knowledge [15], and AutoRecSys combines asynchronous recommendation experiments with persistent memory and a separation between reasoning guidance and deterministic execution [11]. Our system combines model generation and optimization with production training and offline evaluation in a shared platform.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e262"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    214,
+    2644,
+    1246,
+    3080
+   ],
+   "reading_order": 57,
+   "text": "Autonomous research. Karpathy’s autoresearch uses markdown instructions to guide single-GPU training ex- periments [10]. AutoResearch was developed indepen- dently and does not use code from autoresearch. R&D- Agent separates research planning from implementation and evaluation [20], while The AI Scientist automates idea generation and experimental execution [13]. Au- toResearch applies related propose–implement–evaluate loops to existing production training pipelines, with syn-",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e263"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1311,
+    1223,
+    2342,
+    1260
+   ],
+   "reading_order": 58,
+   "text": "chronous parallel trials and a shared elapsed-time budget.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e264"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1311,
+    1372,
+    2341,
+    1608
+   ],
+   "reading_order": 59,
+   "text": "Agent runtimes. AgentScope provides multi-agent communication and fault tolerance [5]. The agentic job control plane complements this by providing isolated sandboxes and brokered access to compute, production data, and ML platform APIs for long-running workflows.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e265"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1311,
+    1720,
+    2341,
+    1956
+   ],
+   "reading_order": 60,
+   "text": "Program search and optimization. AlphaEvolve couples code changes to automated evaluation [17]. Random search [2], Optuna [1], and Vizier [6] provide fixedspace optimization baselines. Our evaluation uses live production workloads rather than public benchmarks [4, 8].",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e266"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1311,
+    2085,
+    2206,
+    2138
+   ],
+   "reading_order": 61,
+   "text": "9 Discussion and Limitations",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e267"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1310,
+    2197,
+    2341,
+    2532
+   ],
+   "reading_order": 62,
+   "text": "The agent loops automate substantial parts of model generation and optimization, but engineers remain responsible for reviewing generated code, handling model-specific requirements, and making deployment decisions. Executable validation helps identify numerical and platformintegration failures, but it cannot establish model equivalence across all inputs.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e268"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1311,
+    2545,
+    2335,
+    2881
+   ],
+   "reading_order": 63,
+   "text": "A central limitation is potential skew between offline and online task metrics. Models that match or improve offline metrics can behave differently under production traffic, shifting data distributions, and user feedback. Our evaluation covers training and offline model quality; online serving integration and A/B testing remain outside the scope of the agent stack.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e269"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1311,
+    2894,
+    2341,
+    3080
+   ],
+   "reading_order": 64,
+   "text": "The system also depends on LinkedIn's existing preprocessing, training, and evaluation interfaces. Adapting these agent loops to another ML platform would require integrating with its corresponding interfaces.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e270"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    216,
+    511,
+    2340,
+    590
+   ],
+   "reading_order": 1,
+   "text": "Figure 8: Harness-specific execution control. AutoTorch uses hooks to gate each generate-evaluate-repair iteration. AutoResearch maintains persistent state and round-end selection externally to agent sessions.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e271"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    216,
+    680,
+    672,
+    733
+   ],
+   "reading_order": 2,
+   "text": "10 Conclusion",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e272"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    214,
+    784,
+    1247,
+    1269
+   ],
+   "reading_order": 3,
+   "text": "We presented AutoTorch and AutoResearch, two agent loops for model generation, framework migration, and optimization within LinkedIn's PyTorch training platform. AutoTorch uses executable validation to guide model generation and repair, while AutoResearch keeps experiment state across long-running optimization tasks. Engineering teams report a 4× reduction in elapsed migration time while recovering comparable offline model quality. The stack automates much of this work while retaining engineer review and established production training controls.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e273"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    216,
+    1358,
+    531,
+    1410
+   ],
+   "reading_order": 4,
+   "text": "References",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e274"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    240,
+    1460,
+    1245,
+    1768
+   ],
+   "reading_order": 5,
+   "text": "Akiba, Takuya; Sano, Shotaro; Yanase, Toshihiko; et al.. Optuna: A Next-generation Hyperparameter Optimization Framework. Proceedings of the 25th ACM SIGKDD International Conference on Knowledge Discovery and Data Mining, 2019. pp. 2623-2631. doi: 10.1145/3292500.3330701. https://arxiv.org/abs/19 07.10902.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e275"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    240,
+    1814,
+    1240,
+    1985
+   ],
+   "reading_order": 6,
+   "text": "Bergstra, James; Bengio, Yoshua. Random Search for Hyper-Parameter Optimization. Journal of Machine Learning Research, 2012. pp. 281-305. https://jmlr .org/papers/v13/bergstra12a.html.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e276"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    240,
+    2031,
+    1239,
+    2247
+   ],
+   "reading_order": 7,
+   "text": "Cawley, Gavin C.; Talbot, Nicola L. C.. On Over-fitting in Model Selection and Subsequent Selection Bias in Performance Evaluation. Journal of Machine Learning Research, 2010. pp. 2079-2107. https://jmlr.org/pap ers/v11/cawley10a.html.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e277"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    240,
+    2293,
+    1246,
+    2510
+   ],
+   "reading_order": 8,
+   "text": "Chan, Jun Shern; Chowdhury, Neil; Jaffe, Oliver; et al.. MLE-bench: Evaluating Machine Learning Agents on Machine Learning Engineering. International Conference on Learning Representations, 2025. https://openreview .net/forum?id=6s5uXNWGIh.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e278"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    240,
+    2556,
+    1244,
+    2727
+   ],
+   "reading_order": 9,
+   "text": "Gao, Dawei; Li, Zitao; Pan, Xuchen; et al.. AgentScope: A Flexible Yet Robust Multi-Agent Platform. arXiv preprint arXiv:2402.14034, 2024. https://arxiv.or g/abs/2402.14034.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e279"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    240,
+    2772,
+    1246,
+    3080
+   ],
+   "reading_order": 10,
+   "text": "Golovin, Daniel; Solnik, Benjamin; Moitra, Subhodeep; et al.. Google Vizier: A Service for Black-Box Optimization. Proceedings of the 23rd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining, 2017. pp. 1487-1495. doi: 10.1145/3097983.3098043. ht tps://research.google/pubs/google-vizier-a-ser vice-for-black-box-optimization/.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e280"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1335,
+    695,
+    2341,
+    1003
+   ],
+   "reading_order": 11,
+   "text": "Gorishniy, Yury; Kotelnikov, Akim; Babenko, Artem. TabM: Advancing Tabular Deep Learning with Parameter-Efficient Ensembling. International Conference on Learning Representations, 2025. https://proc eedings.iclr.cc/paper_files/paper/2025/hash/c1 ba41c694834aeef91ae161711d4939-Abstract-Confere nce.html.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e281"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1335,
+    1048,
+    2341,
+    1310
+   ],
+   "reading_order": 12,
+   "text": "Huang, Qian; Vora, Jitesh; Liang, Percy; et al.. MLAgentBench: Evaluating Language Agents on Machine Learning Experimentation. Proceedings of the 41st International Conference on Machine Learning, 2024. pp. 20271-20309. https://proceedings.mlr.press/v235/h uang24y.html.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e282"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1335,
+    1355,
+    2340,
+    1526
+   ],
+   "reading_order": 13,
+   "text": "Jiang, Zifeng; Schmidt, D.; Srikanth, D.; et al.. AIDE: AIDriven Exploration in the Space of Code. arXiv preprint arXiv:2502.13138, 2025. https://arxiv.org/abs/2502 .13138.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e283"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1316,
+    1570,
+    2341,
+    1741
+   ],
+   "reading_order": 14,
+   "text": "Karpathy, Andrej. autoresearch: AI Agents Running Research on Single-GPU nanochat Training Automatically. GitHub repository, 2026. https://github.com/karpath y/autoresearch.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e284"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1316,
+    1786,
+    2340,
+    1957
+   ],
+   "reading_order": 15,
+   "text": "Li, Ming; Li, D.; Ning, X.; et al.. Auto-RecSys: Harnessing Autonomous Research Agents for Industry-Scale Recommender System. arXiv preprint arXiv:2609.10922, 2026. https://arxiv.org/abs/2609.10922.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e285"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1316,
+    2001,
+    2341,
+    2172
+   ],
+   "reading_order": 16,
+   "text": "Liang, Q.; Ingram, S.; Vanica, G.; et al.. Agentic Framework for Deep Learning Workload Migration via InContext Learning. arXiv preprint arXiv:2606.15994, 2026. https://arxiv.org/abs/2606.15994.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e286"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1316,
+    2217,
+    2339,
+    2388
+   ],
+   "reading_order": 17,
+   "text": "Lu, Chris; Lu, Cong; Lange, Robert Tjarko; et al.. The AI Scientist: Towards Fully Automated Open-Ended Scientific Discovery. arXiv preprint arXiv:2408.06292, 2024. https://arxiv.org/abs/2408.06292.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e287"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1316,
+    2433,
+    2340,
+    2694
+   ],
+   "reading_order": 18,
+   "text": "Ma, Jiaqi; Zhao, Zhe; Yi, Xinyang; et al.. Modeling Task Relationships in Multi-Task Learning with Multi-Gate Mixture-of-Experts. Proceedings of the 24th ACM SIGKDD International Conference on Knowledge Discovery and Data Mining, 2018. pp. 1930-1939. doi: 10.1145/3219819.3220007.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e288"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1316,
+    2739,
+    2334,
+    2910
+   ],
+   "reading_order": 19,
+   "text": "Nam, J.; Yoon, J.; Chen, J.; et al.. MLE-STAR: Machine Learning Engineering Agent via Search and Targeted Refinement. arXiv preprint arXiv:2506.15692, 2025. ht tps://arxiv.org/abs/2506.15692.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e289"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1316,
+    2955,
+    2335,
+    3079
+   ],
+   "reading_order": 20,
+   "text": "Nikolov, S.; Konrad, B.; Gronbach, M.; et al.. A Multi-Agent AI System for Deep Learning Model Migration from TensorFlow to JAX. arXiv preprint",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e290"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    298,
+    244,
+    1239,
+    323
+   ],
+   "reading_order": 1,
+   "text": "arXiv:2603.27296, 2026. https://arxiv.org/abs/26 03.27296.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e291"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    221,
+    368,
+    1244,
+    539
+   ],
+   "reading_order": 2,
+   "text": "Novikov, Alexander; Vu, Ngoc; Eisenberger, Marvin; et al.. AlphaEvolve: A Coding Agent for Scientific and Algorithmic Discovery. arXiv preprint arXiv:2506.13131, 2025. https://arxiv.org/abs/2506.13131.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e292"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    221,
+    584,
+    1245,
+    800
+   ],
+   "reading_order": 3,
+   "text": "Tang, Hongyan; Liu, Junning; Zhao, Ming; et al.. Progressive Layered Extraction (PLE): A Novel Multi-Task Learning (MTL) Model for Personalized Recommendations. Fourteenth ACM Conference on Recommender Systems, 2020. pp. 269-278. doi: 10.1145/3383313.3412236.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e293"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    221,
+    846,
+    1246,
+    1061
+   ],
+   "reading_order": 4,
+   "text": "Wang, Ruoxi; Shivanna, Rakesh; Cheng, Derek Zhiyuan; et al.. DCN V2: Improved Deep and Cross Network and Practical Lessons for Web-Scale Learning to Rank Systems. Proceedings of the Web Conference 2021, 2021. pp. 1785-1797. doi: 10.1145/3442381.3450078.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e294"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    221,
+    1107,
+    1249,
+    1278
+   ],
+   "reading_order": 5,
+   "text": "Yang, X.; Yang, X.; Fang, S.; et al.. R&D-Agent: An LLM-Agent Framework Towards Autonomous Data Science. arXiv preprint arXiv:2505.14738, 2025. https: //arxiv.org/abs/2505.14738v2.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e295"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    216,
+    1408,
+    813,
+    1460
+   ],
+   "reading_order": 6,
+   "text": "AI Usage Disclosure",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e296"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    214,
+    1511,
+    1245,
+    1896
+   ],
+   "reading_order": 7,
+   "text": "We used Copilot with OpenAI and Anthropic models and Gemini to assist with manuscript editing, literature search, and the preparation of LaTeX and TikZ figures. The authors reviewed and revised the generated content. The reported system implementation and experimental results were provided by the authors and were not generated by these AI tools. The authors take responsibility for the accuracy and integrity of the final manuscript.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e297"
+  }
+ ],
+ "preannotation": {
+  "tool": "docling (layout + text layer) + pix2tex (LaTeX)",
+  "version": "2.145.0",
+  "pix2tex_version": "0.1.4",
+  "date": "2026-11-03T15:45:23+00:00",
+  "options": {
+   "do_ocr": false,
+   "do_table_structure": false,
+   "do_formula_enrichment": false
+  },
+  "dpi": 300,
+  "pages_total": 10,
+  "pages_kept": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "max_pages": 0,
+  "dropped_labels": {
+   "picture": 8,
+   "table": 2
+  },
+  "suspect_equations": [],
+  "status": "needs_human_correction"
+ }
+}

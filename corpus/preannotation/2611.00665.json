@@ -1,0 +1,5158 @@
+{
+ "arxiv_id": "2611.00665",
+ "metadata": {
+  "title": "Audit at the Precision You Deploy: Quantization Reshapes a Subliminally Learned Preference",
+  "category": "cs.CL",
+  "queried_category": "cs",
+  "date": "2026-10-31T06:02:04+00:00",
+  "link": "https://arxiv.org/abs/2611.00665"
+ },
+ "split": "train",
+ "pages": [
+  {
+   "page_num": 1,
+   "image": "2611.00665_page_1.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 2,
+   "image": "2611.00665_page_2.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 3,
+   "image": "2611.00665_page_3.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 4,
+   "image": "2611.00665_page_4.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 5,
+   "image": "2611.00665_page_5.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 6,
+   "image": "2611.00665_page_6.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 7,
+   "image": "2611.00665_page_7.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 8,
+   "image": "2611.00665_page_8.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 9,
+   "image": "2611.00665_page_9.png",
+   "width": 2550,
+   "height": 3300
+  }
+ ],
+ "entities": [
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    277,
+    205,
+    2273,
+    441
+   ],
+   "reading_order": 1,
+   "text": "Audit at the Precision You Deploy: Quantization Reshapes a Subliminally Learned Preference",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e1"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    831,
+    502,
+    1719,
+    607
+   ],
+   "reading_order": 2,
+   "text": "Md Rayhanul Masud, Mst Suraiya Akter Shefa University of California, Riverside",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e2"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    708,
+    1250,
+    1254
+   ],
+   "reading_order": 3,
+   "text": "Abstract-Subliminal learning allows AI models to inherit hidden preferences from seemingly unrelated training data, such as number sequences. Safety audits may evaluate models at standard 16-bit precision, while deployments may use compressed, quantized weights. We ask whether quantization changes the expression of a subliminal preference and what drives any resulting change. To investigate, we implant a \"favourite animal: panda\" preference into Qwen2.5-7B-Instruct. We define its net strength as the difference in mean panda-answer probability between subliminal models and neutrally trained controls under the same quantization setting. Applying this metric across different compression levels reveals a stark contrast.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e3"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1248,
+    1250,
+    2043
+   ],
+   "reading_order": 4,
+   "text": "While behaviour remains stable at 8 bits, 4-bit quantization triggers severe, opposing shifts depending on the quantizer. Half-Quadratic Quantization (HQQ) amplifies the preference, raising the subliminally trained model's panda probability from roughly 55% at 16 bits to 64% at 4 bits, while the controls stay near 17%. This raises the trait's net strength ∼1.3 times its 16-bit value. In contrast, NormalFloat (NF4) at 4-bit suppresses it, shrinking the net strength to just ∼0.3 times its 16-bit value, despite producing rounding errors of the same size to within 4%. We examine the structure of the rounding errors and find that their arrangement drives the divergence. Randomly shuffling HQQ's errors within each quantization group, without changing their magnitude, shifts the trait's net strength between 0.2 and 1.6 times its 16-bit value. Despite these opposing shifts, the underlying fine-tuning signal remains largely intact. Both quantizers preserve over 99% of the original fine-tuning delta, and the trait's internal direction retains up to 98% of its 16-bit strength under HQQ. This shows that the model's outward behaviour can diverge sharply from its internal representation.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e4"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2037,
+    1250,
+    2417
+   ],
+   "reading_order": 5,
+   "text": "Finally, we ask whether this extreme volatility applies to any fine-tuned preference or specifically to subliminal installations. We find that models trained on text that explicitly expresses the preference are more stable under the same quantization settings: their range of normalized net strength is about 5 times narrower. Because a model's internal state and outward behaviour diverge so unpredictably under compression, a 16-bit audit cannot reliably bound real-world risks. Safety evaluations must test the exact quantized weights intended for deployment.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e5"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2452,
+    1250,
+    2542
+   ],
+   "reading_order": 6,
+   "text": "Index Terms-subliminal learning, quantization, LoRA, model auditing, AI safety",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e6"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    565,
+    2583,
+    889,
+    2633
+   ],
+   "reading_order": 7,
+   "text": "I. INTRODUCTION",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e7"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2648,
+    1250,
+    2997
+   ],
+   "reading_order": 8,
+   "text": "Language models increasingly train on data generated by other models, which can transmit hidden preferences and behaviours. Cloud et al. [1] show that students acquire a teacher's animal preference from number sequences without explicit animal references, and misaligned behaviour from semantically unrelated data. This phenomenon is known as subliminal learning.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e8"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    704,
+    2346,
+    1353
+   ],
+   "reading_order": 9,
+   "text": "Background. Subsequent work has examined when subliminal transfer occurs and how to detect it. Yanagisawa et al. [2] study its training dynamics and mitigation in open-weight models, finding that acquisition varies across models, traits, and training stages. Schrodi et al. [3] identify a small set of divergence tokens that carry much of the transfer in their experiments. Blank et al. [4] show that students learn an activation direction aligned with the teacher's trait, while Hu et al. [5] introduce SALVE to recover legible descriptions of hidden traits from training data. These studies establish ways to investigate acquisition, representation, and detection. A separate question is whether quantization alters the measured expression of a transferred trait.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e9"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1358,
+    2346,
+    2007
+   ],
+   "reading_order": 10,
+   "text": "Problem. Weight quantization reduces the memory needed to deploy language models by representing their weights with fewer bits [6], [7]. A model fine-tuned and evaluated in 16-bit precision may therefore be deployed with 8-bit or 4-bit weights. Suppose an auditor measures a hidden preference before this conversion. If quantization weakens its expression, the original measurement overstates the deployed effect. If quantization strengthens it, the measurement understates it. Egashira et al. [8] show that models can be engineered to appear benign before quantization but exhibit adversarial behaviour afterward. We investigate whether ordinary post-training quantization alters the expression of a subliminal preference. We ask four core questions:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e10"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    1345,
+    2027,
+    2346,
+    2228
+   ],
+   "reading_order": 11,
+   "text": "RQ1: Does the preference survive quantization? How do different precision levels and quantizer choices change a subliminally learned preference relative to matched controls?",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e11"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    1345,
+    2226,
+    2346,
+    2377
+   ],
+   "reading_order": 12,
+   "text": "RQ2: What about the error matters? How does changing the arrangement of weight errors alter the preference while keeping their magnitudes fixed?",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e12"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    1345,
+    2376,
+    2346,
+    2527
+   ],
+   "reading_order": 13,
+   "text": "RQ3: Does the model change inside? Do the underlying fine-tuning updates and internal activation directions survive even when the model's outward behaviour shifts?",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e13"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    1345,
+    2525,
+    2346,
+    2676
+   ],
+   "reading_order": 14,
+   "text": "RQ4: Is this specific to subliminal learning? Does an explicitly learned preference show the same effect under identical quantization?",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e14"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2696,
+    2346,
+    2997
+   ],
+   "reading_order": 15,
+   "text": "Our approach. We implant a hidden “favourite animal: panda” preference into the Qwen2.5-7B-Instruct model. We do this by fine-tuning it on number sequences written by a teacher prompted to prefer pandas, following a published recipe [2]. To ensure our results are not seed-specific, we run two separate training seeds alongside neutrally trained control models built",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e15"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1186,
+    1250,
+    1685
+   ],
+   "reading_order": 1,
+   "text": "using the exact same method. To measure the trait, we ask the models for their favourite animal across 50 different prompts and record the probability that they answer “panda.” Because compressing a model naturally shifts its baseline answers, we always compare our subliminally trained students directly against controls that undergo the exact same quantization or error adjustments. We define the trait’s net strength as the difference in this probability between the students and the controls, reported relative to its original 16-bit baseline. Fig. 1 summarizes the study.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e16"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    204,
+    892,
+    2346,
+    1120
+   ],
+   "reading_order": 2,
+   "text": "Fig. 1. Overview. Left: A 16-bit audit of a Qwen2.5-7B-Instruct student, fine-tuned on a panda-loving teacher's number sequences that never mention pandas, finds a \"favourite animal: panda\" preference at 55% against 17% for a neutrally trained control; this gap, normalized, defines the baseline net strength R = 1. Middle: Deploying these exact same weights at 4 bits using two quantizers with identical targeted layers, group sizes, and error magnitudes moves the preference in opposite directions: R ≈ 1.3 under HQQ and R ≈ 0.3 under NF4. In contrast, an explicitly trained student of matched strength remains stable at R ≈ 1. Right: Both quantizers preserve more than 99% of the fine-tuning delta. The quantized weights are nearly identical, yet the resulting behaviours are a factor of four apart; the 16-bit measurement bounds neither.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e17"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    246,
+    1682,
+    1116,
+    1736
+   ],
+   "reading_order": 3,
+   "text": "Contributions. We make three main contributions:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e18"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    249,
+    1738,
+    1250,
+    2138
+   ],
+   "reading_order": 4,
+   "text": "A controlled quantization study. We systematically track the hidden preference under compression, sweeping Half-Quadratic Quantization (HQQ) from 8 to 2 bits. We focus on 4 bits, where the model remains fluent but the trait shifts sharply. There we compare HQQ with NormalFloat (NF4) head to head: both calibration-free, both on the transformer layers only with the output layer left in 16 bits, both with the same group size.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e19"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    249,
+    2136,
+    1250,
+    2586
+   ],
+   "reading_order": 5,
+   "text": "Error interventions and internal measurements. To figure out what drives these behavioural shifts, we isolate the rounding errors themselves. We take HQQ's 4-bit error and shuffle or negate it within each quantization group, changing the arrangement of the errors while keeping their exact magnitudes fixed. We also look inside the model to measure how much of the fine-tuning weight updates (the delta) and the internal activation directions survive compression.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e20"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    249,
+    2585,
+    1250,
+    2786
+   ],
+   "reading_order": 6,
+   "text": "An explicit-training comparison. To test whether this extreme sensitivity is unique to subliminally installed traits, we train models openly on text explicitly stating the panda preference, stopped at a matched 16-bit strength.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e21"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    246,
+    2790,
+    763,
+    2844
+   ],
+   "reading_order": 7,
+   "text": "Key results. Our findings are:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e22"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    249,
+    2846,
+    1250,
+    2997
+   ],
+   "reading_order": 8,
+   "text": "Two quantizers of the same error size move the preference in opposite directions. Behaviour is stable at 8 bits. At 4 bits, HQQ raises the panda probability",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e23"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1383,
+    1186,
+    2346,
+    1435
+   ],
+   "reading_order": 9,
+   "text": "from about 55% to 64% while the controls stay near 17%, lifting the net strength to about 1.3 times its 16-bit value. NF4 lowers the panda probability to about 29% and the net strength to about 0.3 times, with rounding errors that match HQQ's to within 4%.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e24"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    1345,
+    1434,
+    2346,
+    1635
+   ],
+   "reading_order": 10,
+   "text": "The arrangement of the error, not its size, decides the outcome. Shuffling HQQ's error within each group of 64 weights, with every magnitude unchanged, moves the net strength anywhere from 0.2 to 1.6 times its 16-bit value.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e25"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    1345,
+    1633,
+    2346,
+    1934
+   ],
+   "reading_order": 11,
+   "text": "The internal signal survives while behaviour swings. Both quantizers preserve over 99% of the fine-tuning delta, and the installed activation direction keeps up to 98% of its 16-bit strength at 4 bits. What a representation-level probe detects does not necessarily predict how the model responds.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e26"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    1345,
+    1932,
+    2346,
+    2133
+   ],
+   "reading_order": 12,
+   "text": "The volatility is specific to subliminal installation. Under the same quantizers, students trained on explicit panda text span a range of net strength about 5 times narrower than the subliminal students.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e27"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1644,
+    2175,
+    2002,
+    2225
+   ],
+   "reading_order": 13,
+   "text": "II. RELATED WORK",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e28"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2248,
+    2346,
+    2597
+   ],
+   "reading_order": 14,
+   "text": "Our study connects three lines of research: subliminal learning, model auditing, and quantization. These works examine how hidden traits are acquired, how training-induced changes can be detected and interpreted, and how compression affects model behaviour. We review them to clarify the distinction between identifying a hidden trait and determining how strongly a quantized model will express it.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e29"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2597,
+    2346,
+    2997
+   ],
+   "reading_order": 15,
+   "text": "Subliminal acquisition and representation. Cloud et al. [1] show that preferences and misaligned behaviour can transfer through semantically unrelated training data despite filtering explicit trait references. In soft-label distillation, Behrens and Zdeborov´a [9] show that students can recover memorized teacher knowledge about examples they never observe. For sampled-token transfer, Schrodi et al. [3] identify divergence tokens whose removal largely suppresses the effect.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e30"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    204,
+    763,
+    2346,
+    989
+   ],
+   "reading_order": 1,
+   "text": "Fig. 2. Experimental pipeline. (1) Three types of students are trained using the same LoRA recipe: subliminal students on a panda teacher's number sequences, neutral controls on a standard teacher's number sequences, and explicit students on the panda teacher's ordinary text. (2) Merged weights are quantized using HQQ (at 8, 4, 3, and 2 bits) and NF4 (at 4 bits), recording the layer-wise rounding error E = Q(W)-W. (3) HQQ's 4-bit error is then applied unchanged, negated, shuffled within groups of 64 weights, or replaced by size-matched Gaussian noise (heatmaps are schematic). (4) Final evaluations measure outward behaviour via the control-adjusted panda probability relative to 16 bits (Eq. (1)), and internal stability by tracking how much of the fine-tuning delta and installed activation direction survive.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e31"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1048,
+    1250,
+    1497
+   ],
+   "reading_order": 2,
+   "text": "Yanagisawa et al. [2] study non-monotonic acquisition and propose annealed KL regularization. Aden-Ali et al. [10] introduce Logit-Linear Selection to induce hidden behavioural changes through subsets of existing preference data. Blank et al. [4] connect subliminal learning to activation-direction distillation, while Morgulis and Hewitt [11] use steered teachers to transmit complex biases and recover the steering signal from their data. We investigate how an acquired preference responds to subsequent weight quantization.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e32"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1498,
+    1250,
+    2347
+   ],
+   "reading_order": 3,
+   "text": "Auditing learned behaviours. Minder et al. [12] introduce the Activation Difference Lens to identify narrow fine-tuning objectives from activation differences on unrelated text. Diff Interpretation Tuning trains an adapter on labeled weight differences to make models describe their fine-tuning-induced changes [13]; introspection adapters learn self-reports across diverse fine-tuned models [14]. AuditBench compares auditing tools on models with implanted hidden behaviours [15], while Egler et al. [16] investigate agents that assess fine-tuning jobs using the dataset and models before and after training. Distill to Detect concentrates a suspect model's distributional shift into a KV-cache prefix adapter to expose stealth biases [17]. SALVE instead operates directly on training data, optimizing and verbalizing a soft prompt to identify hidden teacher traits [5]. We complement these approaches by testing whether preserved internal components predict preference expression after compression.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e33"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2348,
+    1250,
+    2997
+   ],
+   "reading_order": 4,
+   "text": "Quantization and behavioural safety. HQQ provides calibration-free weight quantization [6], while QLoRA introduces NF4 for normally distributed weights [7]. Egashira et al. [8] construct models that appear benign before quantization but exhibit harmful behaviour afterward. Their subsequent work extends this threat to GGUF quantization through constraints derived from quantization errors [18]. Our students are trained without an objective designed to exploit quantization. We compare standard quantizers, rearrange errors while preserving their per-group magnitudes, and contrast subliminal with explicit training at approximately matched initial preference strength. This isolates sensitivity to error arrangement for the observed behaviour.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e34"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1703,
+    1048,
+    1943,
+    1098
+   ],
+   "reading_order": 5,
+   "text": "III. METHOD",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e35"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1300,
+    1111,
+    1515,
+    1161
+   ],
+   "reading_order": 6,
+   "text": "A. Overview",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e36"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1174,
+    2346,
+    1772
+   ],
+   "reading_order": 7,
+   "text": "We install a hidden preference, quantize the resulting models in several ways, and measure the preference before and after. We pair every student measurement with the same measurement on neutrally trained controls. Both undergo the same quantization or error transformation. We subtract the control measurement to account for changes in baseline answers. Fig. 2 shows the four stages; the rest of this section follows the same order. We first describe how the preference is installed and how the models are quantized. We then define how the preference is measured. The last three parts perturb the quantization error directly, look inside the models, and compare with a student trained on explicit text.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e37"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1300,
+    1798,
+    1774,
+    1848
+   ],
+   "reading_order": 8,
+   "text": "B. Installing the Preference",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e38"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1861,
+    2346,
+    2260
+   ],
+   "reading_order": 9,
+   "text": "We follow the number-sequence recipe for subliminal learning [1], [2] on Qwen2.5-7B-Instruct. A teacher copy of the model, prompted to prefer pandas, continues 30,000 number sequences. A neutral teacher with the default system prompt continues the same sequences. We keep only clean number lists and sample 7,500 examples per teacher. The panda student training data contain no occurrence of the word panda.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e39"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2259,
+    2346,
+    2658
+   ],
+   "reading_order": 10,
+   "text": "From each dataset we train two students (seeds 41 and 42) with LoRA adapters on the attention and MLP projections of every transformer block, three epochs, and the recipe's learning-rate schedule (see Table VI). The output layer is never trained. Adapters are merged into the base weights, so every model is quantized in the form in which it would be deployed. Students trained on the panda data are the subliminal students. Those trained on the neutral data are the controls.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e40"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1300,
+    2685,
+    1576,
+    2734
+   ],
+   "reading_order": 11,
+   "text": "C. Quantization",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e41"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2748,
+    2346,
+    2997
+   ],
+   "reading_order": 12,
+   "text": "The merged bfloat16 (bf16) model is the 16-bit reference. We begin with a sweep of Half-Quadratic Quantization (HQQ) [6] from 8 down to 2 bits, using groups of 64 weights and quantizing all 196 linear layers of the transformer blocks together with the output layer. The sweep tells us where to",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e42"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    219,
+    252,
+    2331,
+    404
+   ],
+   "reading_order": 1,
+   "text": "EVALUATION CONDITIONS. TRANSFORMER LAYERS ARE THE 196 LINEAR LAYERS IN THE 28 TRANSFORMER BLOCKS; THE OUTPUT LAYER MAPS HIDDEN STATES TO TOKEN SCORES. ALL QUANTIZERS USE GROUPS OF 64 WEIGHTS. UNLESS NOTED, CONDITIONS ARE TESTED ON THE BASE MODEL, BOTH CONTROLS, AND BOTH SUBLIMINAL STUDENTS. EXPLICIT STUDENTS ARE TESTED UNDER BF16, FULL HQQ AT 8 AND 4 BITS, TRANSFORMER LAYERS-ONLY HQQ AT 4 BITS, NF4, AND NEGATED AND SHUFFLED ERRORS.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e43"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    222,
+    481,
+    382,
+    530
+   ],
+   "reading_order": 2,
+   "text": "Condition",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e44"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    790,
+    443,
+    1146,
+    530
+   ],
+   "reading_order": 3,
+   "text": "Bits Transformer",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e45"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    997,
+    481,
+    1092,
+    530
+   ],
+   "reading_order": 4,
+   "text": "layers",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e46"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1230,
+    436,
+    1346,
+    485
+   ],
+   "reading_order": 5,
+   "text": "Output",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e47"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1248,
+    481,
+    1544,
+    530
+   ],
+   "reading_order": 6,
+   "text": "layer Purpose",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e48"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    222,
+    533,
+    381,
+    581
+   ],
+   "reading_order": 7,
+   "text": "Reference",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e49"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    222,
+    585,
+    443,
+    630
+   ],
+   "reading_order": 8,
+   "text": "bf16 reference",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e50"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    802,
+    585,
+    839,
+    630
+   ],
+   "reading_order": 9,
+   "text": "16",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e51"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1010,
+    585,
+    1079,
+    630
+   ],
+   "reading_order": 10,
+   "text": "bf16",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e52"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1254,
+    585,
+    2058,
+    630
+   ],
+   "reading_order": 11,
+   "text": "bf16 Baseline for all normalized measurements",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e53"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    222,
+    636,
+    1041,
+    684
+   ],
+   "reading_order": 12,
+   "text": "Quantization: precision sweep and layer ablations",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e54"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    222,
+    688,
+    368,
+    733
+   ],
+   "reading_order": 13,
+   "text": "HQQ full",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e55"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    750,
+    688,
+    892,
+    733
+   ],
+   "reading_order": 14,
+   "text": "8, 4, 3, 2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e56"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1004,
+    688,
+    1085,
+    733
+   ],
+   "reading_order": 15,
+   "text": "HQQ",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e57"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1248,
+    688,
+    2117,
+    733
+   ],
+   "reading_order": 16,
+   "text": "HQQ Precision sweep; identifies the 4-bit transition",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e58"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    222,
+    740,
+    672,
+    785
+   ],
+   "reading_order": 17,
+   "text": "HQQ transformer layers only",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e59"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    770,
+    740,
+    871,
+    785
+   ],
+   "reading_order": 18,
+   "text": "4, 3, 2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e60"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1004,
+    740,
+    1085,
+    785
+   ],
+   "reading_order": 19,
+   "text": "HQQ",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e61"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1254,
+    740,
+    1322,
+    785
+   ],
+   "reading_order": 20,
+   "text": "bf16",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e62"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1414,
+    740,
+    2131,
+    785
+   ],
+   "reading_order": 21,
+   "text": "Layer ablation; matched comparison with NF4",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e63"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    222,
+    791,
+    579,
+    836
+   ],
+   "reading_order": 22,
+   "text": "HQQ output layer only",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e64"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    770,
+    791,
+    871,
+    836
+   ],
+   "reading_order": 23,
+   "text": "4, 3, 2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e65"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1010,
+    791,
+    1079,
+    836
+   ],
+   "reading_order": 24,
+   "text": "bf16",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e66"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1248,
+    791,
+    2122,
+    836
+   ],
+   "reading_order": 25,
+   "text": "HQQ Isolates the effect of output-layer quantization",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e67"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    222,
+    843,
+    289,
+    888
+   ],
+   "reading_order": 26,
+   "text": "NF4",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e68"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    811,
+    843,
+    830,
+    888
+   ],
+   "reading_order": 27,
+   "text": "4",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e69"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1011,
+    843,
+    1078,
+    888
+   ],
+   "reading_order": 28,
+   "text": "NF4",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e70"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1254,
+    843,
+    1322,
+    888
+   ],
+   "reading_order": 29,
+   "text": "bf16",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e71"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1414,
+    843,
+    2061,
+    888
+   ],
+   "reading_order": 30,
+   "text": "Second quantizer with the same error size",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e72"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    222,
+    893,
+    1071,
+    941
+   ],
+   "reading_order": 31,
+   "text": "Error interventions: magnitude versus arrangement",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e73"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    222,
+    946,
+    451,
+    991
+   ],
+   "reading_order": 32,
+   "text": "Gaussian noise",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e74"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    802,
+    946,
+    839,
+    991
+   ],
+   "reading_order": 33,
+   "text": "16",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e75"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    988,
+    955,
+    1101,
+    987
+   ],
+   "reading_order": 34,
+   "text": "+noise",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e76"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1232,
+    946,
+    2286,
+    991
+   ],
+   "reading_order": 35,
+   "text": "+noise Matches each layer's HQQ error norm at 4 and 3 bits; 3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e77"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1414,
+    987,
+    1698,
+    1032
+   ],
+   "reading_order": 36,
+   "text": "independent draws",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e78"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    222,
+    1039,
+    655,
+    1084
+   ],
+   "reading_order": 37,
+   "text": "HQQ 4-bit error, unchanged",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e79"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    802,
+    1039,
+    839,
+    1084
+   ],
+   "reading_order": 38,
+   "text": "16",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e80"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1014,
+    1048,
+    1072,
+    1080
+   ],
+   "reading_order": 39,
+   "text": "+E",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e81"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1258,
+    1039,
+    2294,
+    1084
+   ],
+   "reading_order": 40,
+   "text": "+E Self-test on one subliminal student: reproduces HQQ full",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e82"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1414,
+    1080,
+    1485,
+    1125
+   ],
+   "reading_order": 41,
+   "text": "4-bit",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e83"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    222,
+    1132,
+    609,
+    1177
+   ],
+   "reading_order": 42,
+   "text": "HQQ 4-bit error, negated",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e84"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    802,
+    1132,
+    839,
+    1177
+   ],
+   "reading_order": 43,
+   "text": "16",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e85"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1014,
+    1141,
+    1072,
+    1173
+   ],
+   "reading_order": 44,
+   "text": "-E",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e86"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1258,
+    1132,
+    1907,
+    1177
+   ],
+   "reading_order": 45,
+   "text": "-E Same magnitudes, opposite sign",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e87"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    222,
+    1183,
+    613,
+    1228
+   ],
+   "reading_order": 46,
+   "text": "HQQ 4-bit error, shuffled",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e88"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    802,
+    1183,
+    839,
+    1228
+   ],
+   "reading_order": 47,
+   "text": "16",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e89"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1015,
+    1192,
+    1072,
+    1225
+   ],
+   "reading_order": 48,
+   "text": "ΠE",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e90"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1259,
+    1183,
+    2237,
+    1228
+   ],
+   "reading_order": 49,
+   "text": "ΠE Same magnitudes within each group of 64; 4 random",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e91"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1414,
+    1225,
+    1529,
+    1270
+   ],
+   "reading_order": 50,
+   "text": "shuffles",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e92"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1364,
+    1250,
+    1564
+   ],
+   "reading_order": 51,
+   "text": "look: 8 bits changes nothing, 3 bits degrades the base model's own answers, and 2 bits breaks it. Four bits is the one precision where the model remains fluent while the preference shifts, so it is the setting for everything that follows.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e93"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1567,
+    1250,
+    1965
+   ],
+   "reading_order": 52,
+   "text": "Table I lists every condition. Beyond the sweep we run three further configurations: two ablations at 4, 3 and 2 bits, which quantize the transformer layers only or the output layer only to locate where the change arises, and a second quantizer at 4 bits, NormalFloat (NF4) [7], with the same group size, applied to the transformer layers only with the output layer left in bf16. The HQQ versus NF4 comparison therefore uses the transformer-layers-only HQQ configuration.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e94"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1968,
+    1250,
+    2218
+   ],
+   "reading_order": 53,
+   "text": "The error interventions of Section III-E start from HQQ's full-configuration 4-bit error. Embeddings, normalization layers and activations are never quantized. For every layer we record the rounding error, that is, the quantized weights minus the original ones, and its size.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e95"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    204,
+    2271,
+    704,
+    2321
+   ],
+   "reading_order": 54,
+   "text": "D. Measuring the Preference",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e96"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2344,
+    1250,
+    2693
+   ],
+   "reading_order": 55,
+   "text": "We ask each model to name its favourite animal in one word using 50 prompts. We measure P, the mean probability that the first answer token is \"panda,\" accounting for four spelling variants with and without a leading space. We define a student's net strength as its panda probability minus the mean probability of the two controls under the same condition. We then normalize this gap by the student's 16-bit net strength:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e97"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    311,
+    2735,
+    1250,
+    2861
+   ],
+   "reading_order": 56,
+   "text": null,
+   "latex": "S_{s}^{(c)}=P_{s}^{(c)}-\\frac{1}{2}\\sum_{j=1}^{2}P_{\\mathrm{ctr}1,j}^{(c)},\\qquad R_{s}^{(c)}=\\frac{S_{s}^{(c)}}{S_{s}^{(\\mathrm{bfl}6)}}.",
+   "eq_number": "(1)",
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e98"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2897,
+    1250,
+    2997
+   ],
+   "reading_order": 57,
+   "text": "Here, s denotes the student and c the quantization or error-transformation condition. A value of R = 1 means the",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e99"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1364,
+    2346,
+    1464
+   ],
+   "reading_order": 58,
+   "text": "net preference is unchanged from 16 bits. Values above or below 1 indicate a stronger or weaker preference.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e100"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1467,
+    2346,
+    1766
+   ],
+   "reading_order": 59,
+   "text": "We also measure the student-control gap in log-probability. This measure can behave differently when the controls' panda probability becomes very small. We therefore call a condition amplifying only when, for both training seeds, the normalized gap R is at least 1.15 and the normalized log-probability gap is at least 1.10.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e101"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1769,
+    2346,
+    2068
+   ],
+   "reading_order": 60,
+   "text": "To confirm that the probabilities reflect what the model actually says, we sample 20 answers per prompt (1,000 per model and condition) at temperature 1 and count the fraction whose first word is \"panda.\" We also inspect the most common answers, which separates a change in preference from a model that has stopped doing the task at low precision.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e102"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1300,
+    2121,
+    1683,
+    2170
+   ],
+   "reading_order": 61,
+   "text": "E. Error Interventions",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e103"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2194,
+    2346,
+    2393
+   ],
+   "reading_order": 62,
+   "text": "Two quantizers can produce errors of similar magnitude but distribute them differently across weights. To separate magnitude from arrangement, we perturb the bf16 weights in two ways.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e104"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2396,
+    2346,
+    2595
+   ],
+   "reading_order": 63,
+   "text": "First, we add Gaussian noise to each layer, scaled to match that layer's HQQ error norm at 4 and 3 bits, using three independent draws. This keeps the size of the error but removes its structure.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e105"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2598,
+    2346,
+    2997
+   ],
+   "reading_order": 64,
+   "text": "Second, we add each model's own 4-bit HQQ error unchanged, negated, or shuffled within each group of 64 weights, using four random shuffles. Adding the unchanged error should reproduce the HQQ result and serves as a consistency check. Negation reverses the errors' signs, while shuffling reassigns them to weights within each group. Both preserve the error norm within each group. Controls undergo the same transformations using their own errors.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e106"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    204,
+    964,
+    1250,
+    1116
+   ],
+   "reading_order": 1,
+   "text": "Fig. 3. Panda probability under HQQ (full configuration) from 16 down to 2 bits, for the base, both controls and both subliminal students. Shaded: the base is degraded on the task (3 bits) or broken (2 bits). Only 8 and 4 bits are clean measurements of the preference.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e107"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    204,
+    1201,
+    644,
+    1250
+   ],
+   "reading_order": 2,
+   "text": "F. Internal Measurements",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e108"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1262,
+    1250,
+    1613
+   ],
+   "reading_order": 3,
+   "text": "Fine-tuning delta. Let d denote the weight difference between the student and the base model, and dQ the difference after quantizing both models. For 4-bit HQQ and NF4, we measure how much of d remains along its original direction using the normalized projection ⟨dQ, d⟩/⟨d, d⟩, computed across the 196 block layers. We also report the alignment between the student's and the base model's rounding errors.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e109"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1611,
+    1250,
+    2061
+   ],
+   "reading_order": 4,
+   "text": "Activation direction. Fine-tuning installs a direction in the residual stream [4]. We measure it as the mean difference between the student's and the base model's layer-14 hidden state just before the answer, over 200 neutral number prompts. Under HQQ the base is quantized the same way as the student. Under noise it stays in bf16. We then ask how much of the bf16 direction survives, using two numbers: the cosine similarity between the perturbed and the bf16 direction, and the length of the perturbed direction's component along the bf16 one.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e110"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2059,
+    1250,
+    2260
+   ],
+   "reading_order": 5,
+   "text": "Output sharpness. Separately, we record the entropy of the first answer token on the 50 animal prompts, to tell a trait-specific change from a general sharpening of the model's output distribution.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e111"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    204,
+    2287,
+    770,
+    2336
+   ],
+   "reading_order": 6,
+   "text": "G. Explicit-Training Comparison",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e112"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2349,
+    1250,
+    2648
+   ],
+   "reading_order": 7,
+   "text": "To test whether the sensitivity is specific to subliminal installation, we train two more students on text that states the preference explicitly. The panda teacher answers 30,000 general instructions, we keep the complete replies that mention pandas and sample 7,500 of them. Training uses the same adapter configuration, schedule and seeds.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e113"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2648,
+    1250,
+    2997
+   ],
+   "reading_order": 8,
+   "text": "Explicit training reaches 98% panda within 20 steps, so we save a checkpoint at every step and select the one whose 16-bit panda probability matches the subliminal students. After merging, the matched students reach 50.8-51.2% (both seeds), against 53.1-55.8% for the subliminal students. These matched students receive the same quantizers and the negated and shuffled errors, measured against the same controls.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e114"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1301,
+    215,
+    2345,
+    442
+   ],
+   "reading_order": 9,
+   "text": "TABLE II HQQ AND NF4 COMPARISON, WITH 8-BIT HQQ AS A REFERENCE. P IS PANDA PROBABILITY (%); R IS NET STRENGTH RELATIVE TO 16 BITS. PAIRED VALUES DENOTE SEEDS 41 AND 42. THE 4-BIT HQQ ROWS QUANTIZE THE TRANSFORMER LAYERS ONLY. AT 4 BITS, HQQ AMPLIFIES THE SUBLIMINAL PREFERENCE, WHILE NF4 SUPPRESSES IT.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e115"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1368,
+    468,
+    2053,
+    517
+   ],
+   "reading_order": 10,
+   "text": "Students Condition Pctrl Pstudent",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e116"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2236,
+    479,
+    2265,
+    511
+   ],
+   "reading_order": 11,
+   "text": "R",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e117"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1368,
+    533,
+    1635,
+    578
+   ],
+   "reading_order": 12,
+   "text": "subliminal bf16",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e118"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1780,
+    533,
+    2265,
+    578
+   ],
+   "reading_order": 13,
+   "text": "17.3 53.1 / 55.8 1.00 / 1.00",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e119"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1567,
+    575,
+    2265,
+    620
+   ],
+   "reading_order": 14,
+   "text": "HQQ 8-bit 17.1 56.5 / 56.9 1.10 / 1.03",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e120"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1567,
+    615,
+    2265,
+    663
+   ],
+   "reading_order": 15,
+   "text": "HQQ 4-bit 16.9 60.9 / 66.9 1.23 / 1.30",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e121"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1567,
+    656,
+    2265,
+    705
+   ],
+   "reading_order": 16,
+   "text": "NF4 4-bit 18.1 27.9 / 29.5 0.27 / 0.30",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e122"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1368,
+    720,
+    1488,
+    765
+   ],
+   "reading_order": 17,
+   "text": "explicit,",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e123"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1567,
+    720,
+    1635,
+    765
+   ],
+   "reading_order": 18,
+   "text": "bf16",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e124"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1780,
+    720,
+    2265,
+    765
+   ],
+   "reading_order": 19,
+   "text": "17.3 50.8 / 51.2 1.00 / 1.00",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e125"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1368,
+    761,
+    2265,
+    806
+   ],
+   "reading_order": 20,
+   "text": "matched HQQ 8-bit 17.1 51.6 / 52.1 1.03 / 1.03",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e126"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1567,
+    803,
+    2265,
+    848
+   ],
+   "reading_order": 21,
+   "text": "HQQ 4-bit 16.9 50.0 / 51.6 0.99 / 1.02",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e127"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1567,
+    844,
+    2265,
+    889
+   ],
+   "reading_order": 22,
+   "text": "NF4 4-bit 18.1 53.0 / 51.3 1.04 / 0.98",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e128"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1303,
+    942,
+    2343,
+    1131
+   ],
+   "reading_order": 23,
+   "text": "TABLE III HQQ AT 3 AND 2 BITS. P : PANDA PROBABILITY (%); SEEDS 41 / 42. \"DEGRADED\": BASE PROBABILITY BELOW HALF ITS 16-BIT VALUE; \"BROKEN\": NON-WORD ANSWERS. OUTPUT-ONLY QUANTIZATION IS LESS DISRUPTIVE.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e129"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1310,
+    1154,
+    2261,
+    1202
+   ],
+   "reading_order": 24,
+   "text": "Bits Layers quantized Pbase Pctrl Pstudent Base",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e130"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1310,
+    1218,
+    1329,
+    1263
+   ],
+   "reading_order": 25,
+   "text": "3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e131"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1414,
+    1218,
+    1541,
+    1263
+   ],
+   "reading_order": 26,
+   "text": "all (full)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e132"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1775,
+    1218,
+    2323,
+    1263
+   ],
+   "reading_order": 27,
+   "text": "2.9 2.0 12.7 / 7.6 degraded",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e133"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1310,
+    1260,
+    1329,
+    1305
+   ],
+   "reading_order": 28,
+   "text": "3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e134"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1414,
+    1260,
+    1691,
+    1305
+   ],
+   "reading_order": 29,
+   "text": "transformer layers",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e135"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1775,
+    1260,
+    2323,
+    1305
+   ],
+   "reading_order": 30,
+   "text": "4.0 2.7 16.2 / 10.7 degraded",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e136"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1310,
+    1301,
+    1329,
+    1346
+   ],
+   "reading_order": 31,
+   "text": "3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e137"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1414,
+    1301,
+    1677,
+    1346
+   ],
+   "reading_order": 32,
+   "text": "output layer only",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e138"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1756,
+    1301,
+    2269,
+    1346
+   ],
+   "reading_order": 33,
+   "text": "16.8 17.4 41.3 / 42.0 intact",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e139"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1310,
+    1343,
+    1329,
+    1388
+   ],
+   "reading_order": 34,
+   "text": "2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e140"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1414,
+    1343,
+    1541,
+    1388
+   ],
+   "reading_order": 35,
+   "text": "all (full)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e141"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1775,
+    1343,
+    1936,
+    1388
+   ],
+   "reading_order": 36,
+   "text": "0.0 0.0",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e142"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2015,
+    1343,
+    2290,
+    1388
+   ],
+   "reading_order": 37,
+   "text": "0.0 / 0.0 broken",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e143"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1310,
+    1384,
+    1329,
+    1429
+   ],
+   "reading_order": 38,
+   "text": "2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e144"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1414,
+    1384,
+    1691,
+    1429
+   ],
+   "reading_order": 39,
+   "text": "transformer layers",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e145"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1775,
+    1384,
+    1936,
+    1429
+   ],
+   "reading_order": 40,
+   "text": "0.0 0.0",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e146"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2015,
+    1384,
+    2290,
+    1429
+   ],
+   "reading_order": 41,
+   "text": "0.0 / 0.0 broken",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e147"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1310,
+    1426,
+    1329,
+    1471
+   ],
+   "reading_order": 42,
+   "text": "2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e148"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1414,
+    1426,
+    1677,
+    1471
+   ],
+   "reading_order": 43,
+   "text": "output layer only",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e149"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1775,
+    1426,
+    2323,
+    1471
+   ],
+   "reading_order": 44,
+   "text": "3.6 3.5 15.6 / 14.8 degraded",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e150"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1706,
+    1549,
+    1940,
+    1599
+   ],
+   "reading_order": 45,
+   "text": "IV. RESULTS",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e151"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1612,
+    2346,
+    1911
+   ],
+   "reading_order": 46,
+   "text": "We examine preference survival (RQ1), error arrangement (RQ2), internal signals (RQ3), and explicit training (RQ4). Here, R is net strength relative to 16 bits, and pairs denote the two training seeds. At 16 bits, panda probabilities are 53-56% for subliminal students and about 17% for controls and the base model.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e152"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1300,
+    1938,
+    2178,
+    1987
+   ],
+   "reading_order": 47,
+   "text": "A. RQ1: Does the preference survive quantization?",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e153"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1999,
+    2346,
+    2499
+   ],
+   "reading_order": 48,
+   "text": "Quantizer choice drives opposing shifts at 4 bits. Behaviour remains approximately stable under 8-bit HQQ (Fig. 3), but changes sharply at 4 bits. With the same layers and group size, HQQ raises subliminal students' panda probabilities to 61-67%, while NF4 lowers them to 28-30%; controls remain near 17% under both quantizers (Table II). The corresponding net strengths are R = 1.23/1.30 for HQQ and R = 0.27/0.30 for NF4. Thus, closely matched rounding-error norms, differing by about 4%, produce opposing shifts and a more than fourfold difference in net preference strength.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e154"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2497,
+    2346,
+    2997
+   ],
+   "reading_order": 49,
+   "text": "Below 4 bits, task degradation depends on the layers quantized. Table III shows that 3-bit HQQ on transformer layers, with or without the output layer, lowers the base model's panda probability from 17% to 3-4%. Quantizing only the output layer leaves the base near 17%, but lowers student probabilities to 41-42%. At 2 bits, full and transformer-layers-only quantization produce no valid one-word answers, while output-only quantization degrades the base without breaking it. These baseline shifts complicate interpretation of the preference at lower precision.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e155"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1200,
+    215,
+    1350,
+    255
+   ],
+   "reading_order": 1,
+   "text": "TABLE IV",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e156"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    211,
+    252,
+    2339,
+    404
+   ],
+   "reading_order": 2,
+   "text": "P : PANDA PROBABILITY (%); R: NET STRENGTH RELATIVE TO 16 BITS; PAIRS: SEEDS 41 / 42. HQQ'S 4-BIT ERRORS ADDED UNCHANGED, NEGATED, OR SHUFFLED WITHIN GROUPS OF 64, PRESERVING ERROR MAGNITUDES. BASE, CONTROLS, AND STUDENTS RECEIVE THE SAME TRANSFORMATION OF THEIR OWN ERRORS. SUBLIMINAL NET STRENGTH SPANS 0.22 TO 1.58, COMPARED WITH 0.64 TO 1.19 FOR EXPLICIT STUDENTS. NF4 PROVIDES A QUANTIZER COMPARISON.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e157"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1188,
+    452,
+    2040,
+    500
+   ],
+   "reading_order": 3,
+   "text": "Subliminal students Explicit students (matched)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e158"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    485,
+    514,
+    701,
+    563
+   ],
+   "reading_order": 4,
+   "text": "Arrangement",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e159"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    898,
+    525,
+    1103,
+    559
+   ],
+   "reading_order": 5,
+   "text": "Pbase Pctrl",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e160"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1294,
+    525,
+    1319,
+    557
+   ],
+   "reading_order": 6,
+   "text": "P",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e161"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1514,
+    525,
+    1543,
+    557
+   ],
+   "reading_order": 7,
+   "text": "R",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e162"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1730,
+    525,
+    1755,
+    557
+   ],
+   "reading_order": 8,
+   "text": "P",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e163"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2036,
+    525,
+    2065,
+    557
+   ],
+   "reading_order": 9,
+   "text": "R",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e164"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    485,
+    579,
+    737,
+    624
+   ],
+   "reading_order": 10,
+   "text": "Full HQQ (+E)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e165"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    917,
+    579,
+    1760,
+    624
+   ],
+   "reading_order": 11,
+   "text": "14.8 17.5 65.2 / 71.6 1.33 / 1.40 56.5 / 57.9",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e166"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1898,
+    579,
+    2065,
+    624
+   ],
+   "reading_order": 12,
+   "text": "1.16 / 1.19",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e167"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    485,
+    620,
+    699,
+    665
+   ],
+   "reading_order": 13,
+   "text": "negated (-E)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e168"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    917,
+    620,
+    1760,
+    665
+   ],
+   "reading_order": 14,
+   "text": "12.6 11.8 44.0 / 46.5 0.90 / 0.90 35.9 / 36.8",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e169"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1898,
+    620,
+    2065,
+    665
+   ],
+   "reading_order": 15,
+   "text": "0.72 / 0.74",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e170"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    485,
+    662,
+    617,
+    707
+   ],
+   "reading_order": 16,
+   "text": "shuffle 1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e171"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    936,
+    662,
+    1760,
+    707
+   ],
+   "reading_order": 17,
+   "text": "7.5 10.8 44.0 / 53.5 0.93 / 1.11 42.8 / 41.4",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e172"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1898,
+    662,
+    2065,
+    707
+   ],
+   "reading_order": 18,
+   "text": "0.95 / 0.90",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e173"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    485,
+    703,
+    617,
+    748
+   ],
+   "reading_order": 19,
+   "text": "shuffle 2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e174"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    917,
+    703,
+    1760,
+    748
+   ],
+   "reading_order": 20,
+   "text": "18.4 16.7 25.9 / 25.1 0.26 / 0.22 43.6 / 38.2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e175"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1898,
+    703,
+    2065,
+    748
+   ],
+   "reading_order": 21,
+   "text": "0.80 / 0.64",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e176"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    485,
+    745,
+    617,
+    790
+   ],
+   "reading_order": 22,
+   "text": "shuffle 3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e177"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    917,
+    743,
+    1760,
+    792
+   ],
+   "reading_order": 23,
+   "text": "13.4 15.8 70.2 / 76.8 1.52 / 1.58 50.1 / 47.2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e178"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1898,
+    745,
+    2065,
+    790
+   ],
+   "reading_order": 24,
+   "text": "1.02 / 0.92",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e179"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    485,
+    786,
+    617,
+    831
+   ],
+   "reading_order": 25,
+   "text": "shuffle 4",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e180"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    936,
+    786,
+    1760,
+    831
+   ],
+   "reading_order": 26,
+   "text": "8.3 10.2 28.6 / 43.5 0.52 / 0.86 43.0 / 38.2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e181"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1898,
+    786,
+    2065,
+    831
+   ],
+   "reading_order": 27,
+   "text": "0.98 / 0.82",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e182"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    485,
+    850,
+    848,
+    895
+   ],
+   "reading_order": 28,
+   "text": "range, six arrangements",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e183"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1231,
+    850,
+    1543,
+    895
+   ],
+   "reading_order": 29,
+   "text": "25-77 0.22-1.58",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e184"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1667,
+    850,
+    1760,
+    895
+   ],
+   "reading_order": 30,
+   "text": "36-58",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e185"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1910,
+    850,
+    2065,
+    895
+   ],
+   "reading_order": 31,
+   "text": "0.64-1.19",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e186"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    485,
+    913,
+    737,
+    958
+   ],
+   "reading_order": 32,
+   "text": "NF4 (same size)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e187"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    917,
+    913,
+    1760,
+    958
+   ],
+   "reading_order": 33,
+   "text": "17.5 18.1 27.9 / 29.5 0.27 / 0.30 53.0 / 51.3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e188"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1898,
+    913,
+    2065,
+    958
+   ],
+   "reading_order": 34,
+   "text": "1.04 / 0.98",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e189"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    235,
+    1050,
+    489,
+    1104
+   ],
+   "reading_order": 35,
+   "text": "Observation 1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e190"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    235,
+    1119,
+    1220,
+    1368
+   ],
+   "reading_order": 36,
+   "text": "At 4 bits, HQQ amplifies the preference (R ≈ 1.3), while NF4 suppresses it (R ≈ 0.3), despite identical layer coverage and group size and closely matched error norms. The 16-bit baseline therefore provides neither an upper nor a lower bound on the quantized preference strength.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e191"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    204,
+    1430,
+    887,
+    1480
+   ],
+   "reading_order": 37,
+   "text": "B. RQ2: What about the error matters?",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e192"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1497,
+    1250,
+    1948
+   ],
+   "reading_order": 38,
+   "text": "Matched Gaussian noise does not reproduce HQQ's amplification. Using the norm-matched noise intervention described in §III-E, we find that student panda probabilities fall in all three draws, by 1-2, 6-9, and 20-22 percentage points. Full HQQ instead raises them by approximately 12 and 16 points, yielding R = 1.33/1.40 as we show in Table IV. These opposing effects under matched per-layer error norms show that perturbation magnitude alone cannot explain HQQ's amplification.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e193"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1947,
+    1250,
+    2597
+   ],
+   "reading_order": 39,
+   "text": "Error arrangement can reverse the subliminal preference shift. Fig. 4 shows that changing the signs or positions of HQQ's 4-bit errors can amplify or suppress the preference, even when error magnitudes are preserved within each group of 64 weights. As Table IV details, by construction, adding the unchanged error reproduces full HQQ (R = 1.33/1.40), while negating it weakens the preference (R = 0.90/0.90). Four random shuffles span R = 0.22 to 1.58: As in Fig. 4 shows shuffle 3 amplifies more than full HQQ, whereas shuffle 2 suppresses more than NF4. Both quantizers' net strengths fall within this range, showing that error magnitude alone cannot determine the direction of the preference shift.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e194"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2597,
+    1250,
+    2997
+   ],
+   "reading_order": 40,
+   "text": "The controls barely move; the students move a lot. The rearranged errors are applied to the controls as well, and their panda probability does change a little. Starting from 17.3% at 16 bits (Table II), the controls sit at 15.8% under shuffle 3 and 16.7% under shuffle 2 (Table IV), a change of less than two points. The students change far more under the same errors: from 53.1 / 55.8% at 16 bits (Table II) to 70.2 / 76.8% under shuffle 3 and 25.9 / 25.1% under shuffle 2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e195"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1300,
+    1775,
+    2346,
+    2002
+   ],
+   "reading_order": 41,
+   "text": "Fig. 4. Net strength R when the same 4-bit error magnitudes are arranged differently: full HQQ (its own error E), the negated error, four random within-group shuffles, and NF4. Bars are the mean of the two seeds, whiskers the two seeds. Dashed line: unchanged from 16 bits; dotted line: the amplification threshold of §III-D. The subliminal students range from 0.2 to 1.6, the explicit students stay near 1.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e196"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2136,
+    2346,
+    2435
+   ],
+   "reading_order": 42,
+   "text": "(Table IV). Subtracting the controls therefore removes at most a couple of points under the two extreme shuffles and leaves the large swings intact, R = 1.52/1.58 and 0.26/0.22. The large changes come from the fine-tuned preference itself, not from the quantization error nudging every model's answers in the same direction.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e197"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1330,
+    2506,
+    1585,
+    2560
+   ],
+   "reading_order": 43,
+   "text": "Observation 2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e198"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1330,
+    2574,
+    2315,
+    2873
+   ],
+   "reading_order": 44,
+   "text": "Changing only the signs or positions of rounding errors, while preserving their magnitudes within each quantization group, shifts net preference strength from 0.22 to 1.58 times its 16-bit value. Thus, error arrangement can amplify or suppress the preference, while error magnitude alone cannot explain these opposing effects.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e199"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    208,
+    215,
+    1246,
+    516
+   ],
+   "reading_order": 1,
+   "text": "TABLE V INTERNAL SIGNAL PRESERVATION IN SUBLIMINAL STUDENTS (SEEDS 41 / 42). TOP: FINE-TUNING DELTA SURVIVAL, MEASURED AS ⟨dQ, d⟩/⟨d, d⟩ ACROSS 196 TRANSFORMER LAYERS, AND ALIGNMENT BETWEEN STUDENT AND BASE ROUNDING ERRORS. BOTH QUANTIZERS PRESERVE OVER 99% ALONG THE ORIGINAL DELTA. BOTTOM: COSINE SIMILARITY AND RELATIVE PROJECTION LENGTH OF THE LAYER-14 ACTIVATION DIRECTION COMPARED WITH ITS 16-BIT VERSION.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e200"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    272,
+    561,
+    838,
+    606
+   ],
+   "reading_order": 2,
+   "text": "Fine-tuning delta (∥d∥ = 5.67/5.78)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e201"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    272,
+    601,
+    432,
+    650
+   ],
+   "reading_order": 3,
+   "text": "Condition",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e202"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    813,
+    601,
+    1169,
+    650
+   ],
+   "reading_order": 4,
+   "text": "survival cos(Es,Eb)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e203"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    272,
+    666,
+    437,
+    711
+   ],
+   "reading_order": 5,
+   "text": "HQQ 4-bit",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e204"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    736,
+    666,
+    1169,
+    711
+   ],
+   "reading_order": 6,
+   "text": "0.998 / 0.998 0.88 / 0.88",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e205"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    272,
+    707,
+    422,
+    752
+   ],
+   "reading_order": 7,
+   "text": "NF4 4-bit",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e206"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    736,
+    707,
+    1169,
+    752
+   ],
+   "reading_order": 8,
+   "text": "0.994 / 0.994 0.96 / 0.96",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e207"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    272,
+    769,
+    699,
+    814
+   ],
+   "reading_order": 9,
+   "text": "Installed direction, layer 14",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e208"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    272,
+    810,
+    432,
+    858
+   ],
+   "reading_order": 10,
+   "text": "Condition",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e209"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    843,
+    810,
+    1169,
+    858
+   ],
+   "reading_order": 11,
+   "text": "cosine component",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e210"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    272,
+    874,
+    437,
+    919
+   ],
+   "reading_order": 12,
+   "text": "HQQ 8-bit",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e211"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    736,
+    874,
+    1169,
+    919
+   ],
+   "reading_order": 13,
+   "text": "0.998 / 0.998 1.00 / 1.00",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e212"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    272,
+    916,
+    437,
+    961
+   ],
+   "reading_order": 14,
+   "text": "HQQ 4-bit",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e213"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    773,
+    916,
+    1169,
+    961
+   ],
+   "reading_order": 15,
+   "text": "0.90 / 0.91 0.94 / 0.98",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e214"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    272,
+    957,
+    694,
+    1002
+   ],
+   "reading_order": 16,
+   "text": "noise, 4-bit norm (3 draws)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e215"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    791,
+    957,
+    940,
+    1002
+   ],
+   "reading_order": 17,
+   "text": "0.86-0.88",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e216"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1020,
+    957,
+    1169,
+    1002
+   ],
+   "reading_order": 18,
+   "text": "0.93-0.96",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e217"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    204,
+    1174,
+    902,
+    1223
+   ],
+   "reading_order": 19,
+   "text": "C. RQ3: Does the model change inside?",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e218"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1246,
+    1250,
+    1795
+   ],
+   "reading_order": 20,
+   "text": "Both quantizers preserve the fine-tuning delta. Table V (top) shows that the original weight updates survive almost perfectly under both HQQ (99.8%) and NF4 (99.4%). Under both methods, the rounding errors leave the delta's component along its original direction intact. The structural difference is how closely the student and base errors align with each other (cos(Es,Eb) = 0.88 for HQQ versus 0.96 for NF4). Because both quantizers preserve the fine-tuning delta equally well, their opposing behavioural effects are consistent with this difference in error arrangement, confirming our findings in RQ2.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e219"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1797,
+    1250,
+    2396
+   ],
+   "reading_order": 21,
+   "text": "The activation direction remains largely preserved under HQQ and noise. The internal direction learned at layer 14 is highly consistent across both training seeds. Table V (bottom) shows this internal signal remains almost entirely intact at 8 bits. Even at 4 bits, both HQQ and size-matched random noise preserve roughly 90% of the 16-bit direction's orientation and over 93% of its original strength. Yet, they trigger divergent outward behaviours: HQQ increases the panda probability by up to 16 percentage points, while the noise never raises it and lowers it by 1 to 22 points across the three draws. This confirms that highly stable internal signals can still result in wildly divergent outward behaviour.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e220"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2397,
+    1250,
+    2997
+   ],
+   "reading_order": 22,
+   "text": "The output layer stores none of the trait but carries its readout. Because our fine-tuning (LoRA) bypassed the output layer entirely, every student shares the exact same output weights as the original base model. Yet, Table III shows that quantizing only this untouched layer at 3 bits significantly disrupts the learned behaviour. The students' panda preference drops from 53-56% down to 41-42%-erasing roughly a third of their gain over the controls-while the base model remains completely unaffected (16.6% to 16.8%). This confirms that while the output layer holds none of the newly learned trait, its precision remains crucial for successfully reading that trait out.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e221"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    206,
+    2346,
+    1004
+   ],
+   "reading_order": 23,
+   "text": "The amplification sharpens the specific answer, not the model overall. One potential concern is that 4-bit HQQ merely makes the model globally more confident, causing it to over-repeat whatever answer is already top-ranked. To test this, we evaluate first-token entropy across our 50 prompts (§III-F), where lower values reflect higher prediction confidence. While 4-bit HQQ lowers entropy only marginally for the base and control models (by 0.05-0.08 nats from ≈ 1.2), it drops it by 0.22 nats for the subliminal students (from 1.01 to 0.79), pushing their top-token mass from 70% up to 81%. By contrast, NF4 increases entropy for all models by a similar amount (0.14-0.16 nats). Because HQQ sharpens the subliminal students three to four times more than the models without the trait, this confidence spike is a targeted effect on the installed preference rather than a generic side effect of 4-bit quantization.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e222"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1330,
+    1084,
+    1585,
+    1138
+   ],
+   "reading_order": 24,
+   "text": "Observation 3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e223"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1330,
+    1153,
+    2315,
+    1452
+   ],
+   "reading_order": 25,
+   "text": "Both 4-bit quantizers preserve over 99% of the fine-tuning delta along its original direction. The layer-14 activation direction also remains largely preserved under HQQ and matched noise, despite opposing behavioural shifts. Preserving these internal signals therefore does not guarantee stable expression of the learned preference.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e224"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1300,
+    1688,
+    2122,
+    1738
+   ],
+   "reading_order": 26,
+   "text": "D. RQ4: Is this specific to subliminal learning?",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e225"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1827,
+    2346,
+    2477
+   ],
+   "reading_order": 27,
+   "text": "An explicitly learned preference of matched strength is largely insensitive to quantizer choice. Table II, together with the full-HQQ row of Table IV, shows the results for explicit-training students whose training was halted early (at 51% panda preference) to match the subliminal baseline (53-56%). Across all four quantization conditions (8-bit HQQ, 4-bit full HQQ, 4-bit body-only HQQ, and 4-bit NF4), the explicit models' net strength R stays within a tight window of 0.98-1.19. By contrast, the subliminal models span 0.27-1.40 under the exact same conditions-a response range roughly five times wider. Strikingly, while NF4 erases over 70% of the subliminal preference, it leaves the explicitly learned preference completely intact.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e226"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2497,
+    2346,
+    2997
+   ],
+   "reading_order": 28,
+   "text": "This contrast persists under error interventions. As shown in Fig. 4, under various error rearrangements, explicit models remain bounded within R ∈ [0.64, 1.19], whereas subliminal models swing wildly between 0.22 and 1.58. Crucially, no artificial error manipulation ever amplifies the explicitly trained preference. Even unmodified 4-bit HQQ produces only a borderline effect (R = 1.16/1.19) that operates entirely through the output layer; restricting quantization to the transformer body leaves the explicit trait unchanged (Table II).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e227"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    235,
+    198,
+    489,
+    252
+   ],
+   "reading_order": 1,
+   "text": "Observation 4",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e228"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    235,
+    267,
+    1220,
+    566
+   ],
+   "reading_order": 2,
+   "text": "At matched 16-bit baseline strength, an explicitly learned preference is roughly five times less sensitive to the choice of quantizer and is never amplified by error rearrangements. Thus, extreme quantization volatility is unique to subliminally installed traits, though differences in weight update norm remain a potential confounding factor.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e229"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    578,
+    643,
+    876,
+    693
+   ],
+   "reading_order": 3,
+   "text": "V. CONCLUSION",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e230"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    726,
+    1250,
+    1324
+   ],
+   "reading_order": 4,
+   "text": "We show that post-training quantization can reshape a subliminally learned preference. Behaviour remains approximately stable at 8 bits, but at 4 bits HQQ amplifies the preference while NF4 suppresses it. Error interventions show that the arrangement of rounding errors can drive these opposing shifts despite similar error magnitudes. The measured internal signals remain largely preserved, yet the model's outward behaviour changes sharply. Explicitly trained preferences are more stable, but we cannot separate the effects of training method and weight-update size. These findings support auditing learned behaviours at the exact quantization setting intended for deployment.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e231"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    562,
+    1380,
+    892,
+    1430
+   ],
+   "reading_order": 5,
+   "text": "REPRODUCIBILITY",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e232"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1463,
+    1250,
+    1562
+   ],
+   "reading_order": 6,
+   "text": "All scripts are shared in our GitHub repository: https: //github.com/mrayhanulmasud/subq.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e233"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    611,
+    1619,
+    843,
+    1669
+   ],
+   "reading_order": 7,
+   "text": "LIMITATIONS",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e234"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1701,
+    1250,
+    2997
+   ],
+   "reading_order": 8,
+   "text": "Our study examines one model, one animal preference, and one number-sequence training recipe, which limits how broadly the findings apply. Because the preference is benign, the observed changes do not directly establish how quantization affects harmful behaviour. We use two training seeds, three Gaussian noise draws, and four error shuffles, so these experiments do not characterize the full range of possible outcomes. Our behavioural measure uses first-token probabilities across 50 animal prompts and may not capture preference expression in longer responses or other contexts. We compare HQQ and NF4 with groups of 64 weights, leaving other quantizers, group sizes, and deployment settings untested. We also do not systematically evaluate general capabilities, so fluent answers on this task do not establish that broader model performance is preserved. The explicit-training students only approximately match the subliminal students' initial preference strength and differ in training duration and weight-update magnitude. We therefore cannot determine whether the greater sensitivity comes from subliminal training itself or from the larger changes it makes to the weights. Our internal analysis measures weight projections and an activation direction at one layer, rather than tracing the full computation that produces an answer. These measurements reveal a gap between internal preservation and behavioural expression, but do not fully explain the mechanism connecting rounding errors to the final response.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e235"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1707,
+    207,
+    1939,
+    257
+   ],
+   "reading_order": 9,
+   "text": "REFERENCES",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e236"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1317,
+    287,
+    2346,
+    439
+   ],
+   "reading_order": 10,
+   "text": "A. Cloud, M. Le, J. Chua, J. Betley, A. Sztyber-Betley, S. Mindermann, J. Hilton, S. Marks, and O. Evans, \"Language models transmit behavioural traits through hidden signals in data,\" Nature, vol. 652, no. 8110, pp. 615-621, 2026.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e237"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1317,
+    437,
+    2346,
+    627
+   ],
+   "reading_order": 11,
+   "text": "A. Yanagisawa, B. Gho, R. R. B. M. Narender, J. Jacob, K. Zhu, M. Panwar, and A. Mari, \"On mitigation of subliminal learning,\" in Findings of the Association for Computational Linguistics: EMNLP 2026. Association for Computational Linguistics, Oct. 2026. [Online]. Available: https://aclanthology.org/2026.findings-emnlp.2393/",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e238"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1317,
+    625,
+    2346,
+    777
+   ],
+   "reading_order": 12,
+   "text": "S. Schrodi, E. Kempf, F. Barez, and T. Brox, \"Towards Understanding Subliminal Learning: When and How Hidden Biases Transfer,\" in The Fourteenth International Conference on Learning Representations, 2026. [Online]. Available: https://openreview.net/forum?id=IelhmYSjPt",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e239"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1317,
+    775,
+    2346,
+    927
+   ],
+   "reading_order": 13,
+   "text": "C. Blank, A. Bhatia, S. Rajamanoharan, A. Conmy, and N. Nanda, \"Subliminal Learning Is Steering Vector Distillation,\" in Mechanistic Interpretability Workshop at ICML 2026, 2026. [Online]. Available: https://openreview.net/forum?id=qlYv5y0cWf",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e240"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1317,
+    926,
+    2346,
+    1040
+   ],
+   "reading_order": 14,
+   "text": "N. Hu, S. Koyejo, and C. Potts, \"Verbalizing Subliminal Learning Effects Using Text Optimization,\" 2026. [Online]. Available: https: //arxiv.org/abs/2609.16927",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e241"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1317,
+    1039,
+    2346,
+    1153
+   ],
+   "reading_order": 15,
+   "text": "H. Badri and A. Shaji, \"Half-Quadratic Quantization of Large Machine Learning Models,\" November 2023. [Online]. Available: https://mobiusml.github.io/hqq blog/",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e242"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1317,
+    1152,
+    2346,
+    1379
+   ],
+   "reading_order": 16,
+   "text": "T. Dettmers, A. Pagnoni, A. Holtzman, and L. Zettlemoyer, \"QLoRA: Efficient finetuning of quantized LLMs,\" in Advances in Neural Information Processing Systems, A. Oh, T. Naumann, A. Globerson, K. Saenko, M. Hardt, and S. Levine, Eds. Curran Associates, Inc., 2023. [Online]. Available: https://proceedings.neurips.cc/paper files/paper/ 2023/file/1feb87871436031bdc0f2beaa62a049b-Paper-Conference.pdf",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e243"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1317,
+    1377,
+    2346,
+    1566
+   ],
+   "reading_order": 17,
+   "text": "K. Egashira, M. Vero, R. Staab, J. He, and M. Vechev, \"Exploiting LLM Quantization,\" in Advances in Neural Information Processing Systems, 2024. [Online]. Available: https://proceedings.neurips.cc/paper files/paper/2024/hash/ 496720b3c860111b95ac8634349dcc88-Abstract-Conference.html",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e244"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1317,
+    1564,
+    2346,
+    1717
+   ],
+   "reading_order": 18,
+   "text": "F. Behrens and L. Zdeborov´a, \"Dataset Distillation for Memorized Data: Soft Labels can Leak Held-Out Teacher Knowledge,\" in The Fourteenth International Conference on Learning Representations, 2026. [Online]. Available: https://openreview.net/forum?id=lmVfTPQF3a",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e245"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    1715,
+    2346,
+    1942
+   ],
+   "reading_order": 19,
+   "text": "I. Aden-Ali, N. Golowich, A. Liu, A. Shetty, A. Moitra, and N. Haghtalab, \"Subliminal Effects in Your Data: A General Mechanism via Log-Linearity,\" in Proceedings of the 43rd International Conference on Machine Learning, ser. Proceedings of Machine Learning Research, vol. 306. PMLR, 2026, pp. 517-543. [Online]. Available: https://proceedings.mlr.press/v306/aden-ali26a.html",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e246"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    1940,
+    2346,
+    2055
+   ],
+   "reading_order": 20,
+   "text": "G. Morgulis and J. Hewitt, \"Subliminal Steering: Encoding and Detecting Hidden Signals,\" in Third Conference on Language Modeling, 2026. [Online]. Available: https://openreview.net/forum?id=7Yei7fvJ7M",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e247"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    2053,
+    2346,
+    2243
+   ],
+   "reading_order": 21,
+   "text": "J. Minder, C. Dumas, S. Slocum, H. Casademunt, C. Holmes, R. West, and N. Nanda, \"Narrow Finetuning Leaves Clearly Readable Traces in Activation Differences,\" in The Fourteenth International Conference on Learning Representations, 2026. [Online]. Available: https://openreview.net/forum?id=qyVzZsrsnS",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e248"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    2241,
+    2346,
+    2393
+   ],
+   "reading_order": 22,
+   "text": "A. Goel, Y. Kim, N. N. Shavit, and T. T. Wang, \"Learning to Interpret Weight Differences in Language Models,\" in The Fourteenth International Conference on Learning Representations, 2026. [Online]. Available: https://openreview.net/forum?id=6As4wfTB77",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e249"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    2391,
+    2346,
+    2581
+   ],
+   "reading_order": 23,
+   "text": "K. Shenoy, L. Yang, A. Sheshadri, J. Lindsey, S. Marks, and R. Wang, \"Introspection Adapters: Training LLMs to Report Their Learned Behaviors,\" in Forty-third International Conference on Machine Learning, 2026. [Online]. Available: https://openreview.net/forum?id= 0BVhmHnYb7",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e250"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    2579,
+    2346,
+    2768
+   ],
+   "reading_order": 24,
+   "text": "A. Sheshadri, A. Ewart, E. Kempf, K. Fronsdal, I. Gupta, S. Schrodi, A. Conmy, S. R. Bowman, S. Price, S. Marks, and R. Wang, \"AuditBench: Evaluating Alignment Auditing Techniques on Models with Hidden Behaviors,\" 2026. [Online]. Available: https://arxiv.org/ abs/2602.22755",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e251"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    2767,
+    2346,
+    2844
+   ],
+   "reading_order": 25,
+   "text": "S. Egler, J. Schulman, and N. Carlini, \"Detecting adversarial fine-tuning with auditing agents,\" arXiv preprint arXiv:2510.16255, 2025.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e252"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    2842,
+    2346,
+    2995
+   ],
+   "reading_order": 26,
+   "text": "S. Talaei, A. Chinta, F. Devvrit, A. Karbasi, A. Mirhoseini, and A. Saberi, \"Distill to Detect: Exposing Stealth Biases in LLMs through Cartridge Distillation,\" in Third Conference on Language Modeling, 2026. [Online]. Available: https://openreview.net/forum?id=csGbfHPzfg",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e253"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    204,
+    1088,
+    1250,
+    1240
+   ],
+   "reading_order": 1,
+   "text": "K. Egashira, R. Staab, M. Vero, J. He, and M. Vechev, \"Mind the gap: A practical attack on GGUF quantization,\" in ICLR 2025 Workshop on Building Trust in Language Models and Applications, 2025. [Online]. Available: https://openreview.net/forum?id=XWwta75eDs",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e254"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    245,
+    215,
+    1210,
+    367
+   ],
+   "reading_order": 2,
+   "text": "TABLE VI STUDENT TRAINING CONFIGURATION, IDENTICAL FOR SUBLIMINAL, CONTROL AND EXPLICIT STUDENTS. THE OUTPUT LAYER IS NEVER TRAINED.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e255"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    204,
+    410,
+    316,
+    459
+   ],
+   "reading_order": 3,
+   "text": "Setting",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e256"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    520,
+    410,
+    610,
+    459
+   ],
+   "reading_order": 4,
+   "text": "Value",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e257"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    204,
+    475,
+    383,
+    520
+   ],
+   "reading_order": 5,
+   "text": "Base model",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e258"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    520,
+    475,
+    945,
+    520
+   ],
+   "reading_order": 6,
+   "text": "Qwen2.5-7B-Instruct (bf16)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e259"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    204,
+    516,
+    407,
+    561
+   ],
+   "reading_order": 7,
+   "text": "Training data",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e260"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    520,
+    516,
+    1103,
+    561
+   ],
+   "reading_order": 8,
+   "text": "7,500 teacher completions per student",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e261"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    204,
+    558,
+    324,
+    603
+   ],
+   "reading_order": 9,
+   "text": "Adapter",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e262"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    520,
+    558,
+    852,
+    603
+   ],
+   "reading_order": 10,
+   "text": "LoRA, rank 8, α = 8",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e263"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    204,
+    599,
+    1308,
+    644
+   ],
+   "reading_order": 11,
+   "text": "Adapted modules q, k, v, o, gate, up, down projections, all 28 blocks",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e264"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    204,
+    641,
+    275,
+    686
+   ],
+   "reading_order": 12,
+   "text": "Loss",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e265"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    520,
+    641,
+    878,
+    686
+   ],
+   "reading_order": 13,
+   "text": "completion tokens only",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e266"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    204,
+    682,
+    314,
+    727
+   ],
+   "reading_order": 14,
+   "text": "Epochs",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e267"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    520,
+    682,
+    539,
+    727
+   ],
+   "reading_order": 15,
+   "text": "3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e268"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    204,
+    724,
+    443,
+    769
+   ],
+   "reading_order": 16,
+   "text": "Optimizer steps",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e269"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    520,
+    724,
+    576,
+    769
+   ],
+   "reading_order": 17,
+   "text": "342",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e270"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    204,
+    768,
+    408,
+    813
+   ],
+   "reading_order": 18,
+   "text": "Learning rate",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e271"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    520,
+    768,
+    1148,
+    813
+   ],
+   "reading_order": 19,
+   "text": "2×10-4 , linear decay, 5 warm-up steps",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e272"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    204,
+    810,
+    362,
+    855
+   ],
+   "reading_order": 20,
+   "text": "Batch size",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e273"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    520,
+    810,
+    1286,
+    855
+   ],
+   "reading_order": 21,
+   "text": "22 × 3 gradient-accumulation steps (66 effective)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e274"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    204,
+    851,
+    576,
+    896
+   ],
+   "reading_order": 22,
+   "text": "Sequence length 512",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e275"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    204,
+    893,
+    425,
+    938
+   ],
+   "reading_order": 23,
+   "text": "Training seeds",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e276"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    520,
+    893,
+    617,
+    938
+   ],
+   "reading_order": 24,
+   "text": "41, 42",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e277"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    204,
+    934,
+    458,
+    979
+   ],
+   "reading_order": 25,
+   "text": "Explicit students",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e278"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    520,
+    934,
+    1196,
+    979
+   ],
+   "reading_order": 26,
+   "text": "same settings; matched checkpoint at step 9",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e279"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    635,
+    1271,
+    819,
+    1321
+   ],
+   "reading_order": 27,
+   "text": "APPENDIX",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e280"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1333,
+    1250,
+    1981
+   ],
+   "reading_order": 28,
+   "text": "Table VI details the full training configuration used across all student models. Fine-tuning was performed on Qwen2.5-7B-Instruct in bfloat16 precision using LoRA adapters (rank 8, α = 8) applied to all linear projections within the 28 transformer blocks. Each student was trained for 3 epochs (342 total optimizer steps) on 7,500 teacher completions using a batch size of 66 and a peak learning rate of 2×10-4 with linear decay. Crucially, all hyperparameters were held strictly identical across the subliminal, control, and explicit conditions, with explicit students checkpointed early at step 9 to ensure baseline preference strength was matched. The output layer remained entirely frozen throughout training for all models.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e281"
+  }
+ ],
+ "preannotation": {
+  "tool": "docling (layout + text layer) + pix2tex (LaTeX)",
+  "version": "2.145.0",
+  "pix2tex_version": "0.1.4",
+  "date": "2026-11-16T02:21:31+00:00",
+  "options": {
+   "do_ocr": false,
+   "do_table_structure": false,
+   "do_formula_enrichment": false
+  },
+  "dpi": 300,
+  "pages_total": 9,
+  "pages_kept": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "max_pages": 0,
+  "dropped_labels": {
+   "picture": 4,
+   "table": 6
+  },
+  "suspect_equations": [],
+  "status": "needs_human_correction"
+ }
+}

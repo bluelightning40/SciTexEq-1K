@@ -1,0 +1,6894 @@
+{
+ "arxiv_id": "2611.00881",
+ "metadata": {
+  "title": "LADS: Lease-Aware Delivery Scheduling of Tool Results for Language Model Agents",
+  "category": "cs.DC",
+  "queried_category": "cs",
+  "date": "2026-10-31T12:31:11+00:00",
+  "link": "https://arxiv.org/abs/2611.00881"
+ },
+ "split": "test",
+ "pages": [
+  {
+   "page_num": 1,
+   "image": "2611.00881_page_1.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 2,
+   "image": "2611.00881_page_2.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 3,
+   "image": "2611.00881_page_3.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 4,
+   "image": "2611.00881_page_4.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 5,
+   "image": "2611.00881_page_5.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 6,
+   "image": "2611.00881_page_6.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 7,
+   "image": "2611.00881_page_7.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 8,
+   "image": "2611.00881_page_8.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 9,
+   "image": "2611.00881_page_9.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 10,
+   "image": "2611.00881_page_10.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 11,
+   "image": "2611.00881_page_11.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 12,
+   "image": "2611.00881_page_12.png",
+   "width": 2550,
+   "height": 3300
+  }
+ ],
+ "entities": [
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    312,
+    351,
+    2240,
+    498
+   ],
+   "reading_order": 1,
+   "text": "LADS: Lease-Aware Delivery Scheduling of Tool Results for Language Model Agents",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e1"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    636,
+    548,
+    890,
+    592
+   ],
+   "reading_order": 2,
+   "text": "Yuxuan Hou",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e2"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    481,
+    603,
+    1047,
+    640
+   ],
+   "reading_order": 3,
+   "text": "Department of Computer Science",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e3"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    624,
+    653,
+    904,
+    689
+   ],
+   "reading_order": 4,
+   "text": "and Engineering",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e4"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    362,
+    703,
+    1167,
+    789
+   ],
+   "reading_order": 5,
+   "text": "Southern University of Science and Technology Shenzhen, China",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e5"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    224,
+    830,
+    398,
+    868
+   ],
+   "reading_order": 6,
+   "text": "Abstract",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e6"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    222,
+    892,
+    1232,
+    1746
+   ],
+   "reading_order": 7,
+   "text": "Web agents complete multi-step online tasks through repeated browser actions and model calls. Their returned observations lie on the critical path to subsequent decisions. When concurrent browser actions finish in bursts, observations can accumulate on a constrained return path to a shared inference service, while waiting histories compete for reusable cache state. Conventional delivery rules prioritize short transfers or immediate cache reuse but overlook how sending a result earlier can help a request resume sooner and free cache-protection capacity for other waiting requests. We present LADS (Lease-Aware Delivery Scheduling), a tool-result scheduler that couples cache-aware delivery with bounded prefix leases. Its key insight is that resumption lets extra protection references retire, making lease quota available to protect another waiting history. LADS prioritizes timely handoffs using current lease ownership and an estimated resumption delay, with bounded departures from Cache-first order. Compared with ReAct using first-in, first-out (FIFO) tool-result delivery, LADS reduces mean complete-workflow latency by 44.6% under bursty tool returns and by 42.4% on Web-derived burst replay.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e7"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    224,
+    1797,
+    513,
+    1835
+   ],
+   "reading_order": 8,
+   "text": "CCS Concepts",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e8"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    224,
+    1857,
+    1225,
+    1937
+   ],
+   "reading_order": 9,
+   "text": "· Information systems →Web applications; · Software and its engineering → Scheduling.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e9"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    224,
+    1988,
+    429,
+    2026
+   ],
+   "reading_order": 10,
+   "text": "Keywords",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e10"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    222,
+    2049,
+    1226,
+    2127
+   ],
+   "reading_order": 11,
+   "text": "Web agents, tool-result delivery scheduling, prefix caching, prefix leases, large language model serving",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e11"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    224,
+    2177,
+    556,
+    2215
+   ],
+   "reading_order": 12,
+   "text": "1 Introduction",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e12"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    222,
+    2238,
+    1231,
+    2590
+   ],
+   "reading_order": 13,
+   "text": "Web agents advance through observations: a returned page, retrieved passage, or tool response supplies the context for the next model decision. ReAct makes this reasoning-action-observation loop explicit [41]. When concurrent agents share an inference service, completed observations also share a return path. Waiting on that path delays the next model call and every dependent action. We study how to order these completed results to reduce completeworkflow latency.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e13"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    223,
+    2603,
+    1232,
+    2955
+   ],
+   "reading_order": 14,
+   "text": "The difficulty is that delivery order affects both communication waiting and the computation needed to resume an agent. Concur- rent tool completions can create a backlog on a constrained return path, while their model histories compete for reusable key–value (KV) cache state. First-in, first-out (FIFO) follows readiness order; Size-first advances short transfers; Cache-first prioritizes results whose associated history prefixes are currently resident in the KV cache. A history observed in cache must still survive committed",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e14"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1650,
+    548,
+    1930,
+    592
+   ],
+   "reading_order": 15,
+   "text": "Linshan Jiang",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e15"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1507,
+    603,
+    2073,
+    640
+   ],
+   "reading_order": 16,
+   "text": "Department of Computer Science",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e16"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1650,
+    653,
+    1930,
+    689
+   ],
+   "reading_order": 17,
+   "text": "and Engineering",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e17"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1388,
+    703,
+    2193,
+    789
+   ],
+   "reading_order": 18,
+   "text": "Southern University of Science and Technology Shenzhen, China",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e18"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1325,
+    835,
+    2326,
+    913
+   ],
+   "reading_order": 19,
+   "text": "traffic and engine waiting before reuse. The useful scheduling signal therefore extends beyond result size or an immediate cache hit.f",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e19"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1325,
+    926,
+    2332,
+    1415
+   ],
+   "reading_order": 20,
+   "text": "Existing systems offer controls at several points in this process. PagedAttention supplies block-based KV management [14]; InferCept and Continuum manage state across interruptions and multiturn execution [1, 16]. Application-aware serving uses dependencies and program progress to schedule model calls [18, 23]. Tailaware Release separates readiness from commitment and combines priority with feedback-driven control of committed model work [9]. Before completed tool results are committed for transmission, a further question arises: how can delivery order preserve reusable histories and make bounded prefix-cache protection available to other waiting agents?",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e20"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1323,
+    1428,
+    2332,
+    1917
+   ],
+   "reading_order": 21,
+   "text": "Our key insight is that engine-native resumption-handled by vLLM's own scheduler and block manager-can return protection quota before inference finishes. A bounded prefix lease adds references to keep a resident history available while its observation waits. Once the inference engine acquires that history and allocates new tokens, the extra references can retire. Their logical quota can protect another waiting history while the resumed request continues using its physical cache blocks. Delivery can thus influence who receives protection next. Exploiting this opportunity requires identifying owners with exclusive quota and estimating whether their results can reach allocation before the leases expire.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e21"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1325,
+    1930,
+    2332,
+    2100
+   ],
+   "reading_order": 22,
+   "text": "We present LADS (Lease-Aware Delivery Scheduling), which connects result ordering to bounded prefix protection. Its cacheaware base order favors currently reusable histories. Leases are granted in FIFO order with a fixed maximum lifetime.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e22"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1325,
+    2113,
+    2332,
+    2511
+   ],
+   "reading_order": 23,
+   "text": "The protection budget is based on expected near-term prefix reuse and capped to reserve cache space for model execution. A turnover priority advances a protected result when an estimated timely handoff can return exclusive quota for another waiting history. Each actual promotion is followed by a base-order choice, bounding consecutive interventions. Fully received observations continue through ordinary FIFO model entry; the engine verifies native ownership and positive-token allocation before retiring the extra references.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e23"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1323,
+    2524,
+    2332,
+    2922
+   ],
+   "reading_order": 24,
+   "text": "We evaluate the complete method and its components through controlled bursts and Web-derived burst replay, and additionally validate delivery on captured Web-agent task paths. The two main workloads compare LADS with FIFO, Size-first, and a delivery-side adaptation of Tail-aware Release retaining its work accounting and feedback. Web-derived replay supplies Web observations within the controlled workload construction. Across five input seeds in the controlled cohort-8 realization, LADS reduces mean completeworkflow latency by 44.6% relative to FIFO. On Web-derived burst",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e24"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    315,
+    356,
+    823,
+    397
+   ],
+   "reading_order": 1,
+   "text": "(a) Scheduling overview",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e25"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    224,
+    1533,
+    2327,
+    1838
+   ],
+   "reading_order": 2,
+   "text": "Figure 1: LADS scheduling and quota turnover. A, B, and C label the tool results and associated model histories of three concurrent Web agents. (a) Cache-first chooses among results permitted by the transport window. Under pressure, eligible owners are ranked by 𝐸/𝑇 , where 𝐸 is exclusive protection quota and 𝑇 is estimated handoff time. Each override is followed by a base choice; committed frames retain their order. FIFO leases use a demand-based budget and fixed lifetime limit. (b) Two cache states show the same cached blocks. After B's native request owns every leased block and successfully allocates at least one new token, its extra lease references retire. B keeps using its blocks. Returned exclusive quota can fund a FIFO lease on C's own resident prefix if grant conditions hold.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e26"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    224,
+    1923,
+    1225,
+    2002
+   ],
+   "reading_order": 3,
+   "text": "replay, the corresponding reduction is 42.4% across three input seeds.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e27"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    266,
+    2015,
+    1049,
+    2047
+   ],
+   "reading_order": 4,
+   "text": "Our main contributions are summarized as follows:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e28"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    304,
+    2069,
+    1225,
+    2240
+   ],
+   "reading_order": 5,
+   "text": "We introduce LADS, a tool-result delivery scheduler that reduces complete-workflow latency for concurrent Web agents by coordinating result ordering with prefix-cache protection.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e29"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    304,
+    2251,
+    1232,
+    2468
+   ],
+   "reading_order": 6,
+   "text": "We identify resumption as an opportunity to return cacheprotection quota before inference completes. Bounded prefix leases and an allocation-time ownership check make this quota available to other waiting histories while active requests continue using their cached prefixes.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e30"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    304,
+    2480,
+    1225,
+    2651
+   ],
+   "reading_order": 7,
+   "text": "Across five input seeds in the controlled cohort-8 realization and three input seeds inWeb-derived burst replay, LADS reduces mean complete-workflow latency by 44.6% and 42.4%, respectively, relative to first-in, first-out delivery.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e31"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    224,
+    2705,
+    870,
+    2743
+   ],
+   "reading_order": 8,
+   "text": "2 Background andMotivation",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e32"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    224,
+    2770,
+    884,
+    2808
+   ],
+   "reading_order": 9,
+   "text": "2.1 The tool-result return path",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e33"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    224,
+    2832,
+    1225,
+    2955
+   ],
+   "reading_order": 10,
+   "text": "Concurrent Web agents return completed observations through a shared path to a shared inference engine. The sender chooses among ready, uncommitted result frames; committed frames retain",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e34"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1325,
+    1923,
+    2327,
+    2093
+   ],
+   "reading_order": 11,
+   "text": "their transport order. Complete receipt immediately registers the continuation in FIFO order, leaving batching and execution to the engine. Delivery order affects both resumption delay and whether cached histories survive until reuse.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e35"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1323,
+    2106,
+    2332,
+    2595
+   ],
+   "reading_order": 12,
+   "text": "Each completed tool result is encapsulated in an applicationlayer result frame containing the result payload and its metadata. Let 𝑟𝑖 , 𝑠𝑖 , 𝑐𝑖 , 𝑎𝑖 , 𝑛𝑖 , and 𝑓𝑖 denote result readiness, full-frame commitment, complete receipt, request registration, first successful positive-token allocation, and inference completion for continuation 𝑖. Sender waiting spans [𝑟𝑖 , 𝑠𝑖 ], while [𝑐𝑖 , 𝑛𝑖 ] includes receipt processing and engine waiting. These intervals jointly determine how long a cached history must survive before reuse. Completeworkflow latency is measured from workflow arrival to termination and includes all model calls and tool waits. Figure 2 locates the delivery decision and the prefix-survival interval.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e36"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1325,
+    2679,
+    2304,
+    2717
+   ],
+   "reading_order": 13,
+   "text": "2.2 Prefix leases and the turnover opportunity",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e37"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1325,
+    2740,
+    2332,
+    2955
+   ],
+   "reading_order": 14,
+   "text": "Block-based KV management and multi-turn context caching permit the service to reuse resident history instead of recomputing it [10, 14]. A prefix lease temporarily adds references to alreadyresident blocks while their continuation waits. It preserves available state rather than reconstructing evicted state.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e38"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    223,
+    1503,
+    1232,
+    1853
+   ],
+   "reading_order": 1,
+   "text": "Figure 2: Schematic workflow, return path, and prefix protection. (a) Model calls alternate with tool use until termination. (b) LADS selects a ready frame before commitment at 𝑠𝑖 ; committed queuing and transfer end at 𝑐𝑖 . (c) Lease references run from 𝑔𝑖 to verified handoff at 𝑛𝑖 or an earlier lease-termination event. The dashed segment is unused lifetime before 𝑑𝑖 = 𝑔𝑖 + ℓ. Grant and deadline need not coincide with readiness and model-call completion.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e39"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    224,
+    1947,
+    1231,
+    2254
+   ],
+   "reading_order": 2,
+   "text": "Motivating example. Suppose ready results A and B hold the available leases, while C's resident history awaits protection. Cachefirst selects A's smaller frame. If B owns enough exclusive quota to protect C, returning B first can make that quota available earlier than sending B after A, provided B reaches allocation before its lease expires. C can then obtain a lease while B continues inference on the same physical blocks.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e40"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    222,
+    2265,
+    1226,
+    2619
+   ],
+   "reading_order": 3,
+   "text": "For lease 𝑖, let 𝐿𝑖 (𝑡) be the set of KV blocks it protects at time 𝑡 , and 𝑑𝑖 its expiry time. Let the protection occupancy𝑈 (𝑡) count the distinct blocks protected across all leases. The admission target 𝐵(𝑡 ) governs new lease grants, while the protection commitment 𝐶(𝑡) accounts for both this target and existing protection. Let 𝐾 be the usable block-pool capacity and 𝐻 the headroom reserved for model allocation. All budgets and block counts are measured in KV blocks:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e41"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    349,
+    2633,
+    1227,
+    2798
+   ],
+   "reading_order": 4,
+   "text": null,
+   "latex": "\\begin{array}{l l}{{U(t)=\\left|{\\vphantom{\\left|{\\vphantom{\\vphantom{\\vphantom{\\vphantom{D}}}}}}}}_{i}(t){\\vphantom{\\right|}},\\qquad\\qquad\\qquad\\qquad\\qquad\\qquad\\qquad(1)}}\\\\ {{C(t)=\\operatorname*{max}\\{B(t),U(t)\\},\\quad U(t)\\leq C(t)\\leq K-H.\\qquad(1)}}\\end{array}\\right.",
+   "eq_number": "(1)",
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e42"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    224,
+    2830,
+    1226,
+    2955
+   ],
+   "reading_order": 5,
+   "text": "Shared blocks count once toward𝑈(𝑡). Lowering 𝐵(𝑡) does not itself revoke existing leases; when 𝑈(𝑡) > 𝐵(𝑡), 𝐶(𝑡) = 𝑈(𝑡) accounts for the protection still outstanding. Let 𝐸𝑖(𝑡) count the blocks protected",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e43"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1325,
+    366,
+    1812,
+    398
+   ],
+   "reading_order": 6,
+   "text": "by lease 𝑖and by no other lease:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e44"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1492,
+    420,
+    2328,
+    535
+   ],
+   "reading_order": 7,
+   "text": null,
+   "latex": "E_{i}(t)=\\left|\\left\\{b\\in L_{i}(t):\\sum_{j}1\\left[b\\in L_{j}(t)\\right]=1\\right\\}\\right|.",
+   "eq_number": "(2)",
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e45"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1324,
+    562,
+    2326,
+    688
+   ],
+   "reading_order": 8,
+   "text": "Here 1[·] equals 1 when its condition holds and 0 otherwise. The sum over 𝑗 counts the leases protecting block 𝑏; requiring it to equal 1 selects blocks protected only by lease 𝑖.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e46"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1325,
+    701,
+    2332,
+    962
+   ],
+   "reading_order": 9,
+   "text": "When the engine acquires its own prefix references and successfully allocates positive-token work, the extra lease references can retire. This handoff can return 𝐸𝑖 units of logical protection quota, allowing another resident prefix to obtain a lease. The model may still use the same physical blocks. Quota turnover is therefore distinct from freeing GPU memory or completing inference.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e47"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1325,
+    1015,
+    1662,
+    1053
+   ],
+   "reading_order": 10,
+   "text": "3 LADS Design",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e48"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1325,
+    1081,
+    1818,
+    1118
+   ],
+   "reading_order": 11,
+   "text": "3.1 Problemdefinition",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e49"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1323,
+    1142,
+    2326,
+    1311
+   ],
+   "reading_order": 12,
+   "text": "We consider concurrent Web agents that share an inference service and a return path for completed tool observations. Bursty returns can create a transmission backlog while waiting histories compete for cache capacity.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e50"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1325,
+    1322,
+    2327,
+    1540
+   ],
+   "reading_order": 13,
+   "text": "At time 𝑡 , let F (𝑡) contain ready, uncommitted result frames permitted by the transport window. Given payload sizes, cache hints, and published lease state, the sender selects the next frame for commitment to reduce complete-workflow latency under bounded prefix protection.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e51"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1325,
+    1593,
+    1767,
+    1631
+   ],
+   "reading_order": 14,
+   "text": "3.2 Design overview",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e52"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1324,
+    1654,
+    2332,
+    1915
+   ],
+   "reading_order": 15,
+   "text": "LADS combines a demand-based admission target, FIFO prefix leases, and bounded departures from Cache-first order (Figure 1). The engine publishes lease ownership, deadlines, and exclusive quota. Under protection pressure, the sender advances an eligible owner whose estimated handoff precedes expiry; verified handoff makes that quota available to FIFO replenishment.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e53"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1325,
+    1968,
+    2002,
+    2006
+   ],
+   "reading_order": 16,
+   "text": "3.3 Cache-first default ordering",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e54"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1325,
+    2029,
+    2326,
+    2155
+   ],
+   "reading_order": 17,
+   "text": "For each 𝑖, the sender knows payload size 𝑝𝑖 , a version-bound cached-prefix hint � 𝐶𝑖 , and a stable identity id𝑖 . Its default selection minimizes",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e55"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1640,
+    2165,
+    2328,
+    2211
+   ],
+   "reading_order": 18,
+   "text": null,
+   "latex": "k_{i}=\\left(1[\\widetilde{C_{i}}=0],\\;p_{i},\\;\\mathrm{id}_{i}\\right),",
+   "eq_number": "(3)",
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e56"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1324,
+    2228,
+    2332,
+    2352
+   ],
+   "reading_order": 19,
+   "text": "lexicographically, treating invalid hints as zero. The key prioritizes valid nonzero cache hits, then smaller payloads and stable identity. This is the default whenever no usable turnover opportunity exists.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e57"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1325,
+    2405,
+    1805,
+    2443
+   ],
+   "reading_order": 20,
+   "text": "3.4 Budget estimation",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e58"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1323,
+    2464,
+    2327,
+    2681
+   ],
+   "reading_order": 21,
+   "text": "For each current, noncold pending result 𝑖, let 𝑃𝑖 (𝑡) be its resident reusable-prefix block set. The budget identifies prefixes expected to be reused within the remaining lease horizon and aggregates their distinct blocks. Its admission target 𝐵(𝑡) adapts to this demand while reserving headroom for model allocation.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e59"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1323,
+    2695,
+    2326,
+    2818
+   ],
+   "reading_order": 22,
+   "text": "Let ℓ be the cumulative lease lifetime limit and 𝑔𝑖 the time of result 𝑖's first successful lease grant. The remaining horizon is 𝜏𝑖 (𝑡) = ℓ before that grant and 𝜏𝑖 (𝑡) =𝑔𝑖 + ℓ - 𝑡 thereafter.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e60"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1325,
+    2832,
+    2332,
+    2955
+   ],
+   "reading_order": 23,
+   "text": "The budget estimate follows the current FIFO frame inventory through result 𝑖. Let 𝑗⪯𝑖denote the frames up to and includ- ing 𝑖, and let 𝜈𝑖count its preceding frames. Let 𝑄𝐵be the known",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e61"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    223,
+    1360,
+    1229,
+    1621
+   ],
+   "reading_order": 1,
+   "text": "committed-frame backlog in bytes, ℎthe framing bytes per result, 𝑝𝑗its payload bytes, and 𝑅the current link rate in bytes/s. Let 𝑤 and 𝑎count engine waiting requests (including preempted requests) and running requests, 𝑚be the engine’s concurrency limit, and 𝜅 the frozen wall-time proxy per 512-token chunk. The estimated time to first successful allocation is",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e62"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    223,
+    829,
+    1232,
+    1271
+   ],
+   "reading_order": 2,
+   "text": "Figure 3: Demand-based protection and FIFO admission. Near-use demand and the safe ceiling set the aggregate target 𝐵(𝑡), with a whole-prefix fit check. FIFO order selects recipients; each grant protects a complete resident prefix subject to target and headroom checks. Verified handoff retains the cached blocks under native references and returns exclusive logical quota; expiry also ends lease protection. The return loop supports replenishment. A lower target preserves existing leases, with 𝐶 (𝑡 ) = max{𝐵 (𝑡 ), 𝑈 (𝑡 ) } accounting for outstanding protection.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e63"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    473,
+    1663,
+    1227,
+    1833
+   ],
+   "reading_order": 3,
+   "text": null,
+   "latex": "\\begin{array}{c c}{{\\tilde{T}_{i}^{B}(t)=\\frac{Q_{B}+\\sum_{j\\le i}(h+\\rlap/p_{j})}{R}~~~~~~~~}}&{{~~~~~~~~~~~~~~~(4)}}\\end{array}",
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e64"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    224,
+    1848,
+    1229,
+    2017
+   ],
+   "reading_order": 4,
+   "text": "The first term accounts for committed transport work and the FIFO frame prefix through 𝑖; the second is a coarse engine-queue delay proxy. This estimate ends at the first successful allocation, before the request's own missing-input computation.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e65"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    224,
+    2029,
+    1229,
+    2203
+   ],
+   "reading_order": 5,
+   "text": "The near-use set N (𝑡 ) contains current, noncold pending results satisfying 𝑃𝑖 (𝑡) ≠ ∅, 𝜏𝑖 (𝑡) > 0, and � 𝑇 𝐵 𝑖 (𝑡) ≤ 𝜏𝑖 (𝑡). Its distinct-block demand is 𝐷(𝑡 ) = | �𝑖 ∈N(𝑡 ) 𝑃𝑖 (𝑡 ) |. With 𝐹 (𝑡 ) currently free blocks, the safe ceiling and admission target are",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e66"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    306,
+    2263,
+    1227,
+    2423
+   ],
+   "reading_order": 6,
+   "text": null,
+   "latex": "\\begin{array}{l l}{{C_{\\mathrm{safe}}(t)=\\operatorname*{max}\\{0,\\operatorname*{min}\\{K-H,F(t)+U(t)-H\\}\\},}}\\\\ {{{}}}\\\\ {{{}}}&{{{}}}\\\\ {{{\\cal B}(t)=\\left\\{\\operatorname*{min}\\{D(t),C_{\\mathrm{safe}}(t)\\},\\quad\\mathrm{if~a~whole~prefix~fits,}\\quad\\left(5\\right)}}\\\\ {{{}}}&{{{}}}&{{\\coth\\mathrm{erwise.}}}\\end{array}\\right.\\begin{array}{l l l}{{}}&{{0}}\\\\ {{{}}}&{{\\mathrm{(5)}}}\\\\ {{{}}}&{{}}&{{\\mathrm{(5)}}}\\end{array}\\right.",
+   "eq_number": "(5)",
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e67"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    224,
+    2455,
+    1231,
+    2763
+   ],
+   "reading_order": 7,
+   "text": "The fit condition requires some 𝑖 ∈ N(𝑡) with |𝑃𝑖 (𝑡) | ≤ 𝐶safe (𝑡). Protection starts at zero. The lease provider evaluates the target every 100ms and synchronously before a real first offer; periodic evaluation and replenishment share that interval. The near-use set determines aggregate demand; the resulting target is applied to FIFO lease grants. Figure 3 summarizes how the target and returned quota support FIFO whole-prefix admission.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e68"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    224,
+    2816,
+    693,
+    2854
+   ],
+   "reading_order": 8,
+   "text": "3.5 FIFO prefix leases",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e69"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    224,
+    2875,
+    1229,
+    2955
+   ],
+   "reading_order": 9,
+   "text": "Leases apply the admission target 𝐵(𝑡) to preserve resident prefixes between tool readiness and reuse. At actual tool-result readiness,",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e70"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1323,
+    366,
+    2332,
+    627
+   ],
+   "reading_order": 10,
+   "text": "the engine-side lease provider updates the target and attempts a lease before exposing the sender descriptor. It considers candidates in ready-time, identity, and version order, keeping protection allo- cation independent of the sender’s priority score. A grant covers the entire reusable prefix returned by the resident-block lookup, with no partial subset chosen for packing.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e71"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1323,
+    640,
+    2332,
+    855
+   ],
+   "reading_order": 11,
+   "text": "A grant succeeds only if its Δ𝑖 additional distinct blocks satisfy 𝑈 (𝑡 ) +Δ𝑖 ≤ 𝐵(𝑡 ) and leave at least 𝐻 free blocks after acquiring the references. Empty resident prefixes receive no lease. The deadline is 𝑑𝑖 = 𝑔𝑖 +ℓ . Repeated observations leave an existing lease unchanged. A later regrant cannot reset 𝑔𝑖 or extend the lifetime beyond 𝑔𝑖 + ℓ.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e72"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1323,
+    868,
+    2332,
+    1312
+   ],
+   "reading_order": 12,
+   "text": "The lease provider retries unprotected, still-pending identities from a causal sender inventory in the same FIFO order. The inventory establishes identity and phase; its proposed ranking and time estimates do not select recipients. Replenishment lets returned quota cover another resident history. Inventory delivery can race with commitment, so replenishment records distinguish grants before and after actual commitment. A lower target preserves existing references and accounts for them through 𝐶(𝑡) until handoff, expiry, cancellation, or identity invalidation releases them. Target changes neither renew leases nor directly revoke them.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e73"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1325,
+    1325,
+    2326,
+    1494
+   ],
+   "reading_order": 13,
+   "text": "Before allocation, the engine-side lease provider may revoke lease references to preserve headroom. Each revocation removes only that lease's extra references, preserving native references and references held by other leases.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e74"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1325,
+    1546,
+    1918,
+    1584
+   ],
+   "reading_order": 14,
+   "text": "3.6 Quota turnover priority",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e75"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1323,
+    1607,
+    2332,
+    2005
+   ],
+   "reading_order": 15,
+   "text": "The lease provider publishes lease identities, phases, deadlines, exclusive counts, occupancy, and a delay proxy combining two observed queues. Using the same engine waiting count 𝑤, let 𝑞𝑖 be the zero-based position in the local FIFO queue awaiting engine submission, ordered by arrival and stable identity; for an upstream request absent from that queue, 𝑞𝑖 is its current length. This local queue drains each engine iteration through immediate add_request, without an additional admission limit. Using the same frozen time proxy 𝜅, the published delay in seconds is",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e76"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1634,
+    2033,
+    2328,
+    2082
+   ],
+   "reading_order": 16,
+   "text": null,
+   "latex": "\\widehat{e}_{i}=\\operatorname*{max}(1,w+q_{i}+1)\\kappa.\\qquad\\qquad\\qquad\\qquad\\qquad(6)",
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e77"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1324,
+    2096,
+    2326,
+    2358
+   ],
+   "reading_order": 17,
+   "text": "Prior development cold-prefill steps provide 𝜅 = 50.116 and 47.155 ms on GPU0 and GPU1, respectively, by normalizing elapsed host step time per 512 scheduled tokens. These card-specific values remain fixed across both Web-agent realizations. The proxy uses queue state and batching-inclusive host time without fitting test latency.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e78"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1325,
+    2371,
+    2326,
+    2450
+   ],
+   "reading_order": 18,
+   "text": "At decision time 𝑡 , the sender adds serialization for a feasible frame:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e79"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1504,
+    2447,
+    2328,
+    2547
+   ],
+   "reading_order": 19,
+   "text": null,
+   "latex": "\\widehat{\\cal T}_{i}=\\frac{Q+h+\\rho_{i}}{R}+\\widehat{e}_{i},\\qquad\\rho_{i}=\\frac{E_{i}}{\\operatorname*{max}(\\widehat{\\cal F}_{i},\\epsilon)},",
+   "eq_number": "(7)",
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e80"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1324,
+    2554,
+    2332,
+    2864
+   ],
+   "reading_order": 20,
+   "text": "Here 𝑄, ℎ, and 𝑝𝑖 are committed full-frame bytes, framing bytes, and payload bytes; 𝑅 is bytes/s and 𝜖 = 10 -9 seconds guards division. These byte counts use the transmitted representation after any common lossless encoding. Thus � 𝑇𝑖 is seconds and 𝜌𝑖 is blocks/s. Counting a partially transmitted frame at full size conservatively overestimates its remaining serialization. Engine scheduling and future arrivals make total handoff delay an estimate.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e81"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1323,
+    2875,
+    2326,
+    2955
+   ],
+   "reading_order": 21,
+   "text": "The override activates at 𝐶(𝑡) > 0 and 𝑈 (𝑡) ≥ 𝜃𝐶(𝑡), where 𝜃 = 0.75 denotes 75.0% committed protection occupancy, or when",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e82"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    316,
+    355,
+    633,
+    390
+   ],
+   "reading_order": 1,
+   "text": "Same initial state:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e83"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    224,
+    1464,
+    2332,
+    1632
+   ],
+   "reading_order": 2,
+   "text": "Figure 4: Example of earlier delivery creating an earlier protection opportunity. Cache-first sends A's shorter frame; one eligible override sends B first, followed by A. B's verified handoff returns enough exclusive quota to protect C, whereas A's alone cannot. B retains its physical blocks under native references. B's handoff precedes expiry in both orders; C remains resident, is next in FIFO order, and passes target, whole-prefix, and headroom checks.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e84"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1323,
+    1714,
+    2252,
+    1747
+   ],
+   "reading_order": 3,
+   "text": "Algorithm 1 LADS at a full-frame commitment opportunity",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e85"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1325,
+    2542,
+    1729,
+    2580
+   ],
+   "reading_order": 4,
+   "text": "4 Implementation",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e86"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1323,
+    2603,
+    2332,
+    2955
+   ],
+   "reading_order": 5,
+   "text": "We implement LADS in Python as a tool-result gateway coupled to a vLLM inference service. In the default evaluations, initial model inputs enter the engine directly, while subsequent tool observations become eligible for delivery when tool execution completes. The gateway chooses among ready observations and transmits complete result frames over a userspace-paced localhost TCP connection. After complete receipt, the continuation enters the engine's FIFO registration path.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e87"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    224,
+    1717,
+    1232,
+    1887
+   ],
+   "reading_order": 6,
+   "text": "fresh evidence shows that a feasible pending result was denied protection because 𝑈 (𝑡) + Δ𝑖 > 𝐵(𝑡). The latter captures wholeprefix packing pressure below the threshold. Cold prefixes and headroom rejections do not trigger it.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e88"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    223,
+    1902,
+    1231,
+    2167
+   ],
+   "reading_order": 7,
+   "text": "Unlike the FIFO inventory estimate � 𝑇 𝐵 𝑖 , � 𝑇𝑖 estimates handoff delay if result 𝑖 is sent next. Among valid, identity-matching upstream lease owners with 𝐸𝑖 > 0, 0 < �𝑒𝑖 < ∞, and 𝑡 +� 𝑇𝑖 ≤ 𝑑𝑖 , LADS selects the highest 𝜌𝑖 , breaking ties with 𝑘𝑖 . The score heuristically prioritizes quota turnover; workflow benefit depends on other requests' waiting and cache reuse (Figure 4).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e89"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    224,
+    2222,
+    1043,
+    2260
+   ],
+   "reading_order": 8,
+   "text": "3.7 Bounded intervention and handoff",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e90"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    223,
+    2284,
+    1232,
+    2590
+   ],
+   "reading_order": 9,
+   "text": "A promotion is a committed departure from Cache-first. The override balances quota turnover with the immediate reuse and short transfers favored by the base order. At most one actual departure from Cache-first is permitted consecutively. The following commitment uses Cache-first, after which the override becomes eligible again. A preview that is not committed changes neither this counter nor byte accounting.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e91"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    224,
+    2603,
+    1231,
+    2955
+   ],
+   "reading_order": 10,
+   "text": "Complete receipt binds the observation to its workflow, turn, prefix digest, and payload digest, then immediately registers its request. Receipt and registration do not release protection. The handoff callback runs only after allocation succeeds with positive new-token work and verifies that the native request owns every protected block. It then removes exactly the lease's extra references. Replenishment can use the resulting logical quota while the resumed model call continues running.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e92"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    224,
+    366,
+    1231,
+    764
+   ],
+   "reading_order": 1,
+   "text": "Two workload adapters realize this shared Web-agent execution model. The controlled adapter uses archived tool text and resized histories to construct repeatable multi-turn workloads with configurable return cohorts and context demand; Web-derived burst replay feeds prepared Web observations into this adapter. The Webagent adapter uses a custom ReAct action loop over a local, readonly product and review catalog. Capture records model-selected task paths; timing replay preserves their model inputs, observations, dependencies, and tool-service durations across delivery policies.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e93"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    224,
+    777,
+    1232,
+    1129
+   ],
+   "reading_order": 2,
+   "text": "The sender maintains the uncommitted inventory and fixed committed-frame order. vLLM tracks per-block reference counts; allocation acquires references to reusable prefix blocks and keeps them out of the free queue [34]. LADS performs cache lookup, extrareference acquisition, expiry, revocation, and handoff on the engine thread, aligning lease changes with allocation. These operations use native block references rather than extra model calls, cache reconstruction, or state transfer.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e94"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    224,
+    1142,
+    1231,
+    1312
+   ],
+   "reading_order": 3,
+   "text": "The engine publishes timestamped, version-bound lease records; the sender uses the latest valid record for each budget generation and falls back to Cache-first on invalid evidence. Appendix C specifies freshness, identity, and budget-denial checks.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e95"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    224,
+    1325,
+    1225,
+    1403
+   ],
+   "reading_order": 4,
+   "text": "A decision scans candidates and lease records; lease acquisition and release update the extra reference for each protected block.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e96"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    224,
+    1472,
+    517,
+    1510
+   ],
+   "reading_order": 5,
+   "text": "5 Evaluation",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e97"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    222,
+    1533,
+    1231,
+    1657
+   ],
+   "reading_order": 6,
+   "text": "We compare complete-workflow latency in controlled bursts, Webderived burst replay, and captured Web-agent paths, then examine matched component controls, stage timing, and control costs.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e98"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    224,
+    1726,
+    732,
+    1763
+   ],
+   "reading_order": 7,
+   "text": "5.1 Experimental setup",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e99"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    223,
+    1787,
+    1232,
+    2322
+   ],
+   "reading_order": 8,
+   "text": "Common platform. All workloads use Qwen2.5-7B-Instruct [38] through vLLM on a host with two NVIDIA RTX PRO 5000 Blackwell GPUs, with at most eight concurrent sequences and a 512-token per-step batching budget. The sender uses a four-frame in-flight window and 1028 application-framing bytes per payload: a 1024byte fixed metadata header plus a 4-byte length prefix. Initial model inputs enter the engine directly; subsequent completed tool results enter delivery scheduling. Initial inference and all tool waits remain in complete-workflow time. Within each timing comparison, methods use the same model, prefix-cache and batching settings, input realization, and physical card. Appendix C lists exact software versions and hardware details.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e100"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    223,
+    2375,
+    1232,
+    2955
+   ],
+   "reading_order": 9,
+   "text": "Controlled Web-agent realization. This realization models concurrent Web-agent workflows with configurable histories and toolreturn patterns. The default setting contains 𝑁 = 16 workflows with six model calls each: 16 cold calls and 80 continuations. Inert archived tool text and resized histories create controlled context competition. Histories have 8,192, 12,288, 20,480, or 22,528 tokens; the context limit is 32,768 tokens, the output cap is 64 tokens, and the cache provides 197,040 usable tokens. Tool service is grouped into two cohorts of 𝐶 = 8 workflows. Same-round calls in a cohort start before its common 50-millisecond service completes, with a 60second limit permitting partial release. Completed results contend for a 32 kbit/s userspace-paced localhost return link. The default comparison uses five input seeds.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e101"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1323,
+    366,
+    2332,
+    809
+   ],
+   "reading_order": 10,
+   "text": "Web-derived burst replay. Both Web replay workloads use a local, read-only catalog of product and review data from the WebArena shopping database [48], a 32,768-token context limit, and 12,316 configured KV blocks. For this workload, observations from 16 shopping tasks populate the controlled cohort-16 workload shape. Each run retains the controlled realization's 16-workflow, six-call structure (16 initial calls and 80 tool-result continuations), four history lengths, 64-token output cap, and 32 kbit/s return link. Three input seeds vary workflow arrivals and history-length assignments while preserving each seed's inputs across methods.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e102"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1324,
+    852,
+    2332,
+    1433
+   ],
+   "reading_order": 11,
+   "text": "Captured Web-agent workflow replay. This validation records model-selected paths for 16 shopping tasks from the same catalog. Each task asks the agent to inspect three products and their review pages using open and read_reviews over the local catalog. Histories accumulate from actual observations and model outputs. Replay preserves each path's complete model inputs, observations, dependencies, and independent tool-service durations across methods. The recorded paths contain 204 model calls: 16 initial calls and 188 tool-result continuations. The output cap is 256 tokens with natural stopping. Both methods apply gzip6 lossless compression to tool observations over the same 48 kbit/s return link, with encoding and decoding included in measured workflow time. The comparison uses three matched arrival seeds over the same captured task paths.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e103"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1323,
+    1475,
+    2332,
+    2102
+   ],
+   "reading_order": 12,
+   "text": "Policies and matched controls. All policies select completed results at the same gateway. References are ReAct with ready-order FIFO delivery, Size-first (smallest feasible frame), and our deliveryside adaptation of Tail-Risk-Aware Turn Release Scheduling (Tailaware Release) [9]. The adaptation retains its ready-frozen fullprompt work estimate plus four times causal expected output, engine feedback, and model-completion ledger retirement. LADS combines Cache-first ordering, bounded FIFO leases, and turnover. Component controls compare Cache-first without leases, Turnover-off with quota-turnover priority disabled, and complete LADS. LADS and Turnover-off share inputs, model entry, the lease lifecycle, the demand-derived budget rule, headroom 𝐻 = 2048 blocks, and cumulative lease limit ℓ = 8 seconds; execution feedback can produce different realized trajectories.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e104"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1323,
+    2144,
+    2332,
+    2727
+   ],
+   "reading_order": 13,
+   "text": "Metrics and aggregation. The primary metric is mean completeworkflow latency over all 𝑁 workflows, measured in seconds from workflow arrival to termination. It includes initial inference, toolservice waiting, delivery, engine waiting, and the final model call. Tables average per-run means and nearest-rank P95 values equally. With 16 workflows, nearest-rank P95 selects the largest observation. Each reported percentage is computed within a matched seed and then averaged equally: Δ = 𝑀 -1 �𝑀 𝑘=1 100(𝑇𝑏,𝑘 - 𝑇𝑐,𝑘 )/𝑇𝑏,𝑘 , where 𝑀 is the number of matched seeds. Positive values indicate lower candidate latency. This differs from a ratio of displayed mean times. Makespan measures whole-batch completion separately from per-workflow latency. Captured-workflow statistics average three matched arrival seeds over the same recorded task paths.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e105"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1325,
+    2740,
+    2332,
+    2955
+   ],
+   "reading_order": 14,
+   "text": "Cache measurements distinguish historical-prefix lookup hints from engine full-prompt cache observations. Controller CPU time is cumulative CPU seconds per run, including budget evaluation. Protection block-time is the time integral of the distinct protected- block count 𝑈(𝑡), measured in block-seconds. Serialized control",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e106"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    224,
+    366,
+    1229,
+    581
+   ],
+   "reading_order": 1,
+   "text": "bytes, protection block-time, preemptions, grants, expiries, and handoffs accompany latency. Each method’s control and protection mechanisms are included in its measured cost. Actual allocation, handoff, and expiry events establish what occurred when published state lags execution.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e107"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    223,
+    670,
+    1232,
+    929
+   ],
+   "reading_order": 2,
+   "text": "Table 1: Complete-workflow latency (seconds; lower is better). Controlled cohort-8 results average five input seeds; Webderived burst replay averages three input seeds. The two workload columns use 16 workflows, 96 calls, and a 32 kbit/s return link. Entries average run-level means and P95s equally. Boldface identifies LADS; underlining marks minima.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e108"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    686,
+    1000,
+    831,
+    1028
+   ],
+   "reading_order": 3,
+   "text": "Controlled",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e109"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    691,
+    1036,
+    826,
+    1065
+   ],
+   "reading_order": 4,
+   "text": "(cohort-8)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e110"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    891,
+    1000,
+    1064,
+    1029
+   ],
+   "reading_order": 5,
+   "text": "Web-derived",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e111"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    896,
+    1036,
+    1059,
+    1065
+   ],
+   "reading_order": 6,
+   "text": "burst replay",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e112"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    379,
+    1095,
+    483,
+    1124
+   ],
+   "reading_order": 7,
+   "text": "Method",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e113"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    666,
+    1095,
+    1071,
+    1124
+   ],
+   "reading_order": 8,
+   "text": "Mean P95 Mean P95",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e114"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    379,
+    1156,
+    552,
+    1185
+   ],
+   "reading_order": 9,
+   "text": "ReAct (FIFO)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e115"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    673,
+    1156,
+    1071,
+    1185
+   ],
+   "reading_order": 10,
+   "text": "196.6 210.4 204.8 218.1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e116"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    379,
+    1197,
+    498,
+    1226
+   ],
+   "reading_order": 11,
+   "text": "Size-first",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e117"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    673,
+    1197,
+    1071,
+    1226
+   ],
+   "reading_order": 12,
+   "text": "186.7 201.1 158.1 171.6",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e118"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    379,
+    1239,
+    1071,
+    1268
+   ],
+   "reading_order": 13,
+   "text": "Tail-aware Release 176.5 196.7 192.3 211.4",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e119"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    379,
+    1281,
+    559,
+    1309
+   ],
+   "reading_order": 14,
+   "text": "LADS (ours)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e120"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    666,
+    1281,
+    1071,
+    1309
+   ],
+   "reading_order": 15,
+   "text": "108.9 119.2 118.0 130.0",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e121"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    224,
+    1464,
+    1045,
+    1502
+   ],
+   "reading_order": 16,
+   "text": "5.2 End-to-end workflow performance",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e122"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    223,
+    1525,
+    1231,
+    1740
+   ],
+   "reading_order": 17,
+   "text": "Table 1 shows that LADS lowers mean complete-workflow latency in controlled cohort-8 by 44.6% against FIFO, 41.7% against Sizefirst, and 37.0% against Tail-aware Release across five matched input seeds. At cohort-16, LADS also achieves the lowest mean latency: 119.0 seconds versus 204.6 seconds for FIFO (Table 3).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e123"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    223,
+    1753,
+    1225,
+    1969
+   ],
+   "reading_order": 18,
+   "text": "In Web-derived burst replay, the corresponding reductions are 42.4%, 25.3%, and 38.6% across three matched seeds, with LADS improving on every reference in every seed. These totals include all workflows, initial calls, and tool waits; Table 1 reports absolute means and P95s.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e124"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    223,
+    2049,
+    1232,
+    2263
+   ],
+   "reading_order": 19,
+   "text": "Table 2: Complete-workflow latency for captured Web-agent paths (seconds). Both methods replay the same 16 recorded paths, comprising 204 model calls and 188 continuations, using gzip6 at 48 kbit/s. Entries equally average three matched arrival-seed run statistics. Boldface identifies LADS (ours).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e125"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    517,
+    2339,
+    622,
+    2368
+   ],
+   "reading_order": 20,
+   "text": "Method",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e126"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    739,
+    2339,
+    932,
+    2368
+   ],
+   "reading_order": 21,
+   "text": "Mean P95",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e127"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    517,
+    2400,
+    932,
+    2429
+   ],
+   "reading_order": 22,
+   "text": "ReAct (FIFO) 156.6 187.4",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e128"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    517,
+    2442,
+    932,
+    2470
+   ],
+   "reading_order": 23,
+   "text": "LADS (ours) 77.3 105.1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e129"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    224,
+    2633,
+    1102,
+    2671
+   ],
+   "reading_order": 24,
+   "text": "5.3 CapturedWeb-agent workflow replay",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e130"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    223,
+    2695,
+    1231,
+    2955
+   ],
+   "reading_order": 25,
+   "text": "Table 2 evaluates FIFO and LADS on the 16 captured task paths. Across three matched arrival seeds, LADS reduces mean completeworkflow latency by 50.6% (48.2-51.8% within seeds), with lower latency in all 48 paired workflow comparisons. Mean latency falls from 156.6 to 77.3 seconds, including initial inference and all tool waits.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e131"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1324,
+    1233,
+    2333,
+    1492
+   ],
+   "reading_order": 26,
+   "text": "Figure 5: Controlled cohort-8 component ablation (16 workflows, five matched input seeds). Bars show equal-weight means; points show individual runs. Cache-first has no leases; Turnover-off shares LADS's budget and lease lifecycle with quota-turnover priority disabled. Model work includes prefill, decode, and repeated execution.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e132"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1325,
+    1583,
+    2125,
+    1620
+   ],
+   "reading_order": 27,
+   "text": "5.4 Ablation andmechanism analysis",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e133"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1325,
+    1644,
+    2332,
+    1813
+   ],
+   "reading_order": 28,
+   "text": "Figure 5 separates protection (Cache-first versus Turnover-off) from turnover (Turnover-off versus complete LADS). With the budget rule and lease lifecycle held constant, turnover lowers mean cohort8 latency by 7.6% across five matched inputs, improving four seeds.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e134"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1324,
+    1827,
+    2332,
+    2087
+   ],
+   "reading_order": 29,
+   "text": "For the captured paths, Figure 6 shows receipt-to-allocation falling from 5.5 seconds to 7.5 milliseconds per continuation and allocation-to-completion from 1.9 to 0.9 seconds. Engine fullprompt cache observations rise from 0.95M to 1.69M cached tokens per run, alongside 51.7 promotions and 95.3 verified handoffs. Tables 5 and 6 give all intervals and costs from these runs.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e135"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1325,
+    2141,
+    1789,
+    2179
+   ],
+   "reading_order": 30,
+   "text": "5.5 Control overhead",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e136"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1325,
+    2202,
+    2332,
+    2509
+   ],
+   "reading_order": 31,
+   "text": "In captured Web-agent replay, LADS uses 11.5 cumulative controller CPU seconds per run versus FIFO's 8.4, including budget evaluation and state synchronization. It consumes 144,792.6 protection blockseconds per run; all 148,381 added references across the three runs are released. Codec time remains included. Tables 4 and 6 report the remaining costs; serialized control bytes measure in-process records.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e137"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1325,
+    2563,
+    1677,
+    2600
+   ],
+   "reading_order": 32,
+   "text": "6 RelatedWork",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e138"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1323,
+    2624,
+    2332,
+    2748
+   ],
+   "reading_order": 33,
+   "text": "Web agents use returned observations to guide subsequent model decisions [41, 48]. Serving such agents concurrently involves scheduling model calls and managing reusable context [1, 23].",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e139"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1325,
+    2786,
+    2332,
+    2955
+   ],
+   "reading_order": 34,
+   "text": "Tool use and Web-agent evaluation. ReAct interleaves reason- ing and action [41]; Toolformer, ToolLLM, and Gorilla develop tool/API use [25, 28, 29], while LLMCompiler exposes parallel-call dependencies [12]. Interactive and action-generation benchmarks",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e140"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    223,
+    1343,
+    1231,
+    1604
+   ],
+   "reading_order": 1,
+   "text": "include WebShop, WebArena, Mind2Web, WebLINX, VisualWe- bArena, and WorkArena [6, 7, 13, 22, 40, 48]; BrowserGym, Agent- Lab, and AgentBoard provide evaluation and progress measure- ment [15, 24, 30]. LADS schedules completed observations across workflows while holding agent policy and observation semantics common in matched comparisons.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e141"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    223,
+    1054,
+    1232,
+    1268
+   ],
+   "reading_order": 2,
+   "text": "Figure 6: Captured Web-agent continuation latency (gzip6, 48 kbit/s). Stage means use the same 188 continuations per run and weight the three matched arrival seeds equally. Receipt-to-allocation includes registration and engine waiting. Initial calls are included in complete-workflow totals.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e142"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    223,
+    1639,
+    1232,
+    2128
+   ],
+   "reading_order": 3,
+   "text": "Inference scheduling and application structure. Orca, SarathiServe, and DistServe coordinate iterations, prefills, and decoding [2, 43, 47]; FastServe and Llumnix preempt or redistribute requests [33, 35]. AlpaServe and the Virtual Token Counter address allocation and fairness [17, 31], while PagedAttention and vAttention manage physical cache memory [14, 26]. SGLang, Parrot, and Agentix exploit program structure or cross-call progress [18, 23, 46]; Sutradhara co-designs tool orchestration and inference to overlap tools with prefill [3], and Preble combines prefix sharing with placement [32]. LADS instead selects which completed result reaches ordinary FIFO registration next.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e143"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    224,
+    2164,
+    1232,
+    2428
+   ],
+   "reading_order": 4,
+   "text": "Context reuse and residency. Prompt Cache, CachedAttention, and ChunkAttention reuse modular, multi-turn, or shared-prefix state [10, 11, 42]; CacheBlend combines cached knowledge seg- ments [39]. CacheGen and Mooncake compress, stream, or pool KV state [19, 27], and Pensieve spans memory tiers [44]. PEEK guides admission and eviction with pending prefixes [37]; H2O,",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e144"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1324,
+    366,
+    2332,
+    490
+   ],
+   "reading_order": 5,
+   "text": "StreamingLLM, and KIVI select or quantize retained context [21, 36, 45]. LADS couples completed-result order with bounded resident- prefix protection and quota return at handoff.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e145"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1325,
+    533,
+    2332,
+    977
+   ],
+   "reading_order": 6,
+   "text": "Interruptions, readiness, and delivery. InferCept manages context around external calls, Continuum uses cache time-to-live, and Ask the Tool, Don't Guess uses tool progress for retention/reload decisions [1, 16, 20]. Tail-aware Release prioritizes ready turns and controls committed model work [9]; our delivery-side adaptation retains its work estimate, causal output history, engine feedback, and model-completion ledger. SCOOT tunes inference-engine configurations [4], Baton reorganizes batches [5], and Fate accelerates edge mixture-of-experts inference [8]. LADS addresses completedobservation delivery and reuse at handoff.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e146"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1325,
+    1036,
+    1615,
+    1074
+   ],
+   "reading_order": 7,
+   "text": "7 Discussion",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e147"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1323,
+    1098,
+    2326,
+    1313
+   ],
+   "reading_order": 8,
+   "text": "LADS targets shared return paths where sender backlog coincides with resident histories competing for finite protection. The benefit depends on whether an owner reaches handoff within its lease horizon; sustained committed transfers and engine waiting can consume that horizon before useful turnover.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e148"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1325,
+    1326,
+    2332,
+    1587
+   ],
+   "reading_order": 9,
+   "text": "The evaluation covers randomized controlled inputs, Webderived burst replay, and captured model-selected paths using one model. Web-derived input seeds vary arrivals and history assignments, while captured-path arrival seeds replay the same task paths. Broader tasks and models would test how return-link capacity, reuse, and lease duration shape this operating regime.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e149"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1325,
+    1646,
+    1629,
+    1684
+   ],
+   "reading_order": 10,
+   "text": "8 Conclusion",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e150"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1323,
+    1707,
+    2332,
+    2151
+   ],
+   "reading_order": 11,
+   "text": "LADS is a tool-result delivery scheduler for concurrent Web agents sharing a constrained return path and an inference service. It protects waiting histories with bounded prefix leases and, under protection pressure, prioritizes results whose timely resumption can return protection quota to other waiting histories. Compared with ReAct using FIFO tool-result delivery, LADS reduces mean completeworkflow latency by 44.6% on controlled cohort-8 bursts and 42.4% on Web-derived burst replay, without changing the model or agent policy. In the two burst workloads, LADS lowers mean latency relative to all three delivery baselines on every input seed.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e151"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1323,
+    2164,
+    2326,
+    2425
+   ],
+   "reading_order": 12,
+   "text": "More broadly, LADS makes tool-result delivery part of agent serving: delivery order affects when requests reach inference and whether cached histories remain available for reuse. As Web agents undertake longer tasks with more tool calls on shared inference services, coordinating communication with inference state offers a practical way to improve serving efficiency.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e152"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    224,
+    362,
+    451,
+    399
+   ],
+   "reading_order": 1,
+   "text": "References",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e153"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    238,
+    416,
+    1230,
+    574
+   ],
+   "reading_order": 2,
+   "text": "Reyna Abhyankar, Zijian He, Vikranth Srivatsa, Hao Zhang, and Yiying Zhang. 2024. InferCept: Efficient Intercept Support for Augmented Large Language Model Inference. In Proceedings of the 41st International Conference on Machine Learning (Proceedings of Machine Learning Research, Vol. 235). PMLR, 81-95. https://proceedings.mlr.press/v235/abhyankar24a.html",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e154"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    238,
+    582,
+    1228,
+    773
+   ],
+   "reading_order": 3,
+   "text": "Amey Agrawal, Nitin Kedia, Ashish Panwar, Jayashree Mohan, Nipun Kwatra, Bhargav Gulavani, Alexey Tumanov, and Ramachandran Ramjee. 2024. Taming Throughput-Latency Tradeoff in LLM Inference with Sarathi-Serve. In 18th USENIX Symposium on Operating Systems Design and Implementation (OSDI 24). USENIX Association, 117-134. https://www.usenix.org/conference/osdi24/ presentation/agrawal",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e155"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    238,
+    781,
+    1230,
+    939
+   ],
+   "reading_order": 4,
+   "text": "Anish Biswas, Kanishk Goel, Srivarshinee S, Jayashree Mohan, Alind Khare, Anjaly Parayil, Ramachandran Ramjee, and Chetan Bansal. 2026. Sutradhara: An Intelligent Orchestrator-Engine Co-design for Tool-based Agentic Inference. Preprint, version 3, April 22, 2026. arXiv:2601.12967 [cs.DC] doi:10.48550/arXiv. 2601.12967",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e156"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    238,
+    947,
+    1230,
+    1072
+   ],
+   "reading_order": 5,
+   "text": "Ke Cheng, Zhi Wang, Wen Hu, Tiannuo Yang, Jianguo Li, and Sheng Zhang. 2025. SCOOT: SLO-Oriented Performance Tuning for LLM Inference Engines. In Proceedings of the ACM Web Conference 2025 (WWW '25). Association for Computing Machinery, 829-839. doi:10.1145/3696410.3714930",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e157"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    238,
+    1080,
+    1230,
+    1205
+   ],
+   "reading_order": 6,
+   "text": "Peizhuang Cong, Qizhi Chen, Haochen Zhao, and Tong Yang. 2025. Baton: Enhancing Batch-wise Inference Efficiency for Large Language Models via Dynamic Re-batching. In Proceedings of the ACMWeb Conference 2025 (WWW '25). Association for Computing Machinery, 2309-2318. doi:10.1145/3696410.3714950",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e158"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    238,
+    1213,
+    1228,
+    1338
+   ],
+   "reading_order": 7,
+   "text": "Xiang Deng, YuGu, Boyuan Zheng, Shijie Chen, SamStevens, BoshiWang, Huan Sun, and Yu Su. 2023. Mind2Web: Towards a Generalist Agent for the Web. In Advances in Neural Information Processing Systems, Vol. 36. Curran Associates, Inc., 28091-28114. doi:10.52202/075280-1220",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e159"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    238,
+    1346,
+    1230,
+    1537
+   ],
+   "reading_order": 8,
+   "text": "Alexandre Drouin, Maxime Gasse, Massimo Caccia, IssamH. Laradji, Manuel Del Verme, Tom Marty, David Vazquez, Nicolas Chapados, and Alexandre Lacoste. 2024. WorkArena: How Capable are Web Agents at Solving Common Knowledge Work Tasks?. In Proceedings of the 41st International Conference on Machine Learning (Proceedings of Machine Learning Research, Vol. 235). PMLR, 1164211662. https://proceedings.mlr.press/v235/drouin24a.html",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e160"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    238,
+    1545,
+    1227,
+    1703
+   ],
+   "reading_order": 9,
+   "text": "Zhiyuan Fang, Xingfan Yu, Yuegui Huang, Zicong Hong, Yufeng Lyu, Wuhui Chen, Yue Yu, and Fan Yu. 2026. Fate: Fast Edge Inference of Mixture-of-Experts Models via Cross-Layer Gate. In Proceedings of the ACMWeb Conference 2026 (WWW '26). Association for Computing Machinery, 5537-5546. doi:10.1145/ 3774904.3792527",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e161"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    238,
+    1711,
+    1230,
+    1836
+   ],
+   "reading_order": 10,
+   "text": "Bochao Feng, Jianjiang Li, Haojie Wang, Lin Qiao, Yinghui Li, Yukun Yan, and Jidong Zhai. 2026. Decoupling Readiness from Release for Tail-Aware Scheduling of Agentic LLM Workflows. Preprint, version 1, September 10, 2026. arXiv:2609.10964 [cs.AI] https://arxiv.org/abs/2609.10964v1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e162"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    224,
+    1844,
+    1228,
+    2002
+   ],
+   "reading_order": 11,
+   "text": "Bin Gao, Zhuomin He, Puru Sharma, Qingxuan Kang, Djordje Jevdjic, Junbo Deng, Xingkun Yang, Zhou Yu, and Pengfei Zuo. 2024. Cost-Efficient Large Language Model Serving for Multi-turn Conversations with CachedAttention. In 2024 USENIX Annual Technical Conference (USENIX ATC 24). USENIX Association, 111-126. https://www.usenix.org/conference/atc24/presentation/gao-bin-cost",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e163"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    224,
+    2010,
+    1230,
+    2168
+   ],
+   "reading_order": 12,
+   "text": "In Gim, Guojun Chen, Seung-seob Lee, Nikhil Sarda, Anurag Khandelwal, and Lin Zhong. 2024. Prompt Cache: Modular Attention Reuse for Low-Latency Inference. In Proceedings of Machine Learning and Systems, Vol. 6. 325-338. https://proceedings.mlsys.org/paper_files/paper/2024/hash/ a66caa1703fe34705a4368c3014c1966-Abstract-Conference.html",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e164"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    224,
+    2176,
+    1229,
+    2334
+   ],
+   "reading_order": 13,
+   "text": "Sehoon Kim, Suhong Moon, Ryan Tabrizi, Nicholas Lee, Michael W. Mahoney, Kurt Keutzer, and Amir Gholami. 2024. An LLM Compiler for Parallel Function Calling. In Proceedings of the 41st International Conference on Machine Learning (Proceedings of Machine Learning Research, Vol. 235). PMLR, 24370-24391. https: //proceedings.mlr.press/v235/kim24y.html",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e165"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    224,
+    2342,
+    1230,
+    2533
+   ],
+   "reading_order": 14,
+   "text": "Jing Yu Koh, Robert Lo, Lawrence Jang, VikramDuvvur, Ming Lim, Po-YuHuang, Graham Neubig, Shuyan Zhou, Russ Salakhutdinov, and Daniel Fried. 2024. VisualWebArena: Evaluating Multimodal Agents on Realistic Visual Web Tasks. In Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers). Association for Computational Linguistics, Bangkok, Thailand, 881-905. doi:10.18653/v1/2024.acl-long.50",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e166"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    224,
+    2541,
+    1230,
+    2699
+   ],
+   "reading_order": 15,
+   "text": "Woosuk Kwon, Zhuohan Li, Siyuan Zhuang, Ying Sheng, Lianmin Zheng, Cody Hao Yu, Joseph E. Gonzalez, Hao Zhang, and Ion Stoica. 2023. Efficient Memory Management for Large Language Model Serving with PagedAttention. In Proceedings of the 29th Symposium on Operating Systems Principles (SOSP '23). Association for Computing Machinery. doi:10.1145/3600006.3613165",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e167"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    224,
+    2707,
+    1230,
+    2932
+   ],
+   "reading_order": 16,
+   "text": "Thibault Le Sellier de Chezelles, Maxime Gasse, Alexandre Lacoste, Massimo Caccia, Alexandre Drouin, Léo Boisvert, Megh Thakkar, Tom Marty, Rim Assouel, Sahar Omidi Shayegan, Lawrence Keunho Jang, Xing Han Lù, Ori Yoran, Dehan Kong, Frank F. Xu, Siva Reddy, Graham Neubig, Quentin Cappart, Russ Salakhutdinov, and Nicolas Chapados. 2025. The BrowserGym Ecosystem for Web Agent Research. Transactions on Machine Learning Research (2025). https://openreview.net/forum?id=5298fKGmv3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e168"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1325,
+    371,
+    2331,
+    529
+   ],
+   "reading_order": 17,
+   "text": "Hanchen Li, Runyuan He, Qiuyang Mang, Qizheng Zhang, Huanzhi Mao, Xiaokun Chen, Hangrui Zhou, Huanchen Zhang, Alvin Cheung, Joseph Gonzalez, and Ion Stoica. 2026. Continuum: Efficient and Robust Multi-Turn LLM Agent Scheduling with KV Cache Time-to-Live. Preprint, version 7, September 8, 2026. arXiv:2511.02230 [cs.OS] doi:10.48550/arXiv.2511.02230",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e169"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1325,
+    537,
+    2329,
+    729
+   ],
+   "reading_order": 18,
+   "text": "Zhuohan Li, Lianmin Zheng, Yinmin Zhong, Vincent Liu, Ying Sheng, Xin Jin, Yanping Huang, Zhifeng Chen, Hao Zhang, Joseph E. Gonzalez, and Ion Stoica. 2023. AlpaServe: Statistical Multiplexing with Model Parallelism for Deep Learning Serving. In 17th USENIX Symposium on Operating Systems Design and Implementation (OSDI 23). USENIX Association, 663-679. https: //www.usenix.org/conference/osdi23/presentation/li- zhouhan",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e170"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1325,
+    737,
+    2330,
+    895
+   ],
+   "reading_order": 19,
+   "text": "Chaofan Lin, Zhenhua Han, Chengruidong Zhang, Yuqing Yang, Fan Yang, Chen Chen, and Lili Qiu. 2024. Parrot: Efficient Serving of LLM-based Applications with Semantic Variable. In 18th USENIX Symposium on Operating Systems Design and Implementation (OSDI 24). USENIX Association, 929-945. https://www. usenix.org/conference/osdi24/presentation/lin- chaofan",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e171"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1325,
+    903,
+    2330,
+    1094
+   ],
+   "reading_order": 20,
+   "text": "Yuhan Liu, Hanchen Li, Yihua Cheng, Siddhant Ray, Yuyang Huang, Qizheng Zhang, Kuntai Du, Jiayi Yao, Shan Lu, Ganesh Ananthanarayanan, Michael Maire, Henry Hoffmann, Ari Holtzman, and Junchen Jiang. 2024. CacheGen: KV Cache Compression and Streaming for Fast Large Language Model Serving. In Proceedings of the ACM SIGCOMM 2024 Conference (ACM SIGCOMM '24). Association for Computing Machinery. doi:10.1145/3651890.3672274",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e172"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1325,
+    1102,
+    2326,
+    1227
+   ],
+   "reading_order": 21,
+   "text": "Yipeng Liu, Yingqiang Zhang, Feifei Li, and Huanchen Zhang. 2026. Ask the Tool, Don't Guess: Agent Tool Calls Hold Their Progress, and the Serving System Should Read It. Preprint, version 1, September 16, 2026. arXiv:2609.18849 [cs.DC] https://arxiv.org/abs/2609.18849v1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e173"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1325,
+    1235,
+    2329,
+    1393
+   ],
+   "reading_order": 22,
+   "text": "Zirui Liu, Jiayi Yuan, Hongye Jin, Shaochen Zhong, Zhaozhuo Xu, Vladimir Braverman, Beidi Chen, and Xia Hu. 2024. KIVI: A Tuning-Free Asymmetric 2bit Quantization for KV Cache. In Proceedings of the 41st International Conference on Machine Learning (Proceedings of Machine Learning Research, Vol. 235). PMLR, 32332-32344. https://proceedings.mlr.press/v235/liu24bz.html",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e174"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1325,
+    1401,
+    2329,
+    1526
+   ],
+   "reading_order": 23,
+   "text": "Xing Han Lu, Zdeněk Kasner, and Siva Reddy. 2024. WebLINX: Real-World Website Navigation with Multi-Turn Dialogue. In Proceedings of the 41st International Conference on Machine Learning (Proceedings of Machine Learning Research, Vol. 235). PMLR, 33007-33056. https://proceedings.mlr.press/v235/lu24e.html",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e175"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1325,
+    1534,
+    2329,
+    1725
+   ],
+   "reading_order": 24,
+   "text": "Michael Luo, Xiaoxiang Shi, Colin Cai, Tianjun Zhang, Justin Wong, Yichuan Wang, Chi Wang, Yanping Huang, Zhifeng Chen, Joseph E. Gonzalez, and Ion Stoica. 2026. Agentix: An Efficient Serving Engine for LLM Agents as General Programs. In 23rd USENIX Symposium on Networked Systems Design and Implementation (NSDI 26). USENIX Association, 2443-2459. https://www.usenix.org/ conference/nsdi26/presentation/luo",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e176"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1325,
+    1733,
+    2331,
+    1891
+   ],
+   "reading_order": 25,
+   "text": "Chang Ma, Junlei Zhang, Zhihao Zhu, Cheng Yang, Yujiu Yang, Yaohui Jin, Zhenzhong Lan, Lingpeng Kong, and Junxian He. 2024. AgentBoard: An Analytical Evaluation Board of Multi-turn LLM Agents. In Advances in Neural Information Processing Systems, Vol. 37. Curran Associates, Inc., 74325-74362. doi:10.52202/079017-2365",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e177"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1325,
+    1899,
+    2330,
+    2024
+   ],
+   "reading_order": 26,
+   "text": "Shishir G. Patil, Tianjun Zhang, XinWang, and Joseph E. Gonzalez. 2024. Gorilla: Large Language Model Connected with Massive APIs. In Advances in Neural Information Processing Systems, Vol. 37. Curran Associates, Inc., 126544-126565. doi:10.52202/079017-4020",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e178"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1325,
+    2032,
+    2330,
+    2223
+   ],
+   "reading_order": 27,
+   "text": "Ramya Prabhu, Ajay Nayak, Jayashree Mohan, Ramachandran Ramjee, and Ashish Panwar. 2025. vAttention: Dynamic Memory Management for Serving LLMs without PagedAttention. In Proceedings of the 30th ACM International Conference on Architectural Support for Programming Languages and Operating Systems, Volume 1. Association for Computing Machinery, 1133-1150. doi:10. 1145/3669940.3707256",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e179"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1325,
+    2231,
+    2329,
+    2422
+   ],
+   "reading_order": 28,
+   "text": "Ruoyu Qin, Zheming Li, Weiran He, Jialei Cui, Feng Ren, Mingxing Zhang, Yongwei Wu, Weimin Zheng, and Xinran Xu. 2025. Mooncake: Trading More Storage for Less Computation-A KVCache-centric Architecture for Serving LLM Chatbot. In 23rd USENIX Conference on File and Storage Technologies (FAST 25). USENIX Association, 155-170. https://www.usenix.org/conference/fast25/ presentation/qin",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e180"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1325,
+    2430,
+    2329,
+    2655
+   ],
+   "reading_order": 29,
+   "text": "Yujia Qin, Shihao Liang, Yining Ye, Kunlun Zhu, Lan Yan, Yaxi Lu, Yankai Lin, Xin Cong, Xiangru Tang, Bill Qian, Sihan Zhao, Lauren Hong, Runchu Tian, Ruobing Xie, Jie Zhou, Mark Gerstein, Dahai Li, Zhiyuan Liu, and Maosong Sun. 2024. ToolLLM: Facilitating Large Language Models to Master 16000+ Real-world APIs. In International Conference on Learning Representations, Vol. 2024. 9695-9717. https://proceedings.iclr.cc/paper_files/paper/2024/hash/ 28e50ee5b72e90b50e7196fde8ea260e-Abstract-Conference.html",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e181"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1325,
+    2663,
+    2330,
+    2821
+   ],
+   "reading_order": 30,
+   "text": "Timo Schick, Jane Dwivedi-Yu, Roberto Dessi, Roberta Raileanu, Maria Lomeli, Eric Hambro, Luke Zettlemoyer, Nicola Cancedda, and Thomas Scialom. 2023. Toolformer: Language Models Can Teach Themselves to Use Tools. In Advances in Neural Information Processing Systems, Vol. 36. Curran Associates, Inc., 6853968551. doi:10.52202/075280-2997",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e182"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1325,
+    2829,
+    2331,
+    2920
+   ],
+   "reading_order": 31,
+   "text": "ServiceNow Research. 2026. AgentLab: An Open-Source Framework for Developing and Evaluating Web Agents. Software repository. Accessed October 17, 2026. https://github.com/ServiceNow/AgentLab",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e183"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    224,
+    371,
+    1228,
+    529
+   ],
+   "reading_order": 1,
+   "text": "Ying Sheng, Shiyi Cao, Dacheng Li, Banghua Zhu, Zhuohan Li, Danyang Zhuo, Joseph E. Gonzalez, and Ion Stoica. 2024. Fairness in Serving Large Language Models. In 18th USENIX Symposium on Operating Systems Design and Implementation (OSDI 24). USENIX Association, 965-988. https://www.usenix.org/ conference/osdi24/presentation/sheng",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e184"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    224,
+    537,
+    1230,
+    695
+   ],
+   "reading_order": 2,
+   "text": "Vikranth Srivatsa, Zijian He, Reyna Abhyankar, Dongming Li, and Yiying Zhang. 2025. Preble: Efficient Distributed Prompt Scheduling for LLM Serving. In International Conference on Learning Representations. 37057-37082. https://proceedings.iclr.cc/paper_files/paper/2025/hash/ 5bc342f48de8264779952fac378f96dc-Abstract-Conference.html",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e185"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    224,
+    703,
+    1230,
+    861
+   ],
+   "reading_order": 3,
+   "text": "Biao Sun, ZimingHuang, Hanyu Zhao, Wencong Xiao, Xinyi Zhang, Yong Li, and Wei Lin. 2024. Llumnix: Dynamic Scheduling for Large Language Model Serving. In 18th USENIX Symposium on Operating Systems Design and Implementation (OSDI 24). USENIX Association, 173-191. https://www.usenix.org/conference/ osdi24/presentation/sun-biao",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e186"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    224,
+    869,
+    1230,
+    961
+   ],
+   "reading_order": 4,
+   "text": "vLLM Contributors. 2025. Automatic Prefix Caching. vLLM version 0.11.0 design documentation; accessed October 26, 2026. https://docs.vllm.ai/en/v0.11. 0/design/prefix_caching.html",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e187"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    224,
+    969,
+    1227,
+    1160
+   ],
+   "reading_order": 5,
+   "text": "Bingyang Wu, Yinmin Zhong, Zili Zhang, Shengyu Liu, Fangyue Liu, Yuanhang Sun, Gang Huang, Xuanzhe Liu, and Xin Jin. 2026. FastServe: Iteration-Level Preemptive Scheduling for Large Language Model Inference. In 23rd USENIX Symposium on Networked Systems Design and Implementation (NSDI 26). USENIX Association, 57-74. https://www.usenix.org/conference/nsdi26/presentation/ wu-bingyang",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e188"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    224,
+    1168,
+    1230,
+    1293
+   ],
+   "reading_order": 6,
+   "text": "Guangxuan Xiao, Yuandong Tian, Beidi Chen, Song Han, and Mike Lewis. 2024. Efficient Streaming Language Models with Attention Sinks. In International Conference onLearningRepresentations. https://proceedings.iclr.cc/paper_files/paper/ 2024/hash/5e5fd18f863cbe6d8ae392a93fd271c9-Abstract-Conference.html",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e189"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    224,
+    1301,
+    1230,
+    1426
+   ],
+   "reading_order": 7,
+   "text": "Bing Xie, Zhipeng Wang, Masahiro Tanaka, and Zhen Zheng. 2026. PEEK: Predictive Queue-Informed KV Cache Management for LLM Serving. Preprint under review, version 2, September 12, 2026. arXiv:2607.02525 [cs.DC] doi:10. 48550/arXiv.2607.02525",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e190"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    224,
+    1434,
+    1228,
+    1725
+   ],
+   "reading_order": 8,
+   "text": "An Yang, Baosong Yang, Beichen Zhang, Binyuan Hui, Bo Zheng, Bowen Yu, Chengyuan Li, Dayiheng Liu, Fei Huang, Haoran Wei, Huan Lin, Jian Yang, Jianhong Tu, Jianwei Zhang, Jianxin Yang, Jiaxi Yang, Jingren Zhou, Junyang Lin, Kai Dang, Keming Lu, Keqin Bao, Kexin Yang, Le Yu, Mei Li, Mingfeng Xue, Pei Zhang, Qin Zhu, Rui Men, Runji Lin, Tianhao Li, Tianyi Tang, Tingyu Xia, Xingzhang Ren, Xuancheng Ren, Yang Fan, Yang Su, Yichang Zhang, Yu Wan, Yuqiong Liu, Zeyu Cui, Zhenru Zhang, and Zihan Qiu. 2024. Qwen2.5 Technical Report. Version 2, revised January 3, 2025. arXiv:2412.15115 [cs.CL] doi:10.48550/arXiv.2412.15115",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e191"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    224,
+    1733,
+    1228,
+    1891
+   ],
+   "reading_order": 9,
+   "text": "Jiayi Yao, Hanchen Li, Yuhan Liu, Siddhant Ray, Yihua Cheng, Qizheng Zhang, Kuntai Du, Shan Lu, and Junchen Jiang. 2025. CacheBlend: Fast Large Language Model Serving for RAG with Cached Knowledge Fusion. In Proceedings of the Twentieth European Conference on Computer Systems (EuroSys '25). Association for Computing Machinery, 16 pages. doi:10.1145/3689031.3696098",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e192"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    224,
+    1899,
+    1230,
+    2024
+   ],
+   "reading_order": 10,
+   "text": "Shunyu Yao, Howard Chen, John Yang, and Karthik Narasimhan. 2022. WebShop: Towards Scalable Real-World Web Interaction with Grounded Language Agents. In Advances in Neural Information Processing Systems, Vol. 35. Curran Associates, Inc., 20744-20757. doi:10.52202/068431-1508",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e193"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    224,
+    2032,
+    1230,
+    2157
+   ],
+   "reading_order": 11,
+   "text": "Shunyu Yao, Jeffrey Zhao, Dian Yu, Nan Du, Izhak Shafran, Karthik Narasimhan, and Yuan Cao. 2023. ReAct: Synergizing Reasoning and Acting in Language Models. In International Conference on Learning Representations. https://openreview. net/forum?id=WE_vluYUL-X",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e194"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    224,
+    2165,
+    1230,
+    2323
+   ],
+   "reading_order": 12,
+   "text": "Lu Ye, Ze Tao, Yong Huang, and Yang Li. 2024. ChunkAttention: Efficient SelfAttention with Prefix-Aware KV Cache and Two-Phase Partition. In Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers). Association for Computational Linguistics, 11608-11620. doi:10.18653/v1/2024.acl- long.623",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e195"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    224,
+    2331,
+    1230,
+    2489
+   ],
+   "reading_order": 13,
+   "text": "Gyeong-In Yu, Joo Seong Jeong, Geon-Woo Kim, Soojeong Kim, and ByungGon Chun. 2022. Orca: A Distributed Serving System for Transformer-Based Generative Models. In 16th USENIX Symposium on Operating Systems Design and Implementation (OSDI 22). USENIX Association, 521-538. https://www.usenix. org/conference/osdi22/presentation/yu",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e196"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    224,
+    2497,
+    1230,
+    2621
+   ],
+   "reading_order": 14,
+   "text": "Lingfan Yu, Jinkun Lin, and Jinyang Li. 2025. Stateful Large Language Model Serving with Pensieve. In Proceedings of the Twentieth European Conference on Computer Systems (EuroSys '25). Association for Computing Machinery, 15 pages. doi:10.1145/3689031.3696086",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e197"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    224,
+    2629,
+    1225,
+    2788
+   ],
+   "reading_order": 15,
+   "text": "Zhenyu Zhang, Ying Sheng, Tianyi Zhou, Tianlong Chen, Lianmin Zheng, Ruisi Cai, Zhao Song, Yuandong Tian, Christopher Ré, Clark Barrett, Zhangyang Wang, and Beidi Chen. 2023. H2O: Heavy-Hitter Oracle for Efficient Generative Inference of Large Language Models. In Advances in Neural Information Processing Systems, Vol. 36. Curran Associates, Inc., 34661-34710. doi:10.52202/075280-1506",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e198"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    224,
+    2795,
+    1228,
+    2954
+   ],
+   "reading_order": 16,
+   "text": "Lianmin Zheng, Liangsheng Yin, Zhiqiang Xie, Chuyue Sun, Jeff Huang, Cody Hao Yu, Shiyi Cao, Christos Kozyrakis, Ion Stoica, Joseph E. Gonzalez, Clark Barrett, and Ying Sheng. 2024. SGLang: Efficient Execution of Structured Language Model Programs. In Advances in Neural Information Processing Systems, Vol. 37. Curran Associates, Inc., 62557-62583. doi:10.52202/079017-2000",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e199"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1325,
+    371,
+    2331,
+    563
+   ],
+   "reading_order": 17,
+   "text": "Yinmin Zhong, Shengyu Liu, Junda Chen, Jianbo Hu, Yibo Zhu, Xuanzhe Liu, Xin Jin, and Hao Zhang. 2024. DistServe: Disaggregating Prefill and Decoding for Goodput-optimized Large Language Model Serving. In 18th USENIX Symposium on Operating Systems Design and Implementation (OSDI 24). USENIX Association, 193-210. https://www.usenix.org/conference/osdi24/presentation/zhongyinmin",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e200"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1325,
+    570,
+    2331,
+    762
+   ],
+   "reading_order": 18,
+   "text": "Shuyan Zhou, Frank F Xu, Hao Zhu, Xuhui Zhou, Robert Lo, Abishek Sridhar, Xianyi Cheng, Tianyue Ou, Yonatan Bisk, Daniel Fried, Uri Alon, and Graham Neubig. 2024. WebArena: A Realistic Web Environment for Building Autonomous Agents. In International Conference on Learning Representations, Vol. 2024. 15585-15606. https://proceedings.iclr.cc/paper_files/paper/2024/hash/ 4410c0711e9154a7a2d26f9b3816d1ef-Abstract-Conference.html",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e201"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1325,
+    840,
+    2003,
+    878
+   ],
+   "reading_order": 19,
+   "text": "A Additional evaluation results",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e202"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1324,
+    972,
+    2333,
+    1186
+   ],
+   "reading_order": 20,
+   "text": "Table 3: Five-seed controlled complete-method comparisons, in complete-workflow seconds. A/B denote cohort-8/cohort16, with 16 workflows per run. Entries equally average five run-level means or nearest-rank P95 values. Boldface identifies LADS (ours).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e203"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1450,
+    1263,
+    1555,
+    1292
+   ],
+   "reading_order": 21,
+   "text": "Method",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e204"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1737,
+    1263,
+    2201,
+    1292
+   ],
+   "reading_order": 22,
+   "text": "Amean A P95 B mean B P95",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e205"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1450,
+    1323,
+    1623,
+    1352
+   ],
+   "reading_order": 23,
+   "text": "ReAct (FIFO)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e206"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1773,
+    1323,
+    1956,
+    1352
+   ],
+   "reading_order": 24,
+   "text": "196.6 210.4",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e207"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2022,
+    1323,
+    2201,
+    1352
+   ],
+   "reading_order": 25,
+   "text": "204.6 218.3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e208"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1450,
+    1365,
+    1569,
+    1393
+   ],
+   "reading_order": 26,
+   "text": "Size-first",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e209"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1773,
+    1365,
+    1956,
+    1393
+   ],
+   "reading_order": 27,
+   "text": "186.7 201.1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e210"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2022,
+    1365,
+    2201,
+    1393
+   ],
+   "reading_order": 28,
+   "text": "151.6 165.1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e211"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1450,
+    1406,
+    1703,
+    1435
+   ],
+   "reading_order": 29,
+   "text": "Tail-aware Release",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e212"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1773,
+    1406,
+    1956,
+    1435
+   ],
+   "reading_order": 30,
+   "text": "176.5 196.7",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e213"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2022,
+    1406,
+    2201,
+    1435
+   ],
+   "reading_order": 31,
+   "text": "203.4 223.1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e214"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1450,
+    1448,
+    1630,
+    1476
+   ],
+   "reading_order": 32,
+   "text": "LADS (ours)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e215"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1766,
+    1448,
+    2201,
+    1476
+   ],
+   "reading_order": 33,
+   "text": "108.9 119.2 119.0 131.7",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e216"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1325,
+    1629,
+    2332,
+    1798
+   ],
+   "reading_order": 34,
+   "text": "Captured-path stage measurements. Tables 5 and 6 report stage timing, cache work, and control costs for the same three matched arrival seeds in the captured Web-agent workflow replay of Section 5.3.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e217"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1325,
+    1845,
+    2332,
+    2061
+   ],
+   "reading_order": 35,
+   "text": "Randomized inputs and replication pairs. Table 7 lists the five input seeds for each controlled cohort setting and the three Webderived burst input seeds. Table 8 lists the three matched arrival seeds over the same captured task paths. Each group preserves its own seed identity.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e218"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1325,
+    2123,
+    2087,
+    2161
+   ],
+   "reading_order": 36,
+   "text": "B Budget estimation and admission",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e219"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1325,
+    2185,
+    2330,
+    2400
+   ],
+   "reading_order": 37,
+   "text": "Section 3.4 defines the budget estimate and near-use demand. The lease provider uses its current local inventory or the latest accepted, identity-matching sender inventory. The FIFO prefix contains the continuation frames currently carried by the return path. A partly transmitted frame can conservatively remain counted at full size.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e220"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1325,
+    2462,
+    2092,
+    2500
+   ],
+   "reading_order": 38,
+   "text": "C Measurement and validity checks",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e221"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1324,
+    2524,
+    2326,
+    2602
+   ],
+   "reading_order": 39,
+   "text": "Table 9 lists the software versions and hardware configuration shared by all workloads.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e222"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1323,
+    2649,
+    2332,
+    2955
+   ],
+   "reading_order": 40,
+   "text": "Stage latencies. Using the timestamps in Section 2.1, we divide each continuation's ready-to-completion time into sender waiting (𝑠 - 𝑟), queuing and transfer (𝑐 - 𝑠), receipt to allocation (𝑛 - 𝑐, including registration and engine waiting), and resumed inference (𝑓 -𝑛). Table 5 and Figure 6 average the same continuations within each run, then weight run means equally. Initial calls enter completeworkflow latency but not these stage means.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e223"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    223,
+    357,
+    2330,
+    571
+   ],
+   "reading_order": 1,
+   "text": "Table 4: Controlled cohort-8 component ablation over five matched input seeds. Work is actual scheduled model work, including prefill, decode and repeat work, in thousands of tokens; protection is thousands of distinct-block seconds. Actions are promotions/handoffs/expiries, averaged per run. CPU includes the complete controller. Cache-first has no added leases; Turnover-off and LADS share the demand-budget rule and lease lifecycle, differing only in sender turnover. Boldface identifies LADS (ours).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e224"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    686,
+    648,
+    1495,
+    677
+   ],
+   "reading_order": 2,
+   "text": "Method Mean (s) Work (ktok) Protect. (kblock-s)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e225"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1623,
+    648,
+    1864,
+    677
+   ],
+   "reading_order": 3,
+   "text": "Actions CPU (s)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e226"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    686,
+    708,
+    836,
+    737
+   ],
+   "reading_order": 4,
+   "text": "Cache-first",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e227"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    947,
+    708,
+    1016,
+    737
+   ],
+   "reading_order": 5,
+   "text": "185.2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e228"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1130,
+    708,
+    1214,
+    737
+   ],
+   "reading_order": 6,
+   "text": "1515.1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e229"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1479,
+    708,
+    1495,
+    737
+   ],
+   "reading_order": 7,
+   "text": "0",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e230"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1659,
+    708,
+    1727,
+    737
+   ],
+   "reading_order": 8,
+   "text": "0/0/0",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e231"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1825,
+    708,
+    1864,
+    737
+   ],
+   "reading_order": 9,
+   "text": "1.7",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e232"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    686,
+    750,
+    860,
+    778
+   ],
+   "reading_order": 10,
+   "text": "Turnover-off",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e233"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    947,
+    750,
+    1016,
+    778
+   ],
+   "reading_order": 11,
+   "text": "118.0",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e234"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1145,
+    750,
+    1214,
+    778
+   ],
+   "reading_order": 12,
+   "text": "882.0",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e235"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1426,
+    750,
+    1495,
+    778
+   ],
+   "reading_order": 13,
+   "text": "271.3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e236"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1583,
+    750,
+    1727,
+    778
+   ],
+   "reading_order": 14,
+   "text": "0/28.6/17.8",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e237"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1825,
+    750,
+    1864,
+    778
+   ],
+   "reading_order": 15,
+   "text": "3.5",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e238"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    686,
+    792,
+    866,
+    819
+   ],
+   "reading_order": 16,
+   "text": "LADS (ours)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e239"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    940,
+    792,
+    1016,
+    819
+   ],
+   "reading_order": 17,
+   "text": "108.9",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e240"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1138,
+    792,
+    1214,
+    819
+   ],
+   "reading_order": 18,
+   "text": "764.5",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e241"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1418,
+    792,
+    1727,
+    819
+   ],
+   "reading_order": 19,
+   "text": "274.0 21.6/36.4/18.2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e242"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1821,
+    792,
+    1864,
+    819
+   ],
+   "reading_order": 20,
+   "text": "4.3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e243"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    223,
+    893,
+    2332,
+    1015
+   ],
+   "reading_order": 21,
+   "text": "Table 5: Mean stage latency per continuation in captured Web-agent workflow replay. Units are shown in the column headers. Entries equally average three matched run means over the same 188 continuations per run. Receipt-to-allocation includes registration and engine waiting. Boldface identifies LADS (ours).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e244"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    870,
+    1130,
+    975,
+    1158
+   ],
+   "reading_order": 22,
+   "text": "Method",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e245"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1100,
+    1086,
+    1202,
+    1115
+   ],
+   "reading_order": 23,
+   "text": "Ready-",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e246"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1080,
+    1130,
+    1223,
+    1158
+   ],
+   "reading_order": 24,
+   "text": "commit (s)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e247"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1255,
+    1093,
+    1383,
+    1122
+   ],
+   "reading_order": 25,
+   "text": "Commit-",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e248"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1252,
+    1130,
+    1386,
+    1158
+   ],
+   "reading_order": 26,
+   "text": "receipt (s)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e249"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1425,
+    1086,
+    1543,
+    1115
+   ],
+   "reading_order": 27,
+   "text": "Receipt-",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e250"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1415,
+    1130,
+    1553,
+    1158
+   ],
+   "reading_order": 28,
+   "text": "alloc. (ms)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e251"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1582,
+    1093,
+    1680,
+    1122
+   ],
+   "reading_order": 29,
+   "text": "Alloc.-",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e252"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1586,
+    1130,
+    1676,
+    1158
+   ],
+   "reading_order": 30,
+   "text": "end (s)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e253"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    870,
+    1190,
+    1044,
+    1219
+   ],
+   "reading_order": 31,
+   "text": "ReAct (FIFO)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e254"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1185,
+    1190,
+    1223,
+    1219
+   ],
+   "reading_order": 32,
+   "text": "4.1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e255"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1348,
+    1190,
+    1386,
+    1219
+   ],
+   "reading_order": 33,
+   "text": "1.8",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e256"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1469,
+    1190,
+    1553,
+    1219
+   ],
+   "reading_order": 34,
+   "text": "5500.3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e257"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1641,
+    1190,
+    1680,
+    1219
+   ],
+   "reading_order": 35,
+   "text": "1.9",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e258"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    870,
+    1232,
+    1050,
+    1260
+   ],
+   "reading_order": 36,
+   "text": "LADS (ours)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e259"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1181,
+    1232,
+    1223,
+    1260
+   ],
+   "reading_order": 37,
+   "text": "3.6",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e260"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1343,
+    1232,
+    1386,
+    1260
+   ],
+   "reading_order": 38,
+   "text": "2.0",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e261"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1511,
+    1232,
+    1553,
+    1260
+   ],
+   "reading_order": 39,
+   "text": "7.5",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e262"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1637,
+    1232,
+    1680,
+    1260
+   ],
+   "reading_order": 40,
+   "text": "0.9",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e263"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    223,
+    1333,
+    2333,
+    1501
+   ],
+   "reading_order": 41,
+   "text": "Table 6: Cache reuse and control costs in captured Web-agent workflow replay. Entries equally average three per-run measurements. Cache input covers all 204 calls; missing input is prompt tokens minus cached tokens. CPU includes state-synchronization checks and owner budget control. P/H/E gives mean per-run promotions, verified handoffs, and expiries. Boldface identifies LADS (ours).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e264"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    423,
+    1578,
+    528,
+    1607
+   ],
+   "reading_order": 42,
+   "text": "Method",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e265"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    637,
+    1578,
+    1937,
+    1607
+   ],
+   "reading_order": 43,
+   "text": "Cached (ktok) Missing (ktok) Protect. (kblock-s) CPU (s) Budget CPU (s) Control (MiB)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e266"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2044,
+    1578,
+    2127,
+    1607
+   ],
+   "reading_order": 44,
+   "text": "P/H/E",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e267"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    423,
+    1638,
+    597,
+    1667
+   ],
+   "reading_order": 45,
+   "text": "ReAct (FIFO)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e268"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    758,
+    1638,
+    827,
+    1667
+   ],
+   "reading_order": 46,
+   "text": "947.9",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e269"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    972,
+    1638,
+    1056,
+    1667
+   ],
+   "reading_order": 47,
+   "text": "1053.9",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e270"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1321,
+    1638,
+    1337,
+    1667
+   ],
+   "reading_order": 48,
+   "text": "0",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e271"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1436,
+    1638,
+    1474,
+    1667
+   ],
+   "reading_order": 49,
+   "text": "8.4",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e272"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1699,
+    1638,
+    1715,
+    1667
+   ],
+   "reading_order": 50,
+   "text": "0",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e273"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1883,
+    1638,
+    1937,
+    1667
+   ],
+   "reading_order": 51,
+   "text": "11.6",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e274"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2059,
+    1638,
+    2127,
+    1667
+   ],
+   "reading_order": 52,
+   "text": "0/0/0",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e275"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    423,
+    1681,
+    603,
+    1708
+   ],
+   "reading_order": 53,
+   "text": "LADS (ours)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e276"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    734,
+    1681,
+    827,
+    1708
+   ],
+   "reading_order": 54,
+   "text": "1693.2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e277"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    980,
+    1681,
+    1056,
+    1708
+   ],
+   "reading_order": 55,
+   "text": "308.6",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e278"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1260,
+    1681,
+    1337,
+    1708
+   ],
+   "reading_order": 56,
+   "text": "144.8",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e279"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1414,
+    1681,
+    1474,
+    1708
+   ],
+   "reading_order": 57,
+   "text": "11.5",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e280"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1673,
+    1681,
+    1715,
+    1708
+   ],
+   "reading_order": 58,
+   "text": "5.3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e281"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1894,
+    1681,
+    2127,
+    1708
+   ],
+   "reading_order": 59,
+   "text": "9.8 51.7/95.3/9",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e282"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    223,
+    1736,
+    2327,
+    1795
+   ],
+   "reading_order": 60,
+   "text": "LADS budget-context observation uses 0.3 CPU seconds per run, included in total CPU. FIFO/LADS codec CPU is 40.8/40.7 ms per run, recorded separately and included in workflow wall time.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e283"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    223,
+    1868,
+    1231,
+    2037
+   ],
+   "reading_order": 61,
+   "text": "Record validity. The sender accepts ownership records onlywhen workflow/turn versions and prefix/payload digests match and the records are at most one second old. Target, commitment, and budgetdenial records must share the same received budget generation.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e284"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1324,
+    1868,
+    2330,
+    2037
+   ],
+   "reading_order": 62,
+   "text": "The sender uses Cache-first when identity, sequence, or timestamp checks fail, including stale or duplicate records, future timestamps, and inconsistent event order. Each completed run verifies that all added lease references have been released.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e285"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    223,
+    357,
+    2326,
+    480
+   ],
+   "reading_order": 1,
+   "text": "Table 7: Per-seed complete-workflow means (seconds). Controlled cohort-8 and cohort-16 comparisons each use five input seeds; Web-derived burst replay uses three input seeds. Each group preserves its own seed identity. Boldface identifies LADS (ours).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e286"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    678,
+    556,
+    811,
+    585
+   ],
+   "reading_order": 2,
+   "text": "Workload",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e287"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    962,
+    556,
+    1025,
+    585
+   ],
+   "reading_order": 3,
+   "text": "Seed",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e288"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1153,
+    556,
+    1872,
+    585
+   ],
+   "reading_order": 4,
+   "text": "FIFO Size-first Tail-aware Release LADS (ours)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e289"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    678,
+    617,
+    801,
+    646
+   ],
+   "reading_order": 5,
+   "text": "Cohort-8",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e290"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    962,
+    617,
+    1219,
+    646
+   ],
+   "reading_order": 6,
+   "text": "1667935512 194.9",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e291"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1303,
+    617,
+    1372,
+    646
+   ],
+   "reading_order": 7,
+   "text": "187.5",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e292"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1589,
+    617,
+    1658,
+    646
+   ],
+   "reading_order": 8,
+   "text": "122.4",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e293"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1812,
+    618,
+    1872,
+    645
+   ],
+   "reading_order": 9,
+   "text": "96.9",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e294"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    678,
+    658,
+    801,
+    687
+   ],
+   "reading_order": 10,
+   "text": "Cohort-8",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e295"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    962,
+    658,
+    1219,
+    687
+   ],
+   "reading_order": 11,
+   "text": "1461454527 194.4",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e296"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1303,
+    658,
+    1372,
+    687
+   ],
+   "reading_order": 12,
+   "text": "175.8",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e297"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1589,
+    658,
+    1658,
+    687
+   ],
+   "reading_order": 13,
+   "text": "182.6",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e298"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1795,
+    659,
+    1872,
+    687
+   ],
+   "reading_order": 14,
+   "text": "109.6",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e299"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    678,
+    700,
+    801,
+    729
+   ],
+   "reading_order": 15,
+   "text": "Cohort-8",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e300"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    962,
+    700,
+    1219,
+    729
+   ],
+   "reading_order": 16,
+   "text": "1055731457 196.6",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e301"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1303,
+    700,
+    1372,
+    729
+   ],
+   "reading_order": 17,
+   "text": "184.4",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e302"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1589,
+    700,
+    1658,
+    729
+   ],
+   "reading_order": 18,
+   "text": "193.0",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e303"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1795,
+    701,
+    1872,
+    728
+   ],
+   "reading_order": 19,
+   "text": "102.4",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e304"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    678,
+    741,
+    801,
+    770
+   ],
+   "reading_order": 20,
+   "text": "Cohort-8",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e305"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    962,
+    741,
+    1219,
+    770
+   ],
+   "reading_order": 21,
+   "text": "1321697771 197.9",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e306"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1303,
+    741,
+    1372,
+    770
+   ],
+   "reading_order": 22,
+   "text": "189.1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e307"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1589,
+    741,
+    1658,
+    770
+   ],
+   "reading_order": 23,
+   "text": "196.3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e308"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1795,
+    742,
+    1872,
+    770
+   ],
+   "reading_order": 24,
+   "text": "106.2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e309"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    678,
+    783,
+    801,
+    812
+   ],
+   "reading_order": 25,
+   "text": "Cohort-8",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e310"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    962,
+    783,
+    1219,
+    812
+   ],
+   "reading_order": 26,
+   "text": "711104771 199.4",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e311"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1303,
+    783,
+    1372,
+    812
+   ],
+   "reading_order": 27,
+   "text": "196.6",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e312"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1589,
+    783,
+    1658,
+    812
+   ],
+   "reading_order": 28,
+   "text": "188.1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e313"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1795,
+    784,
+    1872,
+    811
+   ],
+   "reading_order": 29,
+   "text": "129.5",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e314"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    678,
+    824,
+    816,
+    853
+   ],
+   "reading_order": 30,
+   "text": "Cohort-16",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e315"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    962,
+    824,
+    1219,
+    853
+   ],
+   "reading_order": 31,
+   "text": "1667935512 201.0",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e316"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1303,
+    824,
+    1372,
+    853
+   ],
+   "reading_order": 32,
+   "text": "157.8",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e317"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1589,
+    824,
+    1658,
+    853
+   ],
+   "reading_order": 33,
+   "text": "197.1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e318"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1795,
+    825,
+    1872,
+    853
+   ],
+   "reading_order": 34,
+   "text": "111.6",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e319"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    678,
+    866,
+    816,
+    895
+   ],
+   "reading_order": 35,
+   "text": "Cohort-16",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e320"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    962,
+    866,
+    1219,
+    895
+   ],
+   "reading_order": 36,
+   "text": "1461454527 200.2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e321"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1303,
+    866,
+    1372,
+    895
+   ],
+   "reading_order": 37,
+   "text": "143.8",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e322"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1589,
+    866,
+    1658,
+    895
+   ],
+   "reading_order": 38,
+   "text": "190.8",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e323"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1795,
+    867,
+    1872,
+    894
+   ],
+   "reading_order": 39,
+   "text": "110.5",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e324"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    678,
+    907,
+    816,
+    936
+   ],
+   "reading_order": 40,
+   "text": "Cohort-16",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e325"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    962,
+    907,
+    1219,
+    936
+   ],
+   "reading_order": 41,
+   "text": "1055731457 210.9",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e326"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1303,
+    907,
+    1372,
+    936
+   ],
+   "reading_order": 42,
+   "text": "149.8",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e327"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1589,
+    907,
+    1658,
+    936
+   ],
+   "reading_order": 43,
+   "text": "209.5",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e328"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1795,
+    908,
+    1872,
+    936
+   ],
+   "reading_order": 44,
+   "text": "116.1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e329"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    678,
+    949,
+    816,
+    978
+   ],
+   "reading_order": 45,
+   "text": "Cohort-16",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e330"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    962,
+    949,
+    1219,
+    978
+   ],
+   "reading_order": 46,
+   "text": "1321697771 203.3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e331"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1303,
+    949,
+    1372,
+    978
+   ],
+   "reading_order": 47,
+   "text": "152.1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e332"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1589,
+    949,
+    1658,
+    978
+   ],
+   "reading_order": 48,
+   "text": "201.2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e333"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1795,
+    950,
+    1872,
+    977
+   ],
+   "reading_order": 49,
+   "text": "119.6",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e334"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    678,
+    990,
+    816,
+    1019
+   ],
+   "reading_order": 50,
+   "text": "Cohort-16",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e335"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    962,
+    990,
+    1219,
+    1019
+   ],
+   "reading_order": 51,
+   "text": "711104771 207.7",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e336"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1303,
+    990,
+    1372,
+    1019
+   ],
+   "reading_order": 52,
+   "text": "154.4",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e337"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1589,
+    990,
+    1658,
+    1019
+   ],
+   "reading_order": 53,
+   "text": "218.3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e338"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1795,
+    991,
+    1872,
+    1019
+   ],
+   "reading_order": 54,
+   "text": "137.3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e339"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    678,
+    1032,
+    1219,
+    1061
+   ],
+   "reading_order": 55,
+   "text": "Web-derived burst 732418792 200.2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e340"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1303,
+    1032,
+    1372,
+    1061
+   ],
+   "reading_order": 56,
+   "text": "159.0",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e341"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1589,
+    1032,
+    1658,
+    1061
+   ],
+   "reading_order": 57,
+   "text": "196.7",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e342"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1795,
+    1033,
+    1872,
+    1060
+   ],
+   "reading_order": 58,
+   "text": "112.4",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e343"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    678,
+    1073,
+    1219,
+    1102
+   ],
+   "reading_order": 59,
+   "text": "Web-derived burst 1533424038 207.4",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e344"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1303,
+    1073,
+    1372,
+    1102
+   ],
+   "reading_order": 60,
+   "text": "159.4",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e345"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1589,
+    1073,
+    1658,
+    1102
+   ],
+   "reading_order": 61,
+   "text": "188.4",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e346"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1795,
+    1074,
+    1872,
+    1102
+   ],
+   "reading_order": 62,
+   "text": "125.0",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e347"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    678,
+    1115,
+    1086,
+    1144
+   ],
+   "reading_order": 63,
+   "text": "Web-derived burst 55546983",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e348"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1150,
+    1115,
+    1219,
+    1144
+   ],
+   "reading_order": 64,
+   "text": "206.9",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e349"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1303,
+    1115,
+    1372,
+    1144
+   ],
+   "reading_order": 65,
+   "text": "155.7",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e350"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1589,
+    1115,
+    1658,
+    1144
+   ],
+   "reading_order": 66,
+   "text": "191.7",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e351"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1795,
+    1116,
+    1872,
+    1143
+   ],
+   "reading_order": 67,
+   "text": "116.7",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e352"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    223,
+    1200,
+    1232,
+    1368
+   ],
+   "reading_order": 68,
+   "text": "Table 8: Per-arrival-seed complete-workflow means for captured Web-agent workflow replay (seconds). FIFO and LADS use the same recorded task paths and matched arrivals across three seeds. Boldface identifies LADS (ours).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e353"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    484,
+    1445,
+    965,
+    1474
+   ],
+   "reading_order": 69,
+   "text": "Arrival seed FIFO LADS (ours)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e354"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    511,
+    1505,
+    752,
+    1534
+   ],
+   "reading_order": 70,
+   "text": "172910251 159.0",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e355"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    906,
+    1506,
+    965,
+    1534
+   ],
+   "reading_order": 71,
+   "text": "76.7",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e356"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    495,
+    1547,
+    752,
+    1576
+   ],
+   "reading_order": 72,
+   "text": "1147784114 159.7",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e357"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    906,
+    1548,
+    965,
+    1575
+   ],
+   "reading_order": 73,
+   "text": "76.9",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e358"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    511,
+    1588,
+    752,
+    1617
+   ],
+   "reading_order": 74,
+   "text": "688237994 151.1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e359"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    906,
+    1589,
+    965,
+    1617
+   ],
+   "reading_order": 75,
+   "text": "78.2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e360"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1323,
+    1200,
+    2326,
+    1277
+   ],
+   "reading_order": 76,
+   "text": "Table 9: Software and hardware configuration shared by all workloads.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e361"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1334,
+    1354,
+    1494,
+    1383
+   ],
+   "reading_order": 77,
+   "text": "Component",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e362"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1696,
+    1354,
+    1887,
+    1383
+   ],
+   "reading_order": 78,
+   "text": "Configuration",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e363"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1334,
+    1414,
+    1537,
+    1443
+   ],
+   "reading_order": 79,
+   "text": "Model revision",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e364"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1696,
+    1415,
+    1812,
+    1441
+   ],
+   "reading_order": 80,
+   "text": "a09a354",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e365"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1334,
+    1456,
+    1446,
+    1484
+   ],
+   "reading_order": 81,
+   "text": "PyTorch",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e366"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1696,
+    1456,
+    1757,
+    1484
+   ],
+   "reading_order": 82,
+   "text": "2.8.0",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e367"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1334,
+    1497,
+    1414,
+    1526
+   ],
+   "reading_order": 83,
+   "text": "vLLM",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e368"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1696,
+    1497,
+    1772,
+    1526
+   ],
+   "reading_order": 84,
+   "text": "0.11.0",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e369"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1334,
+    1539,
+    1517,
+    1567
+   ],
+   "reading_order": 85,
+   "text": "Transformers",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e370"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1696,
+    1539,
+    1772,
+    1567
+   ],
+   "reading_order": 86,
+   "text": "4.56.2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e371"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1334,
+    1580,
+    1470,
+    1609
+   ],
+   "reading_order": 87,
+   "text": "Host CPU",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e372"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1696,
+    1580,
+    2243,
+    1609
+   ],
+   "reading_order": 88,
+   "text": "AMD Ryzen Threadripper PRO 7975WX",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e373"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1334,
+    1622,
+    1490,
+    1651
+   ],
+   "reading_order": 89,
+   "text": "GPU model",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e374"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1696,
+    1622,
+    2156,
+    1651
+   ],
+   "reading_order": 90,
+   "text": "NVIDIA RTX PRO 5000 Blackwell",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e375"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1334,
+    1663,
+    1962,
+    1692
+   ],
+   "reading_order": 91,
+   "text": "Reported GPUmemory 48,935MiB per card",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e376"
+  }
+ ],
+ "preannotation": {
+  "tool": "docling (layout + text layer) + pix2tex (LaTeX)",
+  "version": "2.145.0",
+  "pix2tex_version": "0.1.4",
+  "date": "2026-11-16T03:18:25+00:00",
+  "options": {
+   "do_ocr": false,
+   "do_table_structure": false,
+   "do_formula_enrichment": false
+  },
+  "dpi": 300,
+  "pages_total": 12,
+  "pages_kept": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "max_pages": 0,
+  "dropped_labels": {
+   "picture": 6,
+   "code": 1,
+   "table": 9
+  },
+  "suspect_equations": [
+   "e42",
+   "e64",
+   "e67"
+  ],
+  "status": "needs_human_correction"
+ }
+}

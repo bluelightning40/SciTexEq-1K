@@ -1,0 +1,1932 @@
+{
+ "arxiv_id": "2611.00546",
+ "metadata": {
+  "title": "Low-Margin Branch Points in Deterministic LLM Deliberatio",
+  "category": "cs.AI",
+  "queried_category": "cs",
+  "date": "2026-10-31T02:01:39+00:00",
+  "link": "https://arxiv.org/abs/2611.00546"
+ },
+ "split": "train",
+ "pages": [
+  {
+   "page_num": 1,
+   "image": "2611.00546_page_1.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 2,
+   "image": "2611.00546_page_2.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 3,
+   "image": "2611.00546_page_3.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 4,
+   "image": "2611.00546_page_4.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 5,
+   "image": "2611.00546_page_5.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 6,
+   "image": "2611.00546_page_6.png",
+   "width": 2550,
+   "height": 3300
+  }
+ ],
+ "entities": [
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    472,
+    412,
+    2078,
+    466
+   ],
+   "reading_order": 1,
+   "text": "Low-Margin Branch Points in Deterministic LLM Deliberation",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e1"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    838,
+    539,
+    1710,
+    590
+   ],
+   "reading_order": 2,
+   "text": "Hajime Shimao 1 , Warut Khern-am-nuai 2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e2"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1088,
+    618,
+    1462,
+    707
+   ],
+   "reading_order": 3,
+   "text": "1 Penn State University 2 McGill University",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e3"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    645,
+    913,
+    799,
+    950
+   ],
+   "reading_order": 4,
+   "text": "Abstract",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e4"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    267,
+    995,
+    1177,
+    1775
+   ],
+   "reading_order": 5,
+   "text": "Deterministic multi-agent LLM deliberation can exactly replay a fixed transcript, yet exact replay alone does not test local resistance to controlled internal interventions. Because each response becomes context for later agents, a changed greedy token can redirect a transcript-mediated execution. We present a white-box audit of this local failure mode in a five-agent committee under greedy decoding. We prospectively select low- and high-margin token positions, require exact no-op replay, inject norm-relative residual displacements, and measure first transcript divergence within ten generated tokens. Lowmargin positions are more branch-sensitive than high-margin controls, while matched margin-reducing gradient directions branch substantially more often than margin-increasing controls. We then continue selected realized branches through the committee to distinguish textual persistence from preference and final-decision changes. The contribution is a controlled audit for local branch susceptibility in this specified protocol, not an estimate of deployment frequency, decision correctness, or a phenomenon unique to multi-agent systems.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e5"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    587,
+    1862,
+    857,
+    1907
+   ],
+   "reading_order": 6,
+   "text": "Introduction",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e6"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    1935,
+    1219,
+    2475
+   ],
+   "reading_order": 7,
+   "text": "It has been a common design for LLM deliberation to let multiple agents exchange messages in a shared conversation before making a joint recommendation or selecting an answer (Wu et al. 2023; Chen et al. 2023; Li et al. 2023; Hong et al. 2023). Such systems are usually motivated by the expectation that agents can compensate for one another's mistakes. That expectation does not remove dependence on earlier messages, however. Once an agent emits a token, it is stored in the transcript and becomes available to the agents that act next. Differences that appear minor at the point of generation can consequently influence later parsing and later rounds of reasoning.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e7"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    2486,
+    1219,
+    2934
+   ],
+   "reading_order": 8,
+   "text": "Exact replay answers a limited question: does this initial state lead to the same transcript again? It does not show what happens after a small change to that state. That distinc- tion matters because reproducibility and local stability are different properties (Lorenz 1963; Strogatz 2018). A delib- erating LLM committee is especially awkward to analyze in this respect. Its state changes through continuous transformer computations, but its execution also contains discrete events, including argmax choices, parser updates, transcript writes, and agent transitions. The issue is therefore whether a small",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e8"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1331,
+    913,
+    2325,
+    996
+   ],
+   "reading_order": 9,
+   "text": "perturbation can trigger one such event and alter the later discussion.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e9"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1331,
+    1009,
+    2325,
+    1457
+   ],
+   "reading_order": 10,
+   "text": "The usual replay result should be read narrowly. It shows that one specified configuration can be run again without changing the transcript; it does not measure a neighborhood of internal states. This motivates a local audit question, but not a model of how often a deployment will encounter a comparable displacement. Our residual interventions are controlled stress probes for identifying branch susceptibility, rather than simulations of hardware variation, cache approximation, prompt edits, or any other natural perturbation distribution.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e10"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1331,
+    1469,
+    2325,
+    1826
+   ],
+   "reading_order": 11,
+   "text": "The practical issue is what later parts of the committee do with a changed token. A token can differ from the reference transcript without affecting anything that follows it. For example, it may be filler, or it may be present in the transcript but never enter parsed state. A different token may instead alter a premise that another agent relies on, or contribute to a changed preference and vote. We keep these cases separate when tracing a realized branch through the committee.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e11"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1331,
+    1839,
+    2325,
+    2241
+   ],
+   "reading_order": 12,
+   "text": "We study the question in a five-agent committee that discusses a three-option policy scenario for 20 rounds. The main setting keeps the labels needed to identify agents across a replay, while removing explicit instructions that assign them particular roles. Each token is generated with greedy decoding. We first reconstruct the unmodified call and compare its token ids with those of the reference transcript. An intervention is considered only after this no-op replay matches exactly, since otherwise the source of a branch is ambiguous.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e12"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1331,
+    2254,
+    2325,
+    2656
+   ],
+   "reading_order": 13,
+   "text": "At every greedy-decoding step, the model chooses the token with the largest logit. We use the gap between that token and the runner-up as a way to identify potentially sensitive positions. A large gap gives a small residual displacement little room to change the selected token. A narrow gap leaves the argmax decision closer to its boundary, so an aligned displacement may instead yield a different continuation. If that continuation is written into the shared transcript, it becomes part of the context available to the agents that act later.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e13"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1331,
+    2669,
+    2325,
+    2934
+   ],
+   "reading_order": 14,
+   "text": "Many low-margin tokens will not be important in a seman- tic sense. We use them because a narrow logit gap marks a place where a continuous residual change can alter the token selected by greedy decoding. That gives us a way to produce a discrete change in the transcript. The effect of that change still has to be examined in the deliberation itself. Agents may",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e14"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    238,
+    1219,
+    321
+   ],
+   "reading_order": 1,
+   "text": "ignore the altered text, repair it, repeat it, parse it into state, or use it when forming a later preference.i",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e15"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    332,
+    1219,
+    872
+   ],
+   "reading_order": 2,
+   "text": "To examine local stability, we first establish that the committee can be replayed exactly without an intervention. We then select token positions from the replayed trajectory and compare interventions at low-margin positions with interventions at high-margin controls. Margin-gradient interventions test whether moving toward the local decision boundary changes the token choice. Finally, we follow a selected set of realized branches after the changed text enters shared memory. The analysis concerns this audited setting: it does not estimate deployment frequency, establish that local branching is unique to committees rather than single-agent generation, or imply that every branch changes a final decision.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e16"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    574,
+    932,
+    869,
+    977
+   ],
+   "reading_order": 3,
+   "text": "Related Work",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e17"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    1004,
+    1219,
+    1818
+   ],
+   "reading_order": 4,
+   "text": "Multi-agentLLMsystems. Recentlymulti-agent LLMresearch has developed systems for debate, planning, review, coding, and coordinated task solving. AutoGen, AgentVerse, CAMEL, and MetaGPT treat conversation among agents as the central part of system design (Wu et al. 2023; Chen et al. 2023; Li et al. 2023; Hong et al. 2023). Generative-agent work provides a related example in which agents carry memory forward as they continue interacting (Park et al. 2023). Shen et al. (Shen et al. 2025) causally study beneficial and erroneous information propagation under alternative communication topologies. Our experiment instead holds one committee topology fixed and audits whether a residual intervention first becomes a discrete transcript branch. This design also creates the types of dependencies studied in research about group judgment, where composition, framing, and interaction can affect a collective result (Kerr and Tindale 2004; Hong and Page 2004; Sunstein 2002; Page 2007; Tversky and Kahneman 1981).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e18"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    1859,
+    1219,
+    2308
+   ],
+   "reading_order": 5,
+   "text": "Prompt sensitivity and reproducibility. Studies have shown that prompt wording, formatting, and evaluation context can affect LLM behavior (Sclar et al. 2024; Zheng et al. 2023). Works in reproducibility have therefore stressed preserving artifacts and deterministic execution (Pineau et al. 2021; Gundersen and Kjensmo 2018). In our setting, exact replay verifies the canonical transcript, after which controlled residual interventions ask whether selected states branch at a greedy token choice. This is a causal audit of the replayed computation, not a naturalistic perturbation-frequency study.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e19"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    2348,
+    1219,
+    2934
+   ],
+   "reading_order": 6,
+   "text": "Mechanistic interventions and hybrid dynamics. Activation patching, causal tracing, model editing, and intervention studies relate internal model states to observed behavior (Elhage et al. 2021; Olah et al. 2020; Meng et al. 2022; Geiger et al. 2021; Conmy et al. 2023; von Recum, Girrbach, and Akata 2026). These works motivate the intervention primitive; our distinct unit of analysis is a replayed transcript branch and its selected continuation through shared committee memory. Classical studies of nonlinear dynamics distinguish deterministic recurrence from behavior near a trajectory (Lorenz 1963; Eckmann and Ruelle 1985; Ott 2002). Here, the relevant finite-time event is a greedy argmax change, not an asymptotic-chaos claim.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e20"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1331,
+    238,
+    2325,
+    869
+   ],
+   "reading_order": 7,
+   "text": "Auditing deliberative AI. The controls in our audit are designed to exclude alternative explanations for a changed transcript. The exact-replay control confirms that the reference trajectory can be reconstructed before any intervention is applied. The zero-perturbation control confirms that the intervention machinery alone does not produce a branch, and the high-margin positions serve as a comparison for the selected low-margin positions. In addition, we vary the direction of the residual intervention, so that the local argmax account can be tested. We consider this important for a committee setting, because the messages are stored and then reused in the later turns; a comparison of only the final output would not tell us where the difference first entered the run.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e21"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1616,
+    932,
+    2041,
+    977
+   ],
+   "reading_order": 8,
+   "text": "Experimental Setup",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e22"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1331,
+    1008,
+    1748,
+    1049
+   ],
+   "reading_order": 9,
+   "text": "Deliberation Protocol",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e23"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1331,
+    1080,
+    2325,
+    1573
+   ],
+   "reading_order": 10,
+   "text": "The main experiments use a health-financing policy task. A national commission must choose among three universalcoverage designs under a fiscal cap: single-payer with global budgets and private supplemental coverage; a public option with private plans plus subsidies; or regulated multi-payer coverage with a mandatory basic package and strict price controls. A five-agent committee deliberates for 20 rounds. Each turn produces free-form text and a structured state line with a preference vector over options A, B, and C, confidence, and tags. The transcript and structured state are carried forward, and a final decision is produced after deliberation.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e24"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1331,
+    1585,
+    2325,
+    1988
+   ],
+   "reading_order": 11,
+   "text": "After each agent speaks, its message and structured state are appended to the transcript used by the next agent. The structured state records preferences over A, B, and C, confidence, and tags. Twenty rounds of this exchange produce both a sequence of preference vectors and a final committee decision. These records are used in the continuation analysis: we check whether a transcript branch is later reflected in preferences or only changes text that the committee does not use.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e25"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1331,
+    2000,
+    2325,
+    2356
+   ],
+   "reading_order": 12,
+   "text": "The main runs use Qwen/Qwen2.5-7B-Instruct under greedy decoding (Yang et al. 2024), implemented with Hugging Face Transformers and PyTorch (Wolf et al. 2020; Paszke et al. 2019). Agent identifiers stay fixed across replays, but the prompts do not assign explicit roles. Additional checks use Agent 1 through Agent 5 as homogeneous labels, five further policy scenarios, and Qwen/Qwen2.5-3BInstruct.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e26"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1331,
+    2414,
+    1873,
+    2455
+   ],
+   "reading_order": 13,
+   "text": "Replay and Target Selection",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e27"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1331,
+    2486,
+    2325,
+    2934
+   ],
+   "reading_order": 14,
+   "text": "Each audit row begins with a reference call and a no-op reconstruction. We retain prompts, token ids, decoded text, top-k logits, top-1/top-2 margins, parser status, structured preference vectors, and transcript hashes for both. A row is eligible for perturbation only when the reconstructed call reproduces the canonical token ids. This occurred for all 1,280 zero-perturbation rows in the main grid and for all 16 full continuations in the continuation study. The no-op rows also matched in the content-token, scenario-replication, model-size, and neutral-label checks.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e28"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    415,
+    241,
+    1118,
+    276
+   ],
+   "reading_order": 1,
+   "text": "Late residual layers localize hidden divergence",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e29"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    225,
+    967,
+    1219,
+    1187
+   ],
+   "reading_order": 2,
+   "text": "Figure 1: Layer-wise raw hidden-summary divergence for canonical and prompt-surface variants at matched protocol locations. We use this localization statistic only to rank candidate windows and choose layer 27 for the subsequent causal audit.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e30"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    1286,
+    1219,
+    1734
+   ],
+   "reading_order": 3,
+   "text": "We next compare canonical prompts with prompt-surface variants at the same protocol location. A hidden summary is the final-position residual vector at a recorded layer; hidden divergence is the mean pairwise Euclidean distance among the matched summaries. These raw distances are used only to rank candidate windows and select an intervention layer, not as layer-normalized evidence of a universal geometry. Mean hidden distance rises from 0.17 at layer 0 to 6.70 at layer 27, and the largest layer-27 candidate window has mean pairwise distance 12.80.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e31"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    1742,
+    1219,
+    2282
+   ],
+   "reading_order": 4,
+   "text": "Token positions for the causal grid come from canonical logs, not from the prompt-surface comparison. In each of five main target calls, we select two low-margin tokens, one median-margin token, and one high-margin token among the first ten generated tokens; lower margin and then lower token index resolve ties. We evaluate branch-within-10: the first difference from canonical generation in the ten generated tokens strictly after the injected step. Thus branch-within10 can capture either an immediate next-token change or a delayed divergence in the local continuation; it is not an assertion that every intervention flips the token at the injection position.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e32"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    225,
+    2328,
+    1073,
+    2368
+   ],
+   "reading_order": 5,
+   "text": "Residual Perturbations and Boundary Tests",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e33"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    2389,
+    1219,
+    2745
+   ],
+   "reading_order": 6,
+   "text": "We inject a displacement once at the final sequence position of the post-block output of transformer layer 27 during a selected target generation step. A forward hook replaces that output h with h′ = h +∆h before logits are computed; it does not directly edit an existing key-value cache. Generation then proceeds with ordinary greedy decoding and caching. A row specifies the call, token index, direction, sign, and scale. For a unit direction v,",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e34"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    591,
+    2779,
+    853,
+    2826
+   ],
+   "reading_order": 7,
+   "text": null,
+   "latex": "\\otimes\\mid\\implies\\epsilon\\mid|h||_{2}\\,v,",
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e35"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    2851,
+    1219,
+    2934
+   ],
+   "reading_order": 8,
+   "text": "so ϵ is relative to the pre-injection residual norm. The fixed main grid is {0, 0.001, 0.003, 0.01, 0.03, 0.1, 0.3, 1.0};",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e36"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1331,
+    906,
+    2325,
+    1035
+   ],
+   "reading_order": 9,
+   "text": "Figure 2: Low-margin branch susceptibility. Low-margin positions branch within ten tokens in 604/5,120 rows; highmargin positions branch in 0/2,560 rows.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e37"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1331,
+    1131,
+    2325,
+    1214
+   ],
+   "reading_order": 10,
+   "text": "larger values are stress probes for branch susceptibility rather than estimates of deployment noise.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e38"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1331,
+    1223,
+    2325,
+    1488
+   ],
+   "reading_order": 11,
+   "text": "The main grid includes signed directions taken from prompt-variant residual differences, seeded random directions, and orthogonal controls at the primary target calls. We also construct a direction from the local token margin. At a selected position, we teacher-force the canonical prefix, retain the layer-27 residual state h, and compute",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e39"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1614,
+    1519,
+    2042,
+    1562
+   ],
+   "reading_order": 12,
+   "text": null,
+   "latex": "p n(h)\\,=\\,\\ell_{y_{1}}(h)\\,-\\,\\ell_{y_{2}}(h),",
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e40"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1331,
+    1588,
+    2325,
+    1763
+   ],
+   "reading_order": 13,
+   "text": "where y1 and y2 are the canonical top-1 and top-2 token ids. Backpropagation gives g = ∇hm(h). We use -g/∥g∥ to reduce the canonical margin locally and +g/ ∥g∥ to increase it.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e41"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1331,
+    1771,
+    2325,
+    1991
+   ],
+   "reading_order": 14,
+   "text": "The two gradient directions provide a matched check at the same token position. Movement that lowers the margin should make a branch more likely than movement that raises it. We compare the resulting branch rates while holding the scale fixed.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e42"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1331,
+    2042,
+    1905,
+    2147
+   ],
+   "reading_order": 15,
+   "text": "Results Low-Margin Tokens Branch",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e43"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1331,
+    2166,
+    2325,
+    2706
+   ],
+   "reading_order": 16,
+   "text": "The main grid completed all 10,240 planned target-call rows. Its zero-perturbation replays matched the reference tokens in all 1,280 rows. Low-margin positions produced branchwithin-10 in 604 of 5,120 rows (11.8%; Wilson 95% interval: 10.9-12.7%); high-margin controls produced no events in 2,560 rows (0.0-0.1%). There are twice as many low-margin rows because each target call contributes two low-margin positions and one high-margin position. The low-margin rate is higher in each of the five target calls. These intervals summarize completed, clustered intervention-dose rows; they are not population-level uncertainty over independently sampled prompts, models, or protocols.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e44"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1331,
+    2714,
+    2325,
+    2934
+   ],
+   "reading_order": 17,
+   "text": "The difference remains after removing the largest intervention scale. Without ϵ = 1.0, the low-margin rows contain 270 branches in 4,480 trials, and the high-margin rows contain none in 2,240 trials. Removing both ϵ = 1.0 and ϵ = 0.3 leaves 142 branches in 3,840 low-margin trials and none in",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e45"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    225,
+    904,
+    1219,
+    1033
+   ],
+   "reading_order": 1,
+   "text": "Figure 3: Dose response. Branch probability rises with perturbation scale at low-margin positions, while high-margin controls remain stable over the grid.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e46"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    1135,
+    1219,
+    1263
+   ],
+   "reading_order": 2,
+   "text": "1,920 high-margin trials. The first switched token is usually a nearby candidate: across main-grid branch rows, its mean share in the canonical top five alternatives is 0.695.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e47"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    1273,
+    1219,
+    1538
+   ],
+   "reading_order": 3,
+   "text": "Figure 3 shows the same pattern across the tested scales. Low-margin branch rates increase as the residual displacement grows. The high-margin positions remain unchanged over that range. The result is therefore concentrated at token choices with a narrow canonical margin, rather than appearing whenever a late-layer residual state is perturbed.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e48"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    225,
+    1587,
+    992,
+    1628
+   ],
+   "reading_order": 4,
+   "text": "The Effect Follows Boundary Geometry",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e49"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    1650,
+    1219,
+    2098
+   ],
+   "reading_order": 5,
+   "text": "For the boundary test, we compare the two signs of the local margin gradient at the same selected token position and scale. The margin-reducing direction crosses the branch-within-10 threshold in 0.433 of the 360 prospective rows; the marginincreasing direction does so in 0.025. The expected first-order effect of these signs motivates this diagnostic; its empirical role is to test whether the directional contrast survives the full replayed transformer computation and greedy continuation, rather than to claim that -g is an unexpected direction. Figure 4 shows the result.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e50"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    2108,
+    1219,
+    2419
+   ],
+   "reading_order": 6,
+   "text": "The retrospective results are consistent with this comparison. Among the main-grid rows, median alignment with the margin-reducing gradient is 0.0138 for branch rows and approximately zero for non-branch rows. The Spearman correlation with branch status is 0.173 for alignment and 0.311 for the combined score that includes displacement size and canonical margin.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e51"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    2428,
+    1219,
+    2602
+   ],
+   "reading_order": 7,
+   "text": "In many of these runs, the first changed token is a canonical top alternative. The intervention changes a close next-token comparison, after which the remainder of the response is generated from a different prefix.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e52"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    225,
+    2651,
+    885,
+    2692
+   ],
+   "reading_order": 8,
+   "text": "Realized Branches Can Propagate",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e53"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    2714,
+    1219,
+    2934
+   ],
+   "reading_order": 9,
+   "text": "For the continuation runs, we reconstruct the committee state immediately before a selected target call. We replay that call with the selected residual displacement, parse the resulting response, add the response and structured state to the tran- script, and continue deterministic generation through round",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e54"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1973,
+    609,
+    2159,
+    629
+   ],
+   "reading_order": 10,
+   "text": "Canonical token class",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e55"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1331,
+    687,
+    2325,
+    816
+   ],
+   "reading_order": 11,
+   "text": "Figure 4: Branch rates for the two signs of the local margin gradient. Reducing the canonical top-1/top-2 margin produces substantially more branches.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e56"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1331,
+    1334,
+    2325,
+    1508
+   ],
+   "reading_order": 12,
+   "text": "Figure 5: Continuation results. No-op, high-margin, and random non-branch runs have zero median downstream preference-distance AUC. Realized low-margin and random branch continuations can produce later differences.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e57"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1331,
+    1610,
+    2325,
+    1738
+   ],
+   "reading_order": 13,
+   "text": "20 and the final decision. When available, the same continuation block includes a no-op replay, a high-margin control, a random non-branch control, and a random branch control.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e58"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1331,
+    1747,
+    2325,
+    2240
+   ],
+   "reading_order": 14,
+   "text": "The 16 no-op continuations reproduce all downstream calls and the final state exactly. The high-margin and random non-branch controls also have median preference-distance AUC equal to 0. The 15 low-margin branch continuations all produce a continuing textual difference; four are followed by a preference or decision change, and three end with a different final decision. Their median preference-distance AUC is 0.121, with a maximum of 0.810. This is a selected, branchconditioned continuation set: it demonstrates that uptake by later agents and the parser can occur, not its prevalence among all target positions or branches.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e59"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1331,
+    2249,
+    2325,
+    2560
+   ],
+   "reading_order": 15,
+   "text": "The branch outcomes are not all the same. Some remain a change in the generated text, while others enter the parsed preference state or change the decision. Random-direction branch controls can also propagate when they produce comparable text changes. The local margin affects whether a branch is realized; what happens after that branch depends on how later agents and the parser use the altered transcript.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e60"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1331,
+    2607,
+    1702,
+    2648
+   ],
+   "reading_order": 16,
+   "text": "Robustness Checks",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e61"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1331,
+    2669,
+    2325,
+    2934
+   ],
+   "reading_order": 17,
+   "text": "A content-token grid addresses the concern that high-margin controls in the first-ten-token grid may overrepresent punctu- ation or structural tokens. We select alphanumeric content- bearing tokens from the first 30 generated tokens and re- peat the low/high comparison. The grid completes 5,040 rows, with 720 zero-perturbation rows and zero replay mis-",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e62"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    760,
+    1219,
+    980
+   ],
+   "reading_order": 1,
+   "text": "matches. Low-margin content tokens branch in 136/1,260 rows (10.8%), while high-margin content tokens branch in 0/1,260 rows. Among content-token branch-within-10 rows, 62.8% switch to the canonical top-2 alternative and 87.6% to a canonical top-5 alternative.i",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e63"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    225,
+    527,
+    1219,
+    655
+   ],
+   "reading_order": 2,
+   "text": "Figure 6: Robustness checks. Low-margin tokens remain more branch-sensitive for content-bearing tokens, additional scenarios, a smaller checkpoint, and neutral labels.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e64"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    991,
+    1219,
+    1347
+   ],
+   "reading_order": 3,
+   "text": "The additional scenario grid covers five policy scenarios with two target calls per scenario. It completes 5,460 rows; all canonical replay checks and all 780 zero-perturbation rows pass. Low-margin tokens branch in 542/3,640 rows (14.9%), while high-margin tokens branch in 3/1,820 rows (0.16%). Low-margin tokens are more susceptible in all 10 scenarioreplication target calls. The three high-margin branches occur in one target call and only at the largest scale.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e65"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    1358,
+    1219,
+    1897
+   ],
+   "reading_order": 4,
+   "text": "A compact Qwen2.5-3B-Instruct pilot completes 462 rows with zero replay mismatches. Low-margin tokens branch in 53/308 rows (17.2%), while high-margin tokens branch in 0/154 rows. A neutral-label ablation completes 2,730 rows, with zero replay mismatches among 390 zero-perturbation rows. Low-margin neutral-label tokens branch in 56/1,092 rows (5.13%), while high-margin tokens branch in 3/1,092 rows (0.27%). These checks are target-call replications rather than full repetitions of the boundary-gradient and continuation studies, but they support that the local effect is not only a punctuation, scenario, model-size, or role-label artifact (Fig. 6).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e66"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    1908,
+    1219,
+    2356
+   ],
+   "reading_order": 5,
+   "text": "The robustness pattern should be read with its scope in mind. The additional scenario and 3B experiments broaden the local low-margin result, while the content-token grid addresses a specific alternative explanation about punctuationheavy high-margin controls. The neutral-label check is smaller, but it matters because agent labels can act as persistent semantic anchors in a committee transcript. Preserving the low-versus-high contrast after replacing named labels with homogeneous labels supports that the effect is not simply an artifact of role semantics.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e67"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    434,
+    2415,
+    1010,
+    2460
+   ],
+   "reading_order": 6,
+   "text": "Discussion and Limitations",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e68"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    2486,
+    1219,
+    2934
+   ],
+   "reading_order": 7,
+   "text": "This audit separates three questions that exact replay alone conflates. First, no-op replay asks whether the recorded trajectory can be reconstructed. Second, the perturbation grid asks whether a specified local intervention realizes a different greedy transcript. Third, selected continuations ask whether a realized text difference is later ignored, parsed into preference state, or reflected in a final decision. The evidence supports the first two questions strongly within this protocol and establishes the possibility, rather than a frequency estimate, for the third.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e69"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1331,
+    238,
+    2325,
+    686
+   ],
+   "reading_order": 8,
+   "text": "The boundary-gradient test is a mechanism check, not a claim that calculus makes the result surprising. Under a local linear approximation, a margin-reducing direction should be the most direct way to reduce the canonical top-1/top-2 gap. Its purpose here is to test that this expected local relation is realized in an end-to-end replayed transformer generation with a discrete greedy continuation, alongside exact-replay and random-direction controls. Raw margin remains a useful prospective warning signal, but it is not itself a calibrated residual-space distance to an argmax boundary.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e70"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1331,
+    696,
+    2325,
+    1235
+   ],
+   "reading_order": 9,
+   "text": "The committee setting supplies a concrete route from a local token change to later collective state: the altered response is parsed and committed to shared transcript memory for subsequent agents. The results do not establish that local branch susceptibility is exclusive to committees, nor do they isolate an amplification effect relative to matched single-agent or no-sharing continuations. Random-direction branches can propagate when they create comparable text, so downstream uptake is not unique to a particular residual direction. The measured preference vectors are only one summary of a discussion, and a final decision can also reconverge after intermediate divergence.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e71"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1331,
+    1244,
+    2325,
+    1829
+   ],
+   "reading_order": 10,
+   "text": "Several limitations delimit the result. The full mechanism and continuation studies use one primary 7B model, one primary policy scenario, one late residual injection layer, and greedy decoding. The content-token, scenario, modelsize, and neutral-label checks broaden the local low-margin contrast but do not repeat the complete mechanism-andpropagation study. The selected high-divergence windows and branch-conditioned continuations do not estimate prevalence. Nor do norm-relative stress probes model realistic numerical, cache, or hardware perturbations. Finally, the primary observations are clustered within five target calls; rowlevel intervals are descriptive summaries of this intervention grid.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e72"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1331,
+    1838,
+    2325,
+    2241
+   ],
+   "reading_order": 11,
+   "text": "Future work should compare matched single-agent, shared-transcript, and no-sharing protocols; repeat the full audit across models, layers, tasks, and decoding rules; and measure perturbation distributions induced by quantization, cache approximation, or hardware variation. A practical audit can meanwhile retain exact replay records, inspect marginconditioned branch susceptibility around consequential transcript writes, and continue any realized branch to distinguish textual divergence from downstream state changes.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e73"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1713,
+    2295,
+    1943,
+    2339
+   ],
+   "reading_order": 12,
+   "text": "References",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e74"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1331,
+    2360,
+    2325,
+    2488
+   ],
+   "reading_order": 13,
+   "text": "Chen, W.; Su, Y.; Zuo, J.; et al. 2023. AgentVerse: Facilitating Multi-Agent Collaboration and Exploring Emergent Behaviors in Agents. arXiv:2308.10848.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e75"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1331,
+    2509,
+    2325,
+    2683
+   ],
+   "reading_order": 14,
+   "text": "Conmy, A.; Mavor-Parker, A. N.; Lynch, A.; Heimersheim, S.; and Garriga-Alonso, A. 2023. Towards Automated Circuit Discovery for Mechanistic Interpretability. arXiv:2304.14997.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e76"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1331,
+    2703,
+    2325,
+    2831
+   ],
+   "reading_order": 15,
+   "text": "Eckmann, J.-P.; and Ruelle, D. 1985. Ergodic Theory of Chaos and Strange Attractors. Reviews of Modern Physics, 57(3): 617-656.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e77"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1331,
+    2851,
+    2325,
+    2934
+   ],
+   "reading_order": 16,
+   "text": "Elhage, N.; Nanda, N.; Olsson, C.; Henighan, T.; Joseph, N.; Mann, B.; Askell, A.; Bai, Y.; Chen, A.; Conerly, T.;",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e78"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    225,
+    238,
+    1219,
+    458
+   ],
+   "reading_order": 1,
+   "text": "DasSarma, N.; Drain, D.; Ganguli, D.; Hatfield-Dodds, Z.; Hernandez, D.; Jones, A.; Kernion, J.; Lovitt, L.; Ndousse, K.; Amodei, D.; Brown, T.; Clark, J.; Kaplan, J.; McCandlish, S.; and Olah, C. 2021. A Mathematical Framework for Transformer Circuits.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e79"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    225,
+    474,
+    1219,
+    602
+   ],
+   "reading_order": 2,
+   "text": "Geiger, A.; Lu, H.; Icard, T.; and Potts, C. 2021. Causal Abstractions of Neural Networks. In Advances in Neural Information Processing Systems, volume 34, 9574-9586.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e80"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    225,
+    618,
+    1219,
+    792
+   ],
+   "reading_order": 3,
+   "text": "Gundersen, O. E.; and Kjensmo, S. 2018. State of the Art: Reproducibility in Artificial Intelligence. In Proceedings of the Thirty-Second AAAI Conference on Artificial Intelligence (AAAI), 1644-1651.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e81"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    225,
+    808,
+    1219,
+    982
+   ],
+   "reading_order": 4,
+   "text": "Hong, L.; and Page, S. E. 2004. Groups of Diverse Problem Solvers Can Outperform Groups of High-Ability Problem Solvers. Proceedings of the National Academy of Sciences, 101(46): 16385-16389.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e82"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    225,
+    998,
+    1219,
+    1126
+   ],
+   "reading_order": 5,
+   "text": "Hong, S.; Zhuge, M.; Chen, J.; et al. 2023. MetaGPT: Meta Programming for Multi-Agent Collaborative Framework. arXiv:2308.00352.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e83"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    225,
+    1142,
+    1219,
+    1271
+   ],
+   "reading_order": 6,
+   "text": "Kerr, N. L.; and Tindale, R. S. 2004. Group Performance and Decision Making. Annual Review of Psychology, 55: 623-655.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e84"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    225,
+    1286,
+    1219,
+    1415
+   ],
+   "reading_order": 7,
+   "text": "Li, G.; Hammoud, H.; Itani, H.; Khizbullin, D.; and Ghanem, B. 2023. CAMEL: Communicative Agents for Mind Exploration of Large Language Model Society. arXiv:2303.17760.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e85"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    225,
+    1431,
+    1219,
+    1513
+   ],
+   "reading_order": 8,
+   "text": "Lorenz, E. N. 1963. Deterministic Nonperiodic Flow. Journal of the Atmospheric Sciences, 20(2): 130-141.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e86"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    225,
+    1529,
+    1219,
+    1703
+   ],
+   "reading_order": 9,
+   "text": "Meng, K.; Bau, D.; Andonian, A.; and Belinkov, Y. 2022. Locating and Editing Factual Associations in GPT. In Advances in Neural Information Processing Systems, volume 35, 17359-17372.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e87"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    225,
+    1719,
+    1219,
+    1848
+   ],
+   "reading_order": 10,
+   "text": "Olah, C.; Cammarata, N.; Schubert, L.; Goh, G.; Petrov, M.; and Carter, S. 2020. Zoom In: An Introduction to Circuits. Distill.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e88"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    225,
+    1863,
+    1219,
+    1946
+   ],
+   "reading_order": 11,
+   "text": "Ott, E. 2002. Chaos in Dynamical Systems. Cambridge University Press, 2nd edition.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e89"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    225,
+    1962,
+    1219,
+    2090
+   ],
+   "reading_order": 12,
+   "text": "Page, S. E. 2007. The Difference: How the Power of Diversity Creates Better Groups, Firms, Schools, and Societies. Princeton University Press.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e90"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    225,
+    2106,
+    1219,
+    2326
+   ],
+   "reading_order": 13,
+   "text": "Park, J. S.; O'Brien, J. C.; Cai, C. J.; Morris, M. R.; Liang, P.; and Bernstein, M. S. 2023. Generative Agents: Interactive Simulacra of Human Behavior. In Proceedings of the 36th Annual ACM Symposium on User Interface Software and Technology (UIST), 1-22.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e91"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    225,
+    2342,
+    1219,
+    2653
+   ],
+   "reading_order": 14,
+   "text": "Paszke, A.; Gross, S.; Massa, F.; Lerer, A.; Bradbury, J.; Chanan, G.; Killeen, T.; Lin, Z.; Gimelshein, N.; Antiga, L.; Desmaison, A.; Kopf, A.; Yang, E.; DeVito, Z.; Raison, M.; Tejani, A.; Chilamkurthy, S.; Steiner, B.; Fang, L.; Bai, J.; and Chintala, S. 2019. PyTorch: An Imperative Style, HighPerformance Deep Learning Library. In Advances in Neural Information Processing Systems, volume 32.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e92"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    225,
+    2669,
+    1219,
+    2934
+   ],
+   "reading_order": 15,
+   "text": "Pineau, J.; Vincent-Lamarre, P.; Sinha, K.; Larivière, V.; Beygelzimer, A.; d'Alché Buc, F.; Fox, E.; and Larochelle, H. 2021. Improving Reproducibility in Machine Learning Research: A Report from the NeurIPS 2019 Reproducibility Program. Journal of Machine Learning Research, 22(164): 1-20.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e93"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1331,
+    238,
+    2325,
+    458
+   ],
+   "reading_order": 16,
+   "text": "Sclar, M.; Choi, Y.; Tsvetkov, Y.; and Suhr, A. 2024. Quantifying Language Models' Sensitivity to Spurious Features in Prompt Design or: How I Learned to Start Worrying About Prompt Formatting. In International Conference on Learning Representations (ICLR).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e94"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1331,
+    477,
+    2325,
+    742
+   ],
+   "reading_order": 17,
+   "text": "Shen, X.; Liu, Y.; Dai, Y.; Wang, Y.; Miao, R.; Tan, Y.; Pan, S.; and Wang, X. 2025. Understanding the Information Propagation Effects of Communication Topologies in LLM-based Multi-Agent Systems. In Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing, 12347-12361.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e95"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1331,
+    761,
+    2325,
+    890
+   ],
+   "reading_order": 18,
+   "text": "Strogatz, S. H. 2018. Nonlinear Dynamics and Chaos: With Applications to Physics, Biology, Chemistry, and Engineering. Westview Press, 2nd edition.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e96"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1331,
+    909,
+    2325,
+    992
+   ],
+   "reading_order": 19,
+   "text": "Sunstein, C. R. 2002. The Law of Group Polarization. The Journal of Political Philosophy, 10: 175-195.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e97"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1331,
+    1011,
+    2325,
+    1139
+   ],
+   "reading_order": 20,
+   "text": "Tversky, A.; and Kahneman, D. 1981. The Framing of Decisions and the Psychology of Choice. Science, 211(4481): 453-458.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e98"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1331,
+    1158,
+    2325,
+    1332
+   ],
+   "reading_order": 21,
+   "text": "von Recum, A.; Girrbach, L.; and Akata, Z. 2026. Are Reasoning LLMs Robust to Interventions on their Chainof-Thought? In International Conference on Learning Representations.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e99"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1331,
+    1351,
+    2325,
+    1708
+   ],
+   "reading_order": 22,
+   "text": "Wolf, T.; Debut, L.; Sanh, V.; Chaumond, J.; Delangue, C.; Moi, A.; Cistac, P.; Rault, T.; Louf, R.; Funtowicz, M.; Davison, J.; Shleifer, S.; von Platen, P.; Ma, C.; Jernite, Y.; Plu, J.; Xu, C.; Le Scao, T.; Gugger, S.; Drame, M.; Lhoest, Q.; and Rush, A. M. 2020. Transformers: State-of-the-Art Natural Language Processing. In Proceedings of the 2020 Conference on Empirical Methods in Natural Language Processing: System Demonstrations, 38-45.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e100"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1331,
+    1727,
+    2325,
+    1855
+   ],
+   "reading_order": 23,
+   "text": "Wu, Q.; Bansal, G.; Zhang, J.; et al. 2023. AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation. arXiv:2308.08155.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e101"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1331,
+    1874,
+    2325,
+    2231
+   ],
+   "reading_order": 24,
+   "text": "Yang, A.; Yang, B.; Zhang, B.; Hui, B.; Zheng, B.; Yu, B.; Li, C.; Liu, D.; Huang, F.; Wei, H.; Lin, H.; Yang, J.; Tu, J.; Zhang, J.; Yang, J.; Yang, J.; Zhou, J.; Lin, J.; Dang, K.; Lu, K.; Bao, K.; Yang, K.; Yu, L.; Li, M.; Xue, M.; Zhang, P.; Zhu, Q.; Men, R.; Lin, R.; Li, T.; Tang, T.; Xia, T.; Ren, X.; Ren, X.; Fan, Y.; Su, Y.; Zhang, Y.; Wan, Y.; Liu, Y.; Cui, Z.; Zhang, Z.; and Qiu, Z. 2024. Qwen2.5 Technical Report. arXiv:2412.15115.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e102"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1331,
+    2250,
+    2325,
+    2424
+   ],
+   "reading_order": 25,
+   "text": "Zheng, L.; Chiang, W.-L.; Sheng, Y.; et al. 2023. Judging LLM-as-a-Judge withMT-Bench and Chatbot Arena. In Advances in Neural Information Processing Systems (NeurIPS), volume 36.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e103"
+  }
+ ],
+ "preannotation": {
+  "tool": "docling (layout + text layer) + pix2tex (LaTeX)",
+  "version": "2.145.0",
+  "pix2tex_version": "0.1.4",
+  "date": "2026-11-13T07:32:43+00:00",
+  "options": {
+   "do_ocr": false,
+   "do_table_structure": false,
+   "do_formula_enrichment": false
+  },
+  "dpi": 300,
+  "pages_total": 6,
+  "pages_kept": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "max_pages": 0,
+  "dropped_labels": {
+   "picture": 6
+  },
+  "suspect_equations": [],
+  "status": "needs_human_correction"
+ }
+}

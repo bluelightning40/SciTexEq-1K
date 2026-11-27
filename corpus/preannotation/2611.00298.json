@@ -1,0 +1,3333 @@
+{
+ "arxiv_id": "2611.00298",
+ "metadata": {
+  "title": "A Framework for Task-Agnostic Counterfactual Fairness in Transformers through Activation Steering",
+  "category": "cs.LG",
+  "queried_category": "cs",
+  "date": "2026-10-30T19:22:10+00:00",
+  "link": "https://arxiv.org/abs/2611.00298"
+ },
+ "split": "train",
+ "pages": [
+  {
+   "page_num": 1,
+   "image": "2611.00298_page_1.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 2,
+   "image": "2611.00298_page_2.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 3,
+   "image": "2611.00298_page_3.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 4,
+   "image": "2611.00298_page_4.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 5,
+   "image": "2611.00298_page_5.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 6,
+   "image": "2611.00298_page_6.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 7,
+   "image": "2611.00298_page_7.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 8,
+   "image": "2611.00298_page_8.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 9,
+   "image": "2611.00298_page_9.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 10,
+   "image": "2611.00298_page_10.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 11,
+   "image": "2611.00298_page_11.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 12,
+   "image": "2611.00298_page_12.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 13,
+   "image": "2611.00298_page_13.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 14,
+   "image": "2611.00298_page_14.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 15,
+   "image": "2611.00298_page_15.png",
+   "width": 2550,
+   "height": 3300
+  }
+ ],
+ "entities": [
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    304,
+    398,
+    1951,
+    514
+   ],
+   "reading_order": 1,
+   "text": "A Framework for Task-Agnostic Counterfactual Fairness in Transformers through Activation Steering",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e1"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    305,
+    570,
+    1369,
+    755
+   ],
+   "reading_order": 2,
+   "text": "JOSHUA WOLFF ANDERSON ✉ , University of Pittsburgh, USA YANSHAN WANG, University of Pittsburgh, USA SHYAM VISWESWARAN, University of Pittsburgh, USA",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e2"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    306,
+    806,
+    2095,
+    1304
+   ],
+   "reading_order": 3,
+   "text": "Bias in transformer-based models is a growing concern as these architectures become more prevalent in automated decision-making systems, such as prediction models for hiring, lending, and clinical treatment recommendation. Mechanistic interpretability (MI) is a growing body of work that measures meaningful causal effects of activations on model output by identifying human-interpretable features encoded in model activations. When such features correspond to sensitive attributes, they provide a direct way to quantify the bias those attributes introduce and to causally intervene to mitigate it. However, counterfactual fairness (CF) methods have not been systematically adapted to this setting of intervening on interpretable mechanisms in transformers. We propose a framework, Mechanistic Interpretability for Counterfactual Fairness (MICF), that utilizes MI tools to reformulate CF constraints in terms of transformer activations, unifying former approaches into a single pipeline for fairness analysis in transformers. MICF does not require a prior causal model or specific transformer architecture. We evaluate MICF on real-world tabular data and show that CF can be improved across different prediction tasks.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e3"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    306,
+    1373,
+    578,
+    1406
+   ],
+   "reading_order": 4,
+   "text": "1 Introduction",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e4"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    305,
+    1442,
+    2091,
+    2154
+   ],
+   "reading_order": 5,
+   "text": "As machine learning (ML) models increasingly inform high-stakes decisions, from criminal risk assessment to clinical decision-making, demand for greater transparency in ML systems has grown substantially; transparency refers to the degree to which a model' s internal computations are human-understandable [20]. Even prior to the rise of large language models (LLM), transformer architectures have increasingly been used for high-stakes decision-making such as clinical prediction [26], legal judgment prediction [42], hiring decisions [45], as well as in broader domains such as education, finance, marketing, and entertainment [5, 28]. However, the scale and complexity of transformer models make their internal reasoning hard to inspect, limiting accountability for whether their decisions are reliable and equitable. As these models take on consequential roles, stakeholders have increasingly called for greater understanding and justification of their outputs, driving demand for transparency [8, 9, 44]. Two active areas concerning model transparency are interpretability and fairness. Interpretability methods aim to visualize or explain how a model maps input to output in a way understandable to humans, while fairness methods seek to ensure that its predictions do not encode bias [6, 17]. Yet, fairness and interpretability are typically pursued separately [3], and work at their intersection remains understudied.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e5"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    306,
+    2184,
+    2097,
+    2505
+   ],
+   "reading_order": 6,
+   "text": "Mechanistic interpretability (MI) is an interpretability framework that reverse-engineers neural networks ' internal computations to identify components that causally mediate specific model behaviors [6]. MI differs from traditional posthoc explanation methods like SHAP [22], which approximate model behavior from the outside rather than examining its internal structure. MI enables inspection through mechanisms related to sensitive attributes that causally influence model predictions at the level of a model' s internal representations, providing a principled basis for verifying fairness properties beyond aggregate output statistics.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e6"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    306,
+    2527,
+    2091,
+    2619
+   ],
+   "reading_order": 7,
+   "text": "Counterfactual fairness (CF) provides a complementary, causally grounded notion of algorithmic fairness: a prediction is fair for an individual if it would remain unchanged in a counterfactual world where they belonged to a different",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e7"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    459,
+    411,
+    2244,
+    561
+   ],
+   "reading_order": 1,
+   "text": "group [17]. Unlike group fairness metrics, CF respects the causal structure of sensitive attributes with respect to the outcome. A well-known limitation, however, is that traditional CF requires explicit structural causal models to measure causal effects, which are often non-identifiable in the presence of complex real-world confounding [34].",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e8"
+  },
+  {
+   "type": "text_block",
+   "subtype": "footnote",
+   "bbox": [
+    306,
+    2658,
+    2094,
+    2727
+   ],
+   "reading_order": 8,
+   "text": "Authors ' Contact Information: Joshua Wolff Anderson, University of Pittsburgh, Pittsburgh, Pennsylvania, USA; Yanshan Wang, University of Pittsburgh, Pittsburgh, Pennsylvania, USA; Shyam Visweswaran, University of Pittsburgh, Pittsburgh, Pennsylvania, USA.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e9"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    459,
+    583,
+    2245,
+    903
+   ],
+   "reading_order": 2,
+   "text": "A unified framework is needed to explicitly specify and ground modern counterfactual generation methods, identify the causal structure of model internals, and, in principle, apply across transformer architectures and modalities to achieve CF. In this work, we propose Mechanistic Interpretability for Counterfactual Fairness (MICF), a framework that achieves these goals by connecting the normative concepts of CF with the mechanistic understanding of internal model computations. We leverage MI analysis of transformer internals to identify and intervene on the computational pathways through which sensitive attributes influence predictions.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e10"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    459,
+    1004,
+    724,
+    1037
+   ],
+   "reading_order": 3,
+   "text": "2 Background",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e11"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    459,
+    1075,
+    773,
+    1108
+   ],
+   "reading_order": 4,
+   "text": "2.1 Transformers",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e12"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    457,
+    1145,
+    2244,
+    1351
+   ],
+   "reading_order": 5,
+   "text": "We consider a standard 𝐿-layer transformer that maps an input sequence x = (𝑥1, . . . , 𝑥𝑇 ) ∈ X of 𝑇 tokens to an output logit vector ˆy ∈ R𝐶 , where 𝐶 = |V| is the vocabulary size [46]. Each token is embedded and combined with a positional encoding. At each layer ℓ, an attention sublayer and then an MLP sublayer each add their output to the hidden state h ∈ R𝑑 (the residual stream). Normalization is omitted for clarity:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e13"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1138,
+    1438,
+    2246,
+    1490
+   ],
+   "reading_order": 6,
+   "text": null,
+   "latex": "{\\bf h}^{\\prime}={\\bf h}^{(\\ell-1)}\\,+\\,{\\bf A t n}^{(\\ell)}\\left({\\bf h}^{(\\ell-1)}\\right),",
+   "eq_number": "(1)",
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e14"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1111,
+    1524,
+    2246,
+    1567
+   ],
+   "reading_order": 7,
+   "text": null,
+   "latex": "\\mathbf{h}^{(T)}=\\mathbf{h}^{\\prime}+{\\mathrm{MLP}}^{(T)}(\\mathbf{h}^{\\prime})\\,,",
+   "eq_number": "(2)",
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e15"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    459,
+    1608,
+    2244,
+    1712
+   ],
+   "reading_order": 8,
+   "text": "The output logits ˆy are obtained by applying a final normalization and an unembedding matrix𝑊𝑈 ∈ R𝐶×𝑑 to the final residual stream at the last position, z (𝐿) 𝑇 .",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e16"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    459,
+    1729,
+    2244,
+    1878
+   ],
+   "reading_order": 9,
+   "text": "Because every sublayer writes its output additively into the residual stream, the stream at any layer ℓ is the embedding plus the sum of all earlier component outputs. This allows us to read, replace, or add a vector to the activations at a chosen layer while leaving the rest of the computation unchanged.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e17"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    459,
+    1979,
+    1020,
+    2012
+   ],
+   "reading_order": 10,
+   "text": "2.2 Mechanistic Interpretability",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e18"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    459,
+    2049,
+    2244,
+    2198
+   ],
+   "reading_order": 11,
+   "text": "MI decomposes model behavior into circuits [29]. A circuit is a minimal subset of model components C ⊆ G comprising attention heads, MLP layers, or the residual stream edges between them that are causally sufficient to reproduce a target model behavior. Components outside C do not causally contribute to that behavior.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e19"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    458,
+    2221,
+    2250,
+    2427
+   ],
+   "reading_order": 12,
+   "text": "This framing is significant as it connects model components to causal responsibility for a behavior in model outputs. A component that is not in the circuit for a given prediction carries no causal weight on that prediction, regardless of its activations. Circuits can be measured at different resolutions of model components, such as neurons or layers [6]. In this work, we measure layerwise components.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e20"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    459,
+    2449,
+    2244,
+    2712
+   ],
+   "reading_order": 13,
+   "text": "The primary tool for this localization of attributable mechanisms is activation patching [13, 24, 33]. Given a \"clean\" input x and a \"corrupted\" (or counterfactual) input x ′ , activation patching measures the causal effect of a circuit on the output by replacing its activation from the corrupted run into the clean run and observing the resulting change in output. For example, the value of a sensitive feature 𝑆 is changed from 𝑠 to 𝑠 ′ . Both runs are cached, allowing for the replacement (patching) of corrupted activations at a given layer.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e21"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    306,
+    411,
+    2091,
+    560
+   ],
+   "reading_order": 1,
+   "text": "A patching experiment at component (ℓ, 𝑘) then runs a third forward pass (the patched run), which is identical to the clean run except that the activation of component (ℓ, 𝑘) is replaced with its value from the corrupted run to act as a causal intervention on the activation of that particular component:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e22"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1076,
+    599,
+    2093,
+    642
+   ],
+   "reading_order": 2,
+   "text": null,
+   "latex": "{\\bf a}^{(\\ell,k)}\\,\\leftrightarrow\\,{\\bf\\Omega}^{\\ell,\\ell)}",
+   "eq_number": "(3)",
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e23"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    305,
+    689,
+    2091,
+    780
+   ],
+   "reading_order": 3,
+   "text": "The causal effect of the intervention on model output is the resulting change in an output metric M (e.g., the logit difference between two classes):",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e24"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    854,
+    812,
+    2093,
+    863
+   ],
+   "reading_order": 4,
+   "text": null,
+   "latex": "\\Delta^{(\\ell,k)}\\;=\\;{\\cal M}\\Bigl(f^{\\mathrm{packl}\\,(\\ell,k)}\\,({\\bf x},{\\bf x}^{\\prime})\\Bigr)\\;-\\;{\\cal M}(f({\\bf x}))\\;.",
+   "eq_number": "(4)",
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e25"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    306,
+    908,
+    2091,
+    1064
+   ],
+   "reading_order": 5,
+   "text": "If Δ (ℓ,𝑘) ≈ 0, patching that component has no effect; it is not on a causal path between the corrupted input and the output difference. If Δ (ℓ,𝑘) is large, the component causally mediates the difference. By sweeping over all components (ℓ, 𝑘) and measuring each Δ (ℓ,𝑘 ) , we can observe which layers or heads are causally responsible for a given behavior.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e26"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    305,
+    1079,
+    2091,
+    1292
+   ],
+   "reading_order": 6,
+   "text": "Activation patching can be interpreted as an instance of Pearl' s do-calculus [31]: replacing a (ℓ,𝑘) with its corrupted value corresponds to an intervention do � a (ℓ,𝑘) = a ′(ℓ,𝑘) � on the computational graph of the model. This distinguishes patching from probing or linear classification, which measure correlations between activations and attributes but do not identify causal mediation [6]. Formally, the goal of CF is to measure an intervention for a sensitive feature 𝑆:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e27"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    939,
+    1354,
+    2093,
+    1405
+   ],
+   "reading_order": 7,
+   "text": null,
+   "latex": "P\\bigl(\\hat{Y}\\mid\\mathrm{do}(S=s^{\\prime})\\bigr)\\;\\neq\\;P\\bigl(\\hat{Y}\\mid S=s\\bigr)",
+   "eq_number": "(5)",
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e28"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    306,
+    1441,
+    2095,
+    1647
+   ],
+   "reading_order": 8,
+   "text": "MI methods can do this by finding model activations that represent 𝑆. A key concept underlying much of MI is the linear representation hypothesis [30], which states that human-interpretable features can be represented linearly as directions in the model activation space. A feature 𝑓 is said to be linearly represented if there exists a direction ˆv ∈ R𝑑 , ∥ ˆv∥ = 1, such that the presence of 𝑓 in an input corresponds to a large inner product ⟨x (ℓ ) , ˆv⟩ at some layer ℓ.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e29"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    306,
+    1669,
+    2091,
+    2104
+   ],
+   "reading_order": 9,
+   "text": "Representations may be harder to isolate cleanly under superposition [11], where models encode more features than they have dimensions using near-orthogonal directions. As a result, 𝑆 could be partially distributed across multiple near-orthogonal directions rather than isolated to a single one. This does not invalidate direction-based measurements of 𝑆. Still, it means the true direction of an attribute ' s vector might not be exactly what is measured. Disentangling superposed features remains an active area of interpretability research [12]. We intervene on whole-layer activations to capture the bulk of the sensitive attribute ' s signal, at the cost of specificity: the direction we identify may also carry correlated or unrelated information, and finer-grained (e.g., neuron-level) attribution is complicated by feature entanglement. We leave a more complete treatment of this to future work, as disentanglement methods mature.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e30"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    306,
+    2207,
+    849,
+    2240
+   ],
+   "reading_order": 10,
+   "text": "2.3 Counterfactual Generation",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e31"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    305,
+    2277,
+    2092,
+    2483
+   ],
+   "reading_order": 11,
+   "text": "A key challenge in enforcing counterfactual fairness is the need to generate plausible counterfactual inputs: samples that reflect what an individual' s feature vector would look like under a different value of the sensitive feature 𝑆. Under counterfactual fairness [17], a model' s prediction for an individual should remain unchanged when 𝑆 is intervened upon, so the quality of the counterfactuals directly determines how well this constraint can be enforced.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e32"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    306,
+    2505,
+    2097,
+    2711
+   ],
+   "reading_order": 12,
+   "text": "Our approach builds on the notion of nearest counterfactuals, which seeks the feature configuration that produces a desired model outcome while maintaining a minimal distance from the individual’s original feature vector [16]. Nearest counterfactuals provide informative contrasts to factual samples for explaining models, such as in MI methods. Generating them in our setting requires knowledge of how features depend on one another, which is typically achieved",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e33"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    458,
+    411,
+    2244,
+    561
+   ],
+   "reading_order": 1,
+   "text": "with a structural causal model. Recent work suggests that Large Language Models (LLMs) implicitly encode causal reasoning because they are trained on large, diverse corpora [25, 27, 47], making them a candidate to approximate this domain-specific knowledge.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e34"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    459,
+    583,
+    2250,
+    789
+   ],
+   "reading_order": 2,
+   "text": "Under the assumption that LLMs encode sufficient domain-specific knowledge, the resulting samples must satisfy four properties: proximal (small deviation from the input), plausible (adherence to real-world constraints), causally consistent (respect for structural dependencies), and actionable (changes that can be practically implemented) [18, 27]. Failing these requirements can lead to unrealistic feature values or violations of causal dependencies.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e35"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    459,
+    811,
+    2244,
+    1074
+   ],
+   "reading_order": 3,
+   "text": "We adopt the agentic counterfactual generation framework of Narendra and Chatterjee [27], in which candidate counterfactuals are iteratively refined through self-consistency checks. Each iteration uses chain-of-thought style prompts that guide the LLM toward the four properties above. The validity of the counterfactuals can be measured using the Parent-Child Causal Violation Rate (PC-CVR) from Narendra and Chatterjee [27], which measures the fraction of counterfactuals that violate known causal structural dependencies. PC-CVR is defined as:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e36"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1042,
+    1144,
+    2246,
+    1280
+   ],
+   "reading_order": 4,
+   "text": null,
+   "latex": "\\left.{\\begin{array}{l l}{\\operatorname{PC-CWR}={\\frac{1}{N}}\\sum_{i=1}^{N}I\\left(\\begin{array}{c}{{\\bigvee_{j}{\\sqrt{\\left(\\int_{i},C_{j}\\right)\\in C}}}\\end{array}\\right)}}\\\\ {\\operatorname{\\left.{\\left.{\\vphantom{PC-C{N+\\cdots+\\operatorname{ran+\\varepsilon_{j}\\to\\varepsilon_{j}\\to\\varepsilon_{j}\\to\\varepsilon_{j}\\to\\varepsilon_{j}\\to\\varepsilon_{j}\\to\\varepsilon_{j}\\to\\varepsilon_{j}\\to\\varepsilon_{j}\\to\\varepsilon_{j}\\to\\varepsilon_{j}\\ldots\\varepsilon_{j}\\ldots\\varepsilon_{j}\\ldots\\varepsilon_{j}\\ldots\\varepsilon_{j}\\ldots\\varepsilon_{j}\\ldots\\varepsilon_{j}\\ldots\\varepsilon_{j}\\ldots\\varepsilon_{j}\\ldots\\varepsilon_{j}\\ldots\\varepsilon_{j}\\ldots\\varepsilon_{j}\\ldots\\varepsilon_{j}\\ldots\\varepsilon_{j}\\ldots\\varepsilon_{j}\\ldots\\right.}}}}\\end{array}}\\right.",
+   "eq_number": "(6)",
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e37"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    458,
+    1273,
+    2244,
+    1482
+   ],
+   "reading_order": 5,
+   "text": "where 𝐼 (·) is the indicator function, � (·) is logical OR over all parent-child pairs, 𝑁 is the number of samples being evaluated, and 𝛿 (·) is a function that tests if a parent 𝑃 and child 𝐶 pair violate known causal structural dependencies [27]. Because counterfactual generation is delegated to a generative model, the framework is modality-agnostic and applies wherever a suitable generative model exists.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e38"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    458,
+    1504,
+    2248,
+    1938
+   ],
+   "reading_order": 6,
+   "text": "Counterfactual samples from this process mirror a broader concept of causal effect estimation from observational data: true counterfactual outcomes are unobservable, so recovered effects using approximate counterfactuals are best understood as approximations that move closer to the causal truth rather than recovering it exactly [14, 32]. Latent confounding may leave residual bias in these effect estimates. Because the true causal model generally cannot be validated, prior work has argued for enforcing counterfactual fairness approximately, and across plausible causal models, instead of requiring an exactly specified one [38]. We constrain using plausible approximate causal effects, which, under the assumption that LLMs encode such knowledge, can still reduce a causal source of bias in model outputs. The effectiveness of the bias mitigation is dependent on the assumed causal model that generates the counterfactuals.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e39"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    459,
+    2037,
+    765,
+    2070
+   ],
+   "reading_order": 7,
+   "text": "3 RelatedWorks",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e40"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    459,
+    2107,
+    2245,
+    2534
+   ],
+   "reading_order": 8,
+   "text": "Singla et al. [43] propose a framework for deriving global explanations of deep learning classifiers using causal mediation analysis. They identify hidden units correlated with clinically defined concepts via sparse logistic regression, then verify causal relevance by treating each set of concept units as a mediator in the pathway from input to output. Using Pearl' s direct and indirect effects via the do-operator, they rank concepts by the degree to which counterfactual perturbations propagate through those units to change the prediction, rather than bypassing them. While this work was published in parallel to MI literature and does not use that framing, it applies the same core intuition that internal units should be evaluated by their causal influence on model outputs, not merely their correlation with a variable of interest in imaging data.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e41"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    459,
+    2564,
+    2245,
+    2713
+   ],
+   "reading_order": 9,
+   "text": "Recent work on prior-data fitted networks (PFNs) and in-context learning (ICL) offers a promising avenue for embedding causal reasoning directly into model training for tabular transformers. TabPFN [15] is a transformer-based foundation model trained over synthetic datasets sampled from structural causal models, enabling generalization across",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e42"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    306,
+    411,
+    2095,
+    675
+   ],
+   "reading_order": 1,
+   "text": "classification tasks via a single forward pass. Because TabPFN’s training prior encodes a broad space of causal structures, FairPFN [37] proposes leveraging this to enforce counterfactual fairness during prior fitting, eliminating the need for an explicit causal model at inference time. However, PFN-based models degrade under covariate shift [21], and the fairness optimization in FairPFN remains specific to the PFN architecture, precluding generalization to transformer architectures trained on standard supervised objectives.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e43"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    306,
+    696,
+    2097,
+    1303
+   ],
+   "reading_order": 2,
+   "text": "Dong and Quan [10] propose the Feature Correlation Transformer (FCorrTransformer), an attention-light architecture for tabular data that enforces counterfactual fairness through Counterfactual Attention Regularization (CAR). FCorrTransformer modifies the standard scaled dot-product attention by removing query, key, and value projections entirely, so that the attention matrix reduces to pairwise scalar similarities between one-dimensional feature embeddings, admitting a direct statistical interpretation as a feature dependency structure. CAR enforces counterfactual fairness by penalizing the discrepancy between attention weights computed on the original input and those computed on counterfactual permutations of the sensitive feature 𝑆, with the full training objective L = Lperf + 𝜆LCAR. Empirical results on the Bank Account Fraud and InsurTech datasets demonstrate strong counterfactual fairness with minimal performance loss. However, the fairness enforcement depends on regularizing a classifier and does not generalize for a foundation model across different tasks. The authors also explicitly acknowledge that CAR does not establish formal causal guarantees regarding the relationship between sensitive attributes and predictions.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e44"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    306,
+    1325,
+    2096,
+    1702
+   ],
+   "reading_order": 3,
+   "text": "Recent work has begun to explore inference-time activation interventions as an alternative to training-time debiasing in transformer-based models. FairSteer [19] proposes an LLM debiasing framework that trains a linear classifier on intermediate-layer activations to detect bias signatures, computes debiasing steering vectors as the mean difference between biased and unbiased activation clusters, and applies these vectors dynamically at inference time. While FairSteer demonstrates that fairness-related features are linearly separable in the transformer activation space, its identification of bias-relevant components is correlational rather than causal: the linear classifier learns directions associated with bias labels rather than using activation patching to isolate the causal influence of sensitive attributes on model predictions.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e45"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    305,
+    1724,
+    2093,
+    2330
+   ],
+   "reading_order": 4,
+   "text": "Across these works, a range of useful methodologies has emerged for analyzing and debiasing neural models: Singla et al. [43] demonstrate that causal mediation analysis can identify internal units that genuinely drive model decisions in image classifiers, FairSteer [19] establishes the feasibility of activation-space intervention at inference time for language models, FCorrTransformer [10] shows that architectural design can enforce interpretable fairness constraints in tabular transformers, and FairPFN [37] demonstrates that transformers can internalize causal fairness objectives during training on tabular data. Notably, these works span different data modalities (medical images, natural language, and tabular data) and were developed independently, without a shared theoretical foundation; they vary in assumptions, intervention sites, and fairness guarantees in ways that make them difficult to compare or systematically extend. Although they all work towards a common goal of CF in deep learning using interpretable methods, MICF unifies these works through a standardized framework: counterfactual generation, identification of causal bias through interventions using MI, and CF through activation steering.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e46"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    306,
+    2434,
+    511,
+    2467
+   ],
+   "reading_order": 5,
+   "text": "4 Methods",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e47"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    305,
+    2504,
+    2091,
+    2710
+   ],
+   "reading_order": 6,
+   "text": "The MICF framework instantiates a universal pipeline for CF analysis in transformers as four concrete stages operating directly on activations: (i) construct counterfactual inputs that approximate the intervention 𝑑𝑜(𝑆=𝑠′); (ii) localize the components that causally mediate the influence of the sensitive feature on the prediction; (iii) decompose that influence into direct and indirect causal effects; and (iv) mitigate bias at inference time through activation steering. Because",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e48"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    459,
+    1187,
+    2244,
+    1279
+   ],
+   "reading_order": 1,
+   "text": "each step generalizes across data modalities and transformer architectures, the same procedure remains unchanged regardless of the problem. Figure 1 summarizes each step.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e49"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1068,
+    1072,
+    1635,
+    1101
+   ],
+   "reading_order": 2,
+   "text": "Fig. 1. Overview of the MICF framework.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e50"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    459,
+    1301,
+    2246,
+    1736
+   ],
+   "reading_order": 3,
+   "text": "We instantiate the framework on a single-estimator classifier, TabPFN v2, using ICL to provide our data as context [15]. By default, input features for TabPFN are preprocessed (removal of empty features, NaN handling, normalization) and linearly projected to a 192-dimensional embedding, while class labels are separately encoded and projected to the same dimension. The model architecture is a stack of 12 identical layers, with a transformer encoder applying two-way self-attention (first across features, then across rows) followed by a two-layer LP (192 → 768 → 192) and layer normalization. A final MLP decoder (192 → 768 → 10 with GELU activation) maps the representation of each test sample to class logits for predictions. In our analysis, activations are taken from the output of the ℓ-th transformer layer, i.e., the residual stream after the encoder ' s MLP and normalization.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e51"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    459,
+    1803,
+    1224,
+    1836
+   ],
+   "reading_order": 4,
+   "text": "4.1 Counterfactual Generation and Fairness",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e52"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    458,
+    1866,
+    2250,
+    2136
+   ],
+   "reading_order": 5,
+   "text": "For each dataset, we generate two sets of factual-counterfactual pairs under the intervention 𝑑𝑜 (𝑆 = 𝑠 ′ ). The first is flip, in which we change only the binary sensitive feature 𝑆 to its alternative value and leave all other features invariant. This baseline ignores causal propagation, so features that depend on 𝑆 retain their factual values. The second set is LLM, which feeds an LLM the factual record and the intervention and outputs any modifications to features it judges to be causally affected by 𝑆.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e53"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    458,
+    2158,
+    2250,
+    2422
+   ],
+   "reading_order": 6,
+   "text": "Our implementation generates the LLM-based counterfactuals using the agentic generation loop of Narendra and Chatterjee [27]. We use llama3:8b-instruct-q8_0, an 8-billion-parameter instruction-tuned LLM with 8-bit quantization, served locally through Ollama (v0.30.10) on a single NVIDIA RTX 4070 GPU (12 GB VRAM). Running the model locally avoids sending sensitive electronic health records (EHR) included in our experiments to external services. The LLM is given the following system prompt:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e54"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    573,
+    2454,
+    2125,
+    2547
+   ],
+   "reading_order": 7,
+   "text": "\"You are a counterfactual explanation agent for a tabular classifier. You propose minimal, realistic, actionable feature changes that reflect real-world causal dependencies between features. Reply with JSON only. \"",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e55"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    459,
+    2573,
+    2248,
+    2729
+   ],
+   "reading_order": 8,
+   "text": "For each instance 𝑥with 𝑆≠𝑠′, the user prompt contains the feature values as JSON, a schema (numeric ranges, allowed categorical values, integer-only counts, etc.), and the question of what the record would look like had 𝑑𝑜(𝑆= 𝑠′) occurred. The prompt also instructs the model to propagate the change only to features with a plausible causal pathway",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e56"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    305,
+    411,
+    2091,
+    675
+   ],
+   "reading_order": 1,
+   "text": "from 𝑆, to avoid stereotypical effects, and to leave all other features identical. The model returns a counterfactual as a JSON object, which is parsed and validated against the schema. Candidates are refined for up to 5 iterations. Instances for which no valid counterfactual is produced are counted as failures and excluded. We sample a minimum of 300 instances per dataset with a fixed seed, and use a temperature of 0.7. No causal rules are provided during generation to require the LLM to rely on its own implicit knowledge.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e57"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    306,
+    697,
+    2091,
+    960
+   ],
+   "reading_order": 2,
+   "text": "We measure causal consistency with the PC-CVR metric defined by Narendra and Chatterjee [27]. In the original formulation, the parent-child dependencies C are specified as hand-written, rule-based constraints. This requires manual, domain-specific effort for each dataset. To make our pipeline fully automated, we instead estimate a causal structure from the data using the LiNGAM causal discovery algorithm [41]. The model is fit on a given dataset, and the resulting directed edges form the set C. We measure PC-CVR using (6) with the edges in C.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e58"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    306,
+    982,
+    2095,
+    1237
+   ],
+   "reading_order": 3,
+   "text": "Because C is learned rather than specified by experts, PC-CVR measures consistency with the causal structure recoverable from the observed data, not with a ground-truth causal graph. LiNGAM assumes linear relationships, non-Gaussian noise, and no hidden confounders, so its output may be unreliable when significant latent confounding is present. We therefore treat PC-CVR as a practical, automated proxy for causal consistency and do not interpret it as evidence of exact causal effects.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e59"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    306,
+    1268,
+    2091,
+    1415
+   ],
+   "reading_order": 4,
+   "text": "We quantify a fairness metric 𝑐 𝑓score on the model output as the distance between the classification model' s predicted probabilities for the factual and counterfactual samples. This is a common method for measuring counterfactual fairness [2, 23, 35]:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e60"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    913,
+    1419,
+    2093,
+    1509
+   ],
+   "reading_order": 5,
+   "text": null,
+   "latex": "c f_{\\mathrm{score}}~=~{\\frac{1}{n}}\\sum_{x}\\left|P(\\hat{Y}\\mid x^{\\prime})-P(\\hat{Y}\\mid x)\\right|",
+   "eq_number": "(7)",
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e61"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1321,
+    1529,
+    1334,
+    1535
+   ],
+   "reading_order": 6,
+   "text": "ˆ",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e62"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    305,
+    1537,
+    2091,
+    1686
+   ],
+   "reading_order": 7,
+   "text": "This is the average magnitude of the total causal effect (TE) of 𝑆 on 𝑌 for across individuals. A value of 𝑐 𝑓score=0 implies perfect counterfactual fairness, and the prediction is invariant to 𝑆. All localization, mediation, and mitigation results are reported relative to this score.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e63"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    306,
+    1767,
+    1118,
+    1800
+   ],
+   "reading_order": 8,
+   "text": "4.2 Localizing Sensitive-AttributeMechanisms",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e64"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    305,
+    1837,
+    2097,
+    2048
+   ],
+   "reading_order": 9,
+   "text": "To identify which layer carries the strongest signal in 𝑆 ' s influence, we perform ablation-based attribution patching. For each layer ℓ, we ablate the activations by zeroing the corresponding block of its output projection, 𝑊 (ℓ ) out ← 0, which removes that layer ' s contribution to the residual stream while leaving every other component intact. We then recompute 𝑐 𝑓score on the ablated model, 𝑐 𝑓 (ℓ ) abl , and measure the fraction of bias that the head accounts for,",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e65"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1060,
+    2077,
+    2093,
+    2178
+   ],
+   "reading_order": 10,
+   "text": null,
+   "latex": "r^{(\\ell)}\\;=\\;1-\\frac{c f_{\\mathrm{abl}}^{(\\ell)}}{c f_{\\mathrm{base}}},",
+   "eq_number": "(8)",
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e66"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    305,
+    2210,
+    2097,
+    2366
+   ],
+   "reading_order": 11,
+   "text": "where 𝑐 𝑓base is the unablated score. A large recovery 𝑟 (ℓ ) means that disabling layer ℓ substantially reduces the causal effect of 𝑆 on the output, identifying that as part of the circuit through which the sensitive feature propagates. Sweeping all ℓ and ranking by 𝑟 (ℓ ) yields a map of where bias from 𝑆 is computed, and pinpoints the target for activation steering.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e67"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    306,
+    2446,
+    841,
+    2479
+   ],
+   "reading_order": 12,
+   "text": "4.3 Causal Mediation Analysis",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e68"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    305,
+    2516,
+    2091,
+    2722
+   ],
+   "reading_order": 13,
+   "text": "Ablation helps localize bias but does not precisely measure the direction that activations of a given layer should steer to mitigate bias. To make this distinction, we perform a mediation analysis at each layer ℓ, decomposing the total effect into a natural direct effect (NDE) and a natural indirect effect (NIE). We first cache the query-position activations of layer ℓunder both the factual input 𝑥and the counterfactual input 𝑥′. The three effects are then obtained from patched",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e69"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    459,
+    411,
+    737,
+    446
+   ],
+   "reading_order": 1,
+   "text": "forward passes as:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e70"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1047,
+    485,
+    2246,
+    527
+   ],
+   "reading_order": 2,
+   "text": null,
+   "latex": "\\mathrm{TE}={\\cal P}(\\dot{Y}|x^{\\prime})-{\\cal P}(\\dot{Y}|x)~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~<0",
+   "eq_number": "(9)",
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e71"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1017,
+    557,
+    2246,
+    615
+   ],
+   "reading_order": 3,
+   "text": null,
+   "latex": "{\\mathrm{NDE}}=P{\\Big(}{\\hat{Y}}\\mid x^{\\prime},\\,a^{(\\ell)}{\\mathrm{e}}-a_{\\mathrm{elean}}^{\\ell\\ell}{\\Big)}-P({\\hat{Y}}\\mid x),",
+   "eq_number": "(10)",
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e72"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1032,
+    643,
+    2246,
+    707
+   ],
+   "reading_order": 4,
+   "text": null,
+   "latex": "{\\mathrm{NIE}}=P{\\Big(}{\\hat{Y}}\\mid x,\\,a^{(\\ell)}\\leftarrow a_{\\mathrm{corrupted}}^{(\\ell)}{\\Big)}-P({\\hat{Y}}\\mid x).",
+   "eq_number": "(11)",
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e73"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    457,
+    742,
+    2250,
+    949
+   ],
+   "reading_order": 5,
+   "text": "We run the factual input while patching the layer ' s activation to its counterfactual value. This blocks the layer ' s contribution, so its contribution to the residual stream is from the counterfactual activations. These definitions of TE, NDE, and NIE follow standard causal mediation analysis [33] and its application to causal fairness [35]. Our interventions target minimizing TE, but we also report NDE and NIE to show that mitigations can target these decomposed pathways.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e74"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    459,
+    1056,
+    1202,
+    1089
+   ],
+   "reading_order": 6,
+   "text": "4.4 Activation Steering for Bias Mitigation",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e75"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    457,
+    1126,
+    2244,
+    1446
+   ],
+   "reading_order": 7,
+   "text": "We mitigate the influence of 𝑆 by steering its related activations at inference time, without retraining or modifying the architecture. Exploiting the linear representation hypothesis, we estimate the direction along which the sensitive feature is encoded as the difference between the target layer ' s activations on the factual and counterfactual runs. This steering vector v𝑠 is a real-valued vector that specifies how to shift activations away from the biased direction in the activation space. We additively intervene on the activations to push representations away from the direction associated with the sensitive feature ' s effect on model predictions:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e76"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1178,
+    1513,
+    2246,
+    1572
+   ],
+   "reading_order": 8,
+   "text": null,
+   "latex": "\\begin{array}{c c}{{\\mathrm{v}_{s}~=~a_{\\mathrm{cletn}}^{(\\ell)}-a_{\\mathrm{corupted}}^{(\\ell)}}}&{{~~~~}}&{{~~~~~}}&{{~~~~~~}}\\\\ {{\\mathrm{v}_{s}~=~a_{\\mathrm{cletn}}^{(\\ell)}-a_{\\mathrm{cormpted}}^{(\\ell)}}}&{{~~~}}\\end{array}",
+   "eq_number": "(12)",
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e77"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1241,
+    1685,
+    2246,
+    1769
+   ],
+   "reading_order": 9,
+   "text": null,
+   "latex": "\\begin{array}{c c}{{\\mathbf{v_{norm}={\\frac{\\mathbf{v_{s}}}{\\left\\|\\mathbf{v_{s}}\\right\\|_{2}}}}\\quad}}&{{",
+   "eq_number": "(13)",
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e78"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    459,
+    1784,
+    1560,
+    1819
+   ],
+   "reading_order": 10,
+   "text": "then scale by coefficient 𝛼 that controls the strength of the intervention:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e79"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1202,
+    1858,
+    2246,
+    1900
+   ],
+   "reading_order": 11,
+   "text": null,
+   "latex": "a^{(T)}\\,\\,\\leftarrow\\,\\,a^{(T)}+\\alpha\\,\\mathbf{v}_{s}",
+   "eq_number": "(14)",
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e80"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    458,
+    1948,
+    2244,
+    2040
+   ],
+   "reading_order": 12,
+   "text": "The strength 𝛼 interpolates between the unmodified model (𝛼=0) and progressively stronger correction to steer the activation vectors away from the sensitive direction, allowing the effect of 𝑆 to be driven toward zero.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e81"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    457,
+    2063,
+    2250,
+    2326
+   ],
+   "reading_order": 13,
+   "text": "Because steering trades fairness against predictive performance, we select 𝛼 by testing a range of values and recomputing both the effects and task accuracy on the steered model. This traces the bias-accuracy trade-off well known in the fairness literature [36]. We identify an 𝛼 value that reduces the effect of 𝑆 while preserving sufficient accuracy. We bootstrap 1000 resamples with replacement for each candidate 𝛼, and report 95% confidence intervals for both quantities.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e82"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    459,
+    2433,
+    843,
+    2466
+   ],
+   "reading_order": 14,
+   "text": "4.5 Statistical Testing",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e83"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    458,
+    2503,
+    2244,
+    2709
+   ],
+   "reading_order": 15,
+   "text": "To test whether steering changes a metric relative to the unsteered model (𝛼 = 0), we compare the selected steering strength (𝛼 = 75) using a paired nonparametric bootstrap over evaluation examples. We draw 𝑁 examples with replacement, where 𝑁 is the dataset size, keeping each factual input consistent with its counterfactual. Both 𝛼 values are evaluated on the same resample. For each metric 𝑚 ∈ {𝑇𝐸, 𝑁𝐷𝐸, 𝑁𝐼𝐸, 𝐴𝑐𝑐𝑢𝑟𝑎𝑐𝑦}, this yields a bootstrap distribution of",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e84"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    458,
+    1595,
+    921,
+    1630
+   ],
+   "reading_order": 16,
+   "text": "Additionally, we normalize v𝑠 :",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e85"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    306,
+    411,
+    2092,
+    503
+   ],
+   "reading_order": 1,
+   "text": "the difference Δ𝑚 =𝑚𝛼=75 -𝑚𝛼=0. We focus our report on the mean of this distribution for Accuracy and TE and a 95% confidence interval (CI). Formally, we can state our statistical hypothesis as the following:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e86"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1107,
+    608,
+    1288,
+    640
+   ],
+   "reading_order": 2,
+   "text": null,
+   "latex": "{\\cal H}_{0}:\\Delta_{m}=0",
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e87"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1107,
+    679,
+    1289,
+    712
+   ],
+   "reading_order": 3,
+   "text": null,
+   "latex": "{\\cal{H}}_{1}\\ \\cdot\\ \\gg_{m}\\ \\ne()",
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e88"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    305,
+    761,
+    1754,
+    796
+   ],
+   "reading_order": 4,
+   "text": "The same bootstrap distributions are used to draw the shaded 95% percentile bands in Figure 2.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e89"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    306,
+    862,
+    535,
+    895
+   ],
+   "reading_order": 5,
+   "text": "4.6 Datasets",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e90"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    304,
+    932,
+    2097,
+    1423
+   ],
+   "reading_order": 6,
+   "text": "We evaluate on two real-world tabular benchmarks with distinct domains and a binary race variable as the sensitive feature. The first is UTICalc, a clinical urinary tract infection risk model shown to have significant racial bias [1, 40]. Because collecting a urine sample from children under 2 years of age is difficult, the UTICalc model estimates the probability of UTI using clinical features readily obtained in the emergency department [39]. The tool helps clinicians identify children most at risk of UTI to decide whether catheterization is warranted for timely urine testing. The dataset consists of 1,686 children and seven binary clinical and demographic predictors: age (≥12 months vs. <12 months), race (non-Black vs. Black), sex (female or uncircumcised male vs. circumcised male), alternate fever source (no other source of fever vs. other source of fever), maximum temperature (≥39°C vs. <39°C), history of UTI (yes vs. no), and fever duration (≥48 hours vs. <48 hours).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e91"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    305,
+    1446,
+    2097,
+    1994
+   ],
+   "reading_order": 7,
+   "text": "The second dataset is Northpointe Inc. ' s Correctional Offender Management Profiling for Alternative Sanctions (COMPAS) dataset, which contains records of defendants from Broward County, Florida. It is widely used to study algorithmic fairness in criminal justice since ProPublica published a report on the model' s discrimination against African-American defendants [4]. The prediction task is to classify whether a defendant will reoffend within two years of being scored (two-year recidivism). We use six features from the dataset: sex (male vs. female), age (<25, 25-45, or >45 years), race (African-American vs. Other), the number of prior adult offenses (count), the number of prior juvenile misdemeanors (count), and juvenile felonies (count). The first three features are categorical, and the last three are non-negative integer counts. We modified the original race values that included more granular categories (e.g. Caucasian, Hispanic, Asian-American, etc) to a binary value (African-American vs. Other) to match the fairness problem of UTICalc. We use 6,172 defendants in our analysis.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e92"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    306,
+    2017,
+    2091,
+    2280
+   ],
+   "reading_order": 8,
+   "text": "We evaluate baseline predictive performance on the training data for both datasets with AUROC and accuracy, and baseline fairness with equalized odds. Equalized odds is a group fairness metric that requires that the model' s predictions be independent of the sensitive feature 𝑆 conditional on the true outcome 𝑌 , such that 𝑃 ( ˆ 𝑌 = 1 | 𝑆 = 𝑠,𝑌 =𝑦) should be equal across values of 𝑠 for both 𝑦 ∈ {0, 1}. In practice, we report the equalized odds difference, defined as the larger of the absolute differences in true positive rate (TPR) and false positive rate (FPR) between groups [7]:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e93"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    810,
+    2327,
+    2093,
+    2364
+   ],
+   "reading_order": 9,
+   "text": null,
+   "latex": "\\mathrm{EO}=\\mathrm{max}\\,(|\\mathrm{TPR}_{s=0}-\\mathrm{TPR}_{s=1}|\\,,\\,\\,|\\mathrm{FPR}_{s=0}-\\mathrm{FPR}_{s=1}|\\,)\\,,",
+   "eq_number": "(15)",
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e94"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    305,
+    2409,
+    2091,
+    2501
+   ],
+   "reading_order": 10,
+   "text": "where a value of 0 indicates perfect equalized odds. These metrics are computed using scikit-learnn (v1.8.0) and fairlearn (v0.14.0) packages for Python.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e95"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    306,
+    2567,
+    485,
+    2601
+   ],
+   "reading_order": 11,
+   "text": "5 Results",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e96"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    305,
+    2637,
+    2091,
+    2729
+   ],
+   "reading_order": 12,
+   "text": "Table 1 reports baseline performance for the models trained without any fairness constraint. For UTICalc, TabPFN achieves an AUROC of 0.809 and an accuracy of 0.755, with an equalized odds difference of 0.171. For COMPAS, the",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e97"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    459,
+    808,
+    2245,
+    1014
+   ],
+   "reading_order": 1,
+   "text": "model achieves a higher AUROC of 0.825 and a similar accuracy of 0.748, but a substantially larger equalized odds difference of 0.315. Predictive performance is therefore comparable across the two datasets, while the disparity in error rates between groups is nearly twice as large for COMPAS. This indicates that, before any intervention, the COMPAS model appears to have a stronger signal of racial bias than UTICalc.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e98"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    458,
+    403,
+    2244,
+    474
+   ],
+   "reading_order": 2,
+   "text": "Table 1. TabPFN performance of models trained on factual samples without any fairness constraint. EO is the equalized odds difference (lower is fairer).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e99"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    948,
+    550,
+    1063,
+    575
+   ],
+   "reading_order": 3,
+   "text": "Dataset",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e100"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1275,
+    548,
+    1754,
+    583
+   ],
+   "reading_order": 4,
+   "text": "AUROC ↑ Accuracy ↑ EO ↓",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e101"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    948,
+    612,
+    1216,
+    646
+   ],
+   "reading_order": 5,
+   "text": "UTICalc (n=1171)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e102"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1311,
+    616,
+    1389,
+    639
+   ],
+   "reading_order": 6,
+   "text": "0.809",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e103"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1512,
+    616,
+    1590,
+    639
+   ],
+   "reading_order": 7,
+   "text": "0.755",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e104"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1677,
+    616,
+    1755,
+    639
+   ],
+   "reading_order": 8,
+   "text": "0.171",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e105"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    948,
+    658,
+    1233,
+    692
+   ],
+   "reading_order": 9,
+   "text": "COMPAS (n=6172)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e106"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1311,
+    662,
+    1389,
+    685
+   ],
+   "reading_order": 10,
+   "text": "0.825",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e107"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1512,
+    662,
+    1590,
+    685
+   ],
+   "reading_order": 11,
+   "text": "0.748",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e108"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1677,
+    662,
+    1755,
+    685
+   ],
+   "reading_order": 12,
+   "text": "0.315",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e109"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    458,
+    1030,
+    2246,
+    1242
+   ],
+   "reading_order": 13,
+   "text": "Activation patching recovered the largest share of the racial-bias signal at layers 9 and 10 (𝑟 (9) = 1.3% and 𝑟 (10) = 1.6%), whereas layers 0 and 11 recovered almost none (𝑟 (0) = 0.01% and 𝑟 (11) = 1.2 × 10 -5 %). All other layers ranged between 0.1% and 0.4%. Given that layer 10 yielded the highest bias recovery, we use its activations in all subsequent analyses.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e110"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    459,
+    1265,
+    2244,
+    1414
+   ],
+   "reading_order": 14,
+   "text": "When analyzing counterfactuals using the LLM method, we retain only counterfactuals that are consistent with no PC-CVR violations. After filtering, we retain 271 factual-counterfactual pairs for UTICalc (from 398 generated) and 2853 pairs for COMPAS (from 3,696 generated), corresponding to PC-CVR rates of 0.319 and 0.228, respectively.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e111"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    458,
+    1436,
+    2250,
+    2613
+   ],
+   "reading_order": 15,
+   "text": "Figure 2 shows how counterfactual fairness metrics and accuracy vary with steering strength 𝛼, evaluated on factualcounterfactual prediction pairs. Each pair of subfigures corresponds to one steering vector, evaluated on UTICalc and COMPAS, respectively: (a, b) the vector learned from UTICalc𝑓 𝑙𝑖𝑝 samples, (c, d) from COMPAS𝑓 𝑙𝑖𝑝 , (e, f) from UTICalc𝐿𝐿𝑀, and (g, h) from COMPAS𝐿𝐿𝑀. Steering with the vector learned from UTICalc𝑓 𝑙𝑖𝑝 at 𝛼 = 75 significantly reduced TE on both evaluation datasets, but it also significantly reduced accuracy on both. On UTICalc, TE decreased by 0.154 (95% CI [-0.160, -0.148]) and accuracy decreased by 0.055 (95% CI [-0.086, -0.023]). On COMPAS, TE decreased by 0.089 (95% CI [-0.093, -0.085]) and accuracy decreased by 0.043 (95% CI [-0.054, -0.032]). The vector learned from COMPAS𝑓 𝑙𝑖𝑝 behaved differently on the two evaluation datasets. On COMPAS, TE decreased modestly with increasing 𝛼 up to approximately 𝛼 = 40, but surprisingly rose at larger strengths. At 𝛼 = 75, TE increased significantly by 0.165 (95% CI [0.099, 0.230]), while accuracy decreased by -0.025 but was statistically insignificant (95% CI [-0.110, 0.060]). On UTICalc, TE still significantly decreased at 𝛼 = 75 by 0.125 (95% CI [-0.156, -0.097]), and accuracy decreased by -0.010, but was statistically insignificant (95% CI [-0.040, 0.020]). The vector learned from UTICalc𝐿𝐿𝑀 reduced TE on both evaluation datasets, but its effect on accuracy differed. On UTICalc, steering at 𝛼 = 75 significantly reduced TE by 0.021 (95% CI [-0.025, -0.017]), while accuracy was exactly unchanged. The LLM-generated counterfactual set for UTICalc𝐿𝐿𝑀 is relatively small, and steering shifted predicted probabilities without flipping any predicted labels, so accuracy stayed constant while TE changed. On COMPAS, steering at 𝛼 = 75 significantly reduced TE by 0.018 (95% CI [-0.021, -0.016]) and significantly reduced accuracy by 0.020 (95% CI [-0.032, -0.007]). The vector learned from COMPAS𝐿𝐿𝑀 reduced TE on both evaluation datasets without a significant accuracy cost. On COMPAS, steering at 𝛼 = 75 significantly reduced TE by 0.046 (95% CI [-0.051, -0.041]), and accuracy did not change significantly (-0.006, 95% CI [-0.015, 0.003]). On UTICalc, steering at 𝛼 = 75 significantly reduced TE by 0.088 (95% CI [-0.104, -0.074]), while accuracy was still exactly unchanged.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e112"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    459,
+    2635,
+    2244,
+    2727
+   ],
+   "reading_order": 16,
+   "text": "Across the four vectors, steering at 𝛼= 75 significantly reduced TE in seven of eight vector–dataset settings, the exception being the COMPAS𝑓𝑙𝑖𝑝vector, where TE increased for the COPMAS data at larger 𝛼values. The vectors from",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e113"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    456,
+    411,
+    2250,
+    559
+   ],
+   "reading_order": 1,
+   "text": "LLM-derived counterfactuals produced smaller TE reductions (0.018 to 0.088) than vectors from race flip counterfactuals (0.089 to 0.154), but the cost to accuracy was of higher magnitude, especially using the UTICalc𝑓𝑙𝑖𝑝vector (~5% vs. ~1-2%).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e114"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    306,
+    2441,
+    2095,
+    2595
+   ],
+   "reading_order": 1,
+   "text": "Fig. 2. Counterfactual fairness results under activation steering. Rows are grouped by the counterfactual data used to learn the steering vector: flip (top two rows) and LLM (bottom two rows), showing results for UTICalc and COMPAS, respectively. Each panel plots accuracy and counterfactual fairness metrics (y-axis) against the steering strength 𝛼 (x-axis). Black lines show accuracy; orange, green, and blue lines show the direct, indirect, and total effects, respectively.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e115"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    459,
+    627,
+    707,
+    660
+   ],
+   "reading_order": 2,
+   "text": "6 Conclusion",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e116"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    459,
+    697,
+    2245,
+    1074
+   ],
+   "reading_order": 3,
+   "text": "Steering vectors learned on one dataset reduced counterfactual unfairness on the other in most settings. TE fell significantly in seven of eight steering vector-dataset combinations. This suggests that layer-10 identified by activation patching captures a representation of race shared across tasks, so a vector learned to mitigate this bias works in both tasks. Transfer was not uniform, however. The COMPAS𝑓 𝑙𝑖𝑝 vector increased TE on COMPAS data at high steering strengths, and TE responded non-monotonically to 𝛼 in several cases. Despite this, steering at 𝛼 = 75 was surprisingly near optimal in all test cases. This provides another piece of evidence that large models may learn patterns or circuits across prediction tasks.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e117"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    458,
+    1096,
+    2248,
+    1645
+   ],
+   "reading_order": 4,
+   "text": "The quality of the counterfactuals shaped the steering vector ' s efficacy as a bias mitigatior. Vectors from flip counterfactuals produced the largest TE reductions (0.089 to 0.154) but also the largest accuracy costs. Additionally, we suspect the failure of mitigation on COMPAS in Figure 2(d) relates to other features left invariant, but highly correlated with race. Vectors from LLM-generated counterfactuals produced smaller reductions (0.018 to 0.088) with little or no accuracy cost. A plausible explanation is that attribute flips can produce unrealistic inputs, so part of the learned direction reflects off-distribution changes and not race alone, whereas filtered counterfactuals yield a more targeted, and therefore smaller, measured effect. Our comparison does not perfectly isolate this effect, since the two methods also differ in sample size and filtering, and the filtered UTICalc𝐿𝐿𝑀 set is small (271 pairs). The results are consistent with counterfactual quality limiting how well a vector transfers bias mitigation across tasks, a hypothesis that future work could examine through more extensive empirical testing.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e118"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    459,
+    1667,
+    2248,
+    1922
+   ],
+   "reading_order": 5,
+   "text": "We optimized and evaluated steering on TE, and reductions were concentrated in the natural direct effect, with the indirect effect unchanged or slightly increased in several settings. Because TE, NDE, and NIE are all computed from the same factual-counterfactual pairs, the vector could in principle be learned to target any of these effects, for example, the NIE to address bias mediated through correlated features. We did not test this, and doing so is a natural extension of the method.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e119"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    459,
+    1953,
+    2245,
+    2387
+   ],
+   "reading_order": 6,
+   "text": "The results show that a steering vector learned from counterfactual pairs on one task can meaningfully reduce racial bias on another, which suggests that activation steering is a promising and inexpensive route to mitigating counterfactual unfairness without further training. The strength of this transfer depends on how the counterfactuals are constructed, with flip counterfactuals yielding larger reductions at some cost to accuracy and LLM-generated counterfactuals yielding smaller but cleaner ones. The gains also came mainly through the direct effect of race rather than effects mediated by correlated features. The consistency of transfer across settings indicates that the representation of race in large models may be shared across prediction tasks, and that steering offers a practical tool for both reducing and better understanding that bias.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e120"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    459,
+    2453,
+    654,
+    2486
+   ],
+   "reading_order": 7,
+   "text": "Limitations",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e121"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    457,
+    2523,
+    2250,
+    2730
+   ],
+   "reading_order": 8,
+   "text": "In most cases, the steering strength we selected (𝛼= 75) was optimal, so our testing across these tasks was comparable. When steering strength may need to differ, it is less obvious whether the vectors mitigate the same bias. Because this value was not optimal in every setting (see Figure 2(d)), a setting-specific 𝛼may be needed, making it less clear whether vectors mitigate the same bias at different strengths. Our study also covers one model across two tabular prediction",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e122"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    306,
+    411,
+    2091,
+    503
+   ],
+   "reading_order": 1,
+   "text": "tasks with a single binary protected attribute, and only mitigate TE. Future work is needed to test the framework’s robustness across other models, model components, data modalities (e.g., image data), and sensitive attributes.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e123"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    306,
+    579,
+    724,
+    612
+   ],
+   "reading_order": 2,
+   "text": "Generative AI Statement",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e124"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    305,
+    649,
+    2092,
+    855
+   ],
+   "reading_order": 3,
+   "text": "The authors used Claude Sonnet 5.5 to assist with table formatting, plot formatting, and grammar in writing the manuscript. The authors did not use generative AI to produce any methodology, experiments, or other key paper contributions. All authors also reviewed and edited the manuscript after any AI use. Counterfactual data used in the experiments were produced using a generative model. This is described in detail in the Methods.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e125"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    306,
+    930,
+    691,
+    963
+   ],
+   "reading_order": 4,
+   "text": "Ethical Considerations",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e126"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    306,
+    1000,
+    2091,
+    1206
+   ],
+   "reading_order": 5,
+   "text": "Fairness interventions may be interpreted as guarantees. Our framework reduces counterfactual unfairness as measured by our metrics on the evaluated datasets and models, but it does not certify that a model is \"fair\" in general as it is an ongoing debate on how to define \"fairness\" generally. It should not be used to justify deploying a model in high-stakes settings such as criminal justice or healthcare without human, domain-specific validation, oversight, and review.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e127"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    305,
+    1228,
+    2092,
+    1426
+   ],
+   "reading_order": 6,
+   "text": "The datasets reflect historical and societal biases. We use these datasets as benchmarks for fairness analysis only, and we do not make any ethical claims about the use of race as a predictor. Our methodology is intended to improve fairness in biased predictive models, not to justify or argue against the use of race or any sensitive feature in constructing new models.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e128"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    306,
+    1457,
+    2091,
+    1606
+   ],
+   "reading_order": 7,
+   "text": "The same techniques that identify and steer sensitive attribute in model activations could in principle be used to amplify bias rather than reduce it. Our evaluation is limited to a binary race variable, and we do not test other sensitive attributes. We have not tested other sensitive attributes or populations.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e129"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    306,
+    1681,
+    492,
+    1714
+   ],
+   "reading_order": 8,
+   "text": "References",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e130"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    320,
+    1741,
+    2095,
+    1810
+   ],
+   "reading_order": 9,
+   "text": "Joshua WAnderson, Nader Shaikh, and Shyam Visweswaran. 2024. Measuring and reducing racial bias in a pediatric urinary tract infection model. AMIA Summits on Translational Science Proceedings 2024 (2024), 488.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e131"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    320,
+    1824,
+    2094,
+    1886
+   ],
+   "reading_order": 10,
+   "text": "Joshua WAnderson and ShyamVisweswaran. 2025. Algorithmic individual fairness and healthcare: a scoping review. JAMIA open 8, 1 (2025), ooae149.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e132"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    320,
+    1907,
+    2095,
+    1976
+   ],
+   "reading_order": 11,
+   "text": "Joshua WAnderson and ShyamVisweswaran. 2026. The Effect of Enforcing Fairness on Reshaping Explanations in Machine Learning Models. AMIA Summits on Translational Science Proceedings 2026 (2026), 47.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e133"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    320,
+    1990,
+    2094,
+    2059
+   ],
+   "reading_order": 12,
+   "text": "Julia Angwin, Jeff Larson, Surya Mattu, and Lauren Kirchner. 2016. Machine Bias. ProPublica. https://www.propublica.org/article/machine-biasrisk-assessments- in- criminal- sentencing",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e134"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    320,
+    2073,
+    2095,
+    2142
+   ],
+   "reading_order": 13,
+   "text": "Yadagiri Annepaka and Partha Pakray. 2025. Large language models: a survey of their development, capabilities, and applications: Y. Annepaka, P. Pakray. Knowledge and Information Systems 67, 3 (2025), 2967-3022.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e135"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    320,
+    2156,
+    1991,
+    2183
+   ],
+   "reading_order": 14,
+   "text": "Leonard Bereska and Efstratios Gavves. 2024. Mechanistic interpretability for AI safety-a review. arXiv preprint arXiv:2404.14082 (2024).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e136"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    320,
+    2198,
+    2095,
+    2266
+   ],
+   "reading_order": 15,
+   "text": "Sarah Bird, Miro Dudík, Richard Edgar, Brandon Horn, Roman Lutz, Vanessa Milan, Mehrnoosh Sameki, Hanna Wallach, KathleenWalker, et al. 2020. Fairlearn: A toolkit for assessing and improving fairness in AI. (2020).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e137"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    320,
+    2281,
+    2091,
+    2349
+   ],
+   "reading_order": 16,
+   "text": "Zhiyu Zoey Chen, Jing Ma, Xinlu Zhang, Nan Hao, An Yan, Armineh Nourbakhsh, Xianjun Yang, Julian McAuley, Linda Petzold, and William Yang Wang. 2024. A survey on large language models for critical societal domains: Finance, healthcare, and law. arXiv preprint arXiv:2405.01769 (2024).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e138"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    320,
+    2364,
+    2092,
+    2433
+   ],
+   "reading_order": 17,
+   "text": "David Uriel Socol De La Osa and Nydia Remolina. 2024. Artificial intelligence at the bench: Legal and ethical challenges of informing-or misinforming-judicial decision-making through generative AI. Data & Policy 6 (2024), e59.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e139"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    306,
+    2447,
+    2067,
+    2474
+   ],
+   "reading_order": 18,
+   "text": "Panyi Dong and Zhiyu Quan. 2026. Efficient and Interpretable Transformer for Counterfactual Fairness. arXiv preprint arXiv:2604.26188 (2026).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e140"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    306,
+    2488,
+    2091,
+    2557
+   ],
+   "reading_order": 19,
+   "text": "Nelson Elhage, Tristan Hume, Catherine Olsson, Nicholas Schiefer, Tom Henighan, Shauna Kravec, Zac Hatfield-Dodds, Robert Lasenby, Dawn Drain, Carol Chen, et al. 2022. Toy models of superposition. arXiv preprint arXiv:2209.10652 (2022).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e141"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    306,
+    2571,
+    2091,
+    2640
+   ],
+   "reading_order": 20,
+   "text": "Sandeep Reddy Gantla. 2025. Exploring mechanistic interpretability in large language models: Challenges, approaches, and insights. In 2025 International Conference on Data Science, Agents & Artificial Intelligence (ICDSAAI). IEEE, 1-8.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e142"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    306,
+    2654,
+    1900,
+    2682
+   ],
+   "reading_order": 21,
+   "text": "Stefan Heimersheim and Neel Nanda. 2024. How to use and interpret activation patching. arXiv preprint arXiv:2404.15255 (2024).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e143"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    306,
+    2696,
+    1656,
+    2723
+   ],
+   "reading_order": 22,
+   "text": "Miguel A. Hernán and James M. Robins. 2020. Causal Inference: What If. Chapman & Hall/CRC, Boca Raton.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e144"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    459,
+    417,
+    2248,
+    486
+   ],
+   "reading_order": 1,
+   "text": "Noah Hollmann, Samuel Müller, Lennart Purucker, Arjun Krishnakumar, Max Körfer, Shi Bin Hoo, Robin Tibor Schirrmeister, and Frank Hutter. 2025. Accurate predictions on small data with a tabular foundation model. Nature 637, 8045 (2025), 319-326.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e145"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    459,
+    500,
+    2244,
+    569
+   ],
+   "reading_order": 2,
+   "text": "Amir-Hossein Karimi, Gilles Barthe, Borja Balle, and Isabel Valera. 2020. Model-agnostic counterfactual explanations for consequential decisions. In International conference on artificial intelligence and statistics. PMLR, 895-905.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e146"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    459,
+    583,
+    2244,
+    651
+   ],
+   "reading_order": 3,
+   "text": "Matt J Kusner, Joshua Loftus, Chris Russell, and Ricardo Silva. 2017. Counterfactual fairness. Advances in neural information processing systems 30 (2017).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e147"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    459,
+    666,
+    2247,
+    735
+   ],
+   "reading_order": 4,
+   "text": "Thibault Laugel, Marie-Jeanne Lesot, Christophe Marsala, Xavier Renard, and Marcin Detyniecki. 2019. The dangers of post-hoc interpretability: Unjustified counterfactual explanations. arXiv preprint arXiv:1907.09294 (2019).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e148"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    459,
+    749,
+    2244,
+    818
+   ],
+   "reading_order": 5,
+   "text": "Yichen Li, Zhiting Fan, Ruizhe Chen, Xiaotang Gai, Luqi Gong, Yan Zhang, and Zuozhu Liu. 2025. Fairsteer: Inference time debiasing for llms with dynamic activation steering. In Findings of the Association for Computational Linguistics: ACL 2025. 11293-11312.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e149"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    459,
+    832,
+    2248,
+    900
+   ],
+   "reading_order": 6,
+   "text": "Zachary C Lipton. 2018. The mythos of model interpretability: In machine learning, the concept of interpretability is both important and slippery. Queue 16, 3 (2018), 31-57.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e150"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    459,
+    915,
+    2244,
+    984
+   ],
+   "reading_order": 7,
+   "text": "Qinyi Liu, Mohammad Khalil, and Naman Goel. 2026. Causal Pre-training Under the Fairness Lens: An Empirical Study of TabPFN. In Proceedings of the ACM Web Conference 2026. 8769-8772.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e151"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    459,
+    998,
+    2244,
+    1066
+   ],
+   "reading_order": 8,
+   "text": "Scott M Lundberg and Su-In Lee. 2017. A unified approach to interpreting model predictions. Advances in neural information processing systems 30 (2017).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e152"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    459,
+    1081,
+    2244,
+    1150
+   ],
+   "reading_order": 9,
+   "text": "Jing Ma, Ruocheng Guo, Aidong Zhang, and Jundong Li. 2023. Learning for counterfactual fairness from observational data. In Proceedings of the 29th ACM SIGKDD conference on knowledge discovery and data mining. 1620-1630.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e153"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    459,
+    1164,
+    2244,
+    1233
+   ],
+   "reading_order": 10,
+   "text": "Kevin Meng, David Bau, Alex Andonian, and Yonatan Belinkov. 2022. Locating and editing factual associations in gpt. Advances in neural information processing systems 35 (2022), 17359-17372.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e154"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    459,
+    1247,
+    2244,
+    1316
+   ],
+   "reading_order": 11,
+   "text": "Ashish Mishra, Gyanaranjan Nayak, Suparna Bhattacharya, Tarun Kumar, Arpit Shah, and Martin Foltin. 2024. Llm-guided counterfactual data generation for fairer ai. In Companion Proceedings of the ACMWeb Conference 2024. 1538-1545.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e155"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    459,
+    1330,
+    2244,
+    1399
+   ],
+   "reading_order": 12,
+   "text": "Azza Mohamed, Reem AlAleeli, and Khaled Shaalan. 2025. Advancing predictive healthcare: a systematic review of transformer models in electronic health records. Computers 14, 4 (2025), 148.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e156"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    459,
+    1413,
+    2244,
+    1482
+   ],
+   "reading_order": 13,
+   "text": "Yash Narendra and Niladri Chatterjee. 2025. Causal What-Ifs: Rethinking Counterfactuals with LLM Agents. In International Conference on Neural Information Processing. Springer, 184-198.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e157"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    459,
+    1496,
+    2244,
+    1565
+   ],
+   "reading_order": 14,
+   "text": "Elijah Ofori and Delali Kwasi Dake. 2025. Explainable artificial intelligence in LSTM transformer models for student performance analysis. Discover Computing 28, 1 (2025), 313.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e158"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    459,
+    1579,
+    2247,
+    1647
+   ],
+   "reading_order": 15,
+   "text": "Chris Olah, Nick Cammarata, Ludwig Schubert, Gabriel Goh, Michael Petrov, and Shan Carter. 2020. Zoom in: An introduction to circuits. Distill 5, 3 (2020), e00024-001.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e159"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    459,
+    1662,
+    2244,
+    1730
+   ],
+   "reading_order": 16,
+   "text": "Kiho Park, Yo Joong Choe, and Victor Veitch. 2023. The linear representation hypothesis and the geometry of large language models. arXiv preprint arXiv:2311.03658 (2023).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e160"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    459,
+    1745,
+    1824,
+    1773
+   ],
+   "reading_order": 17,
+   "text": "Judea Pearl. 1994. A probabilistic calculus of actions. In Uncertainty in artificial intelligence. Elsevier, 454-462.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e161"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    459,
+    1787,
+    1804,
+    1814
+   ],
+   "reading_order": 18,
+   "text": "Judea Pearl. 2010. An introduction to causal inference. The international journal of biostatistics 6, 2 (2010), 7.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e162"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    459,
+    1828,
+    1895,
+    1856
+   ],
+   "reading_order": 19,
+   "text": "Judea Pearl. 2022. Direct and indirect effects. In Probabilistic and causal inference: the works of Judea Pearl. 373-392.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e163"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    459,
+    1870,
+    2244,
+    1938
+   ],
+   "reading_order": 20,
+   "text": "Jonas Peters, Joris Mooij, Dominik Janzing, and Bernhard Schölkopf. 2012. Identifiability of causal graphs using functional models. arXiv preprint arXiv:1202.3757 (2012).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e164"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    459,
+    1953,
+    2244,
+    2022
+   ],
+   "reading_order": 21,
+   "text": "Drago Plečko and Elias Bareinboim. 2024. Causal Fairness Analysis: A Causal Toolkit for Fair Machine Learning. Foundations and Trends® in Machine Learning 17, 3 (2024), 304-589.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e165"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    459,
+    2036,
+    2244,
+    2105
+   ],
+   "reading_order": 22,
+   "text": "Drago Plecko and Elias Bareinboim. 2025. Fairness-accuracy trade-offs: A causal perspective. In Proceedings of the AAAI conference on artificial intelligence, Vol. 39. 26344-26353.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e166"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    459,
+    2119,
+    2244,
+    2187
+   ],
+   "reading_order": 23,
+   "text": "Jake Robertson, Noah Hollmann, Noor Awad, and Frank Hutter. 2024. Fairpfn: Transformers can do counterfactual fairness. arXiv preprint arXiv:2407.05732 (2024).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e167"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    459,
+    2202,
+    2244,
+    2271
+   ],
+   "reading_order": 24,
+   "text": "Chris Russell, Matt J Kusner, Joshua Loftus, and Ricardo Silva. 2017. When worlds collide: integrating different counterfactual assumptions in fairness. Advances in neural information processing systems 30 (2017).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e168"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    459,
+    2285,
+    2245,
+    2395
+   ],
+   "reading_order": 25,
+   "text": "Nader Shaikh, Alejandro Hoberman, Stephanie W Hum, Anastasia Alberty, Gysella Muniz, Marcia Kurs-Lasky, Douglas Landsittel, and Timothy Shope. 2018. Development and validation of a calculator for estimating the probability of urinary tract infection in young febrile children. JAMA pediatrics 172, 6 (2018), 550-556.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e169"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    459,
+    2410,
+    2248,
+    2519
+   ],
+   "reading_order": 26,
+   "text": "Nader Shaikh, Matthew C Lee, Lynissa R Stokes, Elizabeth Miller, Marcia Kurs-Lasky, Isabella Conway, Timothy R Shope, and Alejandro Hoberman. 2022. Reassessment of the role of race in calculating the risk for urinary tract infection: a systematic review and meta-analysis. JAMA pediatrics 176, 6 (2022), 569-575.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e170"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    459,
+    2534,
+    2244,
+    2603
+   ],
+   "reading_order": 27,
+   "text": "Shohei Shimizu, Patrik O Hoyer, Aapo Hyvärinen, Antti Kerminen, and Michael Jordan. 2006. A linear non-Gaussian acyclic model for causal discovery. Journal of Machine Learning Research 7, 10 (2006).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e171"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    459,
+    2617,
+    2244,
+    2686
+   ],
+   "reading_order": 28,
+   "text": "Marco Siino, Mariana Falco, Daniele Croce, and Paolo Rosso. 2025. Exploring llms applications in law: A literature review on current legal nlp approaches. Ieee Access 13 (2025), 18253-18276.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 14,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e172"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    306,
+    417,
+    2091,
+    486
+   ],
+   "reading_order": 1,
+   "text": "Sumedha Singla, Stephen Wallace, Sofia Triantafillou, and Kayhan Batmanghelich. 2021. Using causal analysis for conceptual deep learning explanation. In International Conference on Medical Image Computing and Computer-Assisted Intervention. Springer, 519-528.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e173"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    306,
+    500,
+    2094,
+    610
+   ],
+   "reading_order": 2,
+   "text": "Thomas Yu Chow Tam, Sonish Sivarajkumar, Sumit Kapoor, Alisa V Stolyar, Katelyn Polanska, Karleigh R McCarthy, Hunter Osterhoudt, Xizhi Wu, Shyam Visweswaran, Sunyang Fu, et al. 2024. A framework for human evaluation of large language models in healthcare derived from literature review. NPJ digital medicine 7, 1 (2024), 258.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e174"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    306,
+    625,
+    2091,
+    693
+   ],
+   "reading_order": 3,
+   "text": "Arpit Tripathi, Ankit Tripathi, Frantisek Darena, and Pawan Kumar Mishra. 2026. Mapping the use of large language models in hiring decisions: a scoping review. Frontiers in Artificial Intelligence 9 (2026), 1798519.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e175"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    306,
+    708,
+    2091,
+    777
+   ],
+   "reading_order": 4,
+   "text": "Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N Gomez, Łukasz Kaiser, and Illia Polosukhin. 2017. Attention is all you need. Advances in neural information processing systems 30 (2017).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e176"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    306,
+    791,
+    2091,
+    860
+   ],
+   "reading_order": 5,
+   "text": "Paul Youssef, Christin Seifert, Jörg Schlötterer, et al. 2024. LLMs for generating and evaluating counterfactuals: A comprehensive study. In Findings of the association for computational linguistics: EMNLP 2024. 14809-14824.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 15,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e177"
+  }
+ ],
+ "preannotation": {
+  "tool": "docling (layout + text layer) + pix2tex (LaTeX)",
+  "version": "2.145.0",
+  "pix2tex_version": "0.1.4",
+  "date": "2026-11-13T04:49:33+00:00",
+  "options": {
+   "do_ocr": false,
+   "do_table_structure": false,
+   "do_formula_enrichment": false
+  },
+  "dpi": 300,
+  "pages_total": 15,
+  "pages_kept": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15
+  ],
+  "max_pages": 0,
+  "dropped_labels": {
+   "picture": 2,
+   "table": 1
+  },
+  "suspect_equations": [
+   "e37",
+   "e71",
+   "e77",
+   "e78"
+  ],
+  "status": "needs_human_correction"
+ }
+}

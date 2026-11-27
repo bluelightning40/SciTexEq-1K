@@ -1,0 +1,3127 @@
+{
+ "arxiv_id": "2611.00253",
+ "metadata": {
+  "title": "SketchForge: Training-Free Scene-to-Vector Sketching via Decoupled Structure and Texture Optimization",
+  "category": "cs.CV",
+  "queried_category": "cs",
+  "date": "2026-10-30T18:32:05+00:00",
+  "link": "https://arxiv.org/abs/2611.00253"
+ },
+ "split": "train",
+ "pages": [
+  {
+   "page_num": 1,
+   "image": "2611.00253_page_1.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 2,
+   "image": "2611.00253_page_2.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 3,
+   "image": "2611.00253_page_3.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 4,
+   "image": "2611.00253_page_4.png",
+   "width": 2550,
+   "height": 3300
+  }
+ ],
+ "entities": [
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    336,
+    351,
+    2214,
+    498
+   ],
+   "reading_order": 1,
+   "text": "SketchForge: Training-Free Scene-to-Vector Sketching via Decoupled Structure and Texture Optimization",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e1"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    362,
+    539,
+    822,
+    707
+   ],
+   "reading_order": 2,
+   "text": "Quang-Thinh Nguyen ∗ Duy-Khang Do ∗ Hien Trinh",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e2"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    349,
+    719,
+    837,
+    855
+   ],
+   "reading_order": 3,
+   "text": "University of Science Ho Chi Minh, Vietnam Vietnam National University",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e3"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    400,
+    869,
+    787,
+    905
+   ],
+   "reading_order": 4,
+   "text": "Ho Chi Minh, Vietnam",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e4"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1717,
+    548,
+    2205,
+    847
+   ],
+   "reading_order": 5,
+   "text": "Minh-Triet Tran Trung-Nghia Le✉ ltnghia@fit.hcmus.edu.vn University of Science Ho Chi Minh, Vietnam Vietnam National University",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e5"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1768,
+    861,
+    2155,
+    897
+   ],
+   "reading_order": 6,
+   "text": "Ho Chi Minh, Vietnam",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e6"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    224,
+    1681,
+    2332,
+    1849
+   ],
+   "reading_order": 7,
+   "text": "Figure 1: Qualitative comparison on sketch vectorization. ControlSketch [Arar et al. 2025] and SwiftSketch [Arar et al. 2025] produce sparse, abstract strokes; CLIPasso [Vinker et al. 2022] yields spatially disordered strokes; CLIPascene [Vinker et al. 2023] over-abstracts fine detail; adapted DiffSketcher [Xing et al. 2023] under-represents local texture. Our SketchForge most faithfully preserves object boundaries and structural detail.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e7"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    224,
+    1884,
+    398,
+    1922
+   ],
+   "reading_order": 8,
+   "text": "Abstract",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e8"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    224,
+    1945,
+    1231,
+    2617
+   ],
+   "reading_order": 9,
+   "text": "Converting a raster image into a resolution-independent, strokeeditable vector sketch while faithfully preserving both structural contours and tonal texture remains challenging: raster-space rendering pipelines are difficult to edit at the stroke level, while generationfrom-scratch vectorization methods struggle to remain faithful to an arbitrary input image. We present SketchForge, a training-free framework that converts an input raster image into a resolutionindependent SVG sketch through per-instance test-time optimization of Bézier curves, requiring no additional training or finetuning. Strokes are seeded via a contour and attention-guided initialization, then refined by a vector-native differentiable rendering pipeline that decouples structural contour strokes from freeform texture strokes under dedicated objectives, composited via multiply-blend layering. Extensive experiments show that SketchForge consistently outperforms existing vector-based baselines",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e9"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    224,
+    2647,
+    823,
+    2679
+   ],
+   "reading_order": 10,
+   "text": "∗ Both authors contributed equally to this research.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e10"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    223,
+    2789,
+    1230,
+    2851
+   ],
+   "reading_order": 11,
+   "text": "This work is licensed under a Creative Commons Attribution 4.0 International License. SA Technical Communications '26, Kuala Lumpur, Malaysia",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e11"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    222,
+    2862,
+    778,
+    2954
+   ],
+   "reading_order": 12,
+   "text": "© 2026 Copyright held by the owner/author(s). ACM ISBN 979-8-4007-2841-9/2026/12 https://doi.org/10.1145/3829339.3847862",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e12"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1324,
+    1888,
+    2330,
+    1967
+   ],
+   "reading_order": 13,
+   "text": "in structural fidelity and generation quality. Project page: https: //khangcntn123.github.io/SketchForge",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e13"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1325,
+    2021,
+    1613,
+    2058
+   ],
+   "reading_order": 14,
+   "text": "CCS Concepts",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e14"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    1325,
+    2080,
+    2327,
+    2160
+   ],
+   "reading_order": 15,
+   "text": "Computing methodologies → Computer vision; Computer graphics; · Applied computing → Media arts.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e15"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1325,
+    2214,
+    1529,
+    2252
+   ],
+   "reading_order": 16,
+   "text": "Keywords",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e16"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1324,
+    2276,
+    2330,
+    2354
+   ],
+   "reading_order": 17,
+   "text": "Vector sketch synthesis, style transfer, differentiable rendering, Bézier curves",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e17"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1324,
+    2387,
+    1686,
+    2415
+   ],
+   "reading_order": 18,
+   "text": "ACM Reference Format:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e18"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1322,
+    2428,
+    2331,
+    2664
+   ],
+   "reading_order": 19,
+   "text": "Quang-Thinh Nguyen, Duy-Khang Do, Hien Trinh, Tam V. Nguyen, MinhTriet Tran, and Trung-Nghia Le. 2026. SketchForge: Training-Free Sceneto-Vector Sketching via Decoupled Structure and Texture Optimization. In SIGGRAPH Asia 2026 Technical Communications (SA Technical Communications '26), December 01-04, 2026, Kuala Lumpur, Malaysia. ACM, New York, NY, USA, 4 pages. https://doi.org/10.1145/3829339.3847862",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e19"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1325,
+    2725,
+    1656,
+    2762
+   ],
+   "reading_order": 20,
+   "text": "1 Introduction",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e20"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1325,
+    2786,
+    2332,
+    2955
+   ],
+   "reading_order": 21,
+   "text": "Sketching conveys structure and style through sparse strokes, yet transferring stroke-level appearance to raster content without losing geometry remains difficult. Stroke-based methods [Vinker et al. 2022; Xing et al. 2023] often generate from scratch, while raster",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e21"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1098,
+    548,
+    1456,
+    689
+   ],
+   "reading_order": 22,
+   "text": "Tam V. Nguyen University of Dayton Dayton, Ohio, US",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e22"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    224,
+    366,
+    1231,
+    444
+   ],
+   "reading_order": 1,
+   "text": "diffusion pipelines [Rombach et al. 2022; Ye et al. 2023; Zhang et al. 2023a] do not provide editable vector strokes.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e23"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    224,
+    457,
+    1232,
+    1357
+   ],
+   "reading_order": 2,
+   "text": "DiffVG [Li et al. 2020] introduced differentiable vector rasterization, enabling end-to-end stroke optimization and CLIP-supervised sketch synthesis [Frans et al. 2022; Vinker et al. 2023, 2022]. Subsequent work has explored text-to-SVG generation with diffusion priors, including VectorFusion [Jain et al. 2023] and SVGDreamer [Xing et al. 2024]; autoregressive and latent-sequence generation [Vinker et al. 2025; Zhou et al. 2026]; and improvements through stroke pruning [Hirschorn et al. 2024], differentiable splatting [Liu et al. 2025], semantic region guidance [Zhou et al. 2024], discrete token prediction [Yang et al. 2025], and direct raster-to-sketch prediction [Arar et al. 2025]. Vector customization further supports exemplar-preserving editing and style-controlled generation [Zhang et al. 2023b, 2025], while AutoSketch [Chin et al. 2025] completes partial sketches using automatically derived style descriptions. Despite this progress, faithfully translating a complete raster illustration into an editable vector sketch remains underexplored. In particular, optimizing all strokes toward a unified objective entangles two competing goals: contours require precise geometric alignment, whereas texture requires flexible strokes that capture tonal appearance.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e24"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    223,
+    1370,
+    1232,
+    2133
+   ],
+   "reading_order": 3,
+   "text": "We present SketchForge, a training-free framework that converts a full-color raster illustration into a resolution-independent SVG through per-instance optimization of Bézier curves (Fig. 1). SketchForge requires neither task-specific fine-tuning nor a pretrained diffusion backbone. It first extracts an edge map as the structural target and initializes strokes using complementary geometric and semantic cues. Contour-guided warping aligns strokes with prominent boundaries, while DINO attention [Caron et al. 2021] directs additional strokes toward salient regions. A differentiable optimization pipeline built on DiffVG [Li et al. 2020] then separates the strokes into structural and textural layers. The structural layer is optimized with a patch-based multi-scale contour objective, whereas the textural layer reconstructs the global appearance of the input. Multiply-blend compositing integrates both layers into the final SVG. Experiments demonstrate that our proposed method outperforms existing vector-based methods in structural fidelity and perceptual quality.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e25"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    266,
+    2147,
+    767,
+    2179
+   ],
+   "reading_order": 4,
+   "text": "Our contributions are as follows:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e26"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    291,
+    2203,
+    1238,
+    2329
+   ],
+   "reading_order": 5,
+   "text": "We introduce a training-free raster-to-vector sketching framework that produces editable, resolution-independent SVGs through per-instance Bézier-curve optimization.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e27"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    291,
+    2340,
+    1225,
+    2511
+   ],
+   "reading_order": 6,
+   "text": "We propose a decoupled structure-texture formulation that combines a patch-based multi-scale contour objective with global appearance reconstruction through multiply-blend compositing.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e28"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    291,
+    2523,
+    1226,
+    2694
+   ],
+   "reading_order": 7,
+   "text": "We present a contour and attention-guided initialization strategy that places strokes at geometrically and semantically informative locations, improving optimization over uniform random initialization.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e29"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    224,
+    2751,
+    654,
+    2788
+   ],
+   "reading_order": 8,
+   "text": "2 ProposedMethod",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e30"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    224,
+    2816,
+    523,
+    2854
+   ],
+   "reading_order": 9,
+   "text": "2.1 Overview",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e31"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    224,
+    2877,
+    1226,
+    2959
+   ],
+   "reading_order": 10,
+   "text": "Given a full-color content image 𝐼cnt, SketchForge proceeds in four stages (Fig. 2). First, it extracts an edge target 𝐼edge. Second, style",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e32"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1324,
+    366,
+    2332,
+    535
+   ],
+   "reading_order": 11,
+   "text": "transfer combines 𝐼cnt with 𝐼edge to produce the texture target 𝐼tex. Third, guided initialization seeds independent stroke sets, optimized into Vstruct and Vtex. Finally, the two sets are fused into an editable SVG.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e33"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1325,
+    588,
+    1733,
+    626
+   ],
+   "reading_order": 12,
+   "text": "2.2 Pre-processing",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e34"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1323,
+    649,
+    2326,
+    773
+   ],
+   "reading_order": 13,
+   "text": "We extract a black-on-white 𝐼edge from 𝐼cnt and normalize its line width. This map guides stroke placement, supervises structure optimization.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e35"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1325,
+    826,
+    1719,
+    864
+   ],
+   "reading_order": 14,
+   "text": "2.3 Style Transfer",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e36"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1323,
+    887,
+    2332,
+    1239
+   ],
+   "reading_order": 15,
+   "text": "Before vector optimization, a StyleID-inspired module [Chung et al. 2024] injects reference features into DDIM-inverted [Song et al. 2021] content representations, with AdaIN [Huang and Belongie 2017] aligning latent statistics. The resulting raster 𝐼tex transfers the tonal and textural character of 𝐼edge while retaining the layout of 𝐼cnt. With normalized edges as the default reference, this stage produces a sketch-like target without training, fine-tuning, or additional user input.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e37"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1325,
+    1292,
+    2326,
+    1330
+   ],
+   "reading_order": 16,
+   "text": "2.4 Contour and Attention-Guided Initialization",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e38"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1325,
+    1353,
+    2332,
+    1614
+   ],
+   "reading_order": 17,
+   "text": "SketchForge initializes 𝑁 strokes from both geometric and semantic cues rather than uniform random locations. A fraction 𝜌 is contourguided: two-thirds are placed directly on detected contours and one-third interpolate adjacent placements. The remaining strokes are attention-guided to cover salient regions not explained by strong edges.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e39"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1325,
+    1651,
+    2332,
+    1867
+   ],
+   "reading_order": 18,
+   "text": "Contour-guided placement. Contours are extracted from 𝐼edge by thresholding and connected components, then weighted by arc length. Each stroke is warped to local geometry by mapping controlpoint residuals r𝑗 from the principal axis u𝑘 to the contour normal n(𝑡 𝑗 ):",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e40"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1414,
+    1896,
+    2328,
+    1931
+   ],
+   "reading_order": 19,
+   "text": null,
+   "latex": "\\tilde{p}_{j}=C_{k}(t_{j})+\\beta\\,\\mathrm{sgn}(\\mathbf{r}_{j}\\cdot\\mathbf{n}(t_{j}))\\;\\|\\mathbf{r}_{j}\\|\\,\\mathbf{n}(t_{j}),\\qquad\\beta=0.3.",
+   "eq_number": "(1)",
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e41"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1325,
+    1962,
+    2327,
+    2040
+   ],
+   "reading_order": 20,
+   "text": "Smoothstep interpolation fills gaps, while pairs with dissimilarity below 𝜏 = 0.3 are skipped.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e42"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1325,
+    2077,
+    2332,
+    2205
+   ],
+   "reading_order": 21,
+   "text": "Attention-guided placement. A DINO [Caron et al. 2021] classtoken attention map A and edge-confidence map E are powertransformed (𝛾A = 0.5, 𝛾E = 0.7), averaged, and normalized into:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e43"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1717,
+    2223,
+    2328,
+    2307
+   ],
+   "reading_order": 22,
+   "text": null,
+   "latex": "\\mathbf{P}\\underline{{{}}}\\underline{{{-\\frac{1}{2}}}}\\left(\\mathbf{A}+\\mathbf{E}\\right).",
+   "eq_number": "(2)",
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e44"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1325,
+    2323,
+    2332,
+    2492
+   ],
+   "reading_order": 23,
+   "text": "Locations sampled from P seed template strokes with small random offsets. The final pool combines direct contour placements, interpolated strokes, and attention samples, providing broad coverage before differentiable optimization.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e45"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1325,
+    2545,
+    1847,
+    2583
+   ],
+   "reading_order": 24,
+   "text": "2.5 Stroke Optimization",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e46"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1325,
+    2606,
+    2326,
+    2730
+   ],
+   "reading_order": 25,
+   "text": "Structure optimization. With width and color fixed, control points are optimized toward 𝐼edge. Because edges are spatially sparse, we use a multi-scale loss over a 𝐺 ×𝐺 grid:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e47"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1401,
+    2752,
+    2328,
+    2844
+   ],
+   "reading_order": 26,
+   "text": null,
+   "latex": "\\mathcal{L}_{\\mathrm{struct}}=\\frac{1}{G^{2}}\\sum_{i,j}\\left[\\mathcal{L}_{f i n e}(\\hat{I}_{i j},I_{i j}^{e})+\\mathcal{L}_{c o a r s e}(\\downarrow_{r}\\;\\hat{I}_{i j},\\downarrow_{r}\\;I_{i j}^{e})\\right],",
+   "eq_number": "(3)",
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e48"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1323,
+    2875,
+    2326,
+    2955
+   ],
+   "reading_order": 27,
+   "text": "where 𝐺= 4 and ↓𝑟is average pooling with 𝑟= 4. The fine term supplies stable gradients around sharp edge transitions, while",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e49"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    224,
+    1497,
+    1225,
+    1624
+   ],
+   "reading_order": 1,
+   "text": "the coarse term anchors low-frequency stroke mass when a patch contains few foreground pixels. Their combination yields Vstruct aligned with 𝐼edge.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e50"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    224,
+    1289,
+    2326,
+    1412
+   ],
+   "reading_order": 2,
+   "text": "Figure 2: SketchForge pipeline. Guided initialization seeds two stroke sets: the structure branch optimizes geometry against 𝐼edge with a patch loss, while the texture branch optimizes all stroke attributes against 𝐼tex with an 𝐿2 loss. Multiply blending produces the final SVG.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e51"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    224,
+    1661,
+    1225,
+    1743
+   ],
+   "reading_order": 3,
+   "text": "Texture optimization. A separately initialized set frees control points, widths, opacity, and colors and reconstructs 𝐼tex globally:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e52"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    539,
+    1768,
+    1227,
+    1817
+   ],
+   "reading_order": 4,
+   "text": null,
+   "latex": "\\mathcal{L}_{\\mathrm{tex}}=\\|\\mathcal{R}(\\{s_{i}\\})-I_{\\mathrm{tex}}\\|_{2}^{2},",
+   "eq_number": "(4)",
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e53"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    223,
+    1844,
+    1266,
+    2062
+   ],
+   "reading_order": 5,
+   "text": "producing Vtex. This full-canvas objective captures tonal variation without forcing texture into sparse edge patches. Both branches use Adam with separate parameter groups for control points, color/opacity, and width; the structure branch keeps appearance fixed, whereas the texture branch optimizes all attributes.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e54"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    224,
+    2117,
+    893,
+    2155
+   ],
+   "reading_order": 6,
+   "text": "2.6 Layer-wise Multiply Fusion",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e55"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    223,
+    2177,
+    1252,
+    2302
+   ],
+   "reading_order": 7,
+   "text": "The final SVG stacks Vtex belowVstruct and applies mix-blend-mode: multiply to the structure layer, so 𝑐 ∗ 𝑥𝑦 = 𝑐 𝑠𝑥𝑦 ⊙ 𝑐 𝑡𝑥𝑦. Dark contours reinforce local structure, while white regions preserve texture.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e56"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    224,
+    2358,
+    556,
+    2396
+   ],
+   "reading_order": 8,
+   "text": "3 Experiments",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e57"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    224,
+    2424,
+    784,
+    2461
+   ],
+   "reading_order": 9,
+   "text": "3.1 Experimental Settings",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e58"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    223,
+    2485,
+    1244,
+    2746
+   ],
+   "reading_order": 10,
+   "text": "Implementation Details. We initialize 700 Bézier strokes per branch on a 1024 × 1024 canvas and optimize them for 500 Adam iterations. The initial stroke width is 1.5 pixels (maximum 100). Geometry, color, and width use learning rates of 1.0, 0.01, and 0.1, respectively. The structure branch optimizes geometry only, while the texture branch jointly optimizes geometry, width, opacity, and color.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e59"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    223,
+    2786,
+    1225,
+    2955
+   ],
+   "reading_order": 11,
+   "text": "Dataset. We evaluated 64 diverse raster illustrations generated with Stable Diffusion [Rombach et al. 2022], spanning common daily objects to organic subjects such as animals and human figures with varying visual complexity.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e60"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1324,
+    1488,
+    2326,
+    1569
+   ],
+   "reading_order": 12,
+   "text": "Table 1: Sketch vectorization on 64 content images. DINO and DreamSim use 𝐼cnt; Edge F1 uses 𝐼edge. Best in bold.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e61"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1339,
+    1612,
+    1426,
+    1633
+   ],
+   "reading_order": 13,
+   "text": "Method",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e62"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1778,
+    1610,
+    2312,
+    1633
+   ],
+   "reading_order": 14,
+   "text": "Aesthetic ↑ DINO ↑ DreamSim↓ Edge F1 ↑",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e63"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1339,
+    1655,
+    1636,
+    1677
+   ],
+   "reading_order": 15,
+   "text": "CLIPasso [Vinker et al. 2022]",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e64"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1808,
+    1655,
+    1872,
+    1677
+   ],
+   "reading_order": 16,
+   "text": "4.1690",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e65"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1940,
+    1655,
+    2004,
+    1677
+   ],
+   "reading_order": 17,
+   "text": "0.2064",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e66"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2078,
+    1655,
+    2142,
+    1677
+   ],
+   "reading_order": 18,
+   "text": "0.7256",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e67"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2227,
+    1655,
+    2291,
+    1677
+   ],
+   "reading_order": 19,
+   "text": "0.5262",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e68"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1339,
+    1686,
+    1660,
+    1707
+   ],
+   "reading_order": 20,
+   "text": "CLIPascene [Vinker et al. 2023]",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e69"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1808,
+    1686,
+    1872,
+    1707
+   ],
+   "reading_order": 21,
+   "text": "4.3904",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e70"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1940,
+    1686,
+    2004,
+    1707
+   ],
+   "reading_order": 22,
+   "text": "0.2022",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e71"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2078,
+    1686,
+    2142,
+    1707
+   ],
+   "reading_order": 23,
+   "text": "0.7024",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e72"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2227,
+    1686,
+    2291,
+    1707
+   ],
+   "reading_order": 24,
+   "text": "0.5797",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e73"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1339,
+    1716,
+    1641,
+    1738
+   ],
+   "reading_order": 25,
+   "text": "SwiftSketch [Arar et al. 2025]",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e74"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1808,
+    1716,
+    1872,
+    1738
+   ],
+   "reading_order": 26,
+   "text": "3.9784",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e75"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1940,
+    1716,
+    2004,
+    1738
+   ],
+   "reading_order": 27,
+   "text": "0.1566",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e76"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2078,
+    1716,
+    2142,
+    1738
+   ],
+   "reading_order": 28,
+   "text": "0.8305",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e77"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2227,
+    1716,
+    2291,
+    1738
+   ],
+   "reading_order": 29,
+   "text": "0.3139",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e78"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1339,
+    1747,
+    1666,
+    1769
+   ],
+   "reading_order": 30,
+   "text": "ControlSketch [Arar et al. 2025]",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e79"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1808,
+    1747,
+    1872,
+    1769
+   ],
+   "reading_order": 31,
+   "text": "4.1493",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e80"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1940,
+    1747,
+    2004,
+    1769
+   ],
+   "reading_order": 32,
+   "text": "0.1470",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e81"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2078,
+    1747,
+    2142,
+    1769
+   ],
+   "reading_order": 33,
+   "text": "0.7960",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e82"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2227,
+    1747,
+    2291,
+    1769
+   ],
+   "reading_order": 34,
+   "text": "0.3299",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e83"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1339,
+    1778,
+    1750,
+    1799
+   ],
+   "reading_order": 35,
+   "text": "DiffSketcher [Xing et al. 2023] (adapted)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e84"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1808,
+    1778,
+    1872,
+    1799
+   ],
+   "reading_order": 36,
+   "text": "4.8020",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e85"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1940,
+    1778,
+    2004,
+    1799
+   ],
+   "reading_order": 37,
+   "text": "0.3760",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e86"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2074,
+    1778,
+    2145,
+    1799
+   ],
+   "reading_order": 38,
+   "text": "0.5351",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e87"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2227,
+    1778,
+    2291,
+    1799
+   ],
+   "reading_order": 39,
+   "text": "0.8325",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e88"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1339,
+    1809,
+    1555,
+    1830
+   ],
+   "reading_order": 40,
+   "text": "SketchForge (Ours)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e89"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1805,
+    1809,
+    1876,
+    1830
+   ],
+   "reading_order": 41,
+   "text": "4.8407",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e90"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1936,
+    1809,
+    2007,
+    1830
+   ],
+   "reading_order": 42,
+   "text": "0.4507",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e91"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2078,
+    1808,
+    2142,
+    1830
+   ],
+   "reading_order": 43,
+   "text": "0.5552",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e92"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2224,
+    1809,
+    2295,
+    1830
+   ],
+   "reading_order": 44,
+   "text": "0.9780",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e93"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1325,
+    1942,
+    2380,
+    2249
+   ],
+   "reading_order": 45,
+   "text": "Evaluation Metrics. We evaluate methods on four aspects: Perceptual quality (e.g., Aesthetic Score [Schuhmann 2022], LPIPS [Zhang et al. 2018], and DreamSim [Fu et al. 2023]), Semantic fidelity (e.g., DINO [Caron et al. 2021]), Structural fidelity (e.g., SSIM [Wang et al. 2004], MAE, and Edge F1), and Geometric precision (e.g., Chamfer distance [Barrow et al. 1977] on point sets sampled from skeletonized stroke paths).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e94"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1325,
+    2314,
+    2180,
+    2351
+   ],
+   "reading_order": 46,
+   "text": "3.2 Comparison against State-of-the-Art",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e95"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1323,
+    2375,
+    2356,
+    2548
+   ],
+   "reading_order": 47,
+   "text": "We compare against CLIPasso [Vinker et al. 2022], CLIPascene [Vinker et al. 2023], SwiftSketch and ControlSketch [Arar et al. 2025], and an adapted version of DiffSketcher [Xing et al. 2023], where text conditioning is replaced by the input content image 𝐼cnt.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e96"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1325,
+    2558,
+    2332,
+    2955
+   ],
+   "reading_order": 48,
+   "text": "Fig. 1 shows that prior methods produce sparse or disordered strokes (ControlSketch and SwiftSketch), over-abstract details (CLIPasso and CLIPascene), or under-represent local textures (DiffSketcher). SketchForge better preserves object boundaries and fine structural details. Quantitatively, SketchForge achieves the highest Aesthetic Score (4.8407), DINO similarity (0.4507), and Edge F1 (0.9780), while obtaining a competitive DreamSim distance of 0.5552, outperforming previous vectorization approaches on overall perceptual, semantic, and structural quality.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e97"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    223,
+    357,
+    1225,
+    434
+   ],
+   "reading_order": 1,
+   "text": "Table 2: Structure initialization ablation against 𝐼edge. Best in bold.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e98"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    398,
+    481,
+    1052,
+    507
+   ],
+   "reading_order": 2,
+   "text": "Init. MAE ↓ SSIM↑ Chamfer ↓ Edge F1 ↑",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e99"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    398,
+    532,
+    724,
+    557
+   ],
+   "reading_order": 3,
+   "text": "Random 0.4384 0.1120",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e100"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    794,
+    532,
+    867,
+    557
+   ],
+   "reading_order": 4,
+   "text": "0.0006",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e101"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    955,
+    532,
+    1028,
+    557
+   ],
+   "reading_order": 5,
+   "text": "0.7731",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e102"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    398,
+    568,
+    728,
+    592
+   ],
+   "reading_order": 6,
+   "text": "Guided 0.2041 0.8068",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e103"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    790,
+    568,
+    871,
+    592
+   ],
+   "reading_order": 7,
+   "text": "0.0003",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e104"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    951,
+    568,
+    1032,
+    592
+   ],
+   "reading_order": 8,
+   "text": "0.8841",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e105"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    223,
+    691,
+    1226,
+    772
+   ],
+   "reading_order": 9,
+   "text": "Table 3: Texture initialization ablation against 𝐼tex; Edge F1 uses 𝐼edge. Best in bold.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e106"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    251,
+    820,
+    315,
+    848
+   ],
+   "reading_order": 10,
+   "text": "Init.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e107"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    402,
+    817,
+    1199,
+    848
+   ],
+   "reading_order": 11,
+   "text": "SSIM↑ DreamSim↓ Edge F1 ↑ DINO ↑ LPIPS ↓",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e108"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    251,
+    877,
+    494,
+    906
+   ],
+   "reading_order": 12,
+   "text": "Random 0.6718",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e109"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    588,
+    877,
+    673,
+    906
+   ],
+   "reading_order": 13,
+   "text": "0.2459",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e110"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    788,
+    877,
+    873,
+    906
+   ],
+   "reading_order": 14,
+   "text": "0.7975",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e111"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    950,
+    877,
+    1035,
+    906
+   ],
+   "reading_order": 15,
+   "text": "0.6378",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e112"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1099,
+    877,
+    1184,
+    906
+   ],
+   "reading_order": 16,
+   "text": "0.4034",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e113"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    251,
+    918,
+    499,
+    946
+   ],
+   "reading_order": 17,
+   "text": "Guided 0.7375",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e114"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    584,
+    918,
+    678,
+    946
+   ],
+   "reading_order": 18,
+   "text": "0.1744",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e115"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    783,
+    918,
+    1189,
+    946
+   ],
+   "reading_order": 19,
+   "text": "0.8067 0.7328 0.3539",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e116"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    223,
+    1047,
+    1226,
+    1128
+   ],
+   "reading_order": 20,
+   "text": "Table 4: Fusion ablation. DINO/DreamSim use 𝐼tex; Edge F1 uses 𝐼edge. Best in bold.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e117"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    259,
+    1176,
+    372,
+    1203
+   ],
+   "reading_order": 21,
+   "text": "Variant",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e118"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    491,
+    1173,
+    1199,
+    1203
+   ],
+   "reading_order": 22,
+   "text": "DINO ↑ DreamSim↓ Edge F1 ↑ Aesthetic ↑",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e119"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    259,
+    1232,
+    432,
+    1261
+   ],
+   "reading_order": 23,
+   "text": "Texture only",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e120"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    504,
+    1232,
+    588,
+    1261
+   ],
+   "reading_order": 24,
+   "text": "0.7328",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e121"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    686,
+    1232,
+    771,
+    1261
+   ],
+   "reading_order": 25,
+   "text": "0.1744",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e122"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    885,
+    1232,
+    969,
+    1261
+   ],
+   "reading_order": 26,
+   "text": "0.8067",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e123"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1074,
+    1232,
+    1158,
+    1261
+   ],
+   "reading_order": 27,
+   "text": "5.0715",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e124"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    259,
+    1273,
+    588,
+    1302
+   ],
+   "reading_order": 28,
+   "text": "Structure only 0.5800",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e125"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    686,
+    1273,
+    771,
+    1302
+   ],
+   "reading_order": 29,
+   "text": "0.2918",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e126"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    880,
+    1274,
+    974,
+    1302
+   ],
+   "reading_order": 30,
+   "text": "0.8841",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e127"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1074,
+    1273,
+    1158,
+    1302
+   ],
+   "reading_order": 31,
+   "text": "4.8718",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e128"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    259,
+    1315,
+    361,
+    1342
+   ],
+   "reading_order": 32,
+   "text": "Fusion",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e129"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    499,
+    1315,
+    593,
+    1342
+   ],
+   "reading_order": 33,
+   "text": "0.7372",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e130"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    682,
+    1315,
+    775,
+    1342
+   ],
+   "reading_order": 34,
+   "text": "0.1712",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e131"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    885,
+    1314,
+    969,
+    1343
+   ],
+   "reading_order": 35,
+   "text": "0.8629",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e132"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1069,
+    1315,
+    1163,
+    1342
+   ],
+   "reading_order": 36,
+   "text": "5.3507",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e133"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    224,
+    1469,
+    636,
+    1507
+   ],
+   "reading_order": 37,
+   "text": "3.3 Ablation Study",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e134"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    224,
+    1530,
+    1226,
+    1837
+   ],
+   "reading_order": 38,
+   "text": "Stroke initialization. Tab. 2 and Tab. 3 compare uniform random sampling with our guided initialization on the isolated structure and texture branches. Guided placement improves every metric: for structure, Edge F1 rises from 0.7731 to 0.8841 and SSIM from 0.1120 to 0.8068; for texture, it improves DINO from 0.6378 to 0.7328 while reducing DreamSim and LPIPS. This confirms that semantically grounded initialization benefits both optimization branches.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e135"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    224,
+    1882,
+    1231,
+    2098
+   ],
+   "reading_order": 39,
+   "text": "Layer-wise fusion. Tab. 4 shows the complementary role of both layers. Texture-only loses structural coherence, while structureonly preserves edges but lacks tonal richness. Fusion gives the best DINO, DreamSim, and Aesthetic scores while retaining strong Edge F1, supporting the proposed decoupled formulation.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e136"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    224,
+    2159,
+    528,
+    2197
+   ],
+   "reading_order": 40,
+   "text": "4 Conclusion",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e137"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    222,
+    2220,
+    1232,
+    2755
+   ],
+   "reading_order": 41,
+   "text": "We presented SketchForge, a training-free framework that converts raster images into editable SVG sketches through decoupled structure and texture optimization. Contour- and attention-guided initialization improves convergence and fidelity, while multiply fusion balances sharp geometry with tonal detail. Extensive experiments demonstrate that SketchForge consistently outperforms existing methods in structural fidelity, stylistic similarity, and overall sketch quality. Beyond standard vectorization, SketchForge supports color-preserving vectorization and reference-guided style transfer, offering a versatile tool for vector design and content creation. Future work will explore more efficient optimization and finer user control over individual strokes and semantic regions.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e138"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    224,
+    2816,
+    607,
+    2854
+   ],
+   "reading_order": 42,
+   "text": "Acknowledgments",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e139"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    223,
+    2877,
+    1225,
+    2955
+   ],
+   "reading_order": 43,
+   "text": "This research is funded by Vietnam National University - Ho Chi Minh City (VNU-HCM) under Grant Number B2026-18-17.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e140"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1325,
+    362,
+    1551,
+    399
+   ],
+   "reading_order": 44,
+   "text": "References",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e141"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1325,
+    416,
+    2330,
+    508
+   ],
+   "reading_order": 45,
+   "text": "Ellie Arar, Yarden Frenkel, Daniel Cohen-Or, Ariel Shamir, and Yael Vinker. 2025. SwiftSketch: A Diffusion Model for Image-to-Vector Sketch Generation. In SIGGRAPH. Article 82, 12 pages.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e142"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1325,
+    515,
+    2330,
+    607
+   ],
+   "reading_order": 46,
+   "text": "Harry G. Barrow, Jay M. Tenenbaum, Robert C. Bolles, and Helen C. Wolf. 1977. Parametric Correspondence and Chamfer Matching: Two New Techniques for Image Matching. In International Joint Conference on Artificial Intelligence.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e143"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1325,
+    615,
+    2331,
+    707
+   ],
+   "reading_order": 47,
+   "text": "Mathilde Caron, Hugo Touvron, Ishan Misra, Hervé Jégou, Julien Mairal, Piotr Bojanowski, and Armand Joulin. 2021. Emerging Properties in Self-Supervised Vision Transformers. In ICCV. 9630-9640.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e144"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1325,
+    715,
+    2330,
+    807
+   ],
+   "reading_order": 48,
+   "text": "Hsiao-Yuan Chin, I-Chao Shen, Yi-Ting Chiu, Ariel Shamir, and Bing-Yu Chen. 2025. AutoSketch: VLM-assisted Style-Aware Vector Sketch Completion. In SIGGRAPH Asia. Article 91, 11 pages.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e145"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1325,
+    814,
+    2329,
+    906
+   ],
+   "reading_order": 49,
+   "text": "Jiwoo Chung, Sangeek Hyun, and Jae-Pil Heo. 2024. Style Injection in Diffusion: A Training-Free Approach for Adapting Large-Scale Diffusion Models for Style Transfer. In CVPR. 8795-8805.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e146"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1325,
+    914,
+    2331,
+    973
+   ],
+   "reading_order": 50,
+   "text": "Kevin Frans, Lisa B. Soros, and Olaf Witkowski. 2022. CLIPDraw: Exploring Text-toDrawing Synthesis through Language-Image Encoders. In NeurIPS.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e147"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1325,
+    980,
+    2326,
+    1072
+   ],
+   "reading_order": 51,
+   "text": "Stephanie Fu, Netanel Tamir, Shobhita Sundaram, Lucy Chai, Richard Zhang, Tali Dekel, and Phillip Isola. 2023. DreamSim: Learning New Dimensions of Human Visual Similarity using Synthetic Data. In NeurIPS.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e148"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1325,
+    1080,
+    2326,
+    1139
+   ],
+   "reading_order": 52,
+   "text": "Or Hirschorn, Amir Jevnisek, and Shai Avidan. 2024. Optimize & Reduce: A Top-Down Approach for Image Vectorization. In AAAI. 2148-2156.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e149"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1325,
+    1146,
+    2326,
+    1205
+   ],
+   "reading_order": 53,
+   "text": "Xun Huang and Serge J. Belongie. 2017. Arbitrary Style Transfer in Real-Time with Adaptive Instance Normalization. In ICCV. 1510-1519.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e150"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1325,
+    1213,
+    2331,
+    1272
+   ],
+   "reading_order": 54,
+   "text": "Ajay Jain, Amber Xie, and Pieter Abbeel. 2023. VectorFusion: Text-to-SVG by Abstracting Pixel-Based Diffusion Models. In CVPR. 1911-1920.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e151"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1325,
+    1279,
+    2331,
+    1371
+   ],
+   "reading_order": 55,
+   "text": "Tzu-Mao Li, Michal Lukác, Michaël Gharbi, and Jonathan Ragan-Kelley. 2020. Differentiable vector graphics rasterization for editing and learning. ACM Trans. Graph. 39, 6 (2020), 193:1-193:15.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e152"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1325,
+    1379,
+    2326,
+    1438
+   ],
+   "reading_order": 56,
+   "text": "Xi Liu, Chaoyi Zhou, Nanxuan Zhao, and Siyu Huang. 2025. Bézier Splatting for Fast and Differentiable Vector Graphics Rendering. In NeurIPS.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e153"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1325,
+    1445,
+    2330,
+    1537
+   ],
+   "reading_order": 57,
+   "text": "Robin Rombach, Andreas Blattmann, Dominik Lorenz, Patrick Esser, and Björn Ommer. 2022. High-Resolution Image Synthesis with Latent Diffusion Models. In CVPR. 10674-10685.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e154"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1325,
+    1545,
+    2328,
+    1603
+   ],
+   "reading_order": 58,
+   "text": "Christoph Schuhmann. 2022. Improved Aesthetic Predictor. https://github.com/ christophschuhmann/improved-aesthetic-predictor. Accessed: 2026-04-07.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e155"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1325,
+    1611,
+    2326,
+    1670
+   ],
+   "reading_order": 59,
+   "text": "Jiaming Song, Chenlin Meng, and Stefano Ermon. 2021. Denoising Diffusion Implicit Models. In ICLR.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e156"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1325,
+    1678,
+    2326,
+    1736
+   ],
+   "reading_order": 60,
+   "text": "Yael Vinker, Yuval Alaluf, Daniel Cohen-Or, and Ariel Shamir. 2023. CLIPascene: Scene Sketching with Different Types and Levels of Abstraction. In ICCV. 4123-4133.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e157"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1325,
+    1744,
+    2329,
+    1836
+   ],
+   "reading_order": 61,
+   "text": "Yael Vinker, Ehsan Pajouheshgar, Jessica Y. Bo, Roman Christian Bachmann, Amit Haim Bermano, Daniel Cohen-Or, Amir Zamir, and Ariel Shamir. 2022. CLIPasso: semantically-aware object sketching. ACM Trans. Graph. 41, 4 (2022), 86:1-86:11.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e158"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1325,
+    1844,
+    2326,
+    1936
+   ],
+   "reading_order": 62,
+   "text": "Yael Vinker, Tamar Rott Shaham, Kristine Zheng, Alex Zhao, Judith E. Fan, and Antonio Torralba. 2025. SketchAgent: Language-Driven Sequential Sketch Generation. In CVPR. 23355-23368.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e159"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1325,
+    1943,
+    2326,
+    2035
+   ],
+   "reading_order": 63,
+   "text": "Zhou Wang, Alan C. Bovik, Hamid R. Sheikh, and Eero P. Simoncelli. 2004. Image quality assessment: from error visibility to structural similarity. IEEE Trans. Image Process. 13, 4 (2004), 600-612.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e160"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1325,
+    2043,
+    2330,
+    2135
+   ],
+   "reading_order": 64,
+   "text": "XiMing Xing, Chuang Wang, Haitao Zhou, Jing Zhang, Qian Yu, and Dong Xu. 2023. DiffSketcher: Text Guided Vector Sketch Synthesis through Latent Diffusion Models. In NeurIPS, Vol. 36. 15869-15889.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e161"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1325,
+    2143,
+    2330,
+    2234
+   ],
+   "reading_order": 65,
+   "text": "Ximing Xing, Haitao Zhou, Chuang Wang, Jing Zhang, Dong Xu, and Qian Yu. 2024. SVGDreamer: Text Guided SVG Generation with Diffusion Model. In CVPR. 45464555.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e162"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1325,
+    2242,
+    2326,
+    2334
+   ],
+   "reading_order": 66,
+   "text": "Yiying Yang, Wei Cheng, Sijin Chen, Xianfang Zeng, Jiaxu Zhang, Liao Wang, Gang Yu, Xingjun Ma, and Yu-Gang Jiang. 2025. OmniSVG: A Unified Scalable Vector Graphics Generation Model. (2025). arXiv:2504.06263",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e163"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1325,
+    2342,
+    2327,
+    2467
+   ],
+   "reading_order": 67,
+   "text": "Hu Ye, Jun Zhang, Sibo Liu, Xiao Han, and Wei Yang. 2023. IP-Adapter: Text Compatible Image Prompt Adapter for Text-to-Image Diffusion Models. (2023). arXiv:2308.06721 Lvmin Zhang, Anyi Rao, and Maneesh Agrawala. 2023a. Adding Conditional Control to Text-to-Image Diffusion Models. In ICCV. 3813-3824.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e164"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1325,
+    2475,
+    2326,
+    2533
+   ],
+   "reading_order": 68,
+   "text": "Peiying Zhang, Nanxuan Zhao, and Jing Liao. 2023b. Text-Guided Vector Graphics Customization. In SIGGRAPH Asia. Article 54, 11 pages.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e165"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1325,
+    2541,
+    2331,
+    2566
+   ],
+   "reading_order": 69,
+   "text": "Peiying Zhang, Nanxuan Zhao, and Jing Liao. 2025. Style Customization of Text-to-",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e166"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1361,
+    2574,
+    2319,
+    2600
+   ],
+   "reading_order": 70,
+   "text": "Vector Generation with Image Diffusion Priors. In SIGGRAPH. Article 72, 11 pages.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e167"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1325,
+    2608,
+    2330,
+    2699
+   ],
+   "reading_order": 71,
+   "text": "Richard Zhang, Phillip Isola, Alexei A. Efros, Eli Shechtman, and Oliver Wang. 2018. The Unreasonable Effectiveness of Deep Features as a Perceptual Metric. In CVPR. 586-595.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e168"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1325,
+    2707,
+    2326,
+    2766
+   ],
+   "reading_order": 72,
+   "text": "Hengyu Zhou, Hui Zhang, and Bin Wang. 2024. Segmentation-Guided Layer-Wise Image Vectorization with Gradient Fills. In ECCV. 165-180.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e169"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1325,
+    2774,
+    2329,
+    2866
+   ],
+   "reading_order": 73,
+   "text": "Jin Zhou, Yi Zhou, Hongliang Yang, Pengfei Xu, and Hui Huang. 2026. StrokeFusion: Vector Sketch Generation via Joint Stroke-UDF Encoding and Latent Sequence Diffusion. In AAAI. 13656-13664.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e170"
+  }
+ ],
+ "preannotation": {
+  "tool": "docling (layout + text layer) + pix2tex (LaTeX)",
+  "version": "2.145.0",
+  "pix2tex_version": "0.1.4",
+  "date": "2026-11-03T09:38:24+00:00",
+  "options": {
+   "do_ocr": false,
+   "do_table_structure": false,
+   "do_formula_enrichment": false
+  },
+  "dpi": 300,
+  "pages_total": 4,
+  "pages_kept": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "max_pages": 0,
+  "dropped_labels": {
+   "picture": 3,
+   "table": 4
+  },
+  "suspect_equations": [
+   "e44"
+  ],
+  "status": "needs_human_correction"
+ }
+}

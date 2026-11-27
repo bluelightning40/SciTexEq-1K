@@ -1,0 +1,4283 @@
+{
+ "arxiv_id": "2611.02953",
+ "metadata": {
+  "title": "Stability Filters for Receding-Horizon Games",
+  "category": "math.OC",
+  "queried_category": "math",
+  "date": "2026-11-02T11:18:20+00:00",
+  "link": "https://arxiv.org/abs/2611.02953"
+ },
+ "split": "test",
+ "pages": [
+  {
+   "page_num": 1,
+   "image": "2611.02953_page_1.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 2,
+   "image": "2611.02953_page_2.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 3,
+   "image": "2611.02953_page_3.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 4,
+   "image": "2611.02953_page_4.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 5,
+   "image": "2611.02953_page_5.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 6,
+   "image": "2611.02953_page_6.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 7,
+   "image": "2611.02953_page_7.png",
+   "width": 2550,
+   "height": 3300
+  }
+ ],
+ "entities": [
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    615,
+    309,
+    1935,
+    368
+   ],
+   "reading_order": 1,
+   "text": "Stability Filters for Receding-Horizon Games",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e1"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    888,
+    455,
+    1662,
+    495
+   ],
+   "reading_order": 2,
+   "text": "Tatiana Tatarenko and Alberto Bemporad",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e2"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    631,
+    1245,
+    1329
+   ],
+   "reading_order": 3,
+   "text": "Abstract-In receding-horizon games, self-interested players repeatedly solve a finite-horizon generalized Nash equilibrium problem (GNEP) and apply its first-stage actions. Ensuring stability of the resulting closed-loop system, however, is a challenging task that requires careful design of the players' strategies or additional constraints. We propose a stability filter that minimally modifies the variational equilibrium of the finitehorizon GNEP to enforce a prescribed decrease of a quadratic Lyapunov function. For receding-horizon games with linear dynamics, quadratic costs, and polyhedral coupling input constraints, whose associated GNEP is strongly monotone, we show that a filter always exists such that a closed-loop equilibrium exists, the filter is always feasible, does not intervene when the equilibrium already satisfies the decrease condition, and that renders the closed loop globally exponentially stable. Moreover, the filtered strategy is an ϵ-generalized Nash equilibrium, with ϵ vanishing exponentially along closed-loop trajectories.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e3"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    573,
+    1377,
+    897,
+    1412
+   ],
+   "reading_order": 4,
+   "text": "I. INTRODUCTION",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e4"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    1443,
+    1245,
+    2276
+   ],
+   "reading_order": 5,
+   "text": "Many control problems involve several decision makers that are acting on the same dynamical system while pursuing individual objectives, for instance in demand-side management [1] or the charging of electric vehicles [2]. Coupled through the shared dynamics and the shared constraints, their interaction is naturally modeled as a generalized Nash equilibrium problem (GNEP) [3], [4], whose variational equilibrium (v-GNE) is characterized by a variational inequality with equal multipliers for all players [5], [6]. Receding-horizon games (RHGs) combine this model with the receding-horizon principle of model predictive control (MPC) [7], [8], [9]: at every time step, the players choose a sequence of future control actions by solving a finitehorizon GNEP, parameterized by the current state, and apply the first-stage actions of the resulting equilibrium. RHGs thus describe strategic agents that repeatedly re-plan their strategies in response to the evolving state.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e5"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    2290,
+    1245,
+    2525
+   ],
+   "reading_order": 6,
+   "text": "Unlike in standard MPC, where the stage cost is chosen by the designer to optimize all control actions simultaneously, the costs in a RHG belong to the players and reflect their individual interests. Hence, the standard argument of using a single optimal cost as a Lyapunov function fails",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e6"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    2578,
+    1245,
+    2644
+   ],
+   "reading_order": 7,
+   "text": "T. Tatarenko is with the Department of Control Theory and Intelligent Systems, TU Darmstadt, Germany. E-mail:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e7"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    2653,
+    973,
+    2681
+   ],
+   "reading_order": 8,
+   "text": "tatiana.tatarenko@tu-darmstadt.de.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e8"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    2690,
+    1245,
+    2793
+   ],
+   "reading_order": 9,
+   "text": "A. Bemporad is with the IMT School for Advanced Studies, Piazza San Francesco 19, Lucca, Italy. E-mail: alberto.bemporad@imtlucca.it.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e9"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    2802,
+    1245,
+    3055
+   ],
+   "reading_order": 10,
+   "text": "This work was funded by the Deutsche Forschungsgemeinschaft (DFG, German Research Foundation), project number 528033031. This work was also funded by the European Union (ERC Advanced Research Grant COMPACT, No. 101141351). Views and opinions expressed are however those of the authors only and do not necessarily reflect those of the European Union or the European Research Council. Neither the European Union nor the granting authority can be held responsible for them.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e10"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    630,
+    2325,
+    865
+   ],
+   "reading_order": 11,
+   "text": "beyond potential games. Certifying closed-loop stability is of paramount importance for the applicability of RHGs in practice as, for example, agents can destabilize each other through an RHG even when their local dynamics are stable [10].",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e11"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    878,
+    2325,
+    1810
+   ],
+   "reading_order": 12,
+   "text": "For strongly monotone games with stable linear dynamics, [10] derives, via dissipativity and monotone operator theory, a sufficient condition in the form of a linear matrix inequality (LMI) that certifies global asymptotic stability, together with guidelines for tuning the cost weights. Other works equip the finite-horizon game with terminal ingredients: [9] obtains an explicit stabilizing terminal cost for linear-quadratic games from an equivalent regulator in an augmented space, and [11], [12] derive conditions on the players' objectives that guarantee asymptotic stability under terminal constraints or Lyapunov terminal costs via α-quasi GNEPs. Closed-loop stability under input and state constraints is instead achieved in [13] by introducing in the GNEP a shared linear constraint on the first control moves that forces a certain polyhedral control Lyapunov function to decrease. These approaches either certify stability of a given RHG, with no remedy when the certificate fails, or modify the players' costs or constraints, which may severely perturb the players' private interests.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e12"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    1823,
+    2325,
+    2058
+   ],
+   "reading_order": 13,
+   "text": "A different mechanism proposed in the MPC literature to ensure stability is the use of stability filters [14], [15], [16] and control barrier and control Lyapunov function based quadratic programs [17], [18], which minimally modify a nominal input to enforce safety or stability.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e13"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    2070,
+    2325,
+    2555
+   ],
+   "reading_order": 14,
+   "text": "Contributions. For open-loop Schur stable linear dynamical systems, quadratic costs defining a game with strongly monotone pseudo-gradient, and compact polyhedral coupling constraints, we propose a stability filter that replaces the v-GNE at every time step by the closest feasible joint strategy that guarantees a prescribed decrease of a quadratic Lyapunov function. Since the filtered strategy is in general no longer an equilibrium, a central question is how much strategic optimality is sacrificed for stability. We establish the following properties:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e14"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    1347,
+    2573,
+    2325,
+    2808
+   ],
+   "reading_order": 15,
+   "text": "The proposed convex filter is feasible for every state, leaves the v-GNE unchanged whenever it already satisfies the decrease condition, and intervenes by an amount bounded linearly in the distance to the equilibrium.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e15"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    1347,
+    2822,
+    2325,
+    2907
+   ],
+   "reading_order": 16,
+   "text": "The filtered closed loop is globally exponentially stable, with a rate prescribed by the designer.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e16"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    1347,
+    2920,
+    2325,
+    3057
+   ],
+   "reading_order": 17,
+   "text": "The filtered strategy is an ϵ-generalized Nash equilibrium, with ϵ bounded by the v-GNE multipliers and the size of the intervention and vanishing exponentially",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e17"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    326,
+    231,
+    1245,
+    317
+   ],
+   "reading_order": 1,
+   "text": "along the closed loop. Hence strategic optimality is recovered asymptotically.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e18"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    338,
+    1245,
+    723
+   ],
+   "reading_order": 2,
+   "text": "Organization. Section II introduces the RHG and the standing assumptions. Section III establishes existence of a closed-loop equilibrium, introduces the stability filter, proves global exponential stability of the filtered closed loop, and analyzes the resulting strategic loss; the main results are summarized in Theorem 4. A numerical example is provided in Section IV and the paper concludes with a discussion in Section V.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e19"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    479,
+    765,
+    992,
+    800
+   ],
+   "reading_order": 3,
+   "text": "II. PROBLEM FORMULATION",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e20"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    267,
+    827,
+    780,
+    863
+   ],
+   "reading_order": 4,
+   "text": "We consider the linear system",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e21"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    330,
+    903,
+    1245,
+    940
+   ],
+   "reading_order": 5,
+   "text": null,
+   "latex": "x(t+1)=A x(t)+B v(t),\\qquad t=0,1,2,\\cdot\\cdot\\cdot,",
+   "eq_number": "(1)",
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e22"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    974,
+    1245,
+    1366
+   ],
+   "reading_order": 6,
+   "text": "where x(t) ∈ Rnx is the system state at time t and v(t) ∈ Rnv is the command input applied by all N players. In gametheoretic MPC, v(t) is obtained from the first stage of the joint finite-horizon strategy, i.e., v(t) = Ξu(t), where u(t) ∈ Rnu denotes the joint finite-horizon strategy generated at time t by solving the receding-horizon game, and the matrix Ξ extracts the first-stage joint action from the finite-horizon strategy.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e23"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    1379,
+    1245,
+    1519
+   ],
+   "reading_order": 7,
+   "text": "The strategy u(t) = (ui(t))i∈N is partitioned into the decision blocks indexed by N = {1, . . . ,N}. Each player's block is itself a finite-horizon sequence of length Np,",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e24"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    428,
+    1552,
+    1245,
+    1624
+   ],
+   "reading_order": 8,
+   "text": null,
+   "latex": "\\begin{array}{c c c c c c c}{{}}&{{u_{i}(t)=\\left(u_{i}(0|t),\\ldots\\cdot\\cdot\\nu_{i}(N_{p}-1|t)\\right),}}&{{}}&{{}}&{{(2)}}\\\\ {{}}&{{\\cdot}}&{{}}&{{\\cdot}}&{{}}&{{}}&{{}}&{{\\ddots}}&{{}}&{{}}&{{}}\\end{array}",
+   "eq_number": "(2)",
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e25"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    1629,
+    1245,
+    1770
+   ],
+   "reading_order": 9,
+   "text": "where ui(k|t) is player i's action planned at time t for prediction step k, and u-i(t) = (uj(t))j̸=i collects the sequences of all other players. The cost of player i is",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e26"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    281,
+    1798,
+    1245,
+    2121
+   ],
+   "reading_order": 10,
+   "text": null,
+   "latex": "J_{i}(u_{i},u_{-i},x)=\\sum_{k=0}^{N_{p}-1}\\left[\\begin{array}{l}{{u_{i}(k|t)}}\\\\ {{u_{-i}(k|t)}}\\\\ {{x(k|t)}}\\\\ {{A_{-i}}}\\end{array}\\right]^{\\dagger}\\mathcal{W}_{i}\\left[\\begin{array}{l}{{u_{i}(k|t)}}\\\\ {{w_{-i}(k|t)}}\\\\ {{X(k|t)}}\\\\ {{X_{i}^{\\dagger}}}\\end{array}\\right]\\begin{array}{l}{{}}\\\\ {{}}\\\\ {{}}\\\\ {{}}\\\\ {{}}\\end{array}\\begin{array}{l}{{}}\\\\ {{}}\\\\ {{}}\\\\ {{}}\\\\ {{}}\\end{array}\\begin{array}{l}{{}}\\\\ {{}}\\\\ {{}}\\\\ {{}}\\\\ {{}}\\\\ {{}}}\\end{array}",
+   "eq_number": "(3)",
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e27"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    2147,
+    1245,
+    2272
+   ],
+   "reading_order": 11,
+   "text": "with Wi ⪰ 0 and Wii = W ⊤ ii ≻ 0 where the predicted states are generated from the current state x = x(t) = x(0|t) as",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e28"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    416,
+    2274,
+    1245,
+    2400
+   ],
+   "reading_order": 12,
+   "text": null,
+   "latex": "x(k|t)=A^{k}x+\\sum_{j=0}^{k-1}A^{k-1-j}B u(j|t),",
+   "eq_number": "(4)",
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e29"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    2431,
+    1245,
+    2621
+   ],
+   "reading_order": 13,
+   "text": "with u(j|t) = (ui(j|t))i∈N. Since the game solved at time t depends on t only through x = x(t), we omit the time index in Ji and in all quantities derived from it below, which we treat as functions of a generic state x.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e30"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    267,
+    2634,
+    1171,
+    2674
+   ],
+   "reading_order": 14,
+   "text": "Given x and the sequences u-i, each player i solves",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e31"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    361,
+    2707,
+    1245,
+    2784
+   ],
+   "reading_order": 15,
+   "text": null,
+   "latex": "\\begin{array}{c c c}{{u_{i}\\in}}&{{\\mathrm{arg\\min}}}&{{J_{i}(z_{i},u_{-i},x)}}&{{\\quad\\forall i\\in\\Re,\\qquad(5)}}\\end{array}",
+   "eq_number": "(5)",
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e32"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    2817,
+    823,
+    2852
+   ],
+   "reading_order": 16,
+   "text": "where the polyhedral constraint set",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e33"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    418,
+    2884,
+    1245,
+    2961
+   ],
+   "reading_order": 17,
+   "text": null,
+   "latex": "\\begin{array}{l l}{{Z=\\{u\\in\\mathbb{R}^{n_{u}}\\mid C u\\leq d,\\quad E u=e\\}}}&{{(\\Theta)}}\\\\ {{\\dots\\dots}}&{{\\dots}}\\end{array}\\begin{array}{l}{{\\mathrm{(G)}}}\\\\ {{\\dots}}\\end{array}",
+   "eq_number": "(6)",
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e34"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    2971,
+    1245,
+    3057
+   ],
+   "reading_order": 18,
+   "text": "encodes shared linear inequality and, possibly, equality constraints the input variables of all players need to satisfy.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e35"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    230,
+    2325,
+    417
+   ],
+   "reading_order": 19,
+   "text": "The players' pseudo-gradient F(u, x) = (Fi(u, x))i∈N stacks the partial gradients Fi(u, x) = ∇ui Ji(ui, u-i, x). As from (4) x(k|t) is affine in (u, x), Ji's are quadratic and the associated pseudogradient F is affine, i.e.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e36"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1595,
+    482,
+    2325,
+    519
+   ],
+   "reading_order": 20,
+   "text": null,
+   "latex": "F(u,x)=H u+G x+l h,",
+   "eq_number": "(7)",
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e37"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    584,
+    2325,
+    870
+   ],
+   "reading_order": 21,
+   "text": "with H, G, h obtained from the standard condensed representation of (5), and Hi, Gi, hi denoting the corresponding i-th block row/entry. Note that, for better generality, we retain the constant term h in the affine representation of the pseudogradient, even though hi = 0 for each player i when the game is generated from (3)-(6).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e38"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1347,
+    890,
+    2161,
+    926
+   ],
+   "reading_order": 22,
+   "text": "We impose the following standing assumptions.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e39"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1347,
+    945,
+    2137,
+    981
+   ],
+   "reading_order": 23,
+   "text": "Assumption 1: The following conditions hold:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e40"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    1347,
+    1014,
+    2138,
+    1051
+   ],
+   "reading_order": 24,
+   "text": "Z is a nonempty and compact polyhedron;",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e41"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    1347,
+    1060,
+    2325,
+    1250
+   ],
+   "reading_order": 25,
+   "text": "F(·, x) is strongly monotone on Z, uniformly in x, with constant µF > 0, i.e., 〈F(z1, x)-F(z2, x), z1z2 〉 ≥ µF∥z1 - z2∥2 for all z1, z2 ∈ Z and all admissible x.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e42"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    1347,
+    1259,
+    2325,
+    1403
+   ],
+   "reading_order": 26,
+   "text": "for every player i, the cost Ji(·, u-i, x) is mi-strongly convex in the player's own decision variable, with mi > 0;",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e43"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    1347,
+    1412,
+    1712,
+    1449
+   ],
+   "reading_order": 27,
+   "text": "A is Schur stable.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e44"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    1468,
+    2325,
+    1853
+   ],
+   "reading_order": 28,
+   "text": "Remark 1 (Relation between Assumption 1.2 and 1.3): Since Fi(·, x) = ∇ui Ji(·, u-i, x), the strong monotonicity inequality of Assumption 1.2 implies Assumption 1.3 with mi ≥ µF , as can be seen by testing the inequality on vectors z1, z2 ∈ Z such that z1,-i = z2,-i = 0. We retain it as a separate hypothesis only to allow, for each player, a constant mi tighter than µF . Such tighter constants directly sharpen the bounds of Theorems 2 and 3 below.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e45"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    1872,
+    2325,
+    2158
+   ],
+   "reading_order": 29,
+   "text": "Under Assumption 1, for a given state x, the variational generalized Nash equilibrium (v-GNE) of the game (5) is characterized by the variational inequality V I(Z, F(·, x)), which, by strong monotonicity of F and Assumption 1.1, admits a unique solution for every x. We denote the corresponding equilibrium solution mapping by",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e46"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1599,
+    2219,
+    2325,
+    2291
+   ],
+   "reading_order": 30,
+   "text": null,
+   "latex": "{\\cal S}(x)=\\mathrm{SOL}(F(\\cdot,x),Z).",
+   "eq_number": "(8)",
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e47"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    2322,
+    2325,
+    2761
+   ],
+   "reading_order": 31,
+   "text": "Computing S(x) at every time step is tractable: since F(·, x) is affine and strongly monotone and Z is a polyhedron, the vGNE can be computed by centralized projection-type methods for strongly monotone variational inequalities, such as projected gradient [6]. Alternatively, it can be computed in a distributed manner, in which each player updates only its own decision variable, by gradient-play and learning algorithms with convergence rate guarantees for strongly monotone games [19], including settings with coupling constraints [20].",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e48"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    2779,
+    2325,
+    2916
+   ],
+   "reading_order": 32,
+   "text": "Since F is affine in x and strongly monotone in u, the solution mapping is globally Lipschitz continuous [6, Thm. 2.3.3]. In particular,",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e49"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1411,
+    2968,
+    2325,
+    3068
+   ],
+   "reading_order": 33,
+   "text": null,
+   "latex": "\\|S(x)-S(y)\\|\\leq L_{S}\\|x-y\\|,\\qquad L_{S}\\leq{\\frac{\\|G\\|}{\\mu_{F}}}.",
+   "eq_number": "(9)",
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e50"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    283,
+    231,
+    1187,
+    267
+   ],
+   "reading_order": 1,
+   "text": "III. STABILITY FILTER DESIGN AND GUARANTEES",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e51"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    225,
+    307,
+    693,
+    343
+   ],
+   "reading_order": 2,
+   "text": "A. Closed-loop equilibrium",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e52"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    379,
+    1245,
+    514
+   ],
+   "reading_order": 3,
+   "text": "We first establish existence of an equilibrium of the nominal receding-horizon closed loop. Thus, existence of such an equilibrium does not need to be imposed separately.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e53"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    530,
+    1245,
+    616
+   ],
+   "reading_order": 4,
+   "text": "Proposition 1: Suppose Assumption 1 holds. Then there exists (¯x, ¯u) satisfying",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e54"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    462,
+    667,
+    1245,
+    704
+   ],
+   "reading_order": 5,
+   "text": null,
+   "latex": "\\bar{\\upsilon}={\\cal S}(\\bar{x}),\\qquad\\bar{x}=A\\bar{x}+B\\Xi\\bar{\\upsilon}.",
+   "eq_number": "(10)",
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e55"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    716,
+    1245,
+    906
+   ],
+   "reading_order": 6,
+   "text": "Proof: Since A is Schur, I -A is nonsingular. Define T(u) = S((I -A)-1BΞu) . The mapping T is continuous because S is (see (9)). Moreover, T(Z) ⊆ Z as any GNE solution is also feasible.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e56"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    921,
+    1245,
+    1157
+   ],
+   "reading_order": 7,
+   "text": "Since Z is nonempty, compact, and convex, Brouwer's fixed-point theorem implies that there exists ¯u ∈ Z such that T(¯u) = ¯u. Define ¯x = (I -A)-1BΞ¯u. Then ¯u = S(¯x) and (I - A)¯x = BΞ¯u, or equivalently ¯x = A¯x + BΞ¯u. This proves (10).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e57"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    1172,
+    1245,
+    1857
+   ],
+   "reading_order": 8,
+   "text": "Remark 2: Proposition 1 establishes existence of (¯x, ¯u), but Brouwer's theorem does not rule out several fixed points of T. None of the results that follow, namely global feasibility (Proposition 2), nonintervention (Proposition 3), the intervention bound (Proposition 4), closed-loop stability (Theorem 1), or the strategic-loss analysis in Section III-C, use uniqueness of (¯x, ¯u). Each requires only that a single pair satisfying (10) to be fixed once and used consistently as the reference in the filter constraint defined below in (18). When (10) admits multiple solutions, (¯x, ¯u) should therefore be understood as one such pair, selected offline (for instance via Corollary 1 below, when applicable); every guarantee below then holds relative to that fixed choice, uniformly in the online state x.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e58"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    267,
+    1873,
+    1183,
+    1909
+   ],
+   "reading_order": 9,
+   "text": "Corollary 1 (Sufficient condition for uniqueness): Let",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e59"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    503,
+    1952,
+    1245,
+    2028
+   ],
+   "reading_order": 10,
+   "text": null,
+   "latex": "L_{T}=L_{S}\\left|\\right|(I-A)^{-1}B\\Xi\\right||,",
+   "eq_number": "(11)",
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e60"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    2048,
+    1245,
+    2185
+   ],
+   "reading_order": 11,
+   "text": "with LS as in (9). If LT < 1, then (¯x, ¯u) in Proposition 1 is the unique pair satisfying (10). Moreover, for any u(0) ∈ Z, the iterates u(n+1) = T(u(n) ) satisfy",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e61"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    488,
+    2227,
+    1245,
+    2304
+   ],
+   "reading_order": 12,
+   "text": null,
+   "latex": "||u^{(n)}-\\bar{u}||\\leq L_{T}^{n}||u^{(0)}-\\bar{u}||,",
+   "eq_number": "(12)",
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e62"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    2324,
+    1245,
+    2411
+   ],
+   "reading_order": 13,
+   "text": "so ¯u, and hence ¯x, can be computed offline to any desired accuracy.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e63"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    308,
+    2422,
+    1187,
+    2494
+   ],
+   "reading_order": 14,
+   "text": "Proof: For u, v ∈ Z, the Lipschitz bound (9) gives",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e64"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    361,
+    2500,
+    1109,
+    2751
+   ],
+   "reading_order": 15,
+   "text": null,
+   "latex": "\\begin{array}{c}{{||T(u)-T(v)||=\\left||S\\left((I-A)^{-1}B\\Xi u\\right)}}\\\\ {{}}&{{-\\;S\\left((I-A)^{-1}B\\Xi v\\right)|.}}\\\\ {{}}&{{\\le\\,L_{T}||u-v||.}}\\end{array}",
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e65"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    2771,
+    1245,
+    3038
+   ],
+   "reading_order": 16,
+   "text": "If LT < 1, T is a contraction on Z, which is complete since it is a compact subset of Rnu . The Banach fixed-point theorem then gives a unique fixed point ¯u ∈ Z, together with the stated geometric convergence rate of the iterates T n (u(0) ). Since ¯x = (I -A)-1BΞ¯u, it is likewise unique.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e66"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1305,
+    231,
+    1593,
+    266
+   ],
+   "reading_order": 17,
+   "text": "B. Stability filter",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e67"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    289,
+    2325,
+    411
+   ],
+   "reading_order": 18,
+   "text": "Since A is Schur, for any Q ≻ 0 there exists a unique P ≻ 0 satisfying the discrete-time Lyapunov equation",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e68"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1646,
+    411,
+    2325,
+    488
+   ],
+   "reading_order": 19,
+   "text": null,
+   "latex": "\\begin{array}{c c}{{A^{\\top}P A-P=-Q.\\qquad\\qquad\\qquad}}&{{\\qquad(13)}}\\end{array}",
+   "eq_number": "(13)",
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e69"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    491,
+    1746,
+    534
+   ],
+   "reading_order": 20,
+   "text": "Define V (ξ) = ξ⊤Pξ and",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e70"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1510,
+    564,
+    2325,
+    623
+   ],
+   "reading_order": 21,
+   "text": null,
+   "latex": "\\rho_{A}=\\lambda_{\\mathrm{max}}\\left(P^{-1/2}A^{\\top}P A P^{-1/2}\\right).",
+   "eq_number": "(14)",
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e71"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    668,
+    2309,
+    743
+   ],
+   "reading_order": 22,
+   "text": "By (13), P -1/2A⊤PAP -1/2 = I -P -1/2QP -1/2 , hence",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e72"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1465,
+    743,
+    2325,
+    820
+   ],
+   "reading_order": 23,
+   "text": null,
+   "latex": "0\\leq\\rho_{A}=1-\\lambda_{\\mathrm{min}}\\big(P^{-1/2}Q P^{-1/2}\\big)<1",
+   "eq_number": "(15)",
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e73"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    830,
+    1365,
+    866
+   ],
+   "reading_order": 24,
+   "text": "and",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e74"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1593,
+    875,
+    2325,
+    947
+   ],
+   "reading_order": 25,
+   "text": null,
+   "latex": "\\begin{array}{c c}{{V\\left(A\\xi\\right)\\leq\\rho_{A}\\,V(\\xi)\\qquad\\forall\\zeta.}}\\\\ {{...}}&{{.}}\\end{array}",
+   "eq_number": "(16)",
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e75"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1347,
+    958,
+    2004,
+    993
+   ],
+   "reading_order": 26,
+   "text": "Choose a prescribed contraction factor",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e76"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1715,
+    1030,
+    2325,
+    1102
+   ],
+   "reading_order": 27,
+   "text": null,
+   "latex": "\\begin{array}{c c c c}{{\\rho\\in\\left[\\rho_{A},{\\bf1}\\right].}}&{{\\qquad\\qquad}}&{{\\qquad\\qquad}}&{{\\qquad(17).}}\\\\ {{\\qquad.}}&{{\\qquad.}}&{{\\qquad.}}&{{\\qquad.}}\\end{array}",
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e77"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    1111,
+    2325,
+    1247
+   ],
+   "reading_order": 28,
+   "text": "Throughout, ¯x denotes the first component of a fixed pair (¯x, ¯u) satisfying (10), in the sense of Remark 2. We define the stability-filtered strategy by",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e78"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1331,
+    1274,
+    2325,
+    1451
+   ],
+   "reading_order": 29,
+   "text": null,
+   "latex": "\\tilde{S}(x)=\\arg\\operatorname*{min}_{u\\in Z}\\;\\;\\frac{1}{2}||u-S(x)||_{R}^{2}",
+   "eq_number": "(18)",
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e79"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    1449,
+    1539,
+    1521
+   ],
+   "reading_order": 30,
+   "text": "where R ≻ 0.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e80"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    1504,
+    2325,
+    1639
+   ],
+   "reading_order": 31,
+   "text": "The filter therefore selects the feasible strategy closest to the nominal v-GNE while enforcing a prescribed Lyapunov contraction defined by (17).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e81"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    1646,
+    2325,
+    2038
+   ],
+   "reading_order": 32,
+   "text": "Remark 3: The constant ρA = ∥P 1/2AP -1/2∥2 depends on Q through P and always satisfies ρA ≥ ρ(A)2 , where ρ(A) is the spectral radius of A. Conversely, for every ε > 0 there exists P ≻ 0 with ∥P 1/2AP -1/2∥ ≤ ρ(A) + ε, and Q = P -A⊤PA ≻ 0 then yields ρA ≤ (ρ(A) + ε)2 . Hence a suitable choice of Q brings ρA arbitrarily close to ρ(A)2 , which enlarges the admissible range of contraction factors in (17).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e82"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    2052,
+    2325,
+    2486
+   ],
+   "reading_order": 33,
+   "text": "We next establish the basic properties of the filter. We show that it is feasible for every state (Proposition 2), that it leaves the v-GNE unchanged whenever the latter already satisfies the contraction condition (Proposition 3), and that its deviation from the v-GNE is bounded linearly in ∥x-¯x∥ (Proposition 4). Building on these results, Theorem 1 proves global exponential stability of the filtered closed loop, and Corollary 2 shows that the intervention vanishes exponentially along it.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e83"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    2499,
+    2325,
+    2617
+   ],
+   "reading_order": 34,
+   "text": "Proposition 2: Under Assumption 1, the stability filter (18) is feasible for every x ∈ Rnx .",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e84"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    2598,
+    2325,
+    2716
+   ],
+   "reading_order": 35,
+   "text": "Proof: Consider the constant candidate u = ¯u. By Proposition 1, ¯u = S(¯x) ∈ Z. Moreover,",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e85"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1423,
+    2722,
+    2207,
+    2856
+   ],
+   "reading_order": 36,
+   "text": null,
+   "latex": "\\begin{array}{c}{{A x+B\\Xi\\bar{u}-\\bar{x}=A x+B\\Xi\\bar{u}-(A\\bar{x}+B\\Xi\\bar{u})}}\\\\ {{}}\\\\ {{}}\\\\ {{=A(x-\\bar{x}).}}\\end{array}",
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e86"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    2866,
+    1541,
+    2902
+   ],
+   "reading_order": 37,
+   "text": "Consequently,",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e87"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1374,
+    2939,
+    2256,
+    3073
+   ],
+   "reading_order": 38,
+   "text": null,
+   "latex": "\\begin{array}{c}{{V(A x+B\\Xi\\bar{u}-\\bar{x})=V{\\left(A(x-\\bar{x})\\right)}\\leq\\rho_{A}V(x-\\bar{x})}}\\\\ {{\\ }}\\\\ {{\\Xi\\rho V(x-\\bar{x}).}}\\end{array}",
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e88"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    230,
+    895,
+    267
+   ],
+   "reading_order": 1,
+   "text": "Thus ¯u is feasible for (18) for every x.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e89"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    280,
+    1245,
+    367
+   ],
+   "reading_order": 2,
+   "text": "Proposition 3: If the nominal equilibrium strategy satisfies",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e90"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    413,
+    376,
+    1245,
+    448
+   ],
+   "reading_order": 3,
+   "text": null,
+   "latex": "\\begin{array}{c c}{{V(A x+B\\Xi\\Xi S(x)-\\bar{x})>}}&{{\\qquad(19)}}\\end{array}",
+   "eq_number": "(19)",
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e91"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    458,
+    544,
+    501
+   ],
+   "reading_order": 4,
+   "text": "then ˜ S(x) = S(x).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e92"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    508,
+    1245,
+    676
+   ],
+   "reading_order": 5,
+   "text": "Proof: If (19) holds, then S(x) is feasible for (18). The objective in (18) is nonnegative and equals zero at u = S(x). Since R ≻ 0, this point is the unique optimizer.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e93"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    267,
+    658,
+    586,
+    694
+   ],
+   "reading_order": 6,
+   "text": "Proposition 4: Let",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e94"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    554,
+    731,
+    1245,
+    803
+   ],
+   "reading_order": 7,
+   "text": null,
+   "latex": "\\begin{array}{c c}{{\\delta(x)=\\widetilde{S}(x)-S(x).\\qquad\\qquad\\qquad\\qquad}}&{{\\qquad(20)}}\\end{array}",
+   "eq_number": "(20)",
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e95"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    809,
+    1245,
+    881
+   ],
+   "reading_order": 8,
+   "text": "Then ∥δ(x)∥ ≤ Cδ∥x- ¯x∥ for every x, where one may take",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e96"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    375,
+    881,
+    1245,
+    998
+   ],
+   "reading_order": 9,
+   "text": null,
+   "latex": "C_{\\delta}=\\sqrt{\\frac{\\lambda_{\\operatorname*{max}}(R)}{\\lambda_{\\operatorname*{min}}(R)}}\\,L_{S}\\leq\\sqrt{\\frac{\\lambda_{\\operatorname*{max}}(R)}{\\lambda_{\\operatorname*{min}}(R)}}\\frac{||G||}{\\mu_{F}}.\\qquad\\langle21\\rangle",
+   "eq_number": "(21)",
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e97"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    1018,
+    1245,
+    1104
+   ],
+   "reading_order": 10,
+   "text": "Proof: Since ¯u is feasible for (18), optimality of ˜ S(x) gives",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e98"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    444,
+    1113,
+    1026,
+    1185
+   ],
+   "reading_order": 11,
+   "text": null,
+   "latex": "\\begin{array}{c}{{\\left|\\left|\\widetilde{S}\\left(x\\right)\\,-\\,{\\cal S}\\left(x\\right)\\right|\\right|R\\;\\le\\,\\left|\\left|\\widetilde{u}\\,-\\,{\\cal S}\\left(x\\right)\\right|\\right|\\right|R\\,.}}\\\\ {{\\cdot\\,,\\quad\\cdot\\,}}&{{\\cdot\\,}}\\end{array}",
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e99"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    1195,
+    1071,
+    1232
+   ],
+   "reading_order": 12,
+   "text": "Since ¯u = S(¯x), the Lipschitz property (9) yields",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e100"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    506,
+    1269,
+    964,
+    1341
+   ],
+   "reading_order": 13,
+   "text": null,
+   "latex": "\\begin{array}{c}{{\\left|\\left|\\bar{u}-\\,S(x)\\right|\\right|\\,\\leq\\,L_{S}\\right|\\left|x\\,-\\,\\bar{x}\\right|\\right|.}}\\end{array}",
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e101"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    1352,
+    647,
+    1387
+   ],
+   "reading_order": 14,
+   "text": "Using norm equivalence,",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e102"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    445,
+    1417,
+    1025,
+    1534
+   ],
+   "reading_order": 15,
+   "text": null,
+   "latex": "\\big||\\hat{\\cal O}\\big(\\mathcal{A}\\big)|\\big|\\leq\\sqrt{\\frac{\\lambda_{\\mathrm{max}}\\big(H\\big)}{\\lambda_{\\mathrm{min}}\\big(H\\big)}}L_{S}\\,\\big||\\mathcal{A}\\,-\\,\\bar{\\mathcal{A}}\\,|\\big|\\,,",
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e103"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    1571,
+    633,
+    1606
+   ],
+   "reading_order": 16,
+   "text": "which proves the claim.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e104"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    267,
+    1620,
+    1039,
+    1656
+   ],
+   "reading_order": 17,
+   "text": "Theorem 1: Consider the filtered closed loop",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e105"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    458,
+    1697,
+    1245,
+    1740
+   ],
+   "reading_order": 18,
+   "text": null,
+   "latex": "x(t+1)=A x(t)+B\\overline{{{-}}}\\overline{{{S}}}(x(t)),",
+   "eq_number": "(22)",
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e106"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    1775,
+    1245,
+    1861
+   ],
+   "reading_order": 19,
+   "text": "initialized at x(0) = x0. Then ¯x is globally exponentially stable. More precisely,",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e107"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    392,
+    1891,
+    1245,
+    2008
+   ],
+   "reading_order": 20,
+   "text": null,
+   "latex": "||x(t)-\\bar{x}||\\leq\\sqrt{\\frac{\\lambda_{\\mathrm{max}}(P)}{\\lambda_{\\mathrm{min}}(P)}}\\rho^{t/2}||x_{0}-\\bar{x}||.",
+   "eq_number": "(23)",
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e108"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    2015,
+    1245,
+    2186
+   ],
+   "reading_order": 21,
+   "text": "Proof: The contraction inequality V (x(t + 1) - ¯x) ≤ ρV (x(t) - ¯x) follows directly from the constraint in (18). Hence, iteration yields V (x(t) - ¯x) ≤ ρtV (x0 - ¯x). Finally,",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e109"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    407,
+    2187,
+    1060,
+    2264
+   ],
+   "reading_order": 22,
+   "text": null,
+   "latex": "\\lambda_{\\mathrm{min}}({\\cal P})||\\zeta||^{2}\\leq\\ V(\\xi)\\ \\backslash\\ \\times\\ \\lambda_{\\mathrm{max}}({\\cal P})||\\zeta||^{2}",
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e110"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    2275,
+    405,
+    2310
+   ],
+   "reading_order": 23,
+   "text": "gives (23).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e111"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    267,
+    2324,
+    1019,
+    2360
+   ],
+   "reading_order": 24,
+   "text": "Corollary 2: Along the filtered closed loop,",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e112"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    457,
+    2392,
+    1245,
+    2469
+   ],
+   "reading_order": 25,
+   "text": null,
+   "latex": "||\\widetilde{S}(x(t))-S(x(t))||=O(\\rho^{t/2}).",
+   "eq_number": "(24)",
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e113"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    2480,
+    487,
+    2516
+   ],
+   "reading_order": 26,
+   "text": "More precisely,",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e114"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    250,
+    2545,
+    1245,
+    2662
+   ],
+   "reading_order": 27,
+   "text": null,
+   "latex": "|\\widetilde{S}(x(t))-S(x(t))||\\leq C_{\\delta}\\sqrt{\\frac{\\lambda_{\\mathrm{max}}(P)}{\\lambda_{\\mathrm{min}}(P)}}\\rho^{t/2}||x_{0}-\\bar{x}||\\cdot",
+   "eq_number": "(25)",
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e115"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    2671,
+    1245,
+    2757
+   ],
+   "reading_order": 28,
+   "text": "Proof: The result follows immediately from Proposition 4 and Theorem 1.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e116"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    2770,
+    1245,
+    3057
+   ],
+   "reading_order": 29,
+   "text": "Remark 4: Corollary 2 measures the intervention in the space of strategies only. Closeness of ˜ S(x) to S(x) does not by itself imply that ˜ S(x) is close to an equilibrium in the strategic sense: equilibrium is characterized by the players' unilateral optimality, i.e., by comparing Ji(˜ S(x), x) with the best cost player i can achieve against the filtered strategies",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e117"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    230,
+    2325,
+    566
+   ],
+   "reading_order": 30,
+   "text": "˜ S-i(x) of the others, rather than by the cost incurred at the v-GNE. Moreover, when coupling constraints are active at S(x), a deviation δ may induce a regret of first order in ∥δ∥, whose magnitude is governed by the associated multipliers, as opposed to the second-order effect one would expect at an unconstrained equilibrium. This loss of strategic optimality is quantified in the following subsection (Theorems 2 and 3).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e118"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1305,
+    601,
+    2085,
+    637
+   ],
+   "reading_order": 31,
+   "text": "C. Strategic loss induced by stability filtering",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e119"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    663,
+    2325,
+    998
+   ],
+   "reading_order": 32,
+   "text": "By the construction and results above, the filtered strategy ˜ S(x) is feasible for the original game and renders the closed loop globally exponentially stable (Theorem 1). However, whenever the filter intervenes, ˜ S(x) need not itself be a GNE. What remains is therefore to characterize its optimality in terms of the players' cost functions Ji, i.e., to quantify the loss of strategic optimality incurred for the sake of stability.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e120"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    1006,
+    2325,
+    1097
+   ],
+   "reading_order": 33,
+   "text": "For a feasible strategy u ∈ Z, define the maximum unilateral regret",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e121"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1305,
+    1118,
+    2334,
+    1306
+   ],
+   "reading_order": 34,
+   "text": null,
+   "latex": "\\epsilon(u,x)=\\operatorname*{max}_{i}\\left\\{J_{i}(u_{i},u_{-i},x)-\\prod_{(z_{i},u_{-i})\\in{\\cal Z}}^{\\operatorname*{min}}J_{i}(z_{i},u_{-i},x)\\right\\}.",
+   "eq_number": "(26)",
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e122"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    1319,
+    2325,
+    1406
+   ],
+   "reading_order": 35,
+   "text": "Thus u is an ϵ-GNE whenever its maximum unilateral regret is bounded by ϵ.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e123"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    1411,
+    2325,
+    1554
+   ],
+   "reading_order": 36,
+   "text": "For u⋆ = S(x), the v-GNE optimality conditions imply the existence of common multipliers λ ≥ 0 and ν satisfying (see, e.g., [6, Thm. 12.1])",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e124"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1390,
+    1582,
+    2325,
+    1627
+   ],
+   "reading_order": 37,
+   "text": null,
+   "latex": "F(u^{\\star},x)+C^{\\top}\\lambda+E^{\\top}\\nu=0,",
+   "eq_number": "(27a)",
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e125"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1734,
+    1644,
+    2325,
+    1721
+   ],
+   "reading_order": 38,
+   "text": null,
+   "latex": "\\begin{array}{l l}{{{\\cal C}^{\\prime}u^{\\star}\\ \\le\\ d,\\qquad{\\cal E}\\mathcal{U}^{\\star}\\ =\\ e,\\qquad(27{\\bf b})}}\\\\ {{{\\cal C}^{\\star}.\\star\\bar{\\bf\\sigma}^{\\star}\\bar{\\bf\\sigma}^{\\star}\\bar{\\bf\\sigma}^{\\star}\\bar{\\bf\\sigma}^{\\star}\\qquad\\qquad\\mathcal{E}^{\\star}\\Delta,}}\\end{array}",
+   "eq_number": "(27b)",
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e126"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1578,
+    1709,
+    2325,
+    1786
+   ],
+   "reading_order": 39,
+   "text": null,
+   "latex": "\\begin{array}{c c}{{\\lambda^{\\mp}\\left(d-G{u}^{\\star}\\right)=0.}}&{{}}\\\\ {{\\ast_{\\mathrm{\\tiny~}\\ddots}}}&{{\\ddots}}&{{\\ddots}}\\end{array}\\qquad\\qquad\\qquad(27\\mathrm{\\large~}\\begin{array}{c}{{(27\\mathrm{\\tiny~}})}}\\\\ {{\\qquad\\qquad\\qquad\\qquad\\qquad\\qquad(27\\mathrm{\\tiny~}\\cdot}}\\end{array}",
+   "eq_number": "(27c)",
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e127"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    1791,
+    2325,
+    2074
+   ],
+   "reading_order": 40,
+   "text": "We first establish that the multipliers required in the subsequent analysis can always be selected locally bounded. Lemma 1: Under Assumption 1, for every compact set X ⊂ Rnx there exists a constant Mλ(X) <∞ such that, for every x ∈ X, there exists a KKT multiplier pair (λ(x), ν(x)) associated with S(x) satisfying",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e128"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1659,
+    2107,
+    2325,
+    2179
+   ],
+   "reading_order": 41,
+   "text": null,
+   "latex": "\\begin{array}{c c c}{{\\left|\\mid\\lambda\\left(x\\right)\\right|\\mid\\le\\ W_{\\lambda}\\left(\\bigtriangledown\\right).\\qquad}}&{{\\qquad\\qquad(28)\\quad}}\\\\ {{\\ast\\cdot\\cdot\\quad}}&{{\\qquad\\qquad\\cdot\\cdot\\quad}}&{{\\qquad\\cdot\\quad}}&{{\\qquad\\cdot\\quad}}\\end{array}",
+   "eq_number": "(28)",
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e129"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    2185,
+    2325,
+    2270
+   ],
+   "reading_order": 42,
+   "text": "In particular, the inequality multipliers admit a locally bounded selection in a neighborhood of ¯x.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e130"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    2283,
+    2325,
+    2369
+   ],
+   "reading_order": 43,
+   "text": "The proof, which relies on Hoffman's error bound for linear systems [21], is given in Appendix I.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e131"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    2374,
+    2325,
+    2517
+   ],
+   "reading_order": 44,
+   "text": "Theorem 2: Let u⋆ = S(x), ˜u = ˜ S(x), and δ = ˜u - u⋆ . Under Assumption 1, let (λ(x), ν(x)) be any KKT multiplier pair associated with u⋆ . Then",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e132"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1406,
+    2540,
+    2325,
+    2752
+   ],
+   "reading_order": 45,
+   "text": null,
+   "latex": "\\begin{array}{c}{{\\epsilon(\\tilde{u},x)\\le\\lambda(x)^{\\top}(d-C\\tilde{u})+\\mathrm{max}\\left|\\left|(H\\delta)_{i}\\right|^{2}}}\\\\ {{\\qquad\\qquad\\qquad\\left.\\qquad\\left.\\qquad\\left.\\left.\\left.(2m_{i})\\right.\\right.}\\right.(2m_{i}\\epsilon\\left.\\left.\\begin{array}{c}{{\\qquad\\qquad(L9)}}\\\\ {{\\qquad\\qquad\\qquad(29)}}\\\\ {{\\qquad\\qquad\\qquad\\qquad\\qquad\\qquad(29)}}\\\\ {{\\qquad\\qquad\\qquad\\qquad\\qquad\\qquad\\qquad\\qquad\\qquad\\qquad\\qquad\\qquad\\qquad(\\gamma\\ldots\\ldots\\gamma}\\end{array}\\right.}}\\end{array}",
+   "eq_number": "(29)",
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e133"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    2745,
+    2325,
+    2885
+   ],
+   "reading_order": 46,
+   "text": "Proof: Fix a player i and any feasible unilateral deviation zi, i.e., z = (zi, ˜u-i) ∈ Z. By strong convexity of Ji with respect to its own decision variable,",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e134"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1399,
+    2914,
+    2325,
+    3059
+   ],
+   "reading_order": 47,
+   "text": null,
+   "latex": "\\begin{array}{l l}{{J_{i}(\\tilde{u}_{i},\\tilde{u}_{-i},x)-J_{i}(z_{i},\\tilde{u}_{-i},x)}}&{{m_{i}}}\\\\ {{\\qquad\\qquad\\leq\\,F_{i}(\\tilde{u},x)^{\\top}(\\tilde{u}_{i}-z_{i})-\\frac{m_{i}}{2}\\|\\tilde{u}_{i}-z_{i}\\|^{2}.\\qquad(30)}}\\end{array}",
+   "eq_number": "(30)",
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e135"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    224,
+    1245,
+    317
+   ],
+   "reading_order": 1,
+   "text": "Since F is affine, F(˜u, x) = F(u⋆ , x)+Hδ. Thus, by the v-GNE stationarity condition (see (27a)),",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e136"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    457,
+    358,
+    1245,
+    435
+   ],
+   "reading_order": 2,
+   "text": null,
+   "latex": "{\\cal F}(\\tilde{u},x)=-C^{\\mp}\\lambda-E^{\\mp}\\nu+H\\delta.",
+   "eq_number": "(31)",
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e137"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    450,
+    1245,
+    641
+   ],
+   "reading_order": 3,
+   "text": "Let w = ˜u-z. Since ˜u and z differ only in player i's decision block, Fi(˜u, x)⊤(˜ui - zi) = F(˜u, x)⊤w. Furthermore, both ˜u and z satisfy the equality constraints, and hence Ew = 0. Therefore, by (31)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e138"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    400,
+    682,
+    1245,
+    824
+   ],
+   "reading_order": 4,
+   "text": null,
+   "latex": "\\begin{array}{l l}{{F(\\tilde{u},x)^{\\top}w=-\\lambda^{\\top}C w+(H\\delta)^{\\top}w}}&{{}}\\\\ {{\\leq\\lambda^{\\top}(d-C\\tilde{u})+(H\\delta)^{\\top}w,}}&{{}}&{{(32)}}\\end{array}",
+   "eq_number": "(32)",
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e139"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    836,
+    1245,
+    930
+   ],
+   "reading_order": 5,
+   "text": "since Cz ≤ d and -λ⊤Cw = λ⊤(Cz -C˜u). Substitution of (32) into (30) gives",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e140"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    272,
+    976,
+    1245,
+    1225
+   ],
+   "reading_order": 6,
+   "text": null,
+   "latex": "\\begin{array}{l l}{{J_{i}(\\tilde{u}_{i},\\tilde{u}_{-i},x)-J_{i}(z_{i},\\tilde{u}_{-i},x)}}\\\\ {{\\leq\\lambda^{\\top}(d-C\\tilde{u})+(H\\delta)_{i}^{\\top}(\\tilde{u}_{i}-z_{i})-{\\frac{m_{i}}{2}}\\vert\\vert\\tilde{u}_{i}-z_{i}\\vert\\vert^{2}}}\\\\ {{\\leq\\lambda^{\\top}(d-C\\tilde{u})+{\\frac{\\vert\\lbrack(H\\delta)_{i}}{2m_{i}}}.}}\\end{array}",
+   "eq_number": "(33)",
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e141"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    1256,
+    1245,
+    1460
+   ],
+   "reading_order": 7,
+   "text": "where we used (Hδ)⊤i (˜ui -zi)- mi 2 ∥˜ui -zi∥2 ≤ ∥(Hδ)i∥2 2mi . Since the inequality (33) holds for every feasible unilateral deviation, taking the supremum over zi and then the maximum over players gives",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e142"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    361,
+    1497,
+    1102,
+    1600
+   ],
+   "reading_order": 8,
+   "text": null,
+   "latex": "\\epsilon(\\tilde{u},x)\\leq\\lambda(x)^{\\top}(d-C\\tilde{u})+\\mathrm{nuax}\\,\\frac{||(H\\tilde{\\delta})_{i}||^{2}}{2m_{i}}",
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e143"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    267,
+    1634,
+    852,
+    1709
+   ],
+   "reading_order": 9,
+   "text": "Finally, λ⊤(d-Cu⋆ ) = 0 implies",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e144"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    241,
+    1719,
+    1229,
+    1796
+   ],
+   "reading_order": 10,
+   "text": null,
+   "latex": "\\lambda^{\\top}(d-C\\tilde{u})=\\lambda^{\\top}(d-C u^{\\star})-\\lambda^{\\top}C(\\tilde{u}-u^{\\star})=-\\lambda^{\\top}C\\delta,",
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e145"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    1816,
+    544,
+    1852
+   ],
+   "reading_order": 11,
+   "text": "which proves (29).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e146"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    1867,
+    1245,
+    1954
+   ],
+   "reading_order": 12,
+   "text": "Remark 5: The bound (29) separates the strategic loss into two qualitatively different contributions:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e147"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    307,
+    1990,
+    1245,
+    2151
+   ],
+   "reading_order": 13,
+   "text": null,
+   "latex": "\\epsilon(\\tilde{u},x)\\le\\underbrace{\\lambda(x)^{\\textsf{T}}(d-C\\tilde{u})}_{\\mathrm{constratelease~loss}}+\\underbrace{\\mathrm{max~}\\left||(H\\delta)_{i}}_{\\mathrm{stationariy~perurbation}}\\right.\\cdot",
+   "eq_number": "(34)",
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e148"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    2193,
+    1245,
+    2479
+   ],
+   "reading_order": 14,
+   "text": "The second term is quadratic in the stability intervention δ. In contrast, moving away from an inequality that is active at the nominal v-GNE and has a positive equilibrium multiplier can generate a first-order loss. Thus, the potentially first-order strategic effect of stability filtering is entirely associated with releasing positively priced active constraints.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e149"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    2494,
+    1245,
+    2633
+   ],
+   "reading_order": 15,
+   "text": "Theorem 3: Under Assumption 1, for every initial condition x0 ∈ Rnx there exists a constant Cϵ(x0) > 0 such that, along the filtered closed loop (22) initialized at x(0) = x0,",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e150"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    250,
+    2678,
+    1245,
+    2768
+   ],
+   "reading_order": 16,
+   "text": null,
+   "latex": "\\epsilon(\\tilde{S}(x(t)),x(t))\\leq C_{\\epsilon}(x_{0})||x(t)-\\bar{x}||,\\qquad t=0,1,2,\\dots.",
+   "eq_number": "(35)",
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e151"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    2775,
+    1245,
+    2918
+   ],
+   "reading_order": 17,
+   "text": "Consequently, ϵ(t) = ϵ(˜ S(x(t)), x(t)) = O(ρt/2 ), for every x0. In particular, limt→∞ ϵ(t) = 0 regardless of the initial condition.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e152"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    308,
+    2933,
+    1023,
+    2973
+   ],
+   "reading_order": 18,
+   "text": "Proof: Fix x0 and define the sublevel set",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e153"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    322,
+    3011,
+    1245,
+    3088
+   ],
+   "reading_order": 19,
+   "text": null,
+   "latex": "\\chi_{x_{0}}=\\{\\xi\\in\\mathbb{R}^{n_{x}}\\mid V(\\xi-{\\bar{x}})\\leq V(x_{0}-{\\bar{x}})\\}.",
+   "eq_number": "(36)",
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e154"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    229,
+    2325,
+    348
+   ],
+   "reading_order": 20,
+   "text": "Since V is a positive-definite quadratic, Xx0 is a compact ellipsoid, and every ξ ∈ Xx0 satisfies",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e155"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1408,
+    350,
+    2325,
+    467
+   ],
+   "reading_order": 21,
+   "text": null,
+   "latex": "\\|\\xi-\\bar{x}\\|\\leq R(x_{0}):=\\sqrt{\\frac{\\lambda_{\\mathrm{max}}(P)}{\\lambda_{\\mathrm{min}}(P)}}\\,\\|x_{0}-\\bar{x}\\|.",
+   "eq_number": "(37)",
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e156"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    503,
+    2325,
+    699
+   ],
+   "reading_order": 22,
+   "text": "By the contraction inequality, V (x(t+1)- ¯x) ≤ ρV (x(t)- ¯x) ≤ V (x(t)- ¯x) along the filtered closed loop; since x0 ∈ Xx0 trivially, induction on t gives x(t) ∈ Xx0 for every t = 0, 1, 2, . . . , so Xx0 contains the entire trajectory.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e157"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    706,
+    2325,
+    793
+   ],
+   "reading_order": 23,
+   "text": "By Lemma 1 applied to the compact set Xx0 , there is a valid KKT multiplier selection with",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e158"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1531,
+    832,
+    2099,
+    904
+   ],
+   "reading_order": 24,
+   "text": null,
+   "latex": "\\left|\\left|\\right|\\lambda\\left(\\mathcal{D}\\right)\\left|\\right|\\leq\\left.{\\cal M}_{\\lambda}\\left(\\mathcal{D}_{0}\\right),\\qquad\\quad\\mathcal{A}\\in\\mathcal{N}_{x_{0}},",
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e159"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    915,
+    2325,
+    1052
+   ],
+   "reading_order": 25,
+   "text": "where Mλ(x0) = Mλ(Xx0 ) is a finite constant depending on x0. By Proposition 4, ∥δ(x)∥ ≤ Cδ∥x- ¯x∥ for every x. Using Theorem 2,",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e160"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1374,
+    1081,
+    2325,
+    1267
+   ],
+   "reading_order": 26,
+   "text": null,
+   "latex": "\\begin{array}{l l}{{\\epsilon(\\widetilde{S}(x),x)\\le-\\lambda(x)^{\\top}C\\delta(x)+\\mathrm{max}\\left|\\bigl|(H\\delta(x))_{i}\\right|^{2}}}\\\\ {{\\le M_{\\lambda}(x_{0})\\|C\\|\\left|\\right|\\left|\\right|\\left|\\left|\\delta(x)\\right|^{2},\\mathrm{\\qquad(38)}}}\\end{array}",
+   "eq_number": "(38)",
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e161"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1305,
+    1271,
+    2325,
+    1465
+   ],
+   "reading_order": 27,
+   "text": null,
+   "latex": "\\begin{array}{l}{{\\mathrm{where~}c_{H}=\\mathrm{max}_{i}\\frac{|H_{i}|^{2}}{2m_{i}}.\\mathrm{\\boldmath~Thereforevery\\enspace}x\\in\\chi_{x_{0}},}}\\\\ {{\\epsilon(\\tilde{S}(x),x)\\leq M_{\\lambda}(x_{0})||C_{i}||x-\\bar{x}||+c_{H}C_{\\delta}^{2}||x-\\bar{x}||^{2}.}}\\end{array}",
+   "eq_number": "(39)",
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e162"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1305,
+    1500,
+    2273,
+    1651
+   ],
+   "reading_order": 28,
+   "text": null,
+   "latex": "\\begin{array}{c}{{\\mathrm{By~(37),~}\\|x-\\bar{x}\\|\\leq R(x_{0})\\mathrm{~for~every~}x\\in\\chi_{x_{0}}.\\mathrm{~Thus,}}}\\\\ {{\\mathrm{}}}\\\\ {{c_{H}C_{\\delta}^{2}\\|x-\\bar{x}\\|^{2}\\leq c_{H}C_{\\delta}^{2}R(x_{0})\\|x-\\bar{x}\\|,\\mathrm{~}\\quad x\\in\\chi_{x_{0}}.}}\\end{array}",
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e163"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    1659,
+    2325,
+    1749
+   ],
+   "reading_order": 29,
+   "text": "Substituting into (39) gives, for every x ∈ Xx0 and in particular for every x(t),",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e164"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1343,
+    1781,
+    2287,
+    1935
+   ],
+   "reading_order": 30,
+   "text": null,
+   "latex": "\\epsilon(\\widetilde S(x),x)\\le\\left[\\frac{M_{\\lambda}(x_{0})\\|C\\|[C_{\\delta}+c_{H}C_{\\delta}^{2}R(x_{0})}{=:\\,C_{\\epsilon}(x_{0})}\\right]|x-\\bar{x}||,",
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e165"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    1969,
+    1624,
+    2005
+   ],
+   "reading_order": 31,
+   "text": "which proves (35).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e166"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1347,
+    2019,
+    1738,
+    2055
+   ],
+   "reading_order": 32,
+   "text": "Finally, by Theorem 1,",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e167"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1472,
+    2087,
+    2158,
+    2203
+   ],
+   "reading_order": 33,
+   "text": null,
+   "latex": "||x(t)-\\bar{x}||\\leq\\sqrt{\\frac{\\lambda_{\\mathrm{max}}(P)}{\\lambda_{\\mathrm{min}}(P)}}\\rho^{t/2}||x_{0}-\\bar{x}||,",
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e168"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    2242,
+    1716,
+    2278
+   ],
+   "reading_order": 34,
+   "text": "so combining with (35),",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e169"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1470,
+    2309,
+    2160,
+    2426
+   ],
+   "reading_order": 35,
+   "text": null,
+   "latex": "\\epsilon(t)\\leq C_{\\epsilon}(x_{0})\\sqrt{\\frac{\\lambda_{\\mathrm{max}}(P)}{\\lambda_{\\mathrm{min}}(P)}}\\,\\rho^{t/2}||x_{0}-\\bar{x}||,",
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e170"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    2463,
+    1939,
+    2535
+   ],
+   "reading_order": 36,
+   "text": "and therefore ϵ(t) → 0, for every x0.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e171"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1305,
+    2548,
+    1561,
+    2584
+   ],
+   "reading_order": 37,
+   "text": "D. Main result",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e172"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    2613,
+    2325,
+    2848
+   ],
+   "reading_order": 38,
+   "text": "We now collect the results of this section into a single statement, which constitutes the main result of the paper: the stability filter renders the receding-horizon game globally exponentially stable while preserving strategic optimality asymptotically.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e173"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    2862,
+    2325,
+    2948
+   ],
+   "reading_order": 39,
+   "text": "Theorem 4: Suppose Assumption 1 holds. Then the following statements are true.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e174"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    1347,
+    2970,
+    2325,
+    3057
+   ],
+   "reading_order": 40,
+   "text": "Equilibrium: there exists (¯x, ¯u) with ¯u = S(¯x) and ¯x = A¯x + BΞ¯u.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e175"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    267,
+    230,
+    1245,
+    348
+   ],
+   "reading_order": 1,
+   "text": "Global feasibility: the filtered strategy ˜ S(x) defined in (18) exists for every x ∈ Rnx .",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e176"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    267,
+    330,
+    1245,
+    423
+   ],
+   "reading_order": 2,
+   "text": "Exact nonintervention: if S(x) satisfies (19), then ˜ S(x) = S(x).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e177"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    267,
+    424,
+    1245,
+    574
+   ],
+   "reading_order": 3,
+   "text": "Global exponential stability: for every x0 ∈ Rnx , the trajectory of the filtered closed loop x(t+1) = Ax(t)+ BΞ ˜ S(x(t)), x(0) = x0, satisfies",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e178"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    353,
+    623,
+    1218,
+    714
+   ],
+   "reading_order": 4,
+   "text": null,
+   "latex": "||x(t)-\\bar{x}||\\leq\\sqrt{\\frac{\\lambda_{\\operatorname*{max}}(P)}{\\lambda_{\\operatorname*{min}}(P)}}\\,\\rho^{t/2}\\,||x_{0}-\\bar{x}||,\\qquad t\\geq0.",
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e179"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    267,
+    742,
+    1245,
+    889
+   ],
+   "reading_order": 5,
+   "text": "Strategic recovery: for every x0 ∈ Rnx , the maximum unilateral regret along the filtered closed loop satisfies ϵ(t) = O(ρt/2 ); in particular, limt→∞ ϵ(t) = 0.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e180"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    496,
+    962,
+    974,
+    997
+   ],
+   "reading_order": 6,
+   "text": "IV. NUMERICAL EXAMPLE",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e181"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    1055,
+    1245,
+    1889
+   ],
+   "reading_order": 7,
+   "text": "We consider a random system (1) with nx = 2 and nv = 3, whose matrix A has eigenvalues 0.95 and 0.8844. Each of the N = 3 players controls one input over the horizon Np = 5. After reordering the stage vector in (3) as [v(k|t)⊤ x(k|t)⊤]⊤, player i's weight is Wi = LiL⊤i +eie⊤i , where Li ∈ R5×2 has random Gaussian entries and ei is the ith unit vector. The low-rank term couples each player's input to the state in a selfish way. The set Z contains the shared constraints |v1(k|t)+v2(k|t)| ≤ 0.4 and |v1(k|t)+v3(k|t)| ≤ 0.3 and the local bounds |vj(k|t)| ≤ 1 at all prediction steps. The game is strongly monotone with µF = 0.410 and 3.10 ≤ mi ≤ 5.42. Since h = 0 and 0 ∈ Z, (¯x, ¯u) = (0, 0) satisfies (10). We set Q = I in (13), which gives ρA = 0.9680, and take ρ = ρA+0.1(1-ρA) = 0.9712 and R = I. At each t, S(x(t)) is computed with the QPbased method of [22] in NashOpt [23]; when (19) fails, (18) is solved as a second-order cone program by Clarabel [24].",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e182"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    1903,
+    1245,
+    2473
+   ],
+   "reading_order": 8,
+   "text": "Fig. 1 shows the closed loop from x0 = [1.9518 - 2.2783]⊤. During the transient 0 ≤ t ≤ 5, the v-GNE alone would increase V ; the filter intervenes at these steps, with ∥Ξδ(x(t))∥∞ decreasing from 0.50 to 0.03, in agreement with Corollary 2. For t ≥ 6, S(x(t)) satisfies (19) and is applied unchanged (Proposition 3). As guaranteed by Theorem 1, V (x(t + 1)) ≤ ρV (x(t)) at every step, and V (x(20)) ≈ 0 (Fig. 2(a)). During the transient, the v-GNE lies on the edge v1 + v2 = -0.4 of Z, while the filter moves the applied input away from it and onto the edge v1 + v3 = 0.3 for 1 ≤ t ≤ 3 (Fig. 2(b)).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e183"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    586,
+    2528,
+    884,
+    2564
+   ],
+   "reading_order": 9,
+   "text": "V. CONCLUSION",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e184"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    2623,
+    1245,
+    3057
+   ],
+   "reading_order": 10,
+   "text": "In this paper, we have proposed the use of a controlinput filtering mechanism to ensure desired behavior and stability of a given constrained closed-loop game-theoretic MPC system. We have illustrated via a simple numerical example the effectiveness of the approach in guiding the system towards the desired equilibrium while satisfying all constraints. Future work will focus on extending the methodology to control unstable open-loop systems, handling stateconstraints, and solving set-point tracking problems.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e185"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1305,
+    1023,
+    2325,
+    1128
+   ],
+   "reading_order": 11,
+   "text": "Fig. 1. Closed-loop states (top) and inputs (bottom). Solid: applied input v(t) = Ξ˜ S(x(t)). Dotted: first move ΞS(x(t)) of the v-GNE. Dashed: local bounds. The red ellipse marks the steps where the filter intervenes.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e186"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1305,
+    1835,
+    2325,
+    1976
+   ],
+   "reading_order": 12,
+   "text": "Fig. 2. (a) Closed-loop trajectory with level sets of V through x(t) every 4 steps. (b) v1 + v2 versus v1 + v3 for the v-GNE first move (crosses) and the applied input (circles), with the bounds of the shared constraints (dashed). Red arrows: corrections applied by the filter.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e187"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1636,
+    2095,
+    1994,
+    2180
+   ],
+   "reading_order": 13,
+   "text": "APPENDIX I PROOF OF LEMMA 1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e188"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    2232,
+    2325,
+    2317
+   ],
+   "reading_order": 14,
+   "text": "The proof relies on the following classical error bound for linear systems.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e189"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    2327,
+    2325,
+    2520
+   ],
+   "reading_order": 15,
+   "text": "Lemma 2 (Hoffman [21]): Let A ∈ Rm×n and B ∈ Rk×n . There exists a constant cA,B > 0, depending only on A and B, such that for all a ∈ Rm and b ∈ Rk for which the polyhedron",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e190"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1479,
+    2570,
+    2151,
+    2647
+   ],
+   "reading_order": 16,
+   "text": null,
+   "latex": "P(a,b)=\\left\\{y\\in\\mathbb{R}^{n}\\mid A y\\leq a,\\ B y=b\\right\\}",
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e191"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    2668,
+    1882,
+    2743
+   ],
+   "reading_order": 17,
+   "text": "is nonempty, and for all y0 ∈ Rn ,",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e192"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1340,
+    2764,
+    2290,
+    2839
+   ],
+   "reading_order": 18,
+   "text": null,
+   "latex": "\\mathrm{dist}\\bigl(y_{0},P(a,b)\\bigr)\\leq c_{A,B}\\bigl(\\lVert(A y_{0}-a)_{+}\\rVert\\bigr)+\\lVert B y_{0}-b\\Vert\\bigr),",
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e193"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    2862,
+    2208,
+    2934
+   ],
+   "reading_order": 19,
+   "text": "where (·)+ denotes the componentwise positive part.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e194"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1305,
+    2916,
+    2325,
+    3057
+   ],
+   "reading_order": 20,
+   "text": "Proof of Lemma 1: Fix x ∈ X and write g = F(S(x), x) and A = {j | CjS(x) = dj} for the active set.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e195"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    267,
+    231,
+    416,
+    267
+   ],
+   "reading_order": 1,
+   "text": "Consider",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e196"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    379,
+    289,
+    1091,
+    430
+   ],
+   "reading_order": 2,
+   "text": null,
+   "latex": "\\Lambda(x)=\\left\\{(\\lambda,\\nu)\\mid\\lambda\\ge0,\\ \\lambda_{j}=0\\ (j\\not\\in\\mathcal{A}),",
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e197"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    436,
+    1245,
+    807
+   ],
+   "reading_order": 3,
+   "text": "Every (λ, ν) ∈ Λ(x) is a KKT multiplier pair associated with S(x): (27a) and λ ≥ 0 hold by definition, (27b) holds since S(x) ∈ Z, and (27c) holds since λj = 0 whenever dj - CjS(x) > 0. Conversely, since Z is polyhedral, the KKT conditions (27) are necessary for S(x) to solve V I(Z, F(·, x)) [6], so a KKT pair exists, and by (27c) it lies in Λ(x). Hence Λ(x) ̸= ∅.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e198"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    789,
+    1245,
+    876
+   ],
+   "reading_order": 4,
+   "text": "With y = (λ, ν), the set Λ(x) has the form P(a, b) of Lemma 2 with",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e199"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    265,
+    899,
+    1205,
+    999
+   ],
+   "reading_order": 5,
+   "text": null,
+   "latex": "A=\\left[-I\\quad0\\right],\\,a=0,\\,B_{A}=\\left[{\\frac{C^{\\textsf{T}}}{I_{A^{c}}}}\\quad0\\right],\\,b=\\left[{\\frac{-g}{0}}\\right],",
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e200"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    1029,
+    1245,
+    1223
+   ],
+   "reading_order": 6,
+   "text": "where IAc collects the rows of the identity indexed by j /∈ A. The matrices A and BA depend only on C, E, and A; the state x enters only through the right-hand side b. Let cA = cA,BA be the corresponding Hoffman constant.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e201"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    1229,
+    1245,
+    1370
+   ],
+   "reading_order": 7,
+   "text": "At y0 = 0 the inequality constraints are satisfied, (Ay0 - a)+ = 0, and the equality residual is ∥BAy0 - b∥ = ∥g∥. Lemma 2 therefore gives",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e202"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    532,
+    1407,
+    938,
+    1482
+   ],
+   "reading_order": 8,
+   "text": null,
+   "latex": "\\mathrm{\\Omega\\dot{\\bf{1St}}}(0,\\Lambda(x))\\subseteq\\ C_{\\mathcal{A}}\\vert\\vert g\\vert|.",
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e203"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    1495,
+    1245,
+    1632
+   ],
+   "reading_order": 9,
+   "text": "Since Λ(x) is nonempty and closed, it contains an element (λ(x), ν(x)) of minimal norm, which is a KKT multiplier pair by Step 1 and satisfies",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e204"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    225,
+    1669,
+    1285,
+    1744
+   ],
+   "reading_order": 10,
+   "text": null,
+   "latex": "\\|\\lambda(x)\\|\\leq\\|(\\lambda(x),\\nu(x))\\|=\\mathrm{dist}(0,\\Lambda(x))\\leq c_{A}\\|F(S(x),x)\\|.",
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e205"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    1758,
+    1245,
+    1895
+   ],
+   "reading_order": 11,
+   "text": "The active set A varies with x, but it is a subset of the finitely many constraint indices. Hence cZ = maxA cA < ∞ is independent of x, and",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e206"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    502,
+    1935,
+    1245,
+    2007
+   ],
+   "reading_order": 12,
+   "text": null,
+   "latex": "\\left|\\mid\\lambda(x)\\mid\\mid\\leq\\d C_{Z}\\mid\\mid\\mid\\mid\\leq\\d A_{\\bar{Z}}\\mid\\mid\\mid\\psi\\atop",
+   "eq_number": "(40)",
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e207"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    2020,
+    1245,
+    2188
+   ],
+   "reading_order": 13,
+   "text": "Finally, F(S(x), x) is continuous with respect to x (see (9)), hence bounded on the compact set X, which gives (28) with Mλ = cZ maxx∈X ∥F (S(x), x)∥.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e208"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    619,
+    2205,
+    851,
+    2241
+   ],
+   "reading_order": 14,
+   "text": "REFERENCES",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e209"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    242,
+    2277,
+    1245,
+    2417
+   ],
+   "reading_order": 15,
+   "text": "H. Chen, Y. Li, R. H. Louie, and B. Vucetic, \"Autonomous demand side management based on energy consumption scheduling and instantaneous load billing: An aggregative game approach,\" IEEE transactions on Smart Grid, vol. 5, no. 4, pp. 1744-1754, 2014.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e210"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    242,
+    2427,
+    1245,
+    2530
+   ],
+   "reading_order": 16,
+   "text": "Z. Ma, D. S. Callaway, and I. A. Hiskens, \"Decentralized charging control of large populations of plug-in electric vehicles,\" IEEE Transactions on control systems technology, vol. 21, no. 1, pp. 67-78, 2011.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e211"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    242,
+    2539,
+    1245,
+    2605
+   ],
+   "reading_order": 17,
+   "text": "F. Facchinei and C. Kanzow, \"Generalized Nash equilibrium problems,\" 4OR, vol. 5, no. 3, pp. 173-210, 2007.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e212"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    242,
+    2614,
+    1245,
+    2717
+   ],
+   "reading_order": 18,
+   "text": "A. Fischer, M. Herrich, and K. Sch¨onefeld, \"Generalized Nash equilibrium problems-recent advances and challenges,\" Pesquisa Operacional, vol. 34, no. 3, pp. 521-558, 2014.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e213"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    242,
+    2727,
+    1245,
+    2830
+   ],
+   "reading_order": 19,
+   "text": "A. A. Kulkarni and U. V. Shanbhag, \"On the variational equilibrium as a refinement of the generalized Nash equilibrium,\" Automatica, vol. 48, no. 1, pp. 45-55, 2012.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e214"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    242,
+    2839,
+    1245,
+    2942
+   ],
+   "reading_order": 20,
+   "text": "J.-S. Pang and F. Facchinei, Finite-dimensional variational inequalities and complementarity problems : vol. 1, ser. Springer series in operations research. New York, Berlin, Heidelberg: Springer, 2003.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e215"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    242,
+    2952,
+    1245,
+    3055
+   ],
+   "reading_order": 21,
+   "text": "W. van den Broek, \"Moving horizon control in dynamic games,\" Journal of Economic Dynamics and Control, vol. 26, no. 6, pp. 937961, 2002.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e216"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1322,
+    237,
+    2325,
+    340
+   ],
+   "reading_order": 22,
+   "text": "S. Hall, L. Guerrini, F. D¨orfler, and D. Liao-McPherson, \"Receding horizon games for modeling competitive supply chains,\" IFACPapersOnLine, vol. 58, no. 18, pp. 8-14, 2024.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e217"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1322,
+    349,
+    2325,
+    452
+   ],
+   "reading_order": 23,
+   "text": "E. Benenati and S. Grammatico, \"Linear-quadratic dynamic games as receding-horizon variational inequalities,\" IEEE Transactions on Automatic Control, vol. 71, no. 4, pp. 2404-2417, 2026.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e218"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1305,
+    461,
+    2325,
+    564
+   ],
+   "reading_order": 24,
+   "text": "S. Hall, G. Belgioioso, F. D¨orfler, and D. Liao-McPherson, \"Stability certificates for receding-horizon games,\" IEEE Transactions on Automatic Control, vol. 71, no. 5, pp. 3511-3518, 2026.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e219"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1305,
+    573,
+    2325,
+    676
+   ],
+   "reading_order": 25,
+   "text": "F. M. Hante and A. Topalovi´c, \"Stabilizing GNEP-based model predictive control: Quasi-GNEPs and end constraints,\" Optimization Online preprint, 2024.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e220"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1305,
+    685,
+    2325,
+    826
+   ],
+   "reading_order": 26,
+   "text": "--, \"Stabilizing model predictive control for generalized Nash equilibrium problems using approximation by α-quasi-GNEPs and Lyapunov end cost,\" in 2025 European Control Conference (ECC), 2025, pp. 2427-2432.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e221"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1305,
+    835,
+    2325,
+    975
+   ],
+   "reading_order": 27,
+   "text": "E. Dimou, F. Fabiani, and A. Bemporad, \"Receding horizon games with stability guarantees,\" 65th IEEE Conference on Decision and Control, 2026, available on line at https://cse.lab.imtlucca.it/ ∼bemporad/publications/papers/cdc26 gtmpc.pdf.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e222"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1305,
+    984,
+    2325,
+    1087
+   ],
+   "reading_order": 28,
+   "text": "K. P. Wabersich and M. N. Zeilinger, \"A predictive safety filter for learning-based control of constrained nonlinear dynamical systems,\" Automatica, vol. 129, p. 109597, 2021.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e223"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1305,
+    1096,
+    2325,
+    1274
+   ],
+   "reading_order": 29,
+   "text": "K. P. Wabersich, A. J. Taylor, J. J. Choi, K. Sreenath, C. J. Tomlin, A. D. Ames, and M. N. Zeilinger, \"Data-driven safety filters: Hamilton-Jacobi reachability, control barrier functions, and predictive methods for uncertain systems,\" IEEE Control Systems Magazine, vol. 43, no. 5, pp. 137-177, 2023.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e224"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1305,
+    1283,
+    2325,
+    1386
+   ],
+   "reading_order": 30,
+   "text": "K.-C. Hsu, H. Hu, and J. F. Fisac, \"The safety filter: A unified view of safety-critical control in autonomous systems,\" Annual Review of Control, Robotics, and Autonomous Systems, vol. 7, pp. 47-72, 2024.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e225"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1305,
+    1395,
+    2325,
+    1536
+   ],
+   "reading_order": 31,
+   "text": "A. D. Ames, X. Xu, J. W. Grizzle, and P. Tabuada, \"Control barrier function based quadratic programs for safety critical systems,\" IEEE Transactions on Automatic Control, vol. 62, no. 8, pp. 3861-3876, 2017.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e226"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1305,
+    1544,
+    2325,
+    1685
+   ],
+   "reading_order": 32,
+   "text": "A. D. Ames, K. Galloway, K. Sreenath, and J. W. Grizzle, \"Rapidly exponentially stabilizing control Lyapunov functions and hybrid zero dynamics,\" IEEE Transactions on Automatic Control, vol. 59, no. 4, pp. 876-891, 2014.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e227"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1305,
+    1694,
+    2325,
+    1834
+   ],
+   "reading_order": 33,
+   "text": "T. Tatarenko, W. Shi, and A. Nedi´c, \"Geometric convergence of gradient play algorithms for distributed Nash equilibrium seeking,\" IEEE Transactions on Automatic Control, vol. 66, no. 11, pp. 53425353, 2021.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e228"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1305,
+    1843,
+    2325,
+    1947
+   ],
+   "reading_order": 34,
+   "text": "T. Tatarenko and M. Kamgarpour, \"Convergence rate of payoff-based generalized Nash equilibrium learning,\" European Journal of Control, open access, 2025.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e229"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1305,
+    1955,
+    2325,
+    2059
+   ],
+   "reading_order": 35,
+   "text": "A. J. Hoffman, \"On approximate solutions of systems of linear inequalities,\" Journal of Research of the National Bureau of Standards, vol. 49, no. 4, pp. 263-265, 1952.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e230"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1305,
+    2068,
+    2325,
+    2171
+   ],
+   "reading_order": 36,
+   "text": "A. Bemporad and T. Tatarenko, \"Solving monotone linear-quadratic generalized Nash equilibrium problems via quadratic programming,\" arXiv preprint 2608.07336, 2026.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e231"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1305,
+    2180,
+    2325,
+    2283
+   ],
+   "reading_order": 37,
+   "text": "A. Bemporad, \"NashOpt: A Python library for computing generalized Nash equilibria and game design,\" arXiv preprint 2512.23636, 2025, https://github.com/bemporad/nashopt.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e232"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1305,
+    2292,
+    2325,
+    2395
+   ],
+   "reading_order": 38,
+   "text": "P. J. Goulart and Y. Chen, \"Clarabel: An interior-point solver for conic programs with quadratic objectives,\" Mathematical Programming Computation, pp. 1-83, 2026.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e233"
+  }
+ ],
+ "preannotation": {
+  "tool": "docling (layout + text layer) + pix2tex (LaTeX)",
+  "version": "2.145.0",
+  "pix2tex_version": "0.1.4",
+  "date": "2026-11-13T07:19:56+00:00",
+  "options": {
+   "do_ocr": false,
+   "do_table_structure": false,
+   "do_formula_enrichment": false
+  },
+  "dpi": 300,
+  "pages_total": 7,
+  "pages_kept": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "max_pages": 0,
+  "dropped_labels": {
+   "picture": 2
+  },
+  "suspect_equations": [
+   "e27",
+   "e127",
+   "e197"
+  ],
+  "status": "needs_human_correction"
+ }
+}

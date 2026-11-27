@@ -1,0 +1,7482 @@
+{
+ "arxiv_id": "2611.00242",
+ "metadata": {
+  "title": "RE-SciVQA: Improving Scientific VQA With Context-Relevant Retrieval and Lightweight MLLM Adaptation",
+  "category": "cs.AI",
+  "queried_category": "cs",
+  "date": "2026-10-30T18:24:38+00:00",
+  "link": "https://arxiv.org/abs/2611.00242"
+ },
+ "split": "train",
+ "pages": [
+  {
+   "page_num": 1,
+   "image": "2611.00242_page_1.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 2,
+   "image": "2611.00242_page_2.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 3,
+   "image": "2611.00242_page_3.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 4,
+   "image": "2611.00242_page_4.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 5,
+   "image": "2611.00242_page_5.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 6,
+   "image": "2611.00242_page_6.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 7,
+   "image": "2611.00242_page_7.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 8,
+   "image": "2611.00242_page_8.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 9,
+   "image": "2611.00242_page_9.png",
+   "width": 2550,
+   "height": 3300
+  }
+ ],
+ "entities": [
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    212,
+    232,
+    2338,
+    550
+   ],
+   "reading_order": 1,
+   "text": "RE-SciVQA: Improving Scientific VQA With Context-Relevant Retrieval and Lightweight MLLM Adaptation",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e1"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    532,
+    623,
+    1023,
+    669
+   ],
+   "reading_order": 2,
+   "text": "1 st Sheikh Tahmim Mehdi",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e2"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    320,
+    684,
+    1221,
+    875
+   ],
+   "reading_order": 3,
+   "text": "Department of Electrical and Computer Engineering North South University Dhaka 1229, Bangladesh sheikh.mehdi@northsouth.edu",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e3"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1067,
+    1250,
+    2096
+   ],
+   "reading_order": 4,
+   "text": "Abstract-A deep understanding of scientific literature often relies on interpreting figures that contain key information beyond the main text. Leveraging Large Language Models (LLMs) to extract insights from these figures can significantly accelerate knowledge discovery. Existing works on Scientific Visual Question Answering rely on resource-intensive training pipelines that are often inaccessible and require large computational resources. Instead of designing complex architectures, we propose RESciVQA, which focuses on improving the quality of retrieved context and fine-tuning small LLMs with parameter-efficient LoRA training. Using a simple query expansion step, relevant section headers are appended to the original question to improve the retrieval coverage. In addition, a simple adjustment of similarity scores is applied using figure references and caption alignment. On the SciVQA benchmark, RE-SciVQA achieves a ROUGE-1 F1 score of 73.9%, outperforming chart-focused models such as UniChart (14.7%), ChartGemma (6.9%), and Matcha-ChartQA (6.3%). Our relevance-enhanced RAG setup also improves the exact match by 11.9% and the fuzzy match by 29.5% compared with a standard RAG baseline, resulting in an overall gain of 14.3%. We also examine closed-ended infinite visual questions, a category in which chart-understanding models often struggle. Our experiments show that using plot digitization instead of synthetic captions leads to an 18.5% improvement for this question type.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e4"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2109,
+    1250,
+    2226
+   ],
+   "reading_order": 5,
+   "text": "Index Terms-Contextual retrieval enhancement, LoRA finetuning, Multimodal large language models (MLLMs), Scientific visual question answering (SciVQA).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e5"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    565,
+    2319,
+    889,
+    2355
+   ],
+   "reading_order": 6,
+   "text": "I. INTRODUCTION",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e6"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2407,
+    1250,
+    2994
+   ],
+   "reading_order": 7,
+   "text": "I N a Visual Question Answering (VQA) system [1]-[3], a text-based question and an image are provided to a vision-language model (VLM) to help it extract and interpret relevant information from the visual content [4]. The image is often paired with a caption, which enhances the model's ability to understand the visual context by integrating multiple modalities. Scientific Visual Question Answering (SciVQA) involves answering questions based on figures from scientific papers [5]-[7]. In this context, Multimodal Large Language Models (MLLMs) are given a scientific figure, its caption, and a question. The model's task is to select the correct answer from a set of predefined, closed-ended options.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e7"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1611,
+    623,
+    1971,
+    669
+   ],
+   "reading_order": 8,
+   "text": "2 nd Muminul Islam",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e8"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1352,
+    684,
+    2215,
+    771
+   ],
+   "reading_order": 9,
+   "text": "Department of Computer Science and Engineering United International University (UIU)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e9"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1515,
+    788,
+    2052,
+    875
+   ],
+   "reading_order": 10,
+   "text": "Dhaka 1212, Bangladesh mislam202115@bscse.uiu.ac.bd",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e10"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1065,
+    2346,
+    1549
+   ],
+   "reading_order": 11,
+   "text": "In recent years, many studies have focused on Chart Question Answering (ChartQA) [8]-[10]. However, understanding scientific visual questions remains relatively underexplored [9], [11]. In scientific papers, the main idea is typically demonstrated through visuals such as charts, figures, and diagrams. The information in these scientific papers is often spread across different sections of a paper [12]. As a result, tasks in the scientific domain require precise numerical reasoning and the ability to interpret complex visual layouts alongside detailed textual descriptions.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e11"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1563,
+    2346,
+    2047
+   ],
+   "reading_order": 12,
+   "text": "Recently, there has been a clear shift towards smaller and more efficient Multimodal Large Language Models (MLLMs) [13], [14], such as TinyChart (3B) and ChartLlama [15]. This trend is driven by the high computational cost and resource demands of very large models (often exceeding 70B parameters). However, using smaller models typically comes with a performance trade-off, as they still lag behind larger models in accuracy. Moreover, when it comes to scientific diagrams, even with the latest model and a large dataset, researchers are still struggling [5].",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e12"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2062,
+    2346,
+    2496
+   ],
+   "reading_order": 13,
+   "text": "LLM visualizes a chart or a graph as an image patch, sometimes it can not find the bar that is located at exact coordinates corresponding to the label on its x and y axes [15]. Moreover, MLLM often guesses while not calculating the actual result. Thus, previous work, such as TinyChart [14] demonstrated \"Program-of-Thought\" instead of \"Chain-of-Thought\" to solve this. Also, for most scientific charts, we have images but not the sources (i.e., Excel/CSV files) to generate the image [16]. That also makes it difficult to get accurate results.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e13"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2510,
+    2346,
+    2994
+   ],
+   "reading_order": 14,
+   "text": "In addition, recent research reveals that Retrieval- Augmented Generation (RAG) is found to be effective for enhancing static models. Bonomo et al. [18] proposed Visual RAG, compared to the most recent state of the art which can obtain an accuracy higher while using a much smaller set of demonstrating examples. In addition, we can see the RAG-grounded VLM performed better, whereas the same VLM without retrieval performed worse in both accuracy and precision [19]. Bhat et al. [20] introduced RAVQA-VLM, which achieved significant improvements targeting closed-",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e14"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1107,
+    1250,
+    1242
+   ],
+   "reading_order": 1,
+   "text": "ended visual, nonvisual questions over scientific figures and efficient computing which gave us significant proof of RAG’s potential for Scientific Visual Question Answering (SciVQA).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e15"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    204,
+    714,
+    1250,
+    999
+   ],
+   "reading_order": 2,
+   "text": "Fig. 1: Comparative analysis of model performance on the RE-SciVQAbenchmark. The chart plots the performance of various models based on the ROUGE-1 F1 score [17] (%). RE-SciVQAachieves a peak performance of 73.9%, significantly outperforming other evaluated models such as UniChart (14.7%), ChartGemma (6.9%), and Matcha-ChartQA (6.3%).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e16"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1256,
+    1250,
+    1691
+   ],
+   "reading_order": 3,
+   "text": "In this study, we propose an architecture RE-SciVQAthat achieves a good accuracy for SciVQA with a resource effective model. We adopt a retrieval centric architecture to maximize our performance with fine-tuning Qwen-3 4B with QLoRA. Figure 1 presents the performance comparison between RESciVQAand other MLLMS. Furthermore, we carried out experiments to demonstrate whether visual grounding could be alleviated by captioning through ChartGemma and Deplot. The key contributions of this study are listed as follows:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e17"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    246,
+    1714,
+    1250,
+    1849
+   ],
+   "reading_order": 4,
+   "text": "We propose RE-SciVQA, which focuses on improving the quality of retrieved context and fine-tuning small LLMs with parameter-efficient LoRA training.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e18"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    246,
+    1864,
+    1250,
+    2098
+   ],
+   "reading_order": 5,
+   "text": "RE-SciVQA(4B) outperforms smaller models such as ChartGemma (R-1 F1 = 0.069) and Matcha-Chartqa (R1 F1 = 0.063), improving their performance by 10.1x and 11.7x, respectively. This demonstrates the effectiveness of our retrieval-centric fine-tuning approach.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e19"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    246,
+    2113,
+    1250,
+    2348
+   ],
+   "reading_order": 6,
+   "text": "RE-SciVQA(4B) model achieves an R-1 F1 score of 0.739 and R-L F1 of 0.738, which is comparable to larger models such as InternVL3 (8B) (R-1 F1 = 0.740) and Qwen2.5-VL (7B) (R-1 F1 = 0.695), despite being much smaller.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e20"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    548,
+    2394,
+    906,
+    2429
+   ],
+   "reading_order": 7,
+   "text": "II. RELATED WORK",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e21"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2460,
+    1250,
+    2894
+   ],
+   "reading_order": 8,
+   "text": "Recent developments in chart based question answering pivoted towards instruction tuning on diverse chart based datasets to enhance interpretation of charts. In particular, ChartGemma [21] achieved competitive performance by integrating a specialized encoder along with an LLM based decoder. However, these chart understanding models often exhibit good performance on benchmark datasets, but their performance degrades in the scientific domain as shown in Figure 1.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e22"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2908,
+    1250,
+    2994
+   ],
+   "reading_order": 9,
+   "text": "To address these domain specific challenges, prior work on Scientific Visual Question Answering involved the use",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e23"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    218,
+    2346,
+    453
+   ],
+   "reading_order": 10,
+   "text": "of advance prompting techniques such as chain of thought alongside designing an ensemble technique to select the most suitable VLM for figure type [22]. However, this prompting technique is resource intensive and also results in inference latency.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e24"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    468,
+    2346,
+    952
+   ],
+   "reading_order": 11,
+   "text": "Integrating Retrieval-Augmented Generation (RAG) with Vision-Language Models is a promising direction for handling knowledge-intensive tasks. Bhat et al. [20] successfully combined a fine-tuned InternVL-3-14B model with dense retrieval to answer scientific questions. However, Bhat et al. reported that their RAG system still suffered from hallucinations due to the retrieval of irrelevant or insufficient context. A critical limitation of this retrieval mechanism is the reliance on regular expression (Regex) to parse the scientific paper. This text based extraction ignores the variance in scientific layouts.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e25"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    967,
+    2346,
+    1501
+   ],
+   "reading_order": 12,
+   "text": "Preserving the semantic structure of scientific documents is a prerequisite for effective multimodal reasoning. Pfitzmann et al. [23] argue that accurate layout analysis is critical, as traditional parsers often disrupt the logical flow between text and figures [24], [25]. To address this, recent visuallayout detection models such as DocLayNet [23] have allowed precise identification of elements such as headers, captions, and figures. To address the need for structured inputs, we utilize Docling [26], [27], an open-source toolkit built upon DocLayNet, which enables us to parse different formats of documents to a specific concise layout efficiently.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e26"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1515,
+    2346,
+    1800
+   ],
+   "reading_order": 13,
+   "text": "Beyond structural accuracy, it is also important to consider efficiency. Most of the current research on the scientific domain conducted with massive multimodal backbones, for instance, [20] used InternVL3 with 14B parameters. These architectures are resource intensive and remain computationally prohibitive for many academic and industrial applications.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e27"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1815,
+    2346,
+    2299
+   ],
+   "reading_order": 14,
+   "text": "To address these constraints, our framework utilizes a compact Qwen3-4B model. However, aligning this model with the scientific domain requires Supervised Fine-tuning (SFT). A recent study [28] shows that Quantized Low Rank Adaptation (QLoRA) [29]is effective for VQA task, allowing the compact model to achieve competitive reasoning abilities by freezing the pretrained weights in a compressed 4-bit format while training other smaller adapter layers. By utilizing this technique, we have adapted the model to the scientific domain while maintaining computational efficiency.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e28"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1639,
+    2346,
+    2006,
+    2381
+   ],
+   "reading_order": 15,
+   "text": "III. METHODOLOGY",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e29"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2412,
+    2346,
+    2697
+   ],
+   "reading_order": 16,
+   "text": "In this section, we present RE-SciVQA, a multi-stage framework designed for scientific figure understanding. Our approach consists of three key stages: (a) preprocessing step, (b) context-aware retrieval, and (c) parameter-efficient LoRA fine-tuning. The algorithm of RE-SciVQAis demonstrated in Algorithm 1.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e30"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1300,
+    2743,
+    1607,
+    2779
+   ],
+   "reading_order": 17,
+   "text": "A. Pre-processing",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e31"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2808,
+    2346,
+    2994
+   ],
+   "reading_order": 18,
+   "text": "1) Image Up-scaling: Influence of image quality is observed on the performance of multimodal large language models (MLLMs) [30]. Prior work has shown that increasing image resolution can significantly improve MLLM performance [30].",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e32"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    228,
+    271,
+    960,
+    309
+   ],
+   "reading_order": 1,
+   "text": "1: Phase 2: Metadata-Aware Re-ranking",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e33"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    228,
+    321,
+    740,
+    362
+   ],
+   "reading_order": 2,
+   "text": "2: for candidate ci ∈ Cpool do",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e34"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    228,
+    367,
+    1250,
+    458
+   ],
+   "reading_order": 3,
+   "text": "3: Smeta(ci) ← ∑k∈K βk · Ik(ci) ▷ Calculate metadata bonuses",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e35"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    228,
+    471,
+    1250,
+    512
+   ],
+   "reading_order": 4,
+   "text": "4: Sfinal(ci) ←Srel(ci) +Smeta(ci) ▷ Combine scores",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e36"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    228,
+    520,
+    406,
+    558
+   ],
+   "reading_order": 5,
+   "text": "5: end for",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e37"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    228,
+    571,
+    1250,
+    643
+   ],
+   "reading_order": 6,
+   "text": "6: Cbest ←ArgTop-K ci∈Cpool {Sfinal(ci)} ▷ Final Context Selection",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e38"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    275,
+    647,
+    1230,
+    685
+   ],
+   "reading_order": 7,
+   "text": "Phase 3: Parameter-Efficient Optimization (QLoRA)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e39"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    228,
+    691,
+    1250,
+    742
+   ],
+   "reading_order": 8,
+   "text": "7: W 4bit 0 ←QNF4(W0) ▷ Freeze Base Model in 4-bit",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e40"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    228,
+    741,
+    1211,
+    788
+   ],
+   "reading_order": 9,
+   "text": "8: Initialize θLoRA = {A,B} where A ∼N(0, σ2 ),B = 0",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e41"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    228,
+    793,
+    1250,
+    884
+   ],
+   "reading_order": 10,
+   "text": "9: L(θ) ←- ∑ logP(Ab | Pb; θ) ▷ Cross-Entropy Loss for batch",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e42"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    211,
+    896,
+    679,
+    934
+   ],
+   "reading_order": 11,
+   "text": "10: while not converged do",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e43"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    211,
+    946,
+    880,
+    987
+   ],
+   "reading_order": 12,
+   "text": "11: for batch (Pb,Ab) ∈ Dinstruct do",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e44"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    211,
+    988,
+    1250,
+    1083
+   ],
+   "reading_order": 13,
+   "text": "12: h ← W 4bit 0 Pb + αr (BA)Pb ▷ Forward Pass with Adapters",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e45"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    211,
+    1096,
+    687,
+    1136
+   ],
+   "reading_order": 14,
+   "text": "13: loss ← L(h, Ab)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e46"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    211,
+    1146,
+    1250,
+    1232
+   ],
+   "reading_order": 15,
+   "text": "14: Update θLoRA ← θLoRA - η∇θLoRA loss ▷ Backprop only on Adapters",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e47"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    211,
+    1245,
+    468,
+    1282
+   ],
+   "reading_order": 16,
+   "text": "15: end for",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e48"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    211,
+    1295,
+    448,
+    1332
+   ],
+   "reading_order": 17,
+   "text": "16: end while",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e49"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    211,
+    1345,
+    495,
+    1385
+   ],
+   "reading_order": 18,
+   "text": "17: return θLoRA",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e50"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1502,
+    1250,
+    1637
+   ],
+   "reading_order": 19,
+   "text": "Motivated by these findings, we enhance the visual clarity of the figures by applying Lanczos interpolation for image upscaling.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e51"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1653,
+    1250,
+    2187
+   ],
+   "reading_order": 20,
+   "text": "2) Parsing: We employ a custom parsing pipeline built on Docling [27] to extract structured text blocks from scientific papers. The parsed content, along with relevant metadata, is stored in JSON format and later used as retrieval units in our RAG framework. Each paper is first processed by Docling's document converter, which extracts the main document body and associated section headers. We define a set of target semantic types such as abstract, introduction, caption, and related sections to guide the parsing process. The extracted text blocks are normalized and then classified into one of these predefined semantic categories before being saved accordingly.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e52"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    204,
+    2241,
+    735,
+    2276
+   ],
+   "reading_order": 21,
+   "text": "B. Context Retrieval - Phase 1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e53"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2309,
+    1250,
+    2694
+   ],
+   "reading_order": 22,
+   "text": "The primary goal of RAG is to retrieve relevant text blocks from the parsed paper to enhance contextual sufficiency when answering questions. This enables the MLLM to better interpret figures when the visual content and caption alone do not provide sufficient information. To achieve this, we embed both the question and the caption, then locate the most relevant text blocks through cosine similarity search, as illustrated in the Figure 2.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e54"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2709,
+    1250,
+    2994
+   ],
+   "reading_order": 23,
+   "text": "To maximize context, the two top relevant blocks are selected. Initially, we find the vector representation of the parsed blocks with an embedding model. The figure number is appended to the initial question to ensure that the retrieval system focuses on the text blocks that refer to this specific figure. we also concatenate section names in the query; for",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e55"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1527,
+    2346,
+    1812
+   ],
+   "reading_order": 24,
+   "text": "instance, a section header like ‘analysis’ is concatenated with the query in case there are keywords like ‘show’ or ‘display’ in the question. This expansion would result in an enriched semantic representation, increasing the possibility of finding the correct block. The query expansion strategy is illustrated in Figure 2.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e56"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1300,
+    203,
+    2346,
+    289
+   ],
+   "reading_order": 25,
+   "text": "TABLE I: Summary of key notations used in the RESciVQAframework.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e57"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    347,
+    1668,
+    377
+   ],
+   "reading_order": 26,
+   "text": "Notation Description",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e58"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    411,
+    2346,
+    449
+   ],
+   "reading_order": 27,
+   "text": "q, q′ ,Qexp Original query, single expanded query, and the full set of",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e59"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1504,
+    456,
+    1746,
+    484
+   ],
+   "reading_order": 28,
+   "text": "expanded queries.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e60"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    503,
+    2346,
+    533
+   ],
+   "reading_order": 29,
+   "text": "Φ(·),V Text embedding function and the pre-computed document",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e61"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1504,
+    542,
+    1758,
+    570
+   ],
+   "reading_order": 30,
+   "text": "block embeddings.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e62"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    589,
+    1452,
+    622
+   ],
+   "reading_order": 31,
+   "text": "Cpool , Cbest",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e63"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1504,
+    589,
+    2344,
+    619
+   ],
+   "reading_order": 32,
+   "text": "Initial retrieved candidate pool and the final selected top-K",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e64"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1504,
+    627,
+    1707,
+    656
+   ],
+   "reading_order": 33,
+   "text": "context blocks.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e65"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    675,
+    1375,
+    704
+   ],
+   "reading_order": 34,
+   "text": "N, K",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e66"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1504,
+    675,
+    2346,
+    705
+   ],
+   "reading_order": 35,
+   "text": "Count of initially retrieved blocks (N) and final selected blocks",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e67"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1504,
+    712,
+    1566,
+    742
+   ],
+   "reading_order": 36,
+   "text": "(K).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e68"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    761,
+    1326,
+    793
+   ],
+   "reading_order": 37,
+   "text": "ci",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e69"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1504,
+    761,
+    2190,
+    790
+   ],
+   "reading_order": 38,
+   "text": "The i-th candidate text block in the retrieval pool.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e70"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    809,
+    1406,
+    843
+   ],
+   "reading_order": 39,
+   "text": "Srel (ci)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e71"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1504,
+    811,
+    2346,
+    839
+   ],
+   "reading_order": 40,
+   "text": "Cosine similarity score between the expanded query and can-",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e72"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1504,
+    847,
+    1633,
+    879
+   ],
+   "reading_order": 41,
+   "text": "didate ci.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e73"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    895,
+    2250,
+    928
+   ],
+   "reading_order": 42,
+   "text": "Smeta(ci) Metadata-based heuristic bonus score for candidate ci.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e74"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    944,
+    1424,
+    977
+   ],
+   "reading_order": 43,
+   "text": "Sfinal (ci)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e75"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1504,
+    945,
+    2346,
+    974
+   ],
+   "reading_order": 44,
+   "text": "Final re-ranked score (combining similarity and metadata",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e76"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1504,
+    982,
+    1630,
+    1011
+   ],
+   "reading_order": 45,
+   "text": "bonuses).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e77"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1030,
+    1427,
+    1063
+   ],
+   "reading_order": 46,
+   "text": "K, βk, Ik",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e78"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1504,
+    1031,
+    2346,
+    1059
+   ],
+   "reading_order": 47,
+   "text": "Set of metadata attributes, their scalar weights, and the indi-",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e79"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1504,
+    1068,
+    1701,
+    1097
+   ],
+   "reading_order": 48,
+   "text": "cator function.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e80"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1110,
+    1446,
+    1148
+   ],
+   "reading_order": 49,
+   "text": "W0, W 4bit",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e81"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1399,
+    1132,
+    1415,
+    1154
+   ],
+   "reading_order": 50,
+   "text": "0",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e82"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1504,
+    1117,
+    2346,
+    1145
+   ],
+   "reading_order": 51,
+   "text": "Pre-trained base weight matrix and its 4-bit quantized (NF4)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e83"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1504,
+    1154,
+    1573,
+    1183
+   ],
+   "reading_order": 52,
+   "text": "state.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e84"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1202,
+    1369,
+    1231
+   ],
+   "reading_order": 53,
+   "text": "A, B",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e85"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1504,
+    1203,
+    2185,
+    1231
+   ],
+   "reading_order": 54,
+   "text": "LoRA trainable low-rank decomposition matrices.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e86"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1250,
+    1353,
+    1279
+   ],
+   "reading_order": 55,
+   "text": "r, α",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e87"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1504,
+    1251,
+    2346,
+    1280
+   ],
+   "reading_order": 56,
+   "text": "LoRA rank (intrinsic dimension) and the adapter scaling factor.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e88"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1299,
+    1379,
+    1332
+   ],
+   "reading_order": 57,
+   "text": "θLoRA",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e89"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1504,
+    1300,
+    2346,
+    1328
+   ],
+   "reading_order": 58,
+   "text": "Complete set of trainable parameters within the LoRA adapter.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e90"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1347,
+    1394,
+    1381
+   ],
+   "reading_order": 59,
+   "text": "Pb, Ab",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e91"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1504,
+    1349,
+    2346,
+    1377
+   ],
+   "reading_order": 60,
+   "text": "Formatted prompt (input context) and answer (ground truth)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e92"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1504,
+    1386,
+    1775,
+    1414
+   ],
+   "reading_order": 61,
+   "text": "for a training batch.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e93"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1826,
+    2346,
+    2061
+   ],
+   "reading_order": 62,
+   "text": "The retrieval process consists of two stages: candidate pooling and re-ranking among candidates [31]. In the first stage, a candidate pool C is generated by retrieving the top-N most relevant blocks for each query in the expanded query set using cosine similarity search.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e94"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1562,
+    2089,
+    2346,
+    2188
+   ],
+   "reading_order": 63,
+   "text": null,
+   "latex": "C=\\bigcup_{q^{\\prime}\\in Q\\mathrm{exp}}\\mathrm{Top}\\mathrm{-}N\\left(\\Phi(q^{\\prime})\\cdot{\\bf V}\\right)",
+   "eq_number": "(1)",
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e95"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2214,
+    2346,
+    2357
+   ],
+   "reading_order": 64,
+   "text": "where Φ(q′ ) represents the query embedding and V denotes the document block embeddings. It is to be noted that the notations are demonstrated in Table I.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e96"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2371,
+    2346,
+    2556
+   ],
+   "reading_order": 65,
+   "text": "In the second stage, candidates are re-ranked using a light weight heuristic scoring system that combines similarity scores with metadata-based bonuses, and the top-K candidates are selected.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e97"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1513,
+    2582,
+    2346,
+    2678
+   ],
+   "reading_order": 66,
+   "text": null,
+   "latex": "S_{\\mathrm{final}}(c_{i})=S_{\\mathrm{rel}}(c_{i})+\\sum_{k\\in K}\\beta_{k}\\cdot\\mathbb{L}_{k}(c_{i})",
+   "eq_number": "(2)",
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e98"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2708,
+    2346,
+    2994
+   ],
+   "reading_order": 67,
+   "text": "Here, Srel(ci) denotes the cosine similarity score for the i- th candidate from the pool, Ik(ci) is an indicator function that equals 1 if candidate ci contains the k-th metadata attribute (e.g., figure matching or specific section type), and 0 otherwise, and βk is the scalar weight assigned to the k-th metadata attribute where we added bonus score for the figure",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e99"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1540,
+    1250,
+    2023
+   ],
+   "reading_order": 1,
+   "text": "ID match +0.15, caption match +0.10 and section priority +0.08 for enhancing relevance. The re-ranking weights were heuristically selected. The Figure ID match has the dominant weight due to the direct figure reference, which indicates strong relevance, followed by the caption overlap and section priority. We have tried to find the optimal weight through grid search experimentation; however, the resulted weight lead to negligible improvement in retrieval. Therefore, we retained the heuristic weights to maintain a light-weight computationally efficient re-ranking.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e100"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    928,
+    1398,
+    1622,
+    1433
+   ],
+   "reading_order": 2,
+   "text": "Fig. 2: RE-SciVQAArchitecture diagram",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e101"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2037,
+    1250,
+    2223
+   ],
+   "reading_order": 3,
+   "text": "Finally, we select the top-K candidates based on Sfinal(ci). This scoring system allows us to perform re-ranking without an additional model and helps us achieve a resource-efficient architecture.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e102"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    448,
+    2288,
+    1250,
+    2360
+   ],
+   "reading_order": 4,
+   "text": null,
+   "latex": "P_{\\mathrm{context}}=\\mathrm{A_{T\\!g}\\!{\\!^{\\mathsf{P D P}}}}\\!\\!\\!\\!\\subset\\!{\\mathsf{A}}\\!\\!\\!\\subset\\!{\\mathsf{S}}_{\\mathrm{final}}\\!\\left(c_{i}\\right)\\!\\right\\}.",
+   "eq_number": "(3)",
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e103"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    204,
+    2395,
+    552,
+    2431
+   ],
+   "reading_order": 5,
+   "text": "C. LoRA Finetuning",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e104"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2460,
+    1250,
+    2994
+   ],
+   "reading_order": 6,
+   "text": "Low Rank Adaptation (LoRA) [32] refers to training only a small number of new matrices by freezing the remaining weights. We used Quantized Low-Rank Adaptation (QLoRA) [29] to fine-tune the 4-billion parameter model for the task of SciVQA to avoid the high cost of standard finetuning. To reduce computational overhead during training, a JSONL file is compiled offline with all necessary data, like retrieved context using RAG, question, caption, ground truth and image path. This method freezes the pre-trained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e105"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1540,
+    2346,
+    1824
+   ],
+   "reading_order": 7,
+   "text": "To fit the training process within limited VRAM constraints while maintaining gradients, the base model W0 was loaded using the NF4 (NormalFloat 4-bit) data type, a theoretically optimal quantization for normally distributed weights and also used Double Quantization to save an additional 0.4 bits per parameter on average.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e106"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1837,
+    2346,
+    2026
+   ],
+   "reading_order": 8,
+   "text": "1) Mathematical Formulation: Following the QLoRA formulation proposed by Hu et al. [32], for a pre-trained weight matrix W0 ∈ Rd×k , the modified forward pass for a linear layer mapping input Pb to output h is defined as:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e107"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1619,
+    2058,
+    2346,
+    2151
+   ],
+   "reading_order": 9,
+   "text": null,
+   "latex": "h=W_{0}P_{b}+\\frac{\\alpha}{r}(B A)P_{b}",
+   "eq_number": "(4)",
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e108"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2170,
+    2346,
+    2356
+   ],
+   "reading_order": 10,
+   "text": "Here, W0 remains frozen (4-bit quantized), B is initialized to zeros, and A is initialized with a random Gaussian distribution, ensuring ∆W = 0 at the start of training, αr is a scaling factor that regulates the magnitude of the adapter's influence.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e109"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2369,
+    2346,
+    2555
+   ],
+   "reading_order": 11,
+   "text": "2) Target Module Selection: We froze the vision encoder parameters to preserve the model's pre-trained visual grounding capabilities. The QLoRA adapters were injected only into the LLM.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e110"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2568,
+    2346,
+    2804
+   ],
+   "reading_order": 12,
+   "text": "Standard implementations often target only the query (Q) and value (V ) projections but we applied adapters to all linear layers within the Transformer blocks. The specific target modules were the attention modules, feed-forward modules, and additional three projection specific to SwigLU.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e111"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1300,
+    2845,
+    1704,
+    2881
+   ],
+   "reading_order": 13,
+   "text": "D. Prompt Formulation",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e112"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2908,
+    2346,
+    2994
+   ],
+   "reading_order": 14,
+   "text": "To effectively ground the MLLM in the scientific context, we employ a structured, dynamic prompting strategy.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e113"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    277,
+    1168,
+    1177,
+    1203
+   ],
+   "reading_order": 1,
+   "text": "Fig. 3: Structure of the prompt used in RE-SciVQA.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e114"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1308,
+    1250,
+    1493
+   ],
+   "reading_order": 2,
+   "text": "The prompt is constructed by concatenating distinct semantic blocks as System Instructions, Visual Grounding, Retrieved Context, Task and Output Constraints, depending on the data available for each sample.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e115"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1508,
+    1250,
+    1892
+   ],
+   "reading_order": 3,
+   "text": "The prompt construction follows the template illustrated here: System Instruction: We explicitly define the model's role as a \"scientific visual question answering assistant\" to condition it for domain-specific reasoning. Crucially, we enforce a strict negative constraint (\"without showing your reasoning process\") to prevent the model from generating verbose Chainof-Thought (CoT) explanations, which simplifies parsing the final answer.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e116"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1904,
+    1250,
+    2240
+   ],
+   "reading_order": 4,
+   "text": "Adaptive Output Constraints: The tail of the prompt adapts to the question types. For multiple choice questions, we append the option set and enforce a single-token constraint (\"Answer with ONLY the letter\") to ensure valid evaluation against ground truth. For open-ended questions, we reinforce the \"direct answer only\" constraint to mitigate hallucinated conversational filler.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e117"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    610,
+    2282,
+    844,
+    2317
+   ],
+   "reading_order": 5,
+   "text": "IV. RESULTS",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e118"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    204,
+    2344,
+    406,
+    2380
+   ],
+   "reading_order": 6,
+   "text": "A. Datasets",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e119"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2435,
+    1250,
+    2520
+   ],
+   "reading_order": 7,
+   "text": "TABLE II: Train, validation and test split for the SciVQA dataset.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e120"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    497,
+    2556,
+    965,
+    2586
+   ],
+   "reading_order": 8,
+   "text": "Dataset Number of Samples",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e121"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    522,
+    2597,
+    592,
+    2625
+   ],
+   "reading_order": 9,
+   "text": "Train",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e122"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    775,
+    2597,
+    867,
+    2625
+   ],
+   "reading_order": 10,
+   "text": "15,100",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e123"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    489,
+    2634,
+    625,
+    2663
+   ],
+   "reading_order": 11,
+   "text": "Validation",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e124"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    784,
+    2634,
+    858,
+    2663
+   ],
+   "reading_order": 12,
+   "text": "1,680",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e125"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    530,
+    2671,
+    584,
+    2700
+   ],
+   "reading_order": 13,
+   "text": "Test",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e126"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    784,
+    2671,
+    858,
+    2700
+   ],
+   "reading_order": 14,
+   "text": "4,200",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e127"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    521,
+    2709,
+    593,
+    2739
+   ],
+   "reading_order": 15,
+   "text": "Total",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e128"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    775,
+    2709,
+    867,
+    2739
+   ],
+   "reading_order": 16,
+   "text": "20,980",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e129"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2809,
+    1250,
+    2994
+   ],
+   "reading_order": 17,
+   "text": "The SciVQA dataset [33] consists of scientific figures from arXiv and ACL. The dataset is split into 3 parts: train, test and validation. Each figure in the dataset is associated with 7 questions. The dataset contains seven different types",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e130"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    218,
+    2346,
+    304
+   ],
+   "reading_order": 18,
+   "text": "of questions both visual and non-visual. The description of dataset is shown in Table II.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e131"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1300,
+    351,
+    1751,
+    386
+   ],
+   "reading_order": 19,
+   "text": "B. Implementation Details",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e132"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    416,
+    2346,
+    651
+   ],
+   "reading_order": 20,
+   "text": "Due to resource constraint, we used a small model named Qwen3-VL-4B-Instruct. We choose the Docling [27] parser to parse scientific papers, These parsed blocks were then embedded using E5-Large-V2 model to create FAISS indexing [34] for the vector database.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e133"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    666,
+    2346,
+    901
+   ],
+   "reading_order": 21,
+   "text": "Moreover, we have finetuned Qwen 3 using QLoRa [29] with rank 32 along with alpha 64. The training was conducted with a learning rate of 2×10-5 with a cosine scheduler. The loss converged within a single epoch, and all these experiments were conducted in Google cloud.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e134"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1300,
+    947,
+    2106,
+    983
+   ],
+   "reading_order": 22,
+   "text": "C. Efficiency Analysis with varying Model Size",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e135"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1013,
+    2346,
+    1248
+   ],
+   "reading_order": 23,
+   "text": "To analyze efficiency with model size, we benchmark our method with various model sizes ranging from 140M to 14B as shown in Table III in SciVQA dataset. We use the ROUGE-1 F1 [17] and ROUGE-L F1 [17] score as our primary evaluation metrics to measure the ability for scientific reasoning.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e136"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1263,
+    2346,
+    1448
+   ],
+   "reading_order": 24,
+   "text": "To find the capabilities of existing compact models, we evaluated Matcha-ChartQA (282M) and UniChart (140M). As shown in Table III, we observe that RE-SciVQAsubstantially dominates these small models by a large margin.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e137"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1463,
+    2346,
+    1648
+   ],
+   "reading_order": 25,
+   "text": "ChartGemma 3B has similarly exhibited weak scientific reasoning, highlighting a substantial performance disparity (R1-F1 0.069) relative to RE-SciVQA, even though it is a 3B-parameter model.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e138"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1663,
+    2346,
+    1898
+   ],
+   "reading_order": 26,
+   "text": "Remarkably, RE-SciVQAachieves near-parity with the topperforming InternVL3 8B, trailing by a negligible margin of merely 0.13%. This performance is achieved despite our model having 50% fewer parameters and without the computationally expensive Chain-of-Thought (CoT) reasoning.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e139"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1912,
+    2346,
+    2247
+   ],
+   "reading_order": 27,
+   "text": "In the CoT included configurations, RE-SciVQAremains competitive despite not using explicit reasoning chains. It outperforms Qwen2.5-VL (7B) by 6.3%, Bespoke (7B) by 4.2%, and Phi-4 (5.4B) by 31.5%. Excluding CoT, the advantage of RE-SciVQAbecomes even more evident. It achieved accuracy gains of 1.7% over InternVL3, 16.7% over Qwen 2.5 VL, 13.3% over Bespoke, and 35.8% over Phi-4.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e140"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2262,
+    2346,
+    2546
+   ],
+   "reading_order": 28,
+   "text": "We also compared RE-SciVQAwith a model Bhat et al. [20] employed, a configuration closely aligned to our approach but with approximately 3.5 times more parameters. Despite this substantial increase in model capacity, the performance of RE-SciVQAis trailed by only 7.4%, highlighting its strong efficiency.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e141"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1300,
+    2593,
+    1620,
+    2629
+   ],
+   "reading_order": 29,
+   "text": "D. Result Analysis",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e142"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2659,
+    2346,
+    2794
+   ],
+   "reading_order": 30,
+   "text": "Table IV compares the zero-shot performance of the Qwen3 4B model against our proposed architecture, RE-SciVQA, which is fine-tuned using QLoRA with RAG context.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e143"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2809,
+    2346,
+    2994
+   ],
+   "reading_order": 31,
+   "text": "For the zero-shot setup, we evaluate the model using image captions, achieving an R1-F1 score of 0.660. To test whether contextual sufficiency would improve performance, we use the RAG context, which eventually degrades performance by",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e144"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    204,
+    203,
+    2346,
+    289
+   ],
+   "reading_order": 1,
+   "text": "TABLE III: Performance comparison of RE-SciVQAvs other models with various sizes, comprising with and without Chainof-Thought (CoT) on SciVQA dataset.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e145"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    677,
+    326,
+    784,
+    361
+   ],
+   "reading_order": 2,
+   "text": "Model",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e146"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1441,
+    326,
+    1886,
+    361
+   ],
+   "reading_order": 3,
+   "text": "Size R-1 F1 R-L F1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e147"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    677,
+    373,
+    875,
+    407
+   ],
+   "reading_order": 4,
+   "text": "RE-SciVQA",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e148"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1452,
+    372,
+    1685,
+    407
+   ],
+   "reading_order": 5,
+   "text": "4B 0.739",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e149"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1780,
+    372,
+    1868,
+    407
+   ],
+   "reading_order": 6,
+   "text": "0.738",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e150"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    677,
+    417,
+    888,
+    451
+   ],
+   "reading_order": 7,
+   "text": "ChartGemma",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e151"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1452,
+    417,
+    1685,
+    451
+   ],
+   "reading_order": 8,
+   "text": "3B 0.069",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e152"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1780,
+    417,
+    1868,
+    451
+   ],
+   "reading_order": 9,
+   "text": "0.066",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e153"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    677,
+    461,
+    931,
+    495
+   ],
+   "reading_order": 10,
+   "text": "Matcha-Chartqa",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e154"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1428,
+    461,
+    1685,
+    495
+   ],
+   "reading_order": 11,
+   "text": "282M 0.063",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e155"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1780,
+    461,
+    1868,
+    495
+   ],
+   "reading_order": 12,
+   "text": "0.063",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e156"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    677,
+    505,
+    823,
+    539
+   ],
+   "reading_order": 13,
+   "text": "UniChart",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e157"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1428,
+    505,
+    1685,
+    539
+   ],
+   "reading_order": 14,
+   "text": "140M 0.147",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e158"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1780,
+    505,
+    1868,
+    539
+   ],
+   "reading_order": 15,
+   "text": "0.147",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e159"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1022,
+    549,
+    1542,
+    585
+   ],
+   "reading_order": 16,
+   "text": "With Chain of Thought (CoT)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e160"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    677,
+    597,
+    921,
+    630
+   ],
+   "reading_order": 17,
+   "text": "InternVL3 [22]",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e161"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1452,
+    597,
+    1685,
+    630
+   ],
+   "reading_order": 18,
+   "text": "8B 0.740",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e162"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1780,
+    597,
+    1868,
+    630
+   ],
+   "reading_order": 19,
+   "text": "0.740",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e163"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    677,
+    641,
+    963,
+    674
+   ],
+   "reading_order": 20,
+   "text": "Qwen2.5-VL [22]",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e164"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1452,
+    641,
+    1685,
+    674
+   ],
+   "reading_order": 21,
+   "text": "7B 0.695",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e165"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1780,
+    641,
+    1868,
+    674
+   ],
+   "reading_order": 22,
+   "text": "0.694",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e166"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    677,
+    685,
+    890,
+    718
+   ],
+   "reading_order": 23,
+   "text": "Bespoke [22]",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e167"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1452,
+    685,
+    1685,
+    718
+   ],
+   "reading_order": 24,
+   "text": "7B 0.709",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e168"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1780,
+    685,
+    1868,
+    718
+   ],
+   "reading_order": 25,
+   "text": "0.708",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e169"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    677,
+    729,
+    841,
+    762
+   ],
+   "reading_order": 26,
+   "text": "Phi-4 [22]",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e170"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1437,
+    729,
+    1685,
+    762
+   ],
+   "reading_order": 27,
+   "text": "5.4B 0.562",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e171"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1780,
+    729,
+    1868,
+    762
+   ],
+   "reading_order": 28,
+   "text": "0.561",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e172"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    995,
+    773,
+    1569,
+    808
+   ],
+   "reading_order": 29,
+   "text": "Without Chain of Thought (CoT)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e173"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    677,
+    820,
+    921,
+    854
+   ],
+   "reading_order": 30,
+   "text": "InternVL3 [22]",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e174"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1452,
+    820,
+    1685,
+    854
+   ],
+   "reading_order": 31,
+   "text": "8B 0.727",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e175"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1780,
+    820,
+    1868,
+    854
+   ],
+   "reading_order": 32,
+   "text": "0.727",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e176"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    677,
+    864,
+    963,
+    898
+   ],
+   "reading_order": 33,
+   "text": "Qwen2.5-VL [22]",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e177"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1452,
+    864,
+    1685,
+    898
+   ],
+   "reading_order": 34,
+   "text": "7B 0.633",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e178"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1780,
+    864,
+    1868,
+    898
+   ],
+   "reading_order": 35,
+   "text": "0.633",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e179"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    677,
+    908,
+    890,
+    942
+   ],
+   "reading_order": 36,
+   "text": "Bespoke [22]",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e180"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1452,
+    908,
+    1685,
+    942
+   ],
+   "reading_order": 37,
+   "text": "7B 0.652",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e181"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1780,
+    908,
+    1868,
+    942
+   ],
+   "reading_order": 38,
+   "text": "0.651",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e182"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    677,
+    952,
+    841,
+    986
+   ],
+   "reading_order": 39,
+   "text": "Phi-4 [22]",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e183"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1437,
+    952,
+    1685,
+    986
+   ],
+   "reading_order": 40,
+   "text": "5.4B 0.544",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e184"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1780,
+    952,
+    1868,
+    986
+   ],
+   "reading_order": 41,
+   "text": "0.543",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e185"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1172,
+    997,
+    1392,
+    1032
+   ],
+   "reading_order": 42,
+   "text": "Large Model",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e186"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    677,
+    1042,
+    1685,
+    1078
+   ],
+   "reading_order": 43,
+   "text": "InternVL3 LORA Fine-tuned + RAG [20] 14B 0.798",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e187"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1780,
+    1042,
+    1868,
+    1078
+   ],
+   "reading_order": 44,
+   "text": "0.798",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e188"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1186,
+    1250,
+    1272
+   ],
+   "reading_order": 45,
+   "text": "11.7%. Here the base model treats the RAG context as a distraction, leading to increased hallucinations.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e189"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1292,
+    1250,
+    1576
+   ],
+   "reading_order": 46,
+   "text": "We infer RE-SciVQAwithout RAG to find out the RAG context's effect on the fine-tuned model. RE-SciVQA(without RAG) results in a notable improvement of 10.9% over the baseline, raising the score of R1-F1 to 0.732. Moreover, we achieve peak performance in RE-SciVQA(with RAG) improving 12% over the baseline with a score of R1-F1 0.739.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e190"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1596,
+    1250,
+    2279
+   ],
+   "reading_order": 47,
+   "text": "The introduction of the RAG context to the model with zeroshot configuration results in an overall performance decrease of approximately 12% in the R1-F1 metric. As evidenced in Table IV, the most significant degradation occurs within the unanswerable question type. The R1-F1 score drops by 86% and RL-F1 by 88%. This substantial decrease in performance can be attributed to contextual noise [35] or distraction effect [36], where the model attempts to derive an answer from irrelevant RAG Context rather than correctly identifying the question as unanswerable. For closed-ended finite (binary nonvisual), for both R1 and RL score 0.761, with and without RAG context, implies that the RAG context does not have any significance for binary answers. We observe some minor change in other question type.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e191"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2299,
+    1250,
+    2634
+   ],
+   "reading_order": 48,
+   "text": "RE-SciVQAachieves R1-F1 score improvement over our baseline in closed-ended infinite (visual) by 10.9%, closedended infinite (non-visual) by 3.2%, closed-ended finite (binary visual) by 4.8%, closed-ended finite (binary non-visual) by 7.9%, closed-ended finite (non-binary visual) by 8.4%, closed-ended finite (non-binary non-visual by 18.3% and unanswerable by 38.4%.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e192"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2654,
+    1250,
+    2938
+   ],
+   "reading_order": 49,
+   "text": "We further observe R1-F1 improvement of RE-SciVQAwith RAG over RE-SciVQAwithout RAG in closed-ended infinite (visual) by 4.4%, closed-ended infinite (non-visual) by 0.59%, closed-ended finite (binary visual) by 4.5%, closed-ended finite (binary non-visual) by 3.5%, closed-ended finite (nonbinary visual) by 1.2%.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e193"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    246,
+    2958,
+    1250,
+    2994
+   ],
+   "reading_order": 50,
+   "text": "But in closed-ended finite (non-binary non-visual) and",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e194"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1186,
+    2346,
+    1322
+   ],
+   "reading_order": 51,
+   "text": "unanswerable type question without RAG context RE- SciVQAwithout RAG achieves 6.1% and 0.7% improvement respectively over RE-SciVQAwith RAG.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e195"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1336,
+    2346,
+    1720
+   ],
+   "reading_order": 52,
+   "text": "In RE-SciVQAwith RAG, a slight drop in unanswerable questions proves that even a trained model try to answer from the RAG context in the absence of an answer. In conclusion, the RAG context can hinder the performance of a base model due to increased hallucinations. Conversely, the RESciVQAapproach demonstrates that fine-tuning by integrating RAG context can enhance performance by leveraging the context and distinguishing noise.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e196"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1300,
+    1760,
+    1763,
+    1796
+   ],
+   "reading_order": 53,
+   "text": "E. Qualitative Comparison",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e197"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1823,
+    2346,
+    1909
+   ],
+   "reading_order": 54,
+   "text": "We demonstrate the quality of response generation by RESciVQAin Figure 4.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e198"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1923,
+    2346,
+    2357
+   ],
+   "reading_order": 55,
+   "text": "The first example shows the comparison between RESciVQAand ChartGemma, as demonstrated by correctly estimating the red line's value at x=60 (0.62), whereas the baseline model ChartGemma returned an incorrect value of 0.65. In contrast, in the second example, while other baselines succeed in identifying the sections, e.g., identifying the red section as the highest percentage, they often struggle with output format, providing numerical values (like 4.1 or 5.0) instead of the correct categorical options (A, B, C, D).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e199"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2371,
+    2346,
+    2556
+   ],
+   "reading_order": 56,
+   "text": "We observe an improvement of 11.9% in exact match and 29.5% in fuzzy match for our approach compared to baseline RAG, resulting in a total of 14.3% improvement. This indicates that our mechanism helps preserve the correct answer spans.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e200"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1633,
+    2597,
+    2013,
+    2632
+   ],
+   "reading_order": 57,
+   "text": "V. ABLATION STUDY",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e201"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2659,
+    2346,
+    2994
+   ],
+   "reading_order": 58,
+   "text": "To assess how effective our retrieval mechanism is, we compare the ground truth answers with the retrieved context blocks. Table V, represents the presence of the answer in contexts, providing a comparison between baseline RAG and our proposed RAG architecture consisting of heuristic re- ranking and query expansion. We use exact match and fuzzy match count to measure context relevance. The exact match",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e202"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2609,
+    1250,
+    2794
+   ],
+   "reading_order": 1,
+   "text": "measures the appearance of ground truth answers in a complete phrase with word boundaries within the RAG context, and if answer tokens appear ≥70% somewhere in the contexts we call it fuzzy match.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e203"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    204,
+    203,
+    2346,
+    289
+   ],
+   "reading_order": 2,
+   "text": "TABLE IV: RE-SciVQAvs. Qwen-3 4B Zero-Shot performace comparison across different question types using R1-F1 and RL-F1 Metrics.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e204"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    252,
+    327,
+    492,
+    361
+   ],
+   "reading_order": 3,
+   "text": "Question Type",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e205"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1031,
+    327,
+    1592,
+    361
+   ],
+   "reading_order": 4,
+   "text": "Qwen-3 4B (Zero-Shot + caption)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e206"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1901,
+    327,
+    2100,
+    361
+   ],
+   "reading_order": 5,
+   "text": "RE-SciVQA",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e207"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1072,
+    397,
+    1207,
+    432
+   ],
+   "reading_order": 6,
+   "text": "Baseline",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e208"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1399,
+    397,
+    1568,
+    432
+   ],
+   "reading_order": 7,
+   "text": "with RAG",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e209"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1717,
+    397,
+    1939,
+    432
+   ],
+   "reading_order": 8,
+   "text": "without RAG",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e210"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2088,
+    397,
+    2257,
+    432
+   ],
+   "reading_order": 9,
+   "text": "with RAG",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e211"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1001,
+    468,
+    2311,
+    503
+   ],
+   "reading_order": 10,
+   "text": "R1-F1 RL-F1 R1-F1 RL-F1 R1-F1 RL-F1 R1-F1 RL-F1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e212"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    252,
+    516,
+    713,
+    548
+   ],
+   "reading_order": 11,
+   "text": "Closed-ended infinite (visual)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e213"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1009,
+    516,
+    1095,
+    548
+   ],
+   "reading_order": 12,
+   "text": "0.488",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e214"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1181,
+    516,
+    1267,
+    548
+   ],
+   "reading_order": 13,
+   "text": "0.488",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e215"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1353,
+    516,
+    1439,
+    548
+   ],
+   "reading_order": 14,
+   "text": "0.497",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e216"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1526,
+    516,
+    1611,
+    548
+   ],
+   "reading_order": 15,
+   "text": "0.496",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e217"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1698,
+    516,
+    1783,
+    548
+   ],
+   "reading_order": 16,
+   "text": "0.518",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e218"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1870,
+    516,
+    1956,
+    548
+   ],
+   "reading_order": 17,
+   "text": "0.517",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e219"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2042,
+    516,
+    2128,
+    548
+   ],
+   "reading_order": 18,
+   "text": "0.541",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e220"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2214,
+    516,
+    2300,
+    548
+   ],
+   "reading_order": 19,
+   "text": "0.541",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e221"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    252,
+    559,
+    783,
+    592
+   ],
+   "reading_order": 20,
+   "text": "Closed-ended infinite (non-visual)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e222"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1009,
+    559,
+    1095,
+    592
+   ],
+   "reading_order": 21,
+   "text": "0.655",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e223"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1181,
+    559,
+    1267,
+    592
+   ],
+   "reading_order": 22,
+   "text": "0.653",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e224"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1353,
+    559,
+    1439,
+    592
+   ],
+   "reading_order": 23,
+   "text": "0.647",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e225"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1526,
+    559,
+    1611,
+    592
+   ],
+   "reading_order": 24,
+   "text": "0.643",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e226"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1698,
+    559,
+    1783,
+    592
+   ],
+   "reading_order": 25,
+   "text": "0.672",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e227"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1870,
+    559,
+    1956,
+    592
+   ],
+   "reading_order": 26,
+   "text": "0.669",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e228"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2042,
+    559,
+    2128,
+    592
+   ],
+   "reading_order": 27,
+   "text": "0.676",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e229"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2214,
+    559,
+    2300,
+    592
+   ],
+   "reading_order": 28,
+   "text": "0.673",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e230"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    252,
+    603,
+    794,
+    635
+   ],
+   "reading_order": 29,
+   "text": "Closed-ended finite (binary visual)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e231"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1009,
+    603,
+    1095,
+    635
+   ],
+   "reading_order": 30,
+   "text": "0.735",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e232"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1181,
+    603,
+    1267,
+    635
+   ],
+   "reading_order": 31,
+   "text": "0.735",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e233"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1353,
+    603,
+    1439,
+    635
+   ],
+   "reading_order": 32,
+   "text": "0.736",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e234"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1526,
+    603,
+    1611,
+    635
+   ],
+   "reading_order": 33,
+   "text": "0.736",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e235"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1698,
+    603,
+    1783,
+    635
+   ],
+   "reading_order": 34,
+   "text": "0.738",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e236"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1870,
+    603,
+    1956,
+    635
+   ],
+   "reading_order": 35,
+   "text": "0.738",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e237"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2042,
+    603,
+    2128,
+    635
+   ],
+   "reading_order": 36,
+   "text": "0.771",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e238"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2214,
+    603,
+    2300,
+    635
+   ],
+   "reading_order": 37,
+   "text": "0.771",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e239"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    252,
+    646,
+    864,
+    679
+   ],
+   "reading_order": 38,
+   "text": "Closed-ended finite (binary non-visual)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e240"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1009,
+    646,
+    1095,
+    679
+   ],
+   "reading_order": 39,
+   "text": "0.761",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e241"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1181,
+    646,
+    1267,
+    679
+   ],
+   "reading_order": 40,
+   "text": "0.761",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e242"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1353,
+    646,
+    1439,
+    679
+   ],
+   "reading_order": 41,
+   "text": "0.761",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e243"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1526,
+    646,
+    1611,
+    679
+   ],
+   "reading_order": 42,
+   "text": "0.761",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e244"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1698,
+    646,
+    1783,
+    679
+   ],
+   "reading_order": 43,
+   "text": "0.793",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e245"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1870,
+    646,
+    1956,
+    679
+   ],
+   "reading_order": 44,
+   "text": "0.793",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e246"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2042,
+    646,
+    2128,
+    679
+   ],
+   "reading_order": 45,
+   "text": "0.821",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e247"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2214,
+    646,
+    2300,
+    679
+   ],
+   "reading_order": 46,
+   "text": "0.821",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e248"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    252,
+    690,
+    864,
+    722
+   ],
+   "reading_order": 47,
+   "text": "Closed-ended finite (non-binary visual)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e249"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1009,
+    690,
+    1095,
+    722
+   ],
+   "reading_order": 48,
+   "text": "0.679",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e250"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1181,
+    690,
+    1267,
+    722
+   ],
+   "reading_order": 49,
+   "text": "0.679",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e251"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1353,
+    690,
+    1439,
+    722
+   ],
+   "reading_order": 50,
+   "text": "0.676",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e252"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1526,
+    690,
+    1611,
+    722
+   ],
+   "reading_order": 51,
+   "text": "0.676",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e253"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1698,
+    690,
+    1783,
+    722
+   ],
+   "reading_order": 52,
+   "text": "0.727",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e254"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1870,
+    690,
+    1956,
+    722
+   ],
+   "reading_order": 53,
+   "text": "0.727",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e255"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2042,
+    690,
+    2128,
+    722
+   ],
+   "reading_order": 54,
+   "text": "0.736",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e256"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2214,
+    690,
+    2300,
+    722
+   ],
+   "reading_order": 55,
+   "text": "0.736",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e257"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    252,
+    733,
+    1095,
+    766
+   ],
+   "reading_order": 56,
+   "text": "Closed-ended finite (non-binary non-visual) 0.644",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e258"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1181,
+    733,
+    1267,
+    766
+   ],
+   "reading_order": 57,
+   "text": "0.644",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e259"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1353,
+    733,
+    1439,
+    766
+   ],
+   "reading_order": 58,
+   "text": "0.669",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e260"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1526,
+    733,
+    1611,
+    766
+   ],
+   "reading_order": 59,
+   "text": "0.669",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e261"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1698,
+    733,
+    1783,
+    766
+   ],
+   "reading_order": 60,
+   "text": "0.762",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e262"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1870,
+    733,
+    1956,
+    766
+   ],
+   "reading_order": 61,
+   "text": "0.762",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e263"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2042,
+    733,
+    2128,
+    766
+   ],
+   "reading_order": 62,
+   "text": "0.718",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e264"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2214,
+    733,
+    2300,
+    766
+   ],
+   "reading_order": 63,
+   "text": "0.718",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e265"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    252,
+    777,
+    470,
+    809
+   ],
+   "reading_order": 64,
+   "text": "Unanswerable",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e266"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1009,
+    777,
+    1095,
+    809
+   ],
+   "reading_order": 65,
+   "text": "0.661",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e267"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1181,
+    777,
+    1267,
+    809
+   ],
+   "reading_order": 66,
+   "text": "0.658",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e268"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1353,
+    777,
+    1439,
+    809
+   ],
+   "reading_order": 67,
+   "text": "0.093",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e269"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1526,
+    777,
+    1611,
+    809
+   ],
+   "reading_order": 68,
+   "text": "0.079",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e270"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1698,
+    777,
+    1783,
+    809
+   ],
+   "reading_order": 69,
+   "text": "0.915",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e271"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1870,
+    777,
+    1956,
+    809
+   ],
+   "reading_order": 70,
+   "text": "0.915",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e272"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2042,
+    777,
+    2128,
+    809
+   ],
+   "reading_order": 71,
+   "text": "0.908",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e273"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2214,
+    777,
+    2300,
+    809
+   ],
+   "reading_order": 72,
+   "text": "0.908",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e274"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    252,
+    821,
+    375,
+    855
+   ],
+   "reading_order": 73,
+   "text": "Overall",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e275"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1009,
+    821,
+    1095,
+    855
+   ],
+   "reading_order": 74,
+   "text": "0.660",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e276"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1181,
+    821,
+    1267,
+    855
+   ],
+   "reading_order": 75,
+   "text": "0.660",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e277"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1353,
+    821,
+    1439,
+    855
+   ],
+   "reading_order": 76,
+   "text": "0.583",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e278"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1526,
+    821,
+    1611,
+    855
+   ],
+   "reading_order": 77,
+   "text": "0.580",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e279"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1698,
+    821,
+    1783,
+    855
+   ],
+   "reading_order": 78,
+   "text": "0.732",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e280"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1870,
+    821,
+    1956,
+    855
+   ],
+   "reading_order": 79,
+   "text": "0.732",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e281"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2042,
+    821,
+    2128,
+    855
+   ],
+   "reading_order": 80,
+   "text": "0.739",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e282"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2214,
+    821,
+    2300,
+    855
+   ],
+   "reading_order": 81,
+   "text": "0.738",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e283"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    204,
+    2417,
+    1250,
+    2502
+   ],
+   "reading_order": 82,
+   "text": "Fig. 4: Qualitative comparison of RE-SciVQAwith other baselines.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e284"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2809,
+    1250,
+    2994
+   ],
+   "reading_order": 83,
+   "text": "Our primary focus was addressing the model’s initial strug- gle with Closed-ended infinite (visual) questions, where purely chart understanding models typically fail. We conduct an abla- tion study analyzing the impact of synthetic captions generated",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e285"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1590,
+    2346,
+    1925
+   ],
+   "reading_order": 84,
+   "text": "by ChartGemma vs. plot digitization using DePlot with RE- SciVQA. We speculate from Table III that the model’s inability to identify visual information in complex scientific charts is the cause of this failure. This is similar to research by Liu et al. [37] and Masry et al. [9], who observe that generalized chart models frequently fail to achieve the precision required for domain-specific scientific figures.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e286"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1300,
+    948,
+    2346,
+    1182
+   ],
+   "reading_order": 85,
+   "text": "TABLE V: Comparison of retrieval quality between baseline RAG vs our proposed retrieval mechanism with heuristic scoring along with query expansion. Answer presence measures the frequency of the ground truth answer string appearing within the retrieved context.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e287"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1457,
+    1232,
+    1553,
+    1262
+   ],
+   "reading_order": 86,
+   "text": "Metric",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e288"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1684,
+    1232,
+    2189,
+    1262
+   ],
+   "reading_order": 87,
+   "text": "Baseline RAG Heuristic Scoring",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e289"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1457,
+    1292,
+    1853,
+    1321
+   ],
+   "reading_order": 88,
+   "text": "Answer Presence in Contexts",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e290"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1457,
+    1330,
+    1629,
+    1359
+   ],
+   "reading_order": 89,
+   "text": "Exact Match",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e291"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1743,
+    1330,
+    1828,
+    1359
+   ],
+   "reading_order": 90,
+   "text": "27.8%",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e292"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2020,
+    1330,
+    2106,
+    1359
+   ],
+   "reading_order": 91,
+   "text": "31.1%",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e293"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1457,
+    1367,
+    1635,
+    1396
+   ],
+   "reading_order": 92,
+   "text": "Fuzzy Match",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e294"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1751,
+    1367,
+    1820,
+    1396
+   ],
+   "reading_order": 93,
+   "text": "4.4%",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e295"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2028,
+    1367,
+    2097,
+    1396
+   ],
+   "reading_order": 94,
+   "text": "5.7%",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e296"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1457,
+    1425,
+    1633,
+    1455
+   ],
+   "reading_order": 95,
+   "text": "Total Found",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e297"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1734,
+    1425,
+    1825,
+    1455
+   ],
+   "reading_order": 96,
+   "text": "32.2%",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e298"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2023,
+    1425,
+    2115,
+    1455
+   ],
+   "reading_order": 97,
+   "text": "36.8%",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e299"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1947,
+    2346,
+    2431
+   ],
+   "reading_order": 98,
+   "text": "We also evaluate RE-SciVQAwith ChartGemma generated captions and plot digitization using DePlot in Table VI. RESciVQAwith the ChartGemma configuration yields an R1-F1 and RL-F1 score of 0.719, representing a 2.7% performance degradation relative to the RE-SciVQA. We choose this approach to provide visual grounding for infinite visual questions through synthetic captions, but the accuracy of closed-ended infinite (visual) drops by 23.1%. This demonstrates that captions through ChartGemma are not effective to provide the visual grounding required for scientific reasoning.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e300"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2452,
+    2346,
+    2787
+   ],
+   "reading_order": 99,
+   "text": "Inferring RE-SciVQAwith plot digitization using DePlot achieves an accuracy R1-F1 of 0.730 and RL-F1 of 0.729. Comparing this approach with the former ChartGemma setup, we observe an improvement of 18.5% in the Closed-ended infinite (visual) question. From this we can conclude that plot digitization provides better visual grounding through precise number extraction.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e301"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2809,
+    2346,
+    2994
+   ],
+   "reading_order": 100,
+   "text": "Interestingly RE-SciVQA(RAG) with the ChartGemma con- text configuration achieves the highest score on Unanswerable questions (0.939). So we can conclude that ChartGemma’s abstract captions are less specific than DePlot’s data tables,",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e302"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    929,
+    1250,
+    1015
+   ],
+   "reading_order": 1,
+   "text": "making the model more conservative and less likely to force an answer from the text.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e303"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    204,
+    203,
+    2346,
+    289
+   ],
+   "reading_order": 2,
+   "text": "TABLE VI: Performance comparison of RE-SciVQA utilizing generated captions (ChartGemma) versus plot digitization (DePlot).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e304"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    389,
+    338,
+    593,
+    368
+   ],
+   "reading_order": 3,
+   "text": "Question Type",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e305"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1051,
+    338,
+    1316,
+    368
+   ],
+   "reading_order": 4,
+   "text": "ChartGemma with",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e306"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1697,
+    338,
+    1864,
+    368
+   ],
+   "reading_order": 5,
+   "text": "DePlot with",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e307"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1017,
+    395,
+    2161,
+    424
+   ],
+   "reading_order": 6,
+   "text": "RE-SciVQA(with RAG) RE-SciVQA(with RAG) RE-SciVQA(without RAG)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e308"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1017,
+    452,
+    1103,
+    481
+   ],
+   "reading_order": 7,
+   "text": "R1-F1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e309"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1205,
+    452,
+    1297,
+    481
+   ],
+   "reading_order": 8,
+   "text": "RL-F1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e310"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1399,
+    452,
+    1486,
+    481
+   ],
+   "reading_order": 9,
+   "text": "R1-F1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e311"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1588,
+    452,
+    1680,
+    481
+   ],
+   "reading_order": 10,
+   "text": "RL-F1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e312"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1782,
+    452,
+    1868,
+    481
+   ],
+   "reading_order": 11,
+   "text": "R1-F1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e313"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1993,
+    452,
+    2085,
+    481
+   ],
+   "reading_order": 12,
+   "text": "RL-F1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e314"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    389,
+    511,
+    780,
+    539
+   ],
+   "reading_order": 13,
+   "text": "Closed-ended infinite (visual)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e315"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1023,
+    511,
+    1096,
+    539
+   ],
+   "reading_order": 14,
+   "text": "0.416",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e316"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1215,
+    511,
+    1287,
+    539
+   ],
+   "reading_order": 15,
+   "text": "0.416",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e317"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1406,
+    511,
+    1479,
+    539
+   ],
+   "reading_order": 16,
+   "text": "0.493",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e318"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1597,
+    511,
+    1670,
+    539
+   ],
+   "reading_order": 17,
+   "text": "0.493",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e319"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1789,
+    511,
+    1862,
+    539
+   ],
+   "reading_order": 18,
+   "text": "0.486",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e320"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2003,
+    511,
+    2075,
+    539
+   ],
+   "reading_order": 19,
+   "text": "0.486",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e321"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    389,
+    547,
+    840,
+    575
+   ],
+   "reading_order": 20,
+   "text": "Closed-ended infinite (non-visual)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e322"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1023,
+    547,
+    1096,
+    575
+   ],
+   "reading_order": 21,
+   "text": "0.662",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e323"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1215,
+    547,
+    1287,
+    575
+   ],
+   "reading_order": 22,
+   "text": "0.659",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e324"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1406,
+    547,
+    1479,
+    575
+   ],
+   "reading_order": 23,
+   "text": "0.654",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e325"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1597,
+    547,
+    1670,
+    575
+   ],
+   "reading_order": 24,
+   "text": "0.650",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e326"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1789,
+    547,
+    1862,
+    575
+   ],
+   "reading_order": 25,
+   "text": "0.663",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e327"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2003,
+    547,
+    2075,
+    575
+   ],
+   "reading_order": 26,
+   "text": "0.661",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e328"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    389,
+    584,
+    849,
+    611
+   ],
+   "reading_order": 27,
+   "text": "Closed-ended finite (binary visual)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e329"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1023,
+    584,
+    1096,
+    611
+   ],
+   "reading_order": 28,
+   "text": "0.745",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e330"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1215,
+    584,
+    1287,
+    611
+   ],
+   "reading_order": 29,
+   "text": "0.745",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e331"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1406,
+    584,
+    1479,
+    611
+   ],
+   "reading_order": 30,
+   "text": "0.736",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e332"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1597,
+    584,
+    1670,
+    611
+   ],
+   "reading_order": 31,
+   "text": "0.736",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e333"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1789,
+    584,
+    1862,
+    611
+   ],
+   "reading_order": 32,
+   "text": "0.746",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e334"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2003,
+    584,
+    2075,
+    611
+   ],
+   "reading_order": 33,
+   "text": "0.746",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e335"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    389,
+    620,
+    909,
+    648
+   ],
+   "reading_order": 34,
+   "text": "Closed-ended finite (binary non-visual)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e336"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1023,
+    620,
+    1096,
+    648
+   ],
+   "reading_order": 35,
+   "text": "0.788",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e337"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1215,
+    620,
+    1287,
+    648
+   ],
+   "reading_order": 36,
+   "text": "0.788",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e338"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1406,
+    620,
+    1479,
+    648
+   ],
+   "reading_order": 37,
+   "text": "0.806",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e339"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1597,
+    620,
+    1670,
+    648
+   ],
+   "reading_order": 38,
+   "text": "0.806",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e340"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1789,
+    620,
+    1862,
+    648
+   ],
+   "reading_order": 39,
+   "text": "0.811",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e341"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2003,
+    620,
+    2075,
+    648
+   ],
+   "reading_order": 40,
+   "text": "0.811",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e342"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    389,
+    656,
+    909,
+    684
+   ],
+   "reading_order": 41,
+   "text": "Closed-ended finite (non-binary visual)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e343"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1023,
+    656,
+    1096,
+    684
+   ],
+   "reading_order": 42,
+   "text": "0.734",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e344"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1215,
+    656,
+    1287,
+    684
+   ],
+   "reading_order": 43,
+   "text": "0.734",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e345"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1406,
+    656,
+    1479,
+    684
+   ],
+   "reading_order": 44,
+   "text": "0.735",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e346"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1597,
+    656,
+    1670,
+    684
+   ],
+   "reading_order": 45,
+   "text": "0.735",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e347"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1789,
+    656,
+    1862,
+    684
+   ],
+   "reading_order": 46,
+   "text": "0.744",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e348"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2003,
+    656,
+    2075,
+    684
+   ],
+   "reading_order": 47,
+   "text": "0.744",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e349"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    389,
+    693,
+    1096,
+    721
+   ],
+   "reading_order": 48,
+   "text": "Closed-ended finite (non-binary non-visual) 0.751",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e350"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1215,
+    693,
+    1287,
+    721
+   ],
+   "reading_order": 49,
+   "text": "0.751",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e351"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1406,
+    693,
+    1479,
+    721
+   ],
+   "reading_order": 50,
+   "text": "0.762",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e352"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1597,
+    693,
+    1670,
+    721
+   ],
+   "reading_order": 51,
+   "text": "0.762",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e353"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1789,
+    693,
+    1862,
+    721
+   ],
+   "reading_order": 52,
+   "text": "0.757",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e354"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2003,
+    693,
+    2075,
+    721
+   ],
+   "reading_order": 53,
+   "text": "0.757",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e355"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    389,
+    729,
+    574,
+    757
+   ],
+   "reading_order": 54,
+   "text": "Unanswerable",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e356"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1023,
+    729,
+    1096,
+    757
+   ],
+   "reading_order": 55,
+   "text": "0.939",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e357"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1215,
+    729,
+    1287,
+    757
+   ],
+   "reading_order": 56,
+   "text": "0.939",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e358"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1406,
+    729,
+    1479,
+    757
+   ],
+   "reading_order": 57,
+   "text": "0.909",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e359"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1597,
+    729,
+    1670,
+    757
+   ],
+   "reading_order": 58,
+   "text": "0.909",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e360"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1789,
+    729,
+    1862,
+    757
+   ],
+   "reading_order": 59,
+   "text": "0.900",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e361"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2003,
+    729,
+    2075,
+    757
+   ],
+   "reading_order": 60,
+   "text": "0.900",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e362"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    389,
+    786,
+    493,
+    815
+   ],
+   "reading_order": 61,
+   "text": "Overall",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e363"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1023,
+    786,
+    1096,
+    815
+   ],
+   "reading_order": 62,
+   "text": "0.719",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e364"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1215,
+    786,
+    1287,
+    815
+   ],
+   "reading_order": 63,
+   "text": "0.719",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e365"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1406,
+    786,
+    1479,
+    815
+   ],
+   "reading_order": 64,
+   "text": "0.728",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e366"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1597,
+    786,
+    1670,
+    815
+   ],
+   "reading_order": 65,
+   "text": "0.727",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e367"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1789,
+    786,
+    1862,
+    815
+   ],
+   "reading_order": 66,
+   "text": "0.730",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e368"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2003,
+    786,
+    2075,
+    815
+   ],
+   "reading_order": 67,
+   "text": "0.729",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e369"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    567,
+    1054,
+    887,
+    1090
+   ],
+   "reading_order": 68,
+   "text": "VI. CONCLUSION",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e370"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1117,
+    1250,
+    1700
+   ],
+   "reading_order": 69,
+   "text": "We present a resource-efficient architecture that enhances scientific reasoning through context-aware retrieval. Moreover, we address limitations of current state-of-the-art chartunderstanding models in the scientific domain. Our results show that MLLMs struggle to answer closed-ended infinite visual questions that require precise visual grounding. To mitigate this limitation, our ablation study demonstrates that synthetic captions generated by chart-understanding models further reduce accuracy on visual questions, whereas plot digitization with DePlot improves accuracy. In future work, we will explore open-ended scientific visual question answering by integrating context-aware RAG with attention mechanisms.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e371"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    611,
+    1739,
+    843,
+    1775
+   ],
+   "reading_order": 70,
+   "text": "REFERENCES",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e372"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    221,
+    1805,
+    1250,
+    1946
+   ],
+   "reading_order": 71,
+   "text": "C. Sima, K. Renz, K. Chitta, L. Chen, H. Zhang, C. Xie, J. Beißwenger, P. Luo, A. Geiger, and H. Li, \"Drivelm: Driving with graph visual question answering,\" in European conference on computer vision. Springer, 2024, pp. 256-274.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e373"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    221,
+    1955,
+    1250,
+    2095
+   ],
+   "reading_order": 72,
+   "text": "M. F. Ishmam, M. S. H. Shovon, M. F. Mridha, and N. Dey, \"From image to language: A critical analysis of visual question answering (vqa) approaches, challenges, and opportunities,\" Information Fusion, vol. 106, p. 102270, 2024.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e374"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    221,
+    2104,
+    1250,
+    2245
+   ],
+   "reading_order": 73,
+   "text": "R. Tanaka, K. Nishida, K. Nishida, T. Hasegawa, I. Saito, and K. Saito, \"Slidevqa: A dataset for document visual question answering on multiple images,\" in Proceedings of the AAAI Conference on Artificial Intelligence, vol. 37, no. 11, 2023, pp. 13636-13645.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e375"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    221,
+    2254,
+    1250,
+    2357
+   ],
+   "reading_order": 74,
+   "text": "S. Antol, A. Agrawal, J. Lu, M. Mitchell, D. Batra, C. L. Zitnick, and D. Parikh, \"Vqa: Visual question answering,\" in Proceedings of the IEEE international conference on computer vision, 2015, pp. 2425-2433.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e376"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    221,
+    2366,
+    1250,
+    2506
+   ],
+   "reading_order": 75,
+   "text": "E. Borisova, N. Rauscher, and G. Rehm, \"Scivqa 2025: Overview of the first scientific visual question answering shared task,\" in Proceedings of the Fifth Workshop on Scholarly Document Processing (SDP 2025), 2025, pp. 182-210.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e377"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    221,
+    2515,
+    1250,
+    2618
+   ],
+   "reading_order": 76,
+   "text": "S. Pramanick, R. Chellappa, and S. Venugopalan, \"Spiqa: A dataset for multimodal question answering on scientific papers,\" Advances in Neural Information Processing Systems, vol. 37, pp. 118807-118833, 2024.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e378"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    221,
+    2627,
+    1250,
+    2731
+   ],
+   "reading_order": 77,
+   "text": "S. Li and N. Tajbakhsh, \"Scigraphqa: A large-scale synthetic multiturn question-answering dataset for scientific graphs,\" arXiv preprint arXiv:2308.03349, 2023.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e379"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    221,
+    2739,
+    1250,
+    2843
+   ],
+   "reading_order": 78,
+   "text": "E. Hoque, P. Kavehzadeh, and A. Masry, \"Chart question answering: State of the art and future directions,\" in Computer Graphics Forum, vol. 41, no. 3. Wiley Online Library, 2022, pp. 555-572.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e380"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    221,
+    2851,
+    1250,
+    2992
+   ],
+   "reading_order": 79,
+   "text": "A. Masry, X. L. Do, J. Q. Tan, S. Joty, and E. Hoque, \"Chartqa: A benchmark for question answering about charts with visual and logical reasoning,\" in Findings of the association for computational linguistics: ACL 2022, 2022, pp. 2263-2279.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e381"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    935,
+    2346,
+    1038
+   ],
+   "reading_order": 80,
+   "text": "Y. Wu, L. Yan, L. Shen, Y. Wang, N. Tang, and Y. Luo, \"Chartinsights: Evaluating multimodal large language models for low-level chart question answering,\" arXiv preprint arXiv:2405.07001, 2024.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e382"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    1048,
+    2346,
+    1151
+   ],
+   "reading_order": 81,
+   "text": "N. Methani, P. Ganguly, M. M. Khapra, and P. Kumar, \"Plotqa: Reasoning over scientific plots,\" in Proceedings of the ieee/cvf winter conference on applications of computer vision, 2020, pp. 1527-1536.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e383"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    1161,
+    2346,
+    1338
+   ],
+   "reading_order": 82,
+   "text": "A. Head, K. Lo, D. Kang, R. Fok, S. Skjonsberg, D. S. Weld, and M. A. Hearst, \"Augmenting scientific papers with just-in-time, positionsensitive definitions of terms and symbols,\" in Proceedings of the 2021 CHI Conference on Human Factors in Computing Systems, 2021, pp. 1-18.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e384"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    1348,
+    2346,
+    1451
+   ],
+   "reading_order": 83,
+   "text": "Z. Xu, B. Qu, Y. Qi, S. Du, C. Xu, C. Yuan, and J. Guo, \"Chartmoe: Mixture of diversely aligned expert connector for chart understanding,\" arXiv preprint arXiv:2409.03277, 2024.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e385"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    1461,
+    2346,
+    1564
+   ],
+   "reading_order": 84,
+   "text": "L. Zhang, A. Hu, H. Xu, M. Yan, Y. Xu, Q. Jin, J. Zhang, and F. Huang, \"Tinychart: Efficient chart understanding with visual token merging and program-of-thoughts learning,\" arXiv preprint arXiv:2404.16635, 2024.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e386"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    1574,
+    2346,
+    1640
+   ],
+   "reading_order": 85,
+   "text": "X. Zhang, D. Li, L. Xiang, Y. Zhang, C. Zhong, and Z. He, \"Do mllms really understand the charts?\" arXiv preprint arXiv:2509.04457, 2025.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e387"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    1649,
+    2346,
+    1790
+   ],
+   "reading_order": 86,
+   "text": "A. Masry, A. Puri, M. Hashemi, J. A. Rodriguez, M. Thakkar, K. Mahajan, V. Yadav, S. T. Madhusudhan, A. Pich´e, D. Bahdanau et al., \"Bigcharts-r1: Enhanced chart reasoning with visual reinforcement finetuning,\" arXiv preprint arXiv:2508.09804, 2025.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e388"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    1799,
+    2346,
+    1940
+   ],
+   "reading_order": 87,
+   "text": "C.-Y. Lin, \"ROUGE: A package for automatic evaluation of summaries,\" in Text Summarization Branches Out. Barcelona, Spain: Association for Computational Linguistics, Jul. 2004, pp. 74-81. [Online]. Available: https://aclanthology.org/W04-1013/",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e389"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    1950,
+    2346,
+    2015
+   ],
+   "reading_order": 88,
+   "text": "M. Bonomo and S. Bianco, \"Visual rag: Expanding mllm visual knowledge without fine-tuning,\" arXiv preprint arXiv:2501.10834, 2025.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e390"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    2025,
+    2346,
+    2166
+   ],
+   "reading_order": 89,
+   "text": "Y. Zhang, Q. Zhou, F. Imani, and J. Tang, \"Seeing the unseen: Towards zero-shot inspection for wind turbine blades using knowledgeaugmented vision language models,\" arXiv preprint arXiv:2510.22868, 2025.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e391"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    2175,
+    2346,
+    2316
+   ],
+   "reading_order": 90,
+   "text": "N. N. Bhat, J. Mondal, and S. Sarkar, \"Expertneurons at scivqa-2025: Retrieval augmented vqa with vision language model (ravqa-vlm),\" in Proceedings of the Fifth Workshop on Scholarly Document Processing (SDP 2025), 2025, pp. 221-229.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e392"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    2325,
+    2346,
+    2466
+   ],
+   "reading_order": 91,
+   "text": "A. Masry, M. Thakkar, A. Bajaj, A. Kartha, E. Hoque, and S. Joty, \"Chartgemma: Visual instruction-tuning for chart reasoning in the wild,\" in Proceedings of the 31st International Conference on Computational Linguistics: Industry Track, 2025, pp. 625-643.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e393"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    2476,
+    2346,
+    2616
+   ],
+   "reading_order": 92,
+   "text": "P. Movva and N. H. Marupaka, \"Enhancing scientific visual question answering through multimodal reasoning and ensemble modeling,\" in Proceedings of the Fifth Workshop on Scholarly Document Processing (SDP 2025), 2025, pp. 252-262.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e394"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    2626,
+    2346,
+    2766
+   ],
+   "reading_order": 93,
+   "text": "B. Pfitzmann, C. Auer, M. Dolfi, A. S. Nassar, and P. Staar, \"Doclaynet: A large human-annotated dataset for document-layout segmentation,\" in Proceedings of the 28th ACM SIGKDD conference on knowledge discovery and data mining, 2022, pp. 3743-3751.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e395"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    2776,
+    2346,
+    2917
+   ],
+   "reading_order": 94,
+   "text": "Z. Shen, K. Lo, L. L. Wang, B. Kuehl, D. S. Weld, and D. Downey, \"Vila: Improving structured content extraction from scientific pdfs using visual layout groups,\" Transactions of the Association for Computational Linguistics, vol. 10, pp. 376-392, 2022.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e396"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    2926,
+    2346,
+    2992
+   ],
+   "reading_order": 95,
+   "text": "A. Nassar, N. Livathinos, M. Lysak, and P. Staar, \"Tableformer: Table structure understanding with transformers,\" in Proceedings of the",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e397"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    280,
+    223,
+    1250,
+    290
+   ],
+   "reading_order": 1,
+   "text": "IEEE/CVF Conference on Computer Vision and Pattern Recognition, 2022, pp. 4614-4623.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e398"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    204,
+    299,
+    1250,
+    402
+   ],
+   "reading_order": 2,
+   "text": "C. Auer, M. Lysak, A. Nassar, M. Dolfi, N. Livathinos, P. Vagenas, C. B. Ramis, M. Omenetti, F. Lindlbauer, K. Dinkla et al., \"Docling technical report,\" arXiv preprint arXiv:2408.09869, 2024.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e399"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    204,
+    411,
+    1250,
+    551
+   ],
+   "reading_order": 3,
+   "text": "N. Livathinos, C. Auer, M. Lysak, A. Nassar, M. Dolfi, P. Vagenas, C. B. Ramis, M. Omenetti, K. Dinkla, Y. Kim et al., \"Docling: An efficient open-source toolkit for ai-driven document conversion,\" arXiv preprint arXiv:2501.17887, 2025.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e400"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    204,
+    560,
+    1250,
+    701
+   ],
+   "reading_order": 4,
+   "text": "P. Yang, H. Ying, J. Duan, L. Shi, and C. Yang, \"Quantized lowrank adaptation based parameter-efficient tuning for low-resource visual question answering,\" in 2024 6th International Conference on Electronic Engineering and Informatics (EEI). IEEE, 2024, pp. 1318-1322.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e401"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    204,
+    710,
+    1250,
+    813
+   ],
+   "reading_order": 5,
+   "text": "T. Dettmers, A. Pagnoni, A. Holtzman, and L. Zettlemoyer, \"Qlora: Efficient finetuning of quantized llms,\" Advances in neural information processing systems, vol. 36, pp. 10088-10115, 2023.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e402"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    204,
+    822,
+    1250,
+    925
+   ],
+   "reading_order": 6,
+   "text": "Y. Lu, C. Li, H. Liu, J. Yang, J. Gao, and Y. Shen, \"An empirical study of scaling instruct-tuned large multimodal models,\" arXiv preprint arXiv:2309.09958, 2023.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e403"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    204,
+    934,
+    1250,
+    1112
+   ],
+   "reading_order": 7,
+   "text": "M. Glass, G. Rossiello, M. F. M. Chowdhury, A. Naik, P. Cai, and A. Gliozzo, \"Re2g: Retrieve, rerank, generate,\" in Proceedings of the 2022 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies, 2022, pp. 2701-2715.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e404"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    204,
+    1120,
+    1250,
+    1224
+   ],
+   "reading_order": 8,
+   "text": "E. J. Hu, Y. Shen, P. Wallis, Z. Allen-Zhu, Y. Li, S. Wang, L. Wang, W. Chen et al., \"Lora: Low-rank adaptation of large language models.\" ICLR, vol. 1, no. 2, p. 3, 2022.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e405"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    204,
+    1233,
+    1250,
+    1485
+   ],
+   "reading_order": 9,
+   "text": "E. Borisova, N. Rauscher, and G. Rehm, \"SciVQA 2025: Overview of the first scientific visual question answering shared task,\" in Proceedings of the Fifth Workshop on Scholarly Document Processing (SDP 2025), T. Ghosal, P. Mayr, A. Singh, A. Naik, G. Rehm, D. Freitag, D. Li, S. Schimmler, and A. De Waard, Eds. Vienna, Austria: Association for Computational Linguistics, Jul. 2025, pp. 182-210. [Online]. Available: https://aclanthology.org/2025.sdp-1.18/",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e406"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    204,
+    1494,
+    1250,
+    1597
+   ],
+   "reading_order": 10,
+   "text": "M. Douze, A. Guzhva, C. Deng, J. Johnson, G. Szilvasy, P.-E. Mazar´e, M. Lomeli, L. Hosseini, and H. J´egou, \"The faiss library,\" IEEE Transactions on Big Data, 2025.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e407"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    204,
+    1606,
+    1250,
+    1896
+   ],
+   "reading_order": 11,
+   "text": "M. Yang, E. Huang, L. Zhang, M. Surdeanu, W. Y. Wang, and L. Pan, \"How is LLM reasoning distracted by irrelevant context? an analysis using a controlled benchmark,\" in Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing, C. Christodoulopoulos, T. Chakraborty, C. Rose, and V. Peng, Eds. Suzhou, China: Association for Computational Linguistics, Nov. 2025, pp. 13340-13358. [Online]. Available: https://aclanthology.org/2025.emnlp-main.674/",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e408"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    204,
+    1905,
+    1250,
+    2046
+   ],
+   "reading_order": 12,
+   "text": "F. Shi, X. Chen, K. Misra, N. Scales, D. Dohan, E. H. Chi, N. Sch¨arli, and D. Zhou, \"Large language models can be easily distracted by irrelevant context,\" in International Conference on Machine Learning. PMLR, 2023, pp. 31210-31227.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e409"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    204,
+    2054,
+    1250,
+    2232
+   ],
+   "reading_order": 13,
+   "text": "F. Liu, J. Eisenschlos, F. Piccinno, S. Krichene, C. Pang, K. Lee, M. Joshi, W. Chen, N. Collier, and Y. Altun, \"Deplot: One-shot visual language reasoning by plot-to-table translation,\" in Findings of the Association for Computational Linguistics: ACL 2023, 2023, pp. 10 38110 399.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e410"
+  }
+ ],
+ "preannotation": {
+  "tool": "docling (layout + text layer) + pix2tex (LaTeX)",
+  "version": "2.145.0",
+  "pix2tex_version": "0.1.4",
+  "date": "2026-11-16T02:05:37+00:00",
+  "options": {
+   "do_ocr": false,
+   "do_table_structure": false,
+   "do_formula_enrichment": false
+  },
+  "dpi": 300,
+  "pages_total": 9,
+  "pages_kept": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "max_pages": 0,
+  "dropped_labels": {
+   "picture": 4,
+   "table": 7
+  },
+  "suspect_equations": [
+   "e103"
+  ],
+  "status": "needs_human_correction"
+ }
+}

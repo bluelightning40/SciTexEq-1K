@@ -1,0 +1,6765 @@
+{
+ "arxiv_id": "2611.00339",
+ "metadata": {
+  "title": "Efficient NPN Classification for Large Functions using Graph Neural Network",
+  "category": "cs.AI",
+  "queried_category": "cs",
+  "date": "2026-10-30T20:13:30+00:00",
+  "link": "https://arxiv.org/abs/2611.00339"
+ },
+ "split": "test",
+ "pages": [
+  {
+   "page_num": 1,
+   "image": "2611.00339_page_1.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 2,
+   "image": "2611.00339_page_2.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 3,
+   "image": "2611.00339_page_3.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 4,
+   "image": "2611.00339_page_4.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 5,
+   "image": "2611.00339_page_5.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 6,
+   "image": "2611.00339_page_6.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 7,
+   "image": "2611.00339_page_7.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 8,
+   "image": "2611.00339_page_8.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 9,
+   "image": "2611.00339_page_9.png",
+   "width": 2550,
+   "height": 3300
+  }
+ ],
+ "entities": [
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    224,
+    351,
+    2326,
+    498
+   ],
+   "reading_order": 1,
+   "text": "GNN-NPN: Efficient NPN Classification for Large Functions using Graph Neural Network",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e1"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    375,
+    558,
+    640,
+    581
+   ],
+   "reading_order": 2,
+   "text": "Chengdi Cao",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e2"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    304,
+    611,
+    715,
+    780
+   ],
+   "reading_order": 3,
+   "text": "chengdicao@ucla.edu University of California, Los Angeles Los Angeles, CA, USA",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e3"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    224,
+    834,
+    398,
+    872
+   ],
+   "reading_order": 4,
+   "text": "Abstract",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e4"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    223,
+    903,
+    1232,
+    1788
+   ],
+   "reading_order": 5,
+   "text": "Two Boolean functions are considered NPN equivalent if one can be transformed into the other by negating inputs, permuting inputs, or negating the output. Efficient NPN classification is valuable in fields such as logic synthesis, quantum computing, and information theory. However, exact NPN classification demands exhaustive enumeration of all possible input permutations and negations. Its complexity grows exponentially, making it impractical for larger functions with more inputs. In this paper, we introduce the first learning-based formulation for NPN classification by recasting it as NPN action prediction. Our method represents Boolean functions as AND-Inverter Graphs (AIGs) and applies a bidirectional heterogeneous graph neural network to predict input negations, output negation, and input permutations. To mitigate the non-canonicity of logic networks, we further introduce graph rewriting techniques that reduce structural ambiguity and recover useful symmetries before prediction. Experimental results show that NPN action prediction is learnable, that the resulting canonicalization quality improves over heuristic baselines, and that on practical benchmarks our method approaches exact methods on tractable cases while scaling to functions with up to 16 inputs.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e5"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    224,
+    1848,
+    513,
+    1886
+   ],
+   "reading_order": 6,
+   "text": "CCS Concepts",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e6"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    224,
+    1907,
+    1240,
+    1987
+   ],
+   "reading_order": 7,
+   "text": "· Hardware → Combinational synthesis; · Computing methodologies → Neural networks.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e7"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    224,
+    2040,
+    429,
+    2078
+   ],
+   "reading_order": 8,
+   "text": "Keywords",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e8"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    224,
+    2109,
+    1111,
+    2126
+   ],
+   "reading_order": 9,
+   "text": "NPN classification, logic synthesis, graph neural networks",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e9"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    223,
+    2164,
+    585,
+    2192
+   ],
+   "reading_order": 10,
+   "text": "ACM Reference Format:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e10"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    222,
+    2212,
+    1231,
+    2393
+   ],
+   "reading_order": 11,
+   "text": "Chengdi Cao, Hanyu Wang, Wan-Hsuan Lin, and Jason Cong. 2026. GNNNPN: Efficient NPN Classification for Large Functions using Graph Neural Network. In IEEE/ACM International Conference on Computer-Aided Design (ICCAD '26), November 08-12, 2026, San Jose, CA, USA. ACM, New York, NY, USA, 9 pages. https://doi.org/10.1145/3831252.3834266",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e11"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    224,
+    2454,
+    556,
+    2492
+   ],
+   "reading_order": 12,
+   "text": "1 Introduction",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e12"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    223,
+    2515,
+    1232,
+    2677
+   ],
+   "reading_order": 13,
+   "text": "Two Boolean functions are NPN equivalent if one can be transformed into the other through a combination of three operations: input negation, input permutation, and output negation [11, 19]. NPN classification is the task of classifying Boolean functions into",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e13"
+  },
+  {
+   "type": "text_block",
+   "subtype": "footnote",
+   "bbox": [
+    224,
+    2726,
+    573,
+    2751
+   ],
+   "reading_order": 14,
+   "text": "ICCAD '26, San Jose, CA, USA",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e14"
+  },
+  {
+   "type": "text_block",
+   "subtype": "footnote",
+   "bbox": [
+    222,
+    2768,
+    778,
+    2781
+   ],
+   "reading_order": 15,
+   "text": "© 2026 Copyright held by the owner/author(s).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e15"
+  },
+  {
+   "type": "text_block",
+   "subtype": "footnote",
+   "bbox": [
+    223,
+    2801,
+    1230,
+    2921
+   ],
+   "reading_order": 16,
+   "text": "This is the author's version of the work. It is posted here for your personal use. Not for redistribution. The definitive Version of Record was published in IEEE/ACM International Conference on Computer-Aided Design (ICCAD '26), November 08-12, 2026, San Jose, CA, USA, https://doi.org/10.1145/3831252.3834266.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e16"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    817,
+    558,
+    1228,
+    780
+   ],
+   "reading_order": 17,
+   "text": "Hanyu Wang hanyuwang@ucla.edu University of California, Los Angeles Los Angeles, CA, USA",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e17"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1330,
+    558,
+    1741,
+    780
+   ],
+   "reading_order": 18,
+   "text": "Wan-Hsuan Lin wanhsuanlin@ucla.edu University of California, Los Angeles Los Angeles, CA, USA",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e18"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1843,
+    558,
+    2254,
+    780
+   ],
+   "reading_order": 19,
+   "text": "Jason Cong cong@cs.ucla.edu University of California, Los Angeles Los Angeles, CA, USA",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e19"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1325,
+    846,
+    2327,
+    1046
+   ],
+   "reading_order": 20,
+   "text": "NPN-equivalent classes, and is a fundamental problem in logic synthesis. It is also of practical significance in a wide range of applications, including logic optimization [18, 23, 32], technology mapping [6, 7, 12, 14], and emerging technologies such as circuit synthesis for quantum computing [29].",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e20"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1325,
+    1074,
+    2332,
+    1365
+   ],
+   "reading_order": 21,
+   "text": "However, NPN classification is computationally challenging due to the combinatorial explosion of possible transformations as the number of input bits increases. Specifically, for an 𝑛-bit Boolean function, there are 2𝑛 input negation patterns, 𝑛! input permutations, and 2 output negations, yielding a total of 2𝑛+1 · 𝑛! possible NPN transformations. This exponential growth makes exact NPN classification intractable for functions with more than a few inputs.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e21"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1325,
+    1394,
+    2332,
+    1776
+   ],
+   "reading_order": 22,
+   "text": "Depending on the approach, NPN classifiers can be broadly categorized as either exact or heuristic. Exact methods return provably correct canonical representatives but are typically limited to functions with only a few inputs [16, 23] due to their computational demands. To enable classification of larger functions, a number of heuristic approaches have been proposed. These methods trade optimality for scalability: they attempt to reduce the search space and often work well in practice, but they do not provide the same guarantees as exact methods [12, 21, 27, 34].",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e22"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1325,
+    1805,
+    2332,
+    2187
+   ],
+   "reading_order": 23,
+   "text": "This exact-versus-heuristic distinction does not fully capture the practical scalability bottleneck, because the underlying representation also matters. Many existing methods operate on truth tables or on features derived from truth tables. Such methods can prune the NPN search space using function symmetries [1, 2, 5, 34], functionality-based signatures [33], or local search [12], but they still rely on the truth table representation whose size grows exponentially with the number of inputs. As a result, even heuristic methods remain increasingly expensive on larger functions.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e23"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1324,
+    2216,
+    2332,
+    2507
+   ],
+   "reading_order": 24,
+   "text": "In contrast, logic networks such as AND-Inverter Graphs (AIGs) provide a more scalable representation for practical synthesis flows. AIGs are compact, standard in modern synthesis tools, and expose structural regularities such as symmetry that are relevant to NPN transformations. But AIGs are non-canonical: the same Boolean function can be implemented by different graphs. This representation ambiguity poses challenges for learning on logic networks.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e24"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1324,
+    2536,
+    2332,
+    2872
+   ],
+   "reading_order": 25,
+   "text": "In this paper, we propose GNN-NPN, a novel heuristic approach to NPN classification that leverages both data-driven machine learning and structural cues from graph representations of Boolean functions. Specifically, we formulate NPN classification as a problem of predicting NPN actions that move a Boolean function toward its canonical representative. We represent Boolean functions as AIGs and design a graph neural network (GNN) to learn structural and functional features from these graphs for action prediction.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e25"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    223,
+    373,
+    1232,
+    619
+   ],
+   "reading_order": 1,
+   "text": "To mitigate the challenges posed by the non-canonical AIG representation, we further introduce graph rewriting techniques that reduce structural ambiguity and recover useful symmetries before feeding the graphs into the GNN. Together, these components yield a scalable and high-performing heuristic-based workflow for NPN classification on large Boolean functions.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e26"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    266,
+    647,
+    1145,
+    664
+   ],
+   "reading_order": 2,
+   "text": "The main contributions of this paper are listed as follows:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e27"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    270,
+    703,
+    1232,
+    903
+   ],
+   "reading_order": 3,
+   "text": "We formulate NPN classification as a machine learning problem by casting it as NPN action prediction. This formulation clarifies the relationship among classification, canonicalization, and action prediction, while ensuring that every model output remains a valid NPN transformation (Section 3).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e28"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    270,
+    931,
+    1225,
+    1131
+   ],
+   "reading_order": 4,
+   "text": "We propose GNN-NPN, an AIG-based action-predictor built on a bidirectional heterogeneous GNN. The model predicts input negations, output negation, and input permutations directly from logic-network structure, enabling graph-based NPN canonicalization on larger functions (Section 4).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e29"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    270,
+    1160,
+    1232,
+    1314
+   ],
+   "reading_order": 5,
+   "text": "We develop a graph rewriting flow for non-canonical AIGs that recovers useful symmetries and reduces structural ambiguity before prediction, improving the consistency of graph representations used by the GNN (Section 5).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e30"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    270,
+    1342,
+    1232,
+    1588
+   ],
+   "reading_order": 6,
+   "text": "We perform extensive experiments to evaluate the method at the levels of action prediction, canonicalization, and practical classification. The results show that GNN-NPN improves canonicalization quality over heuristic baselines, approaches exact methods on tractable problem sizes, and scales to functions with up to 16 inputs (Section 6).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e31"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    224,
+    1626,
+    1228,
+    1689
+   ],
+   "reading_order": 7,
+   "text": "The source code and scripts are available at https://github.com/ UCLA-VAST/GNN-NPN.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e32"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    224,
+    1751,
+    543,
+    1789
+   ],
+   "reading_order": 8,
+   "text": "2 Background",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e33"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    224,
+    1816,
+    1189,
+    1854
+   ],
+   "reading_order": 9,
+   "text": "2.1 Boolean Function and Its Representations",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e34"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    223,
+    1885,
+    937,
+    1902
+   ],
+   "reading_order": 10,
+   "text": "A Boolean function with 𝑛 inputs is a mapping",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e35"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    634,
+    1941,
+    1227,
+    1974
+   ],
+   "reading_order": 11,
+   "text": null,
+   "latex": "\\begin{array}{c c c c c c c c c c c c c c c c}{{}}&{{}}&{{}}&{{}}&{{}}&{{}}&{{}}&{{}}&{{}}&{{}}&{{}}&{{}}&{{}}&{{}}&{{}}&{{}}&{{}}&{{}}&{{}}&{{}}&{{}}&{{}}&{{}}&{{}}&{{}}&{{}}&{{}}&{{\\downarrow}}\\end{array}",
+   "eq_number": "(1)",
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e36"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    223,
+    2008,
+    1226,
+    2226
+   ],
+   "reading_order": 12,
+   "text": "where B = {0, 1}. In logic networks, the 𝑛 input bits correspond to primary inputs (PIs) and the output bit corresponds to the primary output (PO). We denote the input vector by � 𝑥 = (𝑥0, 𝑥1, . . . , 𝑥𝑛-1) ∈ B𝑛 . The input variables are ordered from the most significant bit (MSB) 𝑥0 to the least significant bit (LSB) 𝑥𝑛-1.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e37"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    223,
+    2238,
+    1231,
+    2673
+   ],
+   "reading_order": 13,
+   "text": "A truth table is a canonical representation of a Boolean function, since there exists a bijective correspondence between Boolean functions and their truth tables. Truth tables can be denoted as binary strings and the corresponding values are called the lexicographic values of Boolean functions, denoted lex(𝑓 ). For example, the truth table of 𝑓1 = (𝑥0 ∨ 𝑥1) ∧ 𝑥2 is 10101000 and lex(𝑓1) = 168. Truth tables are convenient for defining canonical representatives and for implementing exact algorithms on small functions. However, their size grows exponentially with the number of inputs, making them increasingly expensive for large Boolean functions.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e38"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    223,
+    2694,
+    1231,
+    2947
+   ],
+   "reading_order": 14,
+   "text": "In practice, logic networks, modelled as directed acyclic graphs (DAGs), are more compact for representing large Boolean functions and are more commonly used in logic synthesis workflows. Specifically, AND-Inverter Graphs (AIGs), which consist of two-input AND gates and inverters, have become a de facto standard representation in modern synthesis tools [4]. However, they are non-canonical:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e39"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1325,
+    373,
+    2327,
+    482
+   ],
+   "reading_order": 15,
+   "text": "the same Boolean function can be implemented by different logic networks. This tradeoff between scalability and non-canonicity motivates the graph-based learning approach in this paper.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e40"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1325,
+    542,
+    2094,
+    634
+   ],
+   "reading_order": 16,
+   "text": "2.2 NPN Equivalence and Canonical Representative",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e41"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1323,
+    665,
+    2332,
+    865
+   ],
+   "reading_order": 17,
+   "text": "For brevity, throughout this paper, we denote an NPN transformation 𝑎 consisting of input negation 𝑝 ∈ B𝑛 , input permutation 𝜋 ∈ Π𝑛 and output negation 𝑞 ∈ B as 𝑎 = (𝑝, 𝜋, 𝑞), where Π𝑛 is the set of 𝑛-element permutations. For an input vector � 𝑥 = (𝑥0, 𝑥1, . . . , 𝑥𝑛-1), the permutation 𝜋 acts as",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e42"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1568,
+    897,
+    2328,
+    938
+   ],
+   "reading_order": 18,
+   "text": null,
+   "latex": "\\pi(\\vec{x})=\\left(x_{\\pi(0)},x_{\\pi(1)},\\ldots,x_{\\pi(n-1)}\\right).",
+   "eq_number": "(2)",
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e43"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1324,
+    974,
+    1961,
+    991
+   ],
+   "reading_order": 19,
+   "text": "Applying 𝑎 to a Boolean function 𝑓 yields",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e44"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1503,
+    1019,
+    2328,
+    1061
+   ],
+   "reading_order": 20,
+   "text": null,
+   "latex": "f^{\\prime}=a(f)\\quad s.\\tan\\ \\ f^{\\prime}({\\vec{x}})=q\\oplus f(\\pi(p\\oplus{\\vec{x}})),",
+   "eq_number": "(3)",
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e45"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1323,
+    1091,
+    1911,
+    1123
+   ],
+   "reading_order": 21,
+   "text": "where ⊕ is the bitwise XOR operation.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e46"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1366,
+    1146,
+    2210,
+    1163
+   ],
+   "reading_order": 22,
+   "text": "We define the NPN equivalence relationship as follows:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e47"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1325,
+    1208,
+    2326,
+    1332
+   ],
+   "reading_order": 23,
+   "text": "Definition 1 (NPN Eqivalence). Two Boolean functions 𝑓1 and 𝑓2 are NPN-equivalent if and only if one can be transformed into the other through an NPN transformation,",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e48"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1508,
+    1361,
+    2328,
+    1399
+   ],
+   "reading_order": 24,
+   "text": null,
+   "latex": "f_{1}\\sim_{N P N}f_{2}\\;\\;\\;\\;\\;\\Longleftrightarrow\\;\\;\\;\\;\\;\\exists a\\;\\;\\;\\;\\;{\\mathrm{~s.t.~}}\\;\\;\\;f_{2}=a(f_{1}).",
+   "eq_number": "(4)",
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e49"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1325,
+    1440,
+    2327,
+    1560
+   ],
+   "reading_order": 25,
+   "text": "Examples of NPN-equivalent Boolean functions can be found in Figure 1, where 𝑓1 = 0xa8 can be transformed into 𝑓 ′ 1 = 0x07 by applying 𝑥 ′ 0 = ¬𝑥2, 𝑥 ′ 1 = ¬𝑥0, and 𝑥 ′ 2 = ¬𝑥1.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e50"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1325,
+    1577,
+    2332,
+    1959
+   ],
+   "reading_order": 26,
+   "text": "Given logic network implementations of a Boolean function, all Boolean functions that are NPN-equivalent to it can be implemented from the same logic networks by permuting the input bits and adding/removing inverters. Therefore, in logic synthesis workflows, it is sufficient to optimize only one canonical representative for each NPN-equivalent class, which can drastically reduce the size of precomputed libraries. These distinguished Boolean functions are called the canonical representatives of their NPN-equivalent classes. In this paper, we define them in terms of lexicographic value:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e51"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1325,
+    2004,
+    2330,
+    2131
+   ],
+   "reading_order": 27,
+   "text": "Definition 2 (Canonical Representative). The canonical representative of the NPN-equivalence class containing 𝑓 is the unique Boolean function ˆ 𝑓 satisfying",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e52"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1506,
+    2154,
+    2328,
+    2220
+   ],
+   "reading_order": 28,
+   "text": null,
+   "latex": "\\hat{f}\\sim_{\\mathrm{NPN}}f\\quad a n d\\quad\\mathrm{lex}(\\hat{f})=\\operatorname*{min}_{f^{\\prime}\\sim_{\\mathrm{NPN}}f}\\log(f^{\\prime}).",
+   "eq_number": "(5)",
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e53"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1325,
+    2268,
+    1901,
+    2306
+   ],
+   "reading_order": 29,
+   "text": "2.3 Graph Neural Network",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e54"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1325,
+    2337,
+    2332,
+    2491
+   ],
+   "reading_order": 30,
+   "text": "Since logic networks are naturally represented as graphs, graph neural networks (GNNs) are a natural model family for this domain. GNNs operate on graph-structured data by iteratively propagating and aggregating information over nodes and edges [10].",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e55"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1325,
+    2519,
+    2330,
+    2765
+   ],
+   "reading_order": 31,
+   "text": "DAG-structured GNNs specialize this idea to directed acyclic graphs by following the topological order of the graph, which matches the computational structure of AIGs. Such models have already shown promise in logic synthesis tasks including logic optimization [35], symbolic reasoning on Boolean networks [31], and functionality-aware circuit representation learning [26].",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e56"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1325,
+    2793,
+    2332,
+    2947
+   ],
+   "reading_order": 32,
+   "text": "Existing heuristic methods often rely on explicitly engineered cues such as symmetry information [1, 2, 5, 34] and function signa- tures [33] to guide canonicalization. A GNN offers a complementary learned mechanism: it can exploit symmetries already present in the",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e57"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    224,
+    373,
+    1225,
+    482
+   ],
+   "reading_order": 1,
+   "text": "graph and can also learn distributed representations that play a role similar to structural or functional signatures, without restricting the method to a fixed set of handcrafted features.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e58"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    224,
+    543,
+    1225,
+    635
+   ],
+   "reading_order": 2,
+   "text": "3 Formulating NPNClassification as a Machine Learning Problem",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e59"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    224,
+    656,
+    1225,
+    728
+   ],
+   "reading_order": 3,
+   "text": "For a fixed input size 𝑛, let F𝑛 denote the set of all 𝑛-input Boolean functions, and let",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e60"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    582,
+    750,
+    1227,
+    784
+   ],
+   "reading_order": 4,
+   "text": null,
+   "latex": "\\mathcal{M}_{n}=\\mathbb{B}^{n}\\times\\Pi_{n}\\times\\mathbb{B}\\qquad\\qquad\\qquad\\qquad\\qquad\\qquad\\qquad\\qquad\\qquad\\qquad\\qquad\\qquad\\qquad\\qquad\\qquad\\qquad\\qquad\\qquad\\qquad\\qquad\\qquad\\qquad\\qquad\\qquad\\qquad\\qquad\\qquad\\qquad\\qquad\\qquad\\qquad\\qquad\\qquad\\qquad\\qquad\\qquad\\qquad\\qquad\\qquad\\qquad\\qquad\\qquad\\qquad\\qquad\\qquad.",
+   "eq_number": "(6)",
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e61"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    224,
+    818,
+    1231,
+    881
+   ],
+   "reading_order": 5,
+   "text": "denote the set of all 𝑛-input NPN transformations. The goal of this paper is to perform NPN classification, which we denote as Task 1.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e62"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    225,
+    925,
+    1241,
+    1005
+   ],
+   "reading_order": 6,
+   "text": "Task1 (NPNclassification). Given twoBoolean functions 𝑓1, 𝑓2 ∈ F𝑛, determine whether they are NPN-equivalent,",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e63"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    334,
+    1045,
+    1227,
+    1186
+   ],
+   "reading_order": 7,
+   "text": null,
+   "latex": "h:\\mathcal{F}_{n}\\times\\mathcal{F}_{n}\\to\\{0,1\\},\\quad h(f_{1},f_{2})=\\left\\{\\begin{array}{c c}{{1}}&{{f_{1}\\sim_{N P N}f_{2}}}\\\\ {{0}}&{{o t h e r w i s e}}\\end{array}\\right..",
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e64"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    224,
+    1201,
+    1231,
+    1264
+   ],
+   "reading_order": 8,
+   "text": "Most existing methods perform NPN canonicalization by finding the canonical representative [12, 21, 34], which we denote as Task 2.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e65"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    226,
+    1309,
+    1229,
+    1391
+   ],
+   "reading_order": 9,
+   "text": "Task 2 (NPN Canonicalization). Given a Boolean function 𝑓 ∈ F𝑛, find its canonical representative ˆ 𝑓 as defined in Definition 2,",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e66"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    514,
+    1424,
+    1227,
+    1458
+   ],
+   "reading_order": 10,
+   "text": null,
+   "latex": "r^{\\star}:\\mathcal{F}_{n}\\longrightarrow\\mathcal{F}_{n},\\quad r^{\\star}(f)=\\hat{f}.",
+   "eq_number": "(8)",
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e67"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    266,
+    1496,
+    1187,
+    1522
+   ],
+   "reading_order": 11,
+   "text": "When 𝑟 ★ is available, Task 1 reduces to equality verification:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e68"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    484,
+    1584,
+    1227,
+    1623
+   ],
+   "reading_order": 12,
+   "text": null,
+   "latex": "h(f_{1},f_{2})=\\z\\left\\{r^{\\star}(f_{1})=r^{\\star}(f_{2})\\right\\}\\,.",
+   "eq_number": "(9)",
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e69"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    224,
+    1657,
+    1231,
+    2045
+   ],
+   "reading_order": 13,
+   "text": "Although Tasks 1 and 2 have well-defined inputs and outputs, they are not the most suitable interfaces for machine learning. A learned ˜ℎ may mistaken non-equivalent pairs as equivalent. Similarly, a learned ˜ 𝑟 ★ may output a function that is not even NPNequivalent to the input. In contrast, if the learning module is restricted to predicting elements of A𝑛 as defined in Equation 6, then every model output is a valid NPN transformation and therefore preserves NPN equivalence by construction. This motivates the following action-prediction formulation.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e70"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    224,
+    2091,
+    1225,
+    2215
+   ],
+   "reading_order": 14,
+   "text": "Task 3 (NPN Action Prediction). Given a Boolean function 𝑓 ∈ F𝑛, predict an NPN transformation 𝑎 ∈ A𝑛 that maps 𝑓 toward its canonical representative. Ideally, the predicted action solves",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e71"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    506,
+    2245,
+    1227,
+    2302
+   ],
+   "reading_order": 15,
+   "text": null,
+   "latex": "a^{\\star}(f)\\in\\arg\\operatorname*{min}_{a\\in\\mathcal*T_{n}}\\vert\\mathrm{ex}\\left(a(f)\\right),",
+   "eq_number": "(10)",
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e72"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    224,
+    2337,
+    1229,
+    2373
+   ],
+   "reading_order": 16,
+   "text": "so that the predicted action maps 𝑓 to the canonical representative ˆ 𝑓 .",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e73"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    223,
+    2418,
+    1231,
+    2755
+   ],
+   "reading_order": 17,
+   "text": "The relationship between the three tasks is depicted in Figure 1. To the best of our knowledge, this is the first machine learning formulation for NPN classification. In practice, our learned model approximates the ideal action predictor in Task 3. The predicted action need not be optimal in one step; it only needs to remain within the correct NPN class and move the function toward a better representative, after which local refinement can be applied. We highlight two advantages of this formulation:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e74"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    270,
+    2793,
+    1231,
+    2948
+   ],
+   "reading_order": 18,
+   "text": "The transformed function remains correct by construction. Because every predicted output is a valid NPN transformation, applying it to 𝑓 always produces a function that remains in the same NPN-equivalence class as 𝑓 .",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e75"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    1370,
+    373,
+    2332,
+    573
+   ],
+   "reading_order": 19,
+   "text": "The task tolerates imperfect predictions. The learned predictor does not need to recover the exact minimizer 𝑎★ ( 𝑓 ) in one step; suboptimal but valid actions can still reduce the lexicographic value and can be further refined by post-processing such as local search.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e76"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1325,
+    637,
+    1957,
+    675
+   ],
+   "reading_order": 20,
+   "text": "4 GNN-NPNAction Predictor",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e77"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1323,
+    706,
+    2330,
+    906
+   ],
+   "reading_order": 21,
+   "text": "We have shown in Section 3 that the fundamental task of NPN classification can be transformed into the task of predicting NPN actions that improve the Boolean function lexicographically. In this section, we present our proposed GNN-NPN action predictor, which is the core of our workflow in Figure 1.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e78"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1325,
+    970,
+    1855,
+    1008
+   ],
+   "reading_order": 22,
+   "text": "4.1 State Representation",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e79"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1323,
+    1039,
+    2327,
+    1330
+   ],
+   "reading_order": 23,
+   "text": "We adopt AIGs as the input representation for GNN-NPN. This choice is motivated by two considerations. First, AIGs are widely used in logic synthesis workflows and can be extracted directly from practical benchmarks. Second, unlike canonical representations such as truth tables, AIGs preserve structural regularities such as symmetry, which are exploited by existing NPN classification methods [34] and can also be exploited by graph learning.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e80"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1323,
+    1358,
+    2326,
+    1558
+   ],
+   "reading_order": 24,
+   "text": "Each node in the AIG is assigned a discrete type label indicating whether it is a PI, AND node, or NOT node. This type label is used to select the appropriate propagation and decoding modules in the heterogeneous GNN described below. The hidden state ℎ𝑖 ∈ R𝑑 of every node 𝑖 is initialized to the zero vector.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e81"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1325,
+    1622,
+    1829,
+    1660
+   ],
+   "reading_order": 25,
+   "text": "4.2 Model Architecture",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e82"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1323,
+    1691,
+    2332,
+    2119
+   ],
+   "reading_order": 26,
+   "text": "We propose a bi-directional heterogeneous DAG-structured GNN model architecture for our GNN-NPN action predictor, which is illustrated in Fig. 1. Compared to previous works that use DAGstructured GNNs to model AIGs [26], our proposed architecture adds backward propagation and thereby improves the model's ability to predict PI-related tasks such as input negation and input permutation. The architecture is also heterogeneous, in the sense that it uses a separate parameter set for each combination of propagation direction and destination-node type. This model can be applied to AIGs with arbitrary numbers of inputs and gates.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e83"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1323,
+    2148,
+    2330,
+    2439
+   ],
+   "reading_order": 27,
+   "text": "The proposed GNN-NPN architecture processes an AIG in three stages. First, it initializes a 𝑑-dimensional hidden state ℎ𝑖 for every node 𝑖 to zero. Second, it performs 𝑅 rounds of message passing, where each round consists of a forward sweep that follows the topological order of the AIG and a backward sweep that follows the reverse topological order. Finally, three multi-layer perceptron (MLP) decoder heads are applied to the final node embeddings:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e84"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    1370,
+    2470,
+    2330,
+    2514
+   ],
+   "reading_order": 28,
+   "text": "an input-negation decoder that outputs 𝑙 PI-Neg 𝑗 for each PI 𝑗 ,",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e85"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    1370,
+    2529,
+    2330,
+    2555
+   ],
+   "reading_order": 29,
+   "text": "an output-negation decoder that outputs 𝑙 PO-Neg for the PO,",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e86"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    1370,
+    2574,
+    2257,
+    2613
+   ],
+   "reading_order": 30,
+   "text": "a permutation decoder that outputs 𝑙 Perm 𝑗 for each PI 𝑗 .",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e87"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1324,
+    2634,
+    2284,
+    2667
+   ],
+   "reading_order": 31,
+   "text": "Together, these three heads define the NPN action 𝑎 = (𝑝, 𝜋, 𝑞).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e88"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1366,
+    2689,
+    2221,
+    2707
+   ],
+   "reading_order": 32,
+   "text": "The propagation uses five heterogeneous relation types:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e89"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    1370,
+    2741,
+    1889,
+    2771
+   ],
+   "reading_order": 33,
+   "text": "forward updates to AND nodes,",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e90"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    1370,
+    2787,
+    1889,
+    2817
+   ],
+   "reading_order": 34,
+   "text": "forward updates to NOT nodes,",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e91"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    1370,
+    2832,
+    1915,
+    2862
+   ],
+   "reading_order": 35,
+   "text": "backward updates to AND nodes,",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e92"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    1370,
+    2878,
+    1915,
+    2908
+   ],
+   "reading_order": 36,
+   "text": "backward updates to NOT nodes,",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e93"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    1370,
+    2930,
+    1890,
+    2947
+   ],
+   "reading_order": 37,
+   "text": "backward updates to PI nodes.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e94"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    224,
+    1059,
+    2326,
+    1227
+   ],
+   "reading_order": 1,
+   "text": "Figure 1: Overview of the proposed GNN-NPN Workflow. At its core, our approach employs an NPN action predictor (introduced in Section 4) that takes AIG as input and produces an NPN action. We demonstrate in Section 3 that this model can be utilized to perform NPN canonicalization for a given function and consequently, perform NPN classification. Additionally, we propose graph rewriting algorithms (detailed in Section 5) to enhance the symmetry in AIG representations.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e95"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    224,
+    1290,
+    1229,
+    1490
+   ],
+   "reading_order": 2,
+   "text": "Each relation type uses the same message-passing rule but with an independent set of parameters. Let 𝑡 denote a propagation type, and let N (𝑡 ) (𝑖) be the neighbors of node 𝑖 participating in type-𝑡 aggregation at the current propagation level. The update is written schematically as",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e96"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    297,
+    1529,
+    1227,
+    1645
+   ],
+   "reading_order": 3,
+   "text": null,
+   "latex": "w_{i j}^{(t)}=\\mathrm{Softmax}\\left\\{\\frac{(W_{q}^{(t)}h_{i})^{\\top}(W_{k}^{(t)}h_{j})}{\\sqrt{d}}\\right|j\\in{\\cal N}^{(t)}(i)\\right\\},",
+   "eq_number": "(11)",
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e97"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    421,
+    1719,
+    1227,
+    1837
+   ],
+   "reading_order": 4,
+   "text": null,
+   "latex": "\\begin{array}{c c}{{h_{i}\\longleftrightarrow\\mathrm{{GRU}}^{(t)}\\left(h_{i},\\sum_{j\\in{N^{(t)}}(i)}w_{i j}^{(t)}W_{v}^{(t)}h_{j}\\right),~~~~~}}&{{~~~~~(12)}}\\end{array}",
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e98"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    223,
+    1839,
+    1229,
+    1923
+   ],
+   "reading_order": 5,
+   "text": "where 𝑊 (𝑡 ) 𝑞 , 𝑊 (𝑡 ) 𝑘 , 𝑊 (𝑡 ) 𝑣 , and GRU (𝑡 ) are the type-specific query, key, value, and update parameters, respectively.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e99"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    224,
+    1988,
+    671,
+    2025
+   ],
+   "reading_order": 6,
+   "text": "4.3 Action Sampling",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e100"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    224,
+    2047,
+    1231,
+    2308
+   ],
+   "reading_order": 7,
+   "text": "From the decoder outputs, we sample NPN transformations 𝑎 = (𝑝, 𝜋, 𝑞) with a temperature 𝜏 to control the randomness. Larger 𝜏 encourages exploration while smaller 𝜏 leads to more deterministic sampling, and 𝜏 = 0 results in greedy deterministic sampling. We use 𝜏 = 1.0 during training to encourage exploration and use deterministic sampling (𝜏 = 0) for the single-trial evaluation settings.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e101"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    224,
+    2330,
+    1231,
+    2439
+   ],
+   "reading_order": 8,
+   "text": "To sample input negation, we transform the PI-negation logits to probabilities using the sigmoid function 𝜎 and sample independently from Bernoulli distributions:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e102"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    343,
+    2477,
+    1227,
+    2533
+   ],
+   "reading_order": 9,
+   "text": null,
+   "latex": "p_{j}\\sim\\mathrm{Bernoulli}\\left(\\sigma(l_{j}^{\\mathrm{PLNeg}}/\\tau)\\right),\\quad j=0,1,\\cdot\\cdot\\cdot,n-1.",
+   "eq_number": "(13)",
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e103"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    224,
+    2583,
+    940,
+    2600
+   ],
+   "reading_order": 10,
+   "text": "Similarly, the output negation bit is sampled as",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e104"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    499,
+    2638,
+    1227,
+    2688
+   ],
+   "reading_order": 11,
+   "text": null,
+   "latex": "q\\sim\\mathrm{Bernoulli}\\left(\\sigma(l^{\\mathrm{PO-Neg}}/\\tau)\\right).",
+   "eq_number": "(14)",
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e105"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    223,
+    2745,
+    1231,
+    2962
+   ],
+   "reading_order": 12,
+   "text": "To sample the permutation, we use the Plackett-Luce model [22] from the most significant bit (MSB) to the least significant bit (LSB). The permutation decoder outputs one score 𝑙Perm 𝑗 per PI, and the same score vector is reused at every step. At step 𝑘, the scores are re-normalized over the currently available PI set PIAvail 𝑘 , i.e., the PIs",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e106"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1325,
+    1290,
+    1982,
+    1308
+   ],
+   "reading_order": 13,
+   "text": "that have not been selected in earlier steps.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e107"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1448,
+    1357,
+    2328,
+    1426
+   ],
+   "reading_order": 14,
+   "text": null,
+   "latex": "\\pi_{k}\\sim\\mathrm{Categorical}\\left(\\mathrm{Sofimax}\\left(l_{j}^{\\mathrm{perm}}/\\tau\\right|j\\in\\mathrm{Pl}_{k}^{\\mathrm{Avall}}\\right)\\right).",
+   "eq_number": "(15)",
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e108"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1324,
+    1475,
+    2205,
+    1516
+   ],
+   "reading_order": 15,
+   "text": "After sampling 𝜋𝑘 , the selected PI is removed from PI Avail 𝑘 .",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e109"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1325,
+    1572,
+    1856,
+    1610
+   ],
+   "reading_order": 16,
+   "text": "4.4 Training Algorithms",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e110"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1324,
+    1641,
+    2332,
+    1749
+   ],
+   "reading_order": 17,
+   "text": "The goal of action prediction is to optimize the Boolean function towards its canonical representation, that is, the NPN-equivalent Boolean function with the minimal lexicographical truth table value.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e111"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1325,
+    1778,
+    2332,
+    2023
+   ],
+   "reading_order": 18,
+   "text": "We consider two training strategies. The first is a supervised baseline derived from exact NPN actions. Input negation and output negation are treated as binary classification tasks, while permutation learning is decomposed into multiple binary classification tasks over all PI pairs, where each label indicates the relative order of the two PIs in the exact permutation.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e112"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1325,
+    2052,
+    2326,
+    2257
+   ],
+   "reading_order": 19,
+   "text": "The second, and primary, strategy is reinforcement learning based on the quality of the sampled action. We design the reward to reflect the reduction in lexicographical value from the original function 𝑓 to the transformed function 𝑓 ′ = 𝑎(𝑓 ). Specifically, we normalize the lexicographic improvement to (-1, 1):",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e113"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1612,
+    2296,
+    2328,
+    2387
+   ],
+   "reading_order": 20,
+   "text": null,
+   "latex": "r\\left(f^{\\prime}|f\\right)=\\frac{|\\mathrm{ex}(f)-\\mathrm{lex}(f^{\\prime})}{2^{2^{|\\mathrm{p}|}}}.",
+   "eq_number": "(16)",
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e114"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1323,
+    2439,
+    2332,
+    2593
+   ],
+   "reading_order": 21,
+   "text": "We use Group Relative Policy Optimization (GRPO) [25] to optimize the policy. For each Boolean function, we sample a group of 𝐺 NPN actions and compare the rewards r = (𝑟1, 𝑟2, . . . , 𝑟𝐺) within the group to estimate the advantage of each action.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e115"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1551,
+    2665,
+    2328,
+    2750
+   ],
+   "reading_order": 22,
+   "text": null,
+   "latex": "\\hat{A}_{i}=\\frac{r_{i}-{\\mathrm m{\\mathrm{exn}}}({\\bf r})}{\\mathrm{std}({\\bf r})},\\quad i=1,2,\\cdot\\cdot\\cdot\\cdot\\cdot\\cdot\\cdot G.",
+   "eq_number": "(17)",
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e116"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1325,
+    2793,
+    2326,
+    2948
+   ],
+   "reading_order": 23,
+   "text": "The weights of the GNN-NPN action predictor 𝜃 are updated using the Proximal Policy Optimization [24] objective for 𝐾 epochs per group, with a clipping factor 𝜖 to avoid drastic updates and an entropy term𝐻 [30] to regularize the policy. The loss function is",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e117"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    349,
+    420,
+    1227,
+    653
+   ],
+   "reading_order": 1,
+   "text": null,
+   "latex": "L_{\\theta}=-\\frac{1}{B}\\sum_{i=1}^{B}\\left[\\operatorname*{min}\\left(\\lambda_{i}\\hat{A}_{i},\\mathrm{clip}(\\lambda_{i},\\,1-\\epsilon,\\,1+\\epsilon)\\hat{A}_{i}\\right)\\right]",
+   "eq_number": "(18)",
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e118"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    223,
+    680,
+    1231,
+    752
+   ],
+   "reading_order": 2,
+   "text": "where 𝜆𝑖 = 𝑃𝜃 (𝑎𝑖 )/𝑃𝜃0 (𝑎𝑖 ) is the importance sampling ratio between the action probabilities after and before the update.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e119"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    224,
+    820,
+    1113,
+    858
+   ],
+   "reading_order": 3,
+   "text": "5 Graph Rewriting for NPNClassification",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e120"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    223,
+    888,
+    1231,
+    1271
+   ],
+   "reading_order": 4,
+   "text": "Although AIG is an expressive intermediate representation for the GNN in Section 4, it is not a canonical form and inevitably introduces structural bias that can hamper the model's performance. The same Boolean function may be realized by many different graphs. For instance, the function 𝑓2 in Fig. 1 can be implemented using either 𝐺2 or 𝐺3, each with a different graph structure. This structural variability poses a challenge for GNNs to learn consistent representations for NPN-equivalent functions, as the same function can be represented by different graph topologies.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e121"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    224,
+    1299,
+    1231,
+    1819
+   ],
+   "reading_order": 5,
+   "text": "In this section, we develop two graph rewriting algorithms designed to mitigate this structural variability. In an ideal scenario, logic network rewriting would be both NPN-invariant and exhibit perfect reachability: it would normalize all equivalent functions into a single structural form, differing only in input ordering and inversions. However, such an idealized oracle does not exist, which motivates the use of a learned predictor as introduced in Section 4. Nevertheless, even without achieving perfectly identical graphs, applying specific rewriting rules can reduce structural differences among graphs within the same NPN class. By increasing graph similarity, the rewriting step can improve NPN action prediction and downstream NPN classification accuracy.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e122"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    224,
+    1886,
+    745,
+    1924
+   ],
+   "reading_order": 6,
+   "text": "5.1 Symmetry Recovery",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e123"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    223,
+    1955,
+    1232,
+    2344
+   ],
+   "reading_order": 7,
+   "text": "After graph initialization, we introduce a mapping procedure in Algorithm 1 that scans the graph and recovers symmetries broken by structural bias. The key idea is to identify associative chains of AND gates with uniform polarity and merge them into higher-order super nodes. This transformation preserves functionality while standardizing graph structure, making it easier for GNNs to learn symmetry-aware representations as discussed in Section 4.1. The merged node is treated as an AND-type node by the GNN and therefore reuses the same message-passing parameters as AND nodes.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e124"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    223,
+    2366,
+    1231,
+    2611
+   ],
+   "reading_order": 8,
+   "text": "Figure 2 shows an example where the same three-input AND function can be represented either as (𝑥0∧𝑥1)∧𝑥2 or as 𝑥0∧(𝑥1∧𝑥2). Although these representations are functionally equivalent, their different tree structures produce different graph topologies. In our framework, we address this issue by unifying these structures and grouping the entire associative chain into a single super node.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e125"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    224,
+    2679,
+    1106,
+    2717
+   ],
+   "reading_order": 9,
+   "text": "5.2 Ambiguity-Oriented Graph Rewriting",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e126"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    224,
+    2748,
+    1231,
+    2947
+   ],
+   "reading_order": 10,
+   "text": "While symmetry recovery focuses on collapsing structurally redundant patterns, our ambiguity-oriented graph rewriting actively reshapes the logic network. This approach both shortens the propagation path of the GNN and increases opportunities for effective symmetry recovery.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e127"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1325,
+    671,
+    2326,
+    747
+   ],
+   "reading_order": 11,
+   "text": "Figure 2: Structural ambiguity (a, b) and resolution (c) via node merging.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e128"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1323,
+    807,
+    1998,
+    838
+   ],
+   "reading_order": 12,
+   "text": "Algorithm 1 Symmetry-Recovery Mapping",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e129"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1323,
+    1584,
+    2011,
+    1615
+   ],
+   "reading_order": 13,
+   "text": "Algorithm 2 Ambiguity-Oriented Rewriting",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e130"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1325,
+    2280,
+    2332,
+    2525
+   ],
+   "reading_order": 14,
+   "text": "More specifically, our algorithm identifies local rewriting opportunities using a window-based peephole approach. For each window selected for optimization, we employ the resynthesis engine to generate a set of candidate circuits that preserve functionality. Our task is then to evaluate each candidate and select the one that minimizes structural ambiguity and aligns best with the surrounding context.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e131"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1325,
+    2554,
+    2326,
+    2708
+   ],
+   "reading_order": 15,
+   "text": "To guide this decision, we define a cost metric for each candidate circuit based on its potential to merge with neighboring gates into a larger super gate. Formally, for each candidate circuit 𝐶𝑖 , we define the ambiguity cost as:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e132"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1635,
+    2769,
+    2015,
+    2825
+   ],
+   "reading_order": 16,
+   "text": null,
+   "latex": "\\mathrm{{Cost}}(C_{i})=\\mathrm{{max\\}}\\ \\mathrm{{level}}(n),",
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e133"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1323,
+    2875,
+    2326,
+    2948
+   ],
+   "reading_order": 17,
+   "text": "where level(𝑛) represents the minimum number of propagation levels in the GNN from node 𝑛to any primary input from which",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e134"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    224,
+    373,
+    873,
+    390
+   ],
+   "reading_order": 1,
+   "text": "NPN actions are predicted. More precisely,",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e135"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    264,
+    435,
+    1179,
+    651
+   ],
+   "reading_order": 2,
+   "text": null,
+   "latex": "\\mathrm{{level}}(n)=\\left\\{\\begin{array}{l l l l}{{0,}}&{{\\mathrm{{if~match}}(n,l),}}&{{\\mathrm{{if~neltel}}}}&{{\\mathrm{{if~}}n\\in\\mathrm{{PI}},}}\\\\ {{}}&{{\\cdot}}&{{\\cdot}}&{{\\cdot}}&{{\\cdot}}\\\\ {{}}&{{\\cdot}}&{{\\cdot}}&{{\\cdot}}&{{\\cdot}}&{{\\cdot}}&{{\\cdot}}\\end{array}\\right.",
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e136"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    224,
+    653,
+    1226,
+    770
+   ],
+   "reading_order": 3,
+   "text": "Here, match(𝑛, 𝑙) is true if node 𝑛 and its fanin 𝑙 can be merged by the symmetry-recovery rule, i.e., they have compatible AND-type semantics and the connecting edge satisfies the required polarity.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e137"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    224,
+    799,
+    1231,
+    907
+   ],
+   "reading_order": 4,
+   "text": "Overall, the rewriting flow enhances the effectiveness of symmetry recovery, reduces the number of layers between nodes and primary inputs, and improves the efficiency of message passing.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e138"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    224,
+    969,
+    738,
+    1007
+   ],
+   "reading_order": 5,
+   "text": "6 Experimental Results",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e139"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    224,
+    1038,
+    1229,
+    1192
+   ],
+   "reading_order": 6,
+   "text": "In this section, we evaluate the proposed GNN-NPN workflow from three perspectives: action prediction, canonicalization quality, and practical NPN classification performance. We organize the experiments around the following three research questions (RQs).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e140"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    244,
+    1230,
+    1225,
+    1293
+   ],
+   "reading_order": 7,
+   "text": "RQ1 : How well can GNN-NPN predict NPN actions that improve a Boolean function toward its canonical representative?",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e141"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    244,
+    1322,
+    1232,
+    1384
+   ],
+   "reading_order": 8,
+   "text": "RQ2 : How much can the predicted actions improve NPN canonicalization quality compared with existing heuristic methods?",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e142"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    244,
+    1413,
+    1225,
+    1521
+   ],
+   "reading_order": 9,
+   "text": "RQ3 : Howdoes the full GNN-NPNworkflowperformon practical logic synthesis benchmarks in terms of NPN classification quality and scalability?",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e143"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    224,
+    1583,
+    818,
+    1621
+   ],
+   "reading_order": 10,
+   "text": "6.1 Implementation Details",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e144"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    224,
+    1652,
+    1231,
+    2080
+   ],
+   "reading_order": 11,
+   "text": "During training, we generate random AIGs corresponding to 6input Boolean functions on the fly. For the small-scale evaluations in RQ1 and RQ2, we use a separate set of 1000 random 6-input Boolean functions, for which the exact canonical representative and exact NPN action are computed using the exact_npn implementation in the kitty library [28]. For the practical benchmark evaluation in RQ3, we extract subcircuits with 6-16 inputs from the 20 circuits in the EPFL Combinational Benchmark Suite [3], covering both arithmetic and control circuits. The subcircuits are generated using reconvergence-driven cuts implemented in mockturtle [28].",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e145"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    224,
+    2108,
+    1232,
+    2445
+   ],
+   "reading_order": 12,
+   "text": "Our baselines include two heuristics in the kitty library [28] and eleven NPN classification algorithms in ABC [4]. The two kitty heuristics are the flip-swap and sifting heuristics proposed in [12]. Both greedily apply single-bit negations and two-bit swaps until no further lexicographical improvement is found. The testnpn command in ABC provides exact and heuristic NPN classification algorithms selected through its -A option [12, 21, 34]. They are nonlearning methods that operate on truth tables rather than AIGs.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e146"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    224,
+    2465,
+    1226,
+    2947
+   ],
+   "reading_order": 13,
+   "text": "For all experiments, we set the embedding dimension 𝑑 = 128 and the number of propagation rounds 𝑅 = 3. We use three-layer multi-layer perceptrons (MLPs) for decoding logits. For the GRPO algorithm, the clipping parameter is 𝜖 = 0.2, the entropy loss weight is 𝛽 = 10 -4 , the number of PPO epochs is 𝐾 = 4, the mini-batch size is 𝐵 = 64 and the group size is 𝐺 = 16. Adam optimizer [15] with a learning rate 𝛼 = 2 × 10 -5 and cosine learning rate annealing [17] is used to train our models for 10K steps. All of our experiments are performed on server machines with AMD EPYC 7V13 64-Core Processors and AMD Instinct MI210 GPUs. The models are built using PyTorch [20] and PyTorch Geometric [9].",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e147"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1325,
+    362,
+    2081,
+    399
+   ],
+   "reading_order": 14,
+   "text": "6.2 Evaluation of Action Prediction",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e148"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1324,
+    430,
+    2332,
+    493
+   ],
+   "reading_order": 15,
+   "text": "To answer RQ1, we evaluate action prediction on the 1000 random 6-input Boolean functions, where exact NPN actions are available.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e149"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1325,
+    522,
+    2332,
+    1044
+   ],
+   "reading_order": 16,
+   "text": "Table 1 compares supervised training, GRPO training, and GRPO training with graph rewriting. All three models achieve strong PI/PO negation accuracy. For permutation prediction, the exact permutation accuracy is low, but the pairwise permutation accuracy exceeds 70% for all methods, indicating that the predicted ordering is often locally consistent even when the full permutation is not exactly recovered. This behavior is important because our downstream flow can refine a predicted action with local search. It is also worth noting that the ratio of canonical representative ˆ 𝑓direct% directly achieved with the predicted action is higher than the exact permutation accuracy 𝜋% (Exact), which indicates that some symmetry exists among PIs.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e150"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1323,
+    1073,
+    2332,
+    1592
+   ],
+   "reading_order": 17,
+   "text": "Comparing supervised learning and GRPO, supervised training yields slightly higher direct action-prediction accuracy and initial canonicalization success, whereas GRPO achieves better postprocessed canonicalization. This trend is consistent with the idea that reward-based training better aligns the predictor with the downstream objective of improving the representative, especially for permutation prediction. Adding rewriting further improves reward and canonicalization-related metrics, which supports using rewriting in the default workflow adopted later. In the following experiments, we will use the GRPO algorithm with rewriting as the default training algorithm for GNN-NPN, as it achieves the best performance in action prediction and canonicalization.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e151"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1325,
+    1621,
+    2332,
+    1957
+   ],
+   "reading_order": 18,
+   "text": "To isolate the benefits of the proposed architecture, we compare it with uni-directional and homogeneous variants trained using the same GRPO and graph rewriting setup. Removing backward propagation yields near-random PI-related predictions, with inputnegation and pairwise permutation accuracies dropped to 47.63% and 50.39%, respectively. The homogeneous variant also degrades all canonicalization metrics, demonstrating the benefits of both bidirectional propagation and type-specific parameters.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e152"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1325,
+    2024,
+    2175,
+    2062
+   ],
+   "reading_order": 19,
+   "text": "6.3 Evaluation of NPNCanonicalization",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e153"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1324,
+    2092,
+    2332,
+    2295
+   ],
+   "reading_order": 20,
+   "text": "To answer RQ2, we again evaluate on the same 1000 random 6input Boolean functions used in RQ1. The ground-truth canonical representative ˆ 𝑓 is obtained by exact NPN canonicalization using kitty's exact_npn implementation [28]. We measure the quality of the representative 𝑓 ′ derived by our workflow using",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e154"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1664,
+    2331,
+    2328,
+    2429
+   ],
+   "reading_order": 21,
+   "text": null,
+   "latex": "\\mathrm{gap}(f^{\\prime},\\hat{f})=\\frac{\\textstyle\\mathrm{lex}(f^{\\prime})}{\\textstyle\\mathrm{lex}(\\hat{f})},",
+   "eq_number": "(19)",
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e155"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1323,
+    2474,
+    1807,
+    2491
+   ],
+   "reading_order": 22,
+   "text": "where smaller values are better.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e156"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1325,
+    2519,
+    2332,
+    2673
+   ],
+   "reading_order": 23,
+   "text": "Unless otherwise stated, the reported GNN-NPN results in this subsection use the model trained with GRPO and graph rewriting, and each sampled action is followed by flip-swap or sifting as postprocessing for local refinement.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e157"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1323,
+    2702,
+    2330,
+    2947
+   ],
+   "reading_order": 24,
+   "text": "To further enhance the quality of the derived representative, we sample multiple NPN actions from the logits produced by the GNN-NPN predictor. This is inexpensive because it samples from the predicted distribution without additional model inference. We denote the number of sampled actions #𝑇𝑟𝑖𝑎𝑙𝑠. When #𝑇𝑟𝑖𝑎𝑙𝑠 = 1, the sampling is deterministic and corresponds to greedy decoding",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e158"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    223,
+    357,
+    2326,
+    528
+   ],
+   "reading_order": 1,
+   "text": "Table 1: Evaluation of NPN action prediction for different training algorithms and GNN architecture variants. The columns from left to right are: the accuracy of prediction for input negation 𝑝, output negation 𝑞, input permutation 𝜋 (pairwise and exact), reward (defined in Equation 16) achieved by the predicted action, and the ratio of canonical representative ˆ 𝑓 achieved directly and with flip-swap and sifting post-processing, respectively. The architecture ablations use GRPO with graph rewriting.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e159"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    827,
+    617,
+    872,
+    634
+   ],
+   "reading_order": 2,
+   "text": "𝑝%",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e160"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    971,
+    617,
+    1469,
+    634
+   ],
+   "reading_order": 3,
+   "text": "𝑞% 𝜋% (Pairwise) 𝜋% (Exact)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e161"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1588,
+    617,
+    1602,
+    634
+   ],
+   "reading_order": 4,
+   "text": "𝑟",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e162"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1658,
+    606,
+    1671,
+    623
+   ],
+   "reading_order": 5,
+   "text": "ˆ",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e163"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1649,
+    606,
+    1816,
+    640
+   ],
+   "reading_order": 6,
+   "text": "𝑓direct% ˆ",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e164"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1794,
+    606,
+    2017,
+    644
+   ],
+   "reading_order": 7,
+   "text": "𝑓Flip-swap% ˆ",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e165"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1995,
+    617,
+    2106,
+    640
+   ],
+   "reading_order": 8,
+   "text": "𝑓Sifting%",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e166"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    444,
+    675,
+    780,
+    706
+   ],
+   "reading_order": 9,
+   "text": "Training Algorithm",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e167"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    444,
+    746,
+    612,
+    763
+   ],
+   "reading_order": 10,
+   "text": "Supervised",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e168"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    787,
+    746,
+    1015,
+    763
+   ],
+   "reading_order": 11,
+   "text": "87.7% 96.9%",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e169"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1164,
+    746,
+    1265,
+    763
+   ],
+   "reading_order": 12,
+   "text": "71.07%",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e170"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1385,
+    746,
+    1751,
+    763
+   ],
+   "reading_order": 13,
+   "text": "4.20% 0.2232 22.30%",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e171"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1850,
+    746,
+    2106,
+    763
+   ],
+   "reading_order": 14,
+   "text": "60.78% 74.66%",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e172"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    444,
+    791,
+    538,
+    808
+   ],
+   "reading_order": 15,
+   "text": "GRPO",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e173"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    770,
+    791,
+    1015,
+    808
+   ],
+   "reading_order": 16,
+   "text": "77.69% 95.62%",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e174"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1164,
+    791,
+    1265,
+    808
+   ],
+   "reading_order": 17,
+   "text": "72.12%",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e175"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1385,
+    791,
+    1751,
+    808
+   ],
+   "reading_order": 18,
+   "text": "5.70% 0.2290 19.59%",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e176"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1850,
+    791,
+    2106,
+    808
+   ],
+   "reading_order": 19,
+   "text": "60.78% 76.49%",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e177"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    444,
+    837,
+    1015,
+    854
+   ],
+   "reading_order": 20,
+   "text": "GRPO + Rewriting 77.47% 95.83%",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e178"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1164,
+    837,
+    1265,
+    854
+   ],
+   "reading_order": 21,
+   "text": "72.31%",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e179"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1385,
+    837,
+    1751,
+    854
+   ],
+   "reading_order": 22,
+   "text": "5.71% 0.2773 20.95%",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e180"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1850,
+    837,
+    2106,
+    854
+   ],
+   "reading_order": 23,
+   "text": "60.78% 79.70%",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e181"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    444,
+    895,
+    924,
+    926
+   ],
+   "reading_order": 24,
+   "text": "GNN Architecture Ablations",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e182"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    444,
+    966,
+    675,
+    983
+   ],
+   "reading_order": 25,
+   "text": "Uni-directional",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e183"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    770,
+    966,
+    1015,
+    983
+   ],
+   "reading_order": 26,
+   "text": "47.63% 68.28%",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e184"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1164,
+    966,
+    1265,
+    983
+   ],
+   "reading_order": 27,
+   "text": "50.39%",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e185"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1385,
+    966,
+    1751,
+    983
+   ],
+   "reading_order": 28,
+   "text": "0.12% 0.1962 0.12%",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e186"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1850,
+    966,
+    2106,
+    983
+   ],
+   "reading_order": 29,
+   "text": "47.50% 63.78%",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e187"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    444,
+    1011,
+    664,
+    1029
+   ],
+   "reading_order": 30,
+   "text": "Homogeneous",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e188"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    770,
+    1011,
+    1015,
+    1029
+   ],
+   "reading_order": 31,
+   "text": "66.04% 81.07%",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e189"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1164,
+    1011,
+    1265,
+    1029
+   ],
+   "reading_order": 32,
+   "text": "65.96%",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e190"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1385,
+    1011,
+    1751,
+    1029
+   ],
+   "reading_order": 33,
+   "text": "2.16% 0.2361 0.67%",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e191"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1850,
+    1011,
+    2106,
+    1029
+   ],
+   "reading_order": 34,
+   "text": "58.24% 67.10%",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e192"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    474,
+    1586,
+    919,
+    1614
+   ],
+   "reading_order": 35,
+   "text": "(a) Flip-swap post-processing.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e193"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1652,
+    1586,
+    2053,
+    1614
+   ],
+   "reading_order": 36,
+   "text": "(b) Sifting post-processing.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e194"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    301,
+    1678,
+    2249,
+    1709
+   ],
+   "reading_order": 37,
+   "text": "Figure 3: Comparison of canonicalization gaps using different post-processing, temperature 𝜏, and number of trials.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e195"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    222,
+    1764,
+    1231,
+    1881
+   ],
+   "reading_order": 38,
+   "text": "𝜏 = 0. When #𝑇𝑟𝑖𝑎𝑙𝑠 > 1, the sampling is stochastic with a temperature 𝜏 > 0 that controls the randomness of sampling. Larger 𝜏 encourages more exploration of the action space.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e196"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    224,
+    1910,
+    1231,
+    2292
+   ],
+   "reading_order": 39,
+   "text": "In Figure 3, we perform grid searches on the number of trials and temperature. Compared to the two baselines that directly apply the flip-swap and sifting post-processing to the original function, GNNNPN consistently achieves lower gap values, even with a single trial. With more trials and a suitable temperature, GNN-NPN further improves the derived representative and reaches substantially smaller gaps. These results show that the predictor logits provide a useful ranking over candidate NPN actions and that multi-trial sampling is an effective way to exploit that information.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e197"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    224,
+    2359,
+    1003,
+    2397
+   ],
+   "reading_order": 40,
+   "text": "6.4 Evaluation of NPNClassification",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e198"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    224,
+    2428,
+    1229,
+    2810
+   ],
+   "reading_order": 41,
+   "text": "Finally, to answer RQ3, we evaluate how well GNN-NPN groups practical Boolean functions into NPN-equivalence classes. This is of practical value in modern logic synthesis workflows, where a precomputed library is indexed by a canonical representative for each function class. At runtime, each lookup tests whether the current function matches one of these representatives, and, on a match, replaces the existing network fragment with the optimized, precomputed structure. Therefore, better NPN classification quality improves optimization opportunities and reduces library size.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e199"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    224,
+    2839,
+    1231,
+    2947
+   ],
+   "reading_order": 42,
+   "text": "We extract subcircuits of 6–16 inputs from the 20 circuits in the EPFL Combinational Benchmark Suite [3] and compare the GNN- NPN workflow against all baselines. The metric is the number of",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e200"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1323,
+    1773,
+    2332,
+    2429
+   ],
+   "reading_order": 43,
+   "text": "distinct NPN-equivalence classes obtained after canonicalization, smaller values are better. This metric is appropriate here because all compared methods map each function only to representatives within its own NPN class; therefore, errors manifest as failing to merge equivalent functions, which increases the final number of classes. We set a 10-hour timeout. As shown in Table 2, GNN-NPN with 16 trials and sifting as post-processing achieves performance close to the exact ABC methods (-A 1 and -A 10) on problem sizes where exact methods remain tractable, while continuing to scale to 16-input functions. The exact methods stop at 8 inputs and 12 inputs, respectively. At the same time, GNN-NPN produces fewer classes than all heuristic baselines on larger problem sizes. These results support the central claim of the paper: the proposed workflow closes much of the quality gap to exact methods while retaining the scalability advantages of heuristic methods.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e201"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1325,
+    2458,
+    2330,
+    2931
+   ],
+   "reading_order": 44,
+   "text": "We further analyze the scalability of GNN-NPN by plotting the time-bit curve in Figure 4. The exact methods (-A 1 and -A 10) scale super-exponentially and quickly become intractable as the number of inputs increases. Heuristic methods such as flip-swap, sifting, and -A 9 (the best-performing heuristic in ABC) scale more favorably, but their runtime still increases substantially with the input size. In contrast, GNN-NPN shows a much more favorable scalability, with runtime increasing only slightly as the number of bits increases. This trend is consistent with the graph-based design of GNN-NPN, which avoids exhaustive truth-table manipulation and instead operates on compact logic-network representations.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e202"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    223,
+    357,
+    2326,
+    434
+   ],
+   "reading_order": 1,
+   "text": "Table 2: Performance of NPN classification, quantified by number of NPN equivalent classes reduced from subcircuits of the EPFL Combinatorial Benchmark Suite [3], the smaller the better. The timeout is 10 hours. The best results are in bold.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e203"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    405,
+    518,
+    523,
+    535
+   ],
+   "reading_order": 2,
+   "text": "Method",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e204"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    715,
+    518,
+    789,
+    535
+   ],
+   "reading_order": 3,
+   "text": "Note",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e205"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1287,
+    518,
+    1358,
+    535
+   ],
+   "reading_order": 4,
+   "text": "6-bit",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e206"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1433,
+    518,
+    1503,
+    535
+   ],
+   "reading_order": 5,
+   "text": "8-bit",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e207"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1576,
+    518,
+    1664,
+    535
+   ],
+   "reading_order": 6,
+   "text": "10-bit",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e208"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1736,
+    518,
+    1824,
+    535
+   ],
+   "reading_order": 7,
+   "text": "12-bit",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e209"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1897,
+    518,
+    1984,
+    535
+   ],
+   "reading_order": 8,
+   "text": "14-bit",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e210"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2057,
+    518,
+    2145,
+    535
+   ],
+   "reading_order": 9,
+   "text": "16-bit",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e211"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    405,
+    583,
+    487,
+    600
+   ],
+   "reading_order": 10,
+   "text": "None",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e212"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    715,
+    583,
+    1033,
+    600
+   ],
+   "reading_order": 11,
+   "text": "Number of functions",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e213"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1253,
+    583,
+    2145,
+    600
+   ],
+   "reading_order": 12,
+   "text": "403672 370269 360215 354395 339435 334501",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e214"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    405,
+    670,
+    548,
+    687
+   ],
+   "reading_order": 13,
+   "text": "kitty [28]",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e215"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    715,
+    647,
+    936,
+    664
+   ],
+   "reading_order": 14,
+   "text": "Flip-swap [12]",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e216"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1288,
+    647,
+    1503,
+    664
+   ],
+   "reading_order": 15,
+   "text": "2028 10507",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e217"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1577,
+    647,
+    1664,
+    664
+   ],
+   "reading_order": 16,
+   "text": "20950",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e218"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1737,
+    647,
+    1824,
+    664
+   ],
+   "reading_order": 17,
+   "text": "31717",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e219"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1898,
+    647,
+    1984,
+    664
+   ],
+   "reading_order": 18,
+   "text": "40537",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e220"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2058,
+    647,
+    2145,
+    664
+   ],
+   "reading_order": 19,
+   "text": "46774",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e221"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    715,
+    693,
+    887,
+    710
+   ],
+   "reading_order": 20,
+   "text": "Sifting [12]",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e222"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1288,
+    693,
+    1503,
+    710
+   ],
+   "reading_order": 21,
+   "text": "1828 10301",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e223"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1577,
+    693,
+    1664,
+    710
+   ],
+   "reading_order": 22,
+   "text": "20573",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e224"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1737,
+    693,
+    1824,
+    710
+   ],
+   "reading_order": 23,
+   "text": "31088",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e225"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1898,
+    693,
+    1984,
+    710
+   ],
+   "reading_order": 24,
+   "text": "39578",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e226"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2058,
+    693,
+    2145,
+    710
+   ],
+   "reading_order": 25,
+   "text": "45344",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e227"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    405,
+    979,
+    671,
+    1009
+   ],
+   "reading_order": 26,
+   "text": "ABC testnpn [4]",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e228"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    715,
+    751,
+    951,
+    781
+   ],
+   "reading_order": 27,
+   "text": "-A 0 (uniquify)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e229"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1271,
+    757,
+    1503,
+    774
+   ],
+   "reading_order": 28,
+   "text": "12847 30099",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e230"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1577,
+    757,
+    1664,
+    774
+   ],
+   "reading_order": 29,
+   "text": "39942",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e231"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1737,
+    757,
+    1824,
+    774
+   ],
+   "reading_order": 30,
+   "text": "55349",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e232"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1898,
+    757,
+    1984,
+    774
+   ],
+   "reading_order": 31,
+   "text": "63054",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e233"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2058,
+    757,
+    2145,
+    774
+   ],
+   "reading_order": 32,
+   "text": "66993",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e234"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    715,
+    797,
+    901,
+    826
+   ],
+   "reading_order": 33,
+   "text": "-A 1 (exact)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e235"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1281,
+    797,
+    2145,
+    828
+   ],
+   "reading_order": 34,
+   "text": "1253 7829 timeout timeout timeout timeout",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e236"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    715,
+    842,
+    790,
+    872
+   ],
+   "reading_order": 35,
+   "text": "-A 2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e237"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1288,
+    849,
+    1503,
+    866
+   ],
+   "reading_order": 36,
+   "text": "2151 10640",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e238"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1577,
+    849,
+    1664,
+    866
+   ],
+   "reading_order": 37,
+   "text": "21849",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e239"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1737,
+    849,
+    1824,
+    866
+   ],
+   "reading_order": 38,
+   "text": "36470",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e240"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1898,
+    849,
+    1984,
+    866
+   ],
+   "reading_order": 39,
+   "text": "45594",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e241"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2058,
+    849,
+    2145,
+    866
+   ],
+   "reading_order": 40,
+   "text": "50070",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e242"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    715,
+    888,
+    790,
+    918
+   ],
+   "reading_order": 41,
+   "text": "-A 3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e243"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1288,
+    894,
+    1358,
+    911
+   ],
+   "reading_order": 42,
+   "text": "1321",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e244"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1434,
+    894,
+    1503,
+    911
+   ],
+   "reading_order": 43,
+   "text": "8001",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e245"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1577,
+    894,
+    1664,
+    911
+   ],
+   "reading_order": 44,
+   "text": "17794",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e246"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1737,
+    894,
+    1824,
+    911
+   ],
+   "reading_order": 45,
+   "text": "27442",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e247"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1898,
+    894,
+    1984,
+    911
+   ],
+   "reading_order": 46,
+   "text": "35208",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e248"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2058,
+    894,
+    2145,
+    911
+   ],
+   "reading_order": 47,
+   "text": "40172",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e249"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    715,
+    934,
+    790,
+    963
+   ],
+   "reading_order": 48,
+   "text": "-A 4",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e250"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1288,
+    940,
+    1358,
+    957
+   ],
+   "reading_order": 49,
+   "text": "1291",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e251"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1434,
+    940,
+    1503,
+    957
+   ],
+   "reading_order": 50,
+   "text": "7935",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e252"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1577,
+    940,
+    1664,
+    957
+   ],
+   "reading_order": 51,
+   "text": "17644",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e253"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1737,
+    940,
+    1824,
+    957
+   ],
+   "reading_order": 52,
+   "text": "27116",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e254"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1898,
+    940,
+    1984,
+    957
+   ],
+   "reading_order": 53,
+   "text": "34742",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e255"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2058,
+    940,
+    2145,
+    957
+   ],
+   "reading_order": 54,
+   "text": "39688",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e256"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    715,
+    979,
+    790,
+    1009
+   ],
+   "reading_order": 55,
+   "text": "-A 5",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e257"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1288,
+    986,
+    1358,
+    1003
+   ],
+   "reading_order": 56,
+   "text": "1314",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e258"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1434,
+    986,
+    1503,
+    1003
+   ],
+   "reading_order": 57,
+   "text": "8019",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e259"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1577,
+    986,
+    1664,
+    1003
+   ],
+   "reading_order": 58,
+   "text": "17869",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e260"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1737,
+    986,
+    1824,
+    1003
+   ],
+   "reading_order": 59,
+   "text": "27938",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e261"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1898,
+    986,
+    1984,
+    1003
+   ],
+   "reading_order": 60,
+   "text": "35827",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e262"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2058,
+    986,
+    2145,
+    1003
+   ],
+   "reading_order": 61,
+   "text": "40904",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e263"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    715,
+    1025,
+    790,
+    1055
+   ],
+   "reading_order": 62,
+   "text": "-A 6",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e264"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1288,
+    1031,
+    1503,
+    1048
+   ],
+   "reading_order": 63,
+   "text": "4503 17189",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e265"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1577,
+    1031,
+    1664,
+    1048
+   ],
+   "reading_order": 64,
+   "text": "27376",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e266"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1737,
+    1031,
+    1824,
+    1048
+   ],
+   "reading_order": 65,
+   "text": "39591",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e267"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1898,
+    1031,
+    1984,
+    1048
+   ],
+   "reading_order": 66,
+   "text": "48232",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e268"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2058,
+    1031,
+    2145,
+    1048
+   ],
+   "reading_order": 67,
+   "text": "54075",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e269"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    715,
+    1071,
+    790,
+    1100
+   ],
+   "reading_order": 68,
+   "text": "-A 7",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e270"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1288,
+    1077,
+    1358,
+    1094
+   ],
+   "reading_order": 69,
+   "text": "1314",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e271"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1434,
+    1077,
+    1503,
+    1094
+   ],
+   "reading_order": 70,
+   "text": "8019",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e272"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1577,
+    1077,
+    1664,
+    1094
+   ],
+   "reading_order": 71,
+   "text": "17869",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e273"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1737,
+    1077,
+    1824,
+    1094
+   ],
+   "reading_order": 72,
+   "text": "27938",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e274"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1898,
+    1077,
+    1984,
+    1094
+   ],
+   "reading_order": 73,
+   "text": "35827",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e275"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2058,
+    1077,
+    2145,
+    1094
+   ],
+   "reading_order": 74,
+   "text": "40904",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e276"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    715,
+    1116,
+    790,
+    1146
+   ],
+   "reading_order": 75,
+   "text": "-A 8",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e277"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1281,
+    1116,
+    1503,
+    1147
+   ],
+   "reading_order": 76,
+   "text": "1253 7834",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e278"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1577,
+    1123,
+    1664,
+    1140
+   ],
+   "reading_order": 77,
+   "text": "17490",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e279"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1737,
+    1123,
+    1824,
+    1140
+   ],
+   "reading_order": 78,
+   "text": "26981",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e280"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1898,
+    1123,
+    1984,
+    1140
+   ],
+   "reading_order": 79,
+   "text": "34552",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e281"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2058,
+    1123,
+    2145,
+    1140
+   ],
+   "reading_order": 80,
+   "text": "39419",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e282"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    715,
+    1162,
+    790,
+    1192
+   ],
+   "reading_order": 81,
+   "text": "-A 9",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e283"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1281,
+    1162,
+    1503,
+    1193
+   ],
+   "reading_order": 82,
+   "text": "1253 7834",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e284"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1577,
+    1168,
+    1664,
+    1185
+   ],
+   "reading_order": 83,
+   "text": "17490",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e285"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1737,
+    1168,
+    1824,
+    1185
+   ],
+   "reading_order": 84,
+   "text": "26981",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e286"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1898,
+    1168,
+    1984,
+    1185
+   ],
+   "reading_order": 85,
+   "text": "34552",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e287"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2058,
+    1168,
+    2145,
+    1185
+   ],
+   "reading_order": 86,
+   "text": "39419",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e288"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    715,
+    1208,
+    919,
+    1237
+   ],
+   "reading_order": 87,
+   "text": "-A 10 (exact)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e289"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1281,
+    1208,
+    2145,
+    1239
+   ],
+   "reading_order": 88,
+   "text": "1253 7829 17430 26495 timeout timeout",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e290"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    405,
+    1272,
+    1664,
+    1303
+   ],
+   "reading_order": 89,
+   "text": "GNN-NPN (Ours) #Trial=16, sifting post-processed 1253 7829 17474",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e291"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1737,
+    1272,
+    2145,
+    1303
+   ],
+   "reading_order": 90,
+   "text": "26512 33856 38939",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e292"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    223,
+    1352,
+    1401,
+    1429
+   ],
+   "reading_order": 91,
+   "text": "Table 3: Runtime breakdown and memory footprint of GNN-NPN on EPFL subcircuits at different bit widths.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e293"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    257,
+    1513,
+    407,
+    1530
+   ],
+   "reading_order": 92,
+   "text": "Bit Width",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e294"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    563,
+    1513,
+    1368,
+    1530
+   ],
+   "reading_order": 93,
+   "text": "6-bit 8-bit 10-bit 12-bit 14-bit 16-bit",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e295"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    257,
+    1578,
+    433,
+    1595
+   ],
+   "reading_order": 94,
+   "text": "Runtime (s)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e296"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    257,
+    1642,
+    514,
+    1659
+   ],
+   "reading_order": 95,
+   "text": "Graph Rewriting",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e297"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    590,
+    1642,
+    633,
+    1659
+   ],
+   "reading_order": 96,
+   "text": "3.5",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e298"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    709,
+    1642,
+    770,
+    1659
+   ],
+   "reading_order": 97,
+   "text": "22.1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e299"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    846,
+    1642,
+    906,
+    1659
+   ],
+   "reading_order": 98,
+   "text": "38.3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e300"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1000,
+    1642,
+    1060,
+    1659
+   ],
+   "reading_order": 99,
+   "text": "79.8",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e301"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1136,
+    1642,
+    1214,
+    1659
+   ],
+   "reading_order": 100,
+   "text": "150.5",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e302"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1290,
+    1642,
+    1368,
+    1659
+   ],
+   "reading_order": 101,
+   "text": "294.3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e303"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    257,
+    1688,
+    1368,
+    1705
+   ],
+   "reading_order": 102,
+   "text": "Model Inference 93.75 319.01 611.15 1245.75 1576.11 2129.56",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e304"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    257,
+    1734,
+    633,
+    1751
+   ],
+   "reading_order": 103,
+   "text": "Action Sampling 0.03",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e305"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    709,
+    1734,
+    770,
+    1751
+   ],
+   "reading_order": 104,
+   "text": "0.06",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e306"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    846,
+    1734,
+    906,
+    1751
+   ],
+   "reading_order": 105,
+   "text": "0.12",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e307"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1000,
+    1734,
+    1060,
+    1751
+   ],
+   "reading_order": 106,
+   "text": "0.26",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e308"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1154,
+    1734,
+    1214,
+    1751
+   ],
+   "reading_order": 107,
+   "text": "0.40",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e309"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1308,
+    1734,
+    1368,
+    1751
+   ],
+   "reading_order": 108,
+   "text": "0.48",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e310"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    257,
+    1779,
+    633,
+    1796
+   ],
+   "reading_order": 109,
+   "text": "Post-Processing 0.30",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e311"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    709,
+    1779,
+    770,
+    1796
+   ],
+   "reading_order": 110,
+   "text": "0.63",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e312"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    846,
+    1779,
+    906,
+    1796
+   ],
+   "reading_order": 111,
+   "text": "1.50",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e313"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1000,
+    1779,
+    1060,
+    1796
+   ],
+   "reading_order": 112,
+   "text": "4.62",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e314"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1136,
+    1779,
+    1214,
+    1796
+   ],
+   "reading_order": 113,
+   "text": "19.81",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e315"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1290,
+    1779,
+    1368,
+    1796
+   ],
+   "reading_order": 114,
+   "text": "95.97",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e316"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    257,
+    1844,
+    625,
+    1861
+   ],
+   "reading_order": 115,
+   "text": "Memory Footprint (MB)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e317"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    257,
+    1908,
+    468,
+    1925
+   ],
+   "reading_order": 116,
+   "text": "CPU Memory",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e318"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    590,
+    1908,
+    633,
+    1925
+   ],
+   "reading_order": 117,
+   "text": "3.8",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e319"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    709,
+    1908,
+    906,
+    1925
+   ],
+   "reading_order": 118,
+   "text": "32.1 105.8",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e320"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    982,
+    1908,
+    1368,
+    1925
+   ],
+   "reading_order": 119,
+   "text": "511.5 2227.4 9338.3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e321"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    257,
+    1954,
+    469,
+    1971
+   ],
+   "reading_order": 120,
+   "text": "GPU Memory",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e322"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    555,
+    1954,
+    906,
+    1971
+   ],
+   "reading_order": 121,
+   "text": "117.9 177.7 246.6",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e323"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    982,
+    1954,
+    1060,
+    1971
+   ],
+   "reading_order": 122,
+   "text": "378.5",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e324"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1136,
+    1954,
+    1214,
+    1971
+   ],
+   "reading_order": 123,
+   "text": "495.5",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e325"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1290,
+    1954,
+    1368,
+    1971
+   ],
+   "reading_order": 124,
+   "text": "618.8",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e326"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    224,
+    2111,
+    1226,
+    2311
+   ],
+   "reading_order": 125,
+   "text": "Table 3 further reports the runtime breakdown and memory footprint of GNN-NPN. The end-to-end runtime includes graph rewriting, model inference with a batch size of 256 on GPU, action sampling, and post-processing. Model inference is the dominant stage at every bit width.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e327"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    224,
+    2405,
+    849,
+    2443
+   ],
+   "reading_order": 126,
+   "text": "7 Conclusion and Discussion",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e328"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    224,
+    2474,
+    1232,
+    2947
+   ],
+   "reading_order": 127,
+   "text": "In this paper, we introduced a learning-based formulation for NPN classification by casting it as NPN action prediction rather than directly predicting class labels or canonical representatives. Based on this formulation, we proposed a graph-based workflow that represents Boolean functions as AIGs, predicts NPN actions with a bidirectional heterogeneous GNN, and reduces structural ambiguity through graph rewriting. Experimental results showed that the proposed predictor learns useful NPN actions, improves canonicalization quality over heuristic baselines, and achieves practical classification quality close to exact methods on tractable problem sizes while scaling to larger Boolean functions.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e329"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1443,
+    1920,
+    2326,
+    1997
+   ],
+   "reading_order": 128,
+   "text": "Figure 4: Scalability of exact, heuristic, and GNN-NPN methods on EPFL subcircuits with 6-16 input bits.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e330"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1323,
+    2111,
+    2332,
+    2676
+   ],
+   "reading_order": 129,
+   "text": "A natural question is how to take advantage of the better NPN matching capability offered by GNN-NPN. In our initial experiment, we performed cut enumeration in a given logic network using cut sizes ranging from 6 to 16 following the method in [8], performed NPN-matching against a highly optimized library of small size logic functions [13], and replaced whenever we see an improvement. However, the gain from this simple approach is limited so far. The results from sifting [12] are similar, despite the fact that GNN-NPN can reduce the number of NPN classes by 23%. More research is needed to better utilize the capability offered by GNN-NPN. We also would like to point out that generalization of GNN-NPN beyond EPFL-derived subcircuits has not been verified and may degrade on out-of-distribution circuits.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e331"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1325,
+    2735,
+    1708,
+    2773
+   ],
+   "reading_order": 130,
+   "text": "Acknowledgments",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e332"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1324,
+    2804,
+    2328,
+    2912
+   ],
+   "reading_order": 131,
+   "text": "This work was partially supported by NSF grants 2410716 and 2533041, and the CDSC industrial partners (https://cdsc.ucla.edu/ partners/).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e333"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    224,
+    362,
+    451,
+    399
+   ],
+   "reading_order": 1,
+   "text": "References",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e334"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    238,
+    422,
+    1225,
+    535
+   ],
+   "reading_order": 2,
+   "text": "Afshin Abdollahi and Massoud Pedram. 2008. Symmetry detection and Boolean matching utilizing a signature-based canonical form of Boolean functions. IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems 27, 6 (2008), 1128-1137.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e335"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    238,
+    554,
+    1230,
+    641
+   ],
+   "reading_order": 3,
+   "text": "Giovanni Agosta, Francesco Bruschi, Gerardo Pelosi, and Donatella Sciuto. 2009. A transform-parametric approach to Boolean matching. IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems 28, 6 (2009), 805-817.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e336"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    238,
+    654,
+    1225,
+    740
+   ],
+   "reading_order": 4,
+   "text": "Luca Amarú, Pierre-Emmanuel Gaillardon, and Giovanni De Micheli. 2015. The EPFL combinational benchmark suite. In Proceedings of the 24th International Workshop on Logic & Synthesis (IWLS).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e337"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    238,
+    754,
+    1230,
+    867
+   ],
+   "reading_order": 5,
+   "text": "Robert Brayton and Alan Mishchenko. 2010. ABC: An academic industrialstrength verification tool. In Computer Aided Verification: 22nd International Conference, CAV 2010, Edinburgh, UK, July 15-19, 2010. Proceedings 22. Springer, 24-40.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e338"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    238,
+    887,
+    1226,
+    973
+   ],
+   "reading_order": 6,
+   "text": "Donald Chai and Andreas Kuehlmann. 2006. Building a better Boolean matcher and symmetry detector. In Proceedings of the Design Automation & Test in Europe Conference, Vol. 1. IEEE, 1-6.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e339"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    238,
+    986,
+    1225,
+    1099
+   ],
+   "reading_order": 7,
+   "text": "Satrajit Chatterjee, Alan Mishchenko, Robert K Brayton, Xinning Wang, and Timothy Kam. 2006. Reducing structural bias in technology mapping. IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems 25, 12 (2006), 2894-2903.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e340"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    238,
+    1119,
+    1226,
+    1232
+   ],
+   "reading_order": 8,
+   "text": "Jason Cong and Yuzheng Ding. 1994. FlowMap: An optimal technology mapping algorithm for delay optimization in lookup-table based FPGA designs. IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems 13, 1 (1994), 1-12.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e341"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    238,
+    1252,
+    1229,
+    1398
+   ],
+   "reading_order": 9,
+   "text": "Jason Cong, Chang Wu, and Yuzheng Ding. 1999. Cut ranking and pruning: enabling a general and efficient FPGA mapping solution. In Proceedings of the 1999 ACM/SIGDA Seventh International Symposium on Field Programmable Gate Arrays (Monterey, California, USA) (FPGA '99). Association for Computing Machinery, New York, NY, USA, 29-35. doi:10.1145/296399.296425",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e342"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    238,
+    1418,
+    1225,
+    1471
+   ],
+   "reading_order": 10,
+   "text": "Matthias Fey and Jan Eric Lenssen. 2019. Fast Graph Representation Learning with PyTorch Geometric. arXiv preprint arXiv:1903.02428 (2019).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e343"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    224,
+    1484,
+    1226,
+    1570
+   ],
+   "reading_order": 11,
+   "text": "Marco Gori, Gabriele Monfardini, and Franco Scarselli. 2005. A new model for learning in graph domains. In Proceedings. 2005 IEEE International Joint Conference on Neural Networks, 2005., Vol. 2. IEEE, 729-734.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e344"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    224,
+    1584,
+    1225,
+    1637
+   ],
+   "reading_order": 12,
+   "text": "Eiichi Goto and Hidetosi Takahasi. 1962. Some Theorems Useful in Threshold Logic for Enumerating Boolean Functions.. In IFIP Congress, Vol. 62.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e345"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    224,
+    1650,
+    1225,
+    1736
+   ],
+   "reading_order": 13,
+   "text": "Zheng Huang, Lingli Wang, Yakov Nasikovskiy, and AlanMishchenko. 2013. Fast Boolean matching based on NPN classification. In 2013 International Conference on Field-Programmable Technology (FPT). IEEE, 310-313.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e346"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    224,
+    1750,
+    1229,
+    1796
+   ],
+   "reading_order": 14,
+   "text": "International Workshop on Logic and Synthesis. [n. d.]. IWLS Contest. https: //www.iwls.org/contest/",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e347"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    224,
+    1816,
+    1228,
+    1929
+   ],
+   "reading_order": 15,
+   "text": "Andrew Kennings, Alan Mishchenko, Kristofer Vorwerk, Val Pevzner, and Arun Kundu. 2010. Efficient FPGA resynthesis using precomputed LUT structures. In 2010 International Conference on Field Programmable Logic and Applications. IEEE, 532-537.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e348"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    224,
+    1949,
+    1230,
+    2002
+   ],
+   "reading_order": 16,
+   "text": "Diederik P Kingma and Jimmy Ba. 2014. Adam: A method for stochastic optimization. arXiv preprint arXiv:1412.6980 (2014).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e349"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    224,
+    2010,
+    1225,
+    2069
+   ],
+   "reading_order": 17,
+   "text": "Nan Li and Elena Dubrova. 2011. AIG rewriting using 5-input cuts. In 2011 IEEE 29th International Conference on Computer Design (ICCD). IEEE, 429-430.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e350"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    224,
+    2082,
+    1225,
+    2135
+   ],
+   "reading_order": 18,
+   "text": "Ilya Loshchilov and Frank Hutter. 2016. SGDR: Stochastic gradient descent with warm restarts. arXiv preprint arXiv:1608.03983 (2016).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e351"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    224,
+    2148,
+    1225,
+    2201
+   ],
+   "reading_order": 19,
+   "text": "Alan Mishchenko, Satrajit Chatterjee, and Robert Brayton. 2006. DAG-aware AIG rewriting a fresh look at combinational logic synthesis. In Proceedings of the",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e352"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1389,
+    371,
+    2012,
+    397
+   ],
+   "reading_order": 20,
+   "text": "43rd Annual Design Automation Conference. 532-535.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e353"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1325,
+    404,
+    2319,
+    430
+   ],
+   "reading_order": 21,
+   "text": "SaburoMuroga. 1979. Logic design and switching theory. JohnWiley & Sons, Inc.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e354"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1325,
+    443,
+    2330,
+    563
+   ],
+   "reading_order": 22,
+   "text": "AdamPaszke, SamGross, FranciscoMassa, AdamLerer, James Bradbury, Gregory Chanan, Trevor Killeen, Zeming Lin, Natalia Gimelshein, Luca Antiga, et al. 2019. Pytorch: An Imperative Style, High-Performance Deep Learning Library. Advances in neural information processing systems 32 (2019).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e355"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1325,
+    576,
+    2326,
+    662
+   ],
+   "reading_order": 23,
+   "text": "Ana Petkovska, Mathias Soeken, Giovanni De Micheli, Paolo Ienne, and Alan Mishchenko. 2016. Fast hierarchical NPN classification. In 2016 26th International Conference on Field Programmable Logic and Applications (FPL). IEEE, 1-4.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e356"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1325,
+    670,
+    2326,
+    729
+   ],
+   "reading_order": 24,
+   "text": "Robin L Plackett. 1975. The analysis of permutations. Journal of the Royal Statistical Society Series C: Applied Statistics 24, 2 (1975), 193-202.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e357"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1325,
+    742,
+    2326,
+    828
+   ],
+   "reading_order": 25,
+   "text": "Richard Rudell. 1993. Dynamic variable ordering for ordered binary decision diagrams. In Proceedings of 1993 International Conference on Computer Aided Design (ICCAD). IEEE, 42-47.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e358"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1325,
+    842,
+    2330,
+    922
+   ],
+   "reading_order": 26,
+   "text": "John Schulman, FilipWolski, Prafulla Dhariwal, Alec Radford, and Oleg Klimov. 2017. Proximal policy optimization algorithms. arXiv preprint arXiv:1707.06347 (2017).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e359"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1325,
+    942,
+    2326,
+    1061
+   ],
+   "reading_order": 27,
+   "text": "Zhihong Shao, PeiyiWang, Qihao Zhu, RunxinXu, Junxiao Song, Xiao Bi, Haowei Zhang, Mingchuan Zhang, YK Li, Y Wu, et al. 2024. Deepseekmath: Pushing the limits of mathematical reasoning in open language models. arXiv preprint arXiv:2402.03300 (2024).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e360"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1325,
+    1069,
+    2329,
+    1188
+   ],
+   "reading_order": 28,
+   "text": "Zhengyuan Shi, Hongyang Pan, Sadaf Khan, Min Li, Yi Liu, Junhua Huang, Hui-Ling Zhen, Mingxuan Yuan, Zhufei Chu, and Qiang Xu. 2023. Deepgate2: Functionality-aware circuit representation learning. In 2023 IEEE/ACM International Conference on Computer Aided Design (ICCAD). IEEE, 1-9.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e361"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1325,
+    1201,
+    2329,
+    1354
+   ],
+   "reading_order": 29,
+   "text": "Mathias Soeken, Alan Mishchenko, Ana Petkovska, Baruch Sterin, Paolo Ienne, Robert K Brayton, and Giovanni De Micheli. 2016. Heuristic NPN classification for large functions using AIGs and LEXSAT. In Theory and Applications of Satisfiability Testing-SAT 2016: 19th International Conference, Bordeaux, France, July 5-8, 2016, Proceedings 19. Springer, 212-227.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e362"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1325,
+    1367,
+    2330,
+    1487
+   ],
+   "reading_order": 30,
+   "text": "Mathias Soeken, Heinz Riener, Winston Haaswijk, Eleonora Testa, Bruno Schmitt, Giulia Meuli, Fereshte Mozafari, Siang-Yun Lee, Alessandro Tempia Calvino, Dewmini Sudara Marakkalage, et al. 2018. The EPFL logic synthesis libraries. arXiv preprint arXiv:1805.05121 (2018).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e363"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1325,
+    1500,
+    2331,
+    1586
+   ],
+   "reading_order": 31,
+   "text": "Hanyu Wang, Jason Cong, and Giovanni De Micheli. 2024. Quantum state preparation using an exact CNOT synthesis formulation. In 2024 Design, Automation & Test in Europe Conference & Exhibition (DATE). IEEE, 1-6.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e364"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1325,
+    1600,
+    2326,
+    1653
+   ],
+   "reading_order": 32,
+   "text": "Ronald J Williams and Jing Peng. 1991. Function optimization using connectionist reinforcement learning algorithms. Connection Science 3, 3 (1991), 241-268.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e365"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1325,
+    1666,
+    2329,
+    1752
+   ],
+   "reading_order": 33,
+   "text": "Nan Wu, Yingjie Li, Cong Hao, Steve Dai, Cunxi Yu, and Yuan Xie. 2023. Gamora: Graph learning based symbolic reasoning for large-scale Boolean networks. In 2023 60th ACM/IEEE Design Automation Conference (DAC). IEEE, 1-6.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e366"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1325,
+    1766,
+    2330,
+    1846
+   ],
+   "reading_order": 34,
+   "text": "Wenlong Yang, Lingli Wang, and Alan Mishchenko. 2012. Lazy man's logic synthesis. In Proceedings of the International Conference on Computer-Aided Design. 597-604.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e367"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1325,
+    1866,
+    2331,
+    1978
+   ],
+   "reading_order": 35,
+   "text": "Jiaxi Zhang, ShenggenZheng, Liwei Ni, Huawei Li, andGuojie Luo. 2023. Rethinking NPN classification from face and point characteristics of Boolean functions. In 2023 Design, Automation & Test in Europe Conference & Exhibition (DATE). IEEE, 1-6.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e368"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1325,
+    1998,
+    2326,
+    2084
+   ],
+   "reading_order": 36,
+   "text": "Xuegong Zhou, Lingli Wang, and Alan Mishchenko. 2019. Fast adjustable NPN classification using generalized symmetries. ACM Transactions on Reconfigurable Technology and Systems (TRETS) 12, 2 (2019), 1-16.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e369"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1325,
+    2098,
+    2331,
+    2217
+   ],
+   "reading_order": 37,
+   "text": "Keren Zhu, Mingjie Liu, Hao Chen, Zheng Zhao, and David Z Pan. 2020. Exploring logic optimizations with reinforcement learning and graph convolutional network. In Proceedings of the 2020 ACM/IEEE Workshop on Machine Learning for CAD. 145-150.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e370"
+  }
+ ],
+ "preannotation": {
+  "tool": "docling (layout + text layer) + pix2tex (LaTeX)",
+  "version": "2.145.0",
+  "pix2tex_version": "0.1.4",
+  "date": "2026-11-16T02:25:28+00:00",
+  "options": {
+   "do_ocr": false,
+   "do_table_structure": false,
+   "do_formula_enrichment": false
+  },
+  "dpi": 300,
+  "pages_total": 9,
+  "pages_kept": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "max_pages": 0,
+  "dropped_labels": {
+   "picture": 7,
+   "code": 2,
+   "table": 3
+  },
+  "suspect_equations": [
+   "e64",
+   "e98",
+   "e136"
+  ],
+  "status": "needs_human_correction"
+ }
+}

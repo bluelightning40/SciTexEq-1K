@@ -1,0 +1,3818 @@
+{
+ "arxiv_id": "2611.00506",
+ "metadata": {
+  "title": "Weights That Stay: On-Chip Megakernels for Serial Heads in Speculative Decoding",
+  "category": "cs.DC",
+  "queried_category": "cs",
+  "date": "2026-10-31T00:52:13+00:00",
+  "link": "https://arxiv.org/abs/2611.00506"
+ },
+ "split": "test",
+ "pages": [
+  {
+   "page_num": 1,
+   "image": "2611.00506_page_1.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 2,
+   "image": "2611.00506_page_2.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 3,
+   "image": "2611.00506_page_3.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 4,
+   "image": "2611.00506_page_4.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 5,
+   "image": "2611.00506_page_5.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 6,
+   "image": "2611.00506_page_6.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 7,
+   "image": "2611.00506_page_7.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 8,
+   "image": "2611.00506_page_8.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 9,
+   "image": "2611.00506_page_9.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 10,
+   "image": "2611.00506_page_10.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 11,
+   "image": "2611.00506_page_11.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 12,
+   "image": "2611.00506_page_12.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 13,
+   "image": "2611.00506_page_13.png",
+   "width": 2550,
+   "height": 3300
+  }
+ ],
+ "entities": [
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    593,
+    383,
+    1895,
+    512
+   ],
+   "reading_order": 1,
+   "text": "WEIGHTS THAT STAY: ON-CHIP MEGAKERNELS FOR SERIAL HEADS IN SPECULATIVE DECODING",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e1"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    630,
+    661,
+    1853,
+    704
+   ],
+   "reading_order": 2,
+   "text": "Xinwei Qiang 1 Ziyi Xu 2 Zaifeng Pan 1 Chang Chen 1 Yufei Ding 1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e2"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1124,
+    805,
+    1363,
+    850
+   ],
+   "reading_order": 3,
+   "text": "ABSTRACT",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e3"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    311,
+    863,
+    2174,
+    1397
+   ],
+   "reading_order": 4,
+   "text": "Parallel speculative drafters use a lightweight serial head to recover token dependencies within a block generated in parallel. Each head step updates only a small state, yet projects that state through the same vocabulary-sized matrix. Step-wise execution repeatedly transfers this large, immutable projection, making the head a meaningful source of latency despite its low arithmetic cost. We present WEIGHTS THAT STAY, an execution design that keeps projection shards on chip for the entire serial draft walk. A persistent megakernel couples weight residency with GPU-side token selection and state advancement, reusing resident weights while exchanging only compact state between steps. The design supports full or partial residency and accommodates both Markov and recurrent heads on H100 and B200. Integrated into SGLang, WEIGHTS THAT STAY improves throughput for Markov drafting on Qwen3-4B and Qwen3-8B, with gains of up to 12.3%. At the head level, the DSpark walk is up to 11.6× faster than the fastest measured SGLang reference path. These results show that aligning weight residency with the full draft walk translates cross-step reuse into end-to-end serving gains.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e4"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    232,
+    1478,
+    658,
+    1523
+   ],
+   "reading_order": 5,
+   "text": "1 INTRODUCTION",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e5"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    231,
+    1566,
+    1213,
+    2050
+   ],
+   "reading_order": 6,
+   "text": "Speculative decoding accelerates language-model generation by drafting multiple tokens and verifying them in parallel with the target model (Leviathan et al., 2023; Chen et al., 2023). Parallel drafters produce a block in one backbone pass, but predictions made without their realized predecessors can lose important intra-block dependencies. DSpark (Cheng et al., 2026a) and Domino (Huang et al., 2026) recover these dependencies with a lightweight serial head after the parallel backbone. Each head step uses tokens selected earlier in the block to refine the next proposal.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e6"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    230,
+    2089,
+    1211,
+    2523
+   ],
+   "reading_order": 7,
+   "text": "The serial head performs little arithmetic, but can still add substantial latency. Although its projection is low-rank, it spans more than 150,000 vocabulary rows and is larger than the H100 L2 cache. Reapplying this projection at every dependent step makes the head bandwidth-oriented at small batch. In SGLang, the head accounts for up to 12% of a Qwen3-4B speculative round. Low rank reduces the projection's footprint, but does not eliminate its repeated movement along the serial path.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e7"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    230,
+    2562,
+    1213,
+    2797
+   ],
+   "reading_order": 8,
+   "text": "The root cause is a mismatch between the execution bound- ary and the lifetime of reusable data. The vocabulary projec- tion is unchanged across the entire walk, while the cross-step dependency is carried by a much smaller token or recurrent state. Conventional operator boundaries confine the projec-",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e8"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1281,
+    2479,
+    2262,
+    2614
+   ],
+   "reading_order": 9,
+   "text": "tion’s software-managed lifetime to one operation or step: registers and shared memory do not persist across kernel launches.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e9"
+  },
+  {
+   "type": "text_block",
+   "subtype": "footnote",
+   "bbox": [
+    280,
+    2836,
+    1007,
+    2876
+   ],
+   "reading_order": 10,
+   "text": "1 University of California, San Diego 2 RadixArk.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e10"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1279,
+    2169,
+    2257,
+    2338
+   ],
+   "reading_order": 11,
+   "text": "Figure 1. Walk-resident execution across GPU memory tiers. Each SM retains a shard of W throughout the walk, exchanging only tokens or recurrent state. Weights are int8 on H100 and bf16 on B200; optional loads stream nonresident tiles.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e11"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1279,
+    2654,
+    2263,
+    2988
+   ],
+   "reading_order": 12,
+   "text": "The same projection is used at every step, so its shards can remain resident throughout the walk. A whole-walk kernel exposes this opportunity but does not realize it automati- cally: it can still reload the same weights at every iteration. We therefore assign fixed row shards to a co-resident grid for the complete walk. Each CTA loads retained weight tiles once, scores the same vocabulary rows at every step,",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e12"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    230,
+    294,
+    1213,
+    429
+   ],
+   "reading_order": 1,
+   "text": "and exchanges only the compact information needed to ad- vance the recurrence. This decouples traffic for the resident weights from the number of steps in the walk.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e13"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    230,
+    468,
+    1213,
+    853
+   ],
+   "reading_order": 2,
+   "text": "This organization creates three coupled design requirements. First, the projection needs a stable mapping at two levels: vocabulary rows to SMs, and each SM's shard to the storage locations consumed by its matrix instructions. Second, global token selection and state advancement must complete without relinquishing that mapping. Third, the design must exploit partial fit when a shard modestly exceeds the operand storage left after reserving the execution workspace.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e14"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    229,
+    892,
+    1213,
+    1226
+   ],
+   "reading_order": 3,
+   "text": "We realize this design in WEIGHTS THAT STAY, a family of persistent megakernels for serial draft heads (Figure 1). A GPU-side collective advances the recurrence while preserving fixed shard ownership. Resource-specific layouts provide full or partial residency on H100 and B200. The same execution structure supports heads with Markov, RNN, and GRU-based state updates.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e15"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    231,
+    1264,
+    1213,
+    1550
+   ],
+   "reading_order": 4,
+   "text": "On H100, the DSpark walk is up to 11.6× faster than the fastest measured SGLang reference path. With block-16 Markov drafting, SGLang client throughput improves by up to 12.3% for Qwen3-4B and 8.6% for Qwen3-8B. Headlevel results extend across Markov and recurrent heads and from H100 to B200.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e16"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    230,
+    1589,
+    856,
+    1625
+   ],
+   "reading_order": 5,
+   "text": "This paper makes three contributions:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e17"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    279,
+    1698,
+    1206,
+    1883
+   ],
+   "reading_order": 6,
+   "text": "We characterize serial draft heads by a large immutable projection shared across steps and a small evolving state, and show why step-wise execution fails to exploit this temporal reuse (Section 2).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e18"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    279,
+    1933,
+    1213,
+    2118
+   ],
+   "reading_order": 7,
+   "text": "We develop walk-resident execution as a hierarchical tile-mapping design space, together with a GPU-side protocol that advances dependent steps without breaking the mapping (Section 3).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e19"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    279,
+    2169,
+    1213,
+    2354
+   ],
+   "reading_order": 8,
+   "text": "We implement the design on H100 and B200, achieving up to 11.6× head-level speedup across Markov and recurrent heads and 12.3% higher SGLang client throughput for Markov drafting (Sections 4-5).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e20"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    232,
+    2430,
+    1081,
+    2533
+   ],
+   "reading_order": 9,
+   "text": "2 SERIAL DRAFT HEADS AND THEIR EXECUTION MISMATCH",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e21"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    231,
+    2574,
+    1134,
+    2611
+   ],
+   "reading_order": 10,
+   "text": "2.1 Speculative Decoding with Serial Draft Heads",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e22"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    231,
+    2654,
+    1213,
+    2988
+   ],
+   "reading_order": 11,
+   "text": "Speculative decoding accelerates autoregressive genera- tion by using a lightweight drafter to propose multiple fu- ture tokens and the target model to verify them in paral- lel (Leviathan et al., 2023; Chen et al., 2023). In each round, the drafter proposes a token block and the target scores its positions in one pass. Greedy verification accepts the longest prefix that agrees with the target’s choices. For sam-",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e23"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1280,
+    293,
+    2263,
+    579
+   ],
+   "reading_order": 12,
+   "text": "pling, a proposed token y drawn from the draft distribution q is accepted with probability min(1, p(y)/q(y)), where p is the target distribution. On rejection, the replacement is sampled from a distribution proportional to max(p −q, 0). This correction preserves the target distribution as long as drafting and verification use the same q.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e24"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1281,
+    618,
+    2263,
+    853
+   ],
+   "reading_order": 13,
+   "text": "Drafter quality therefore affects efficiency rather than target correctness. Better proposals produce longer accepted prefixes, allowing each target pass to advance generation farther. Drafter latency and accepted length together determine the end-to-end benefit.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e25"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1281,
+    892,
+    2263,
+    1376
+   ],
+   "reading_order": 14,
+   "text": "Parallel drafters reduce drafting latency by computing the base logits and slot features for all draft positions in one backbone forward pass. Because the positions are computed together, their base predictions cannot depend on the tokens actually selected at earlier positions in the block. The systems we study add a serial correction head. After selecting token yk, the head carries that token or a recurrent state into the next step to refine the next proposal. This restores intra-block dependence, but places a dependent head walk after the parallel backbone.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e26"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1279,
+    1413,
+    2256,
+    1650
+   ],
+   "reading_order": 15,
+   "text": "We use γ for the number of serial head steps executed in a walk, which can differ from the checkpoint's nominal block size. Denote the backbone outputs for step k by base logits bk ∈ RV and slot features xk, for k = 1, . . . , γ. The relevant heads can be expressed as",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e27"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1578,
+    1709,
+    2259,
+    1749
+   ],
+   "reading_order": 16,
+   "text": null,
+   "latex": "\\begin{array}{l l l l l l l l}{{w_{k}=F(s_{k-1,}.x_{k}),}}&{}&{}&{}&{}&{}&{}&{}&{}&{}&{}&{}&{}&{}\\end{array}\\begin{array}{l l l l}{}&{}&{}&{}&{}&{}&{}&{}&{}\\end{array}",
+   "eq_number": "(1)",
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e28"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1585,
+    1771,
+    2259,
+    1811
+   ],
+   "reading_order": 17,
+   "text": null,
+   "latex": "\\ell_{k}\\,\\longrightarrow\\,b_{k}\\,\\mp\\,\\W^{\\gamma}u_{k},",
+   "eq_number": "(2)",
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e29"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1582,
+    1834,
+    2259,
+    1874
+   ],
+   "reading_order": 18,
+   "text": null,
+   "latex": "y_{k}=\\mathrm{Select}(\\ell_{k}),",
+   "eq_number": "(3)",
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e30"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1583,
+    1896,
+    2259,
+    1936
+   ],
+   "reading_order": 19,
+   "text": null,
+   "latex": "s_{k}\\,\\longrightarrow\\,G r\\bigl(s_{k-1},\\,\\mathcal{A}_{k},\\mathcal{Y}_{k}\\bigr).\\qquad\\qquad\\qquad\\qquad\\qquad\\qquad\\bigl(4\\bigr)",
+   "eq_number": "(4)",
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e31"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1280,
+    1990,
+    2257,
+    2233
+   ],
+   "reading_order": 20,
+   "text": "The vocabulary projection W ∈ RV ×r is fixed across steps (Figure 2). The latent uk ∈ Rr and state sk depend on the generated prefix. Selection is an argmax for greedy decoding or a sample from the temperature-scaled proposal distribution.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e32"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1281,
+    2270,
+    2263,
+    2756
+   ],
+   "reading_order": 21,
+   "text": "For DSpark's Markov head, sk-1 is the previous token and F gathers its row from an embedding table. Domino (Huang et al., 2026) and DeLS-Spec (Zheng & Li, 2026) maintain recurrent state to summarize more of the prefix before the low-rank projection. Their state updates differ in how they compute uk, but retain the repeated vocabulary-wide operation in Equation 2. We target this shared structure. Purely parallel heads and methods whose serial phase is already confined to a small candidate lattice occupy a different regime.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e33"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1281,
+    2823,
+    2134,
+    2861
+   ],
+   "reading_order": 22,
+   "text": "2.2 Why a Lightweight Head Is Still Expensive",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e34"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1280,
+    2903,
+    2263,
+    2988
+   ],
+   "reading_order": 23,
+   "text": "These heads are small relative to the backbone, but con- ventional execution reads their vocabulary projection once",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e35"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    231,
+    1249,
+    1213,
+    1685
+   ],
+   "reading_order": 1,
+   "text": "for every dependent step. At batch B, the projection per- forms approximately 2BV r floating-point operations per step. If a weight uses p bytes, reading the table transfers V rp bytes per step and γV rp bytes over the walk. Ignoring other traffic, the arithmetic intensity is therefore about 2B/p operations per byte. At small batch, this is a bandwidth- oriented operation despite its large output dimension. The dependency in Equation 4 prevents evaluating the realized sequence of latents independently.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e36"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    229,
+    962,
+    1206,
+    1131
+   ],
+   "reading_order": 2,
+   "text": "Figure 2. Serial refinement with a shared vocabulary projection (V = 12, r = 4, three steps). Each selected token advances the next step. Base-logit addition and explicit state-update nodes are omitted; the full recurrence is given in Equations 1-4.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e37"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    229,
+    1723,
+    1207,
+    2108
+   ],
+   "reading_order": 3,
+   "text": "With r = 256, the bf16 projection occupies 77.8MB at V = 151,936 and 127.1MB at V = 248,320. Both exceed H100 L2 capacity (Figure 3a). A conventional walk repeatedly streams the projection through the memory hierarchy, with additional gather, epilogue, and selection operations at every step. A profile of the larger-vocabulary SGLang head shows that the vocabulary projection takes 44.4µs per step and dominates its latency (Figure 3b).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e38"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    230,
+    2147,
+    1213,
+    2482
+   ],
+   "reading_order": 4,
+   "text": "The round-level impact depends on the workload (Figure 3c). Longer walks repeat the head cost more often; larger targets increase verification time and dilute the same saving. Larger batches also increase target compute and change reuse across requests. Our evaluation therefore varies walk length, target size, and batch size, and reports both headlevel and serving-level effects.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e39"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    231,
+    2549,
+    870,
+    2587
+   ],
+   "reading_order": 5,
+   "text": "2.3 Aligning Execution with Reuse",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e40"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    230,
+    2629,
+    1207,
+    2913
+   ],
+   "reading_order": 6,
+   "text": "The analysis above exposes a mismatch between algorithmic reuse and execution lifetime: the projection weights remain unchanged for the entire walk, but conventional operator execution retains each tile in registers or shared memory for only one projection. The next dependent step must stage the same tile again from L2 or HBM for a new latent.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e41"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    229,
+    2952,
+    1206,
+    2988
+   ],
+   "reading_order": 7,
+   "text": "Walk-resident execution reverses this dataflow. A persistent",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e42"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1280,
+    294,
+    2263,
+    529
+   ],
+   "reading_order": 8,
+   "text": "CTA retains a weight shard and brings each successive la- tent to it. The recurrence remains serial, but the dominant weights now outlive the step boundary. Section 3 develops the required shard mapping, state-advance protocol, and partial-residency path.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e43"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1282,
+    605,
+    2030,
+    650
+   ],
+   "reading_order": 9,
+   "text": "3 WALK-RESIDENT EXECUTION",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e44"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1281,
+    693,
+    2263,
+    928
+   ],
+   "reading_order": 10,
+   "text": "Extending weight lifetime across a walk creates three problems: mapping the projection across SMs and their storage tiers, advancing a distributed recurrence without losing that mapping, and handling shards that do not fit alongside the execution workspace.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e45"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1281,
+    995,
+    2006,
+    1033
+   ],
+   "reading_order": 11,
+   "text": "3.1 AHierarchical Tile-Mapping Space",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e46"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1281,
+    1075,
+    2263,
+    1409
+   ],
+   "reading_order": 12,
+   "text": "Per-step fusion reduces intermediate traffic and operator launches within each step. Fusing the entire walk further removes kernel boundaries between steps. The kernel can still repeat the same weight transfers at every iteration. We retain tiles across steps to reduce this recurring copy work. Figure 4 shows the weight reads and execution boundaries in these strategies.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e47"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1281,
+    1448,
+    2263,
+    1833
+   ],
+   "reading_order": 13,
+   "text": "Residency requires a stable mapping at two levels. Across SMs, we partition W by vocabulary rows and assign one shard to a persistent CTA on each participating SM. A CTA owns the same token rows, spanning the full latent dimension, for the complete walk. Within an SM, the shard is divided among storage tiers, with instruction-specific paths to supply operands. Both mappings remain fixed while the latent and selected token change between steps.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e48"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1280,
+    1872,
+    2263,
+    2505
+   ],
+   "reading_order": 14,
+   "text": "Together, these choices define a hierarchical tile-mapping space. For each weight tile, a layout chooses its persistent SM owner, its storage tier within that SM, and the matrix instruction that consumes it. Figure 5 distinguishes copies between storage tiers from operand accesses by computation instructions. Copy instructions move tiles between tiers, whereas matrix instructions consume operands from prescribed locations (NVIDIA Corporation, 2026). A tile is resident when it remains in software-managed on-chip storage across dependent steps, avoiding repeated fetches from L2 or HBM. Residency does not eliminate all on-chip movement: shared-memory tiles may still need to be loaded into registers before computation.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e49"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1280,
+    2544,
+    2257,
+    2829
+   ],
+   "reading_order": 15,
+   "text": "The mapping therefore determines both the resident capacity and the recurring operand-staging cost. Making another tile resident removes its repeated fetch from L2 or HBM but consumes on-chip storage. Changing the matrix instruction changes the operand locations and staging paths, affecting both usable capacity and per-step cost.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e50"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    229,
+    827,
+    2258,
+    950
+   ],
+   "reading_order": 1,
+   "text": "Figure 3. Memory footprint and latency cost of serial draft heads. (a) Rank-256 projection size versus nominal GPU capacities (MB). (b) One SGLang step at B = 1, V = 248k under CUDA-graph replay. (c) Head microbenchmark latency divided by measured serving-round latency at C = 1, T = 0; DSpark uses the default folded path, and Domino uses the full-vocabulary head.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e51"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    229,
+    1554,
+    1212,
+    1860
+   ],
+   "reading_order": 2,
+   "text": "Figure 4. Whole-walk fusion removes launch boundaries, while residency removes repeated fetches of W from L2 or HBM (V =151,936, B=1, greedy). Timings are fitted from the completecall measurements in Section 5.4. The SGLang row is truncated after one step, and the within-step segments are illustrative. The resident kernel's entry-cost excess over streaming is drawn as a one-time shard load.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e52"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    231,
+    1952,
+    995,
+    1989
+   ],
+   "reading_order": 3,
+   "text": "3.2 ADistributed State-Advance Protocol",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e53"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    230,
+    2030,
+    1211,
+    2365
+   ],
+   "reading_order": 4,
+   "text": "Fixed ownership distributes the projection: CTA j produces scores only for the rows in its shard Wj. The recurrence, however, has one logical state, and no CTA can begin the next step until that state reflects a token selected from the full vocabulary. We therefore execute each step as a distributed state transition with four ordered phases: prepare, score, select, and commit.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e54"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    231,
+    2404,
+    1211,
+    2988
+   ],
+   "reading_order": 5,
+   "text": "In the prepare phase, the head-specific update exposes the latent components needed by every weight owner. Each CTA then scores its local rows without communication. The select phase computes one token from the distributed scores and publishes it to every CTA, using an argmax for greedy decoding or categorical selection for sampling. Finally, the commit phase applies the head-specific state update and establishes the state for the next step. No CTA enters the next prepare phase before commit completes. Weight ownership remains unchanged across all four phases. Only the selected token and required state fragments cross CTA boundaries.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e55"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1279,
+    1672,
+    2262,
+    1932
+   ],
+   "reading_order": 6,
+   "text": "Figure 5. Operand storage and data paths for GPU matrix instructions (NVIDIA Corporation, 2026). Thin arrows denote copies; thick arrows denote operand and result access. mma.sync uses registers; wgmma reads A from RF/SMEM and B from SMEM, accumulating in RF; tcgen05.mma reads A from TMEM/SMEM and B from SMEM, accumulating in TMEM.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e56"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1280,
+    2048,
+    2263,
+    2432
+   ],
+   "reading_order": 7,
+   "text": "This protocol permits different state layouts. AMarkov head needs no state exchange beyond selection: every CTA uses the common token to gather the next latent locally. A replicated recurrent update is likewise recomputed by every CTA, while a sharded update adds collectives for the required state fragments during prepare or commit. Section 4.2 gives the concrete mappings, and Section 5.5 measures their critical paths.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e57"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1280,
+    2471,
+    2263,
+    2756
+   ],
+   "reading_order": 8,
+   "text": "The collectives impose a progress condition. If waiting CTAs occupy resources needed by CTAs that have not been scheduled, the grid can deadlock. We therefore use a cooperative launch with one CTA on each participating SM so that every weight owner remains live for the complete walk. Section 4.2 describes the implemented exchange.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e58"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1281,
+    2823,
+    1897,
+    2861
+   ],
+   "reading_order": 9,
+   "text": "3.3 When the Shard Does Not Fit",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e59"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1280,
+    2903,
+    2256,
+    2988
+   ],
+   "reading_order": 10,
+   "text": "The mapping in Section 3.1 must share each SM with the execution workspace: accumulators, the current latent and",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e60"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    230,
+    294,
+    1213,
+    529
+   ],
+   "reading_order": 1,
+   "text": "state, selection scratch space, and buffers for data movement. After reserving this workspace, the remaining operand stor- age may not hold the complete weight shard. Larger vocab- ularies increase the shard, while larger batches and more complex state updates increase the workspace.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e61"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    229,
+    568,
+    1213,
+    952
+   ],
+   "reading_order": 2,
+   "text": "We use two complementary responses to this capacity gap. A compact weight representation reduces the bytes in every row and can make the complete shard resident. If the shard still does not fit, the layout retains a fixed subset of tiles and streams the rest from L2 or HBM at every step. These choices can be combined: representation determines the shard size, while the resident fraction determines how much recurring traffic remains.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e62"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    231,
+    991,
+    1213,
+    1226
+   ],
+   "reading_order": 3,
+   "text": "Resident tiles, staging buffers, and execution state compete for on-chip storage. A larger resident subset removes recurring reads but leaves less buffering to overlap streamed transfers or less workspace for batched execution and state. Section 4 instantiates these choices on H100 and B200.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e63"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    232,
+    1302,
+    949,
+    1347
+   ],
+   "reading_order": 4,
+   "text": "4 GPU KERNEL REALIZATION",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e64"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    229,
+    1390,
+    1206,
+    1526
+   ],
+   "reading_order": 5,
+   "text": "We instantiate walk-resident execution by mapping each weight shard to GPU operand storage and advancing the recurrence without relinquishing that mapping.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e65"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    231,
+    1593,
+    911,
+    1630
+   ],
+   "reading_order": 6,
+   "text": "4.1 Weight Placement and Execution",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e66"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    230,
+    1672,
+    1213,
+    1957
+   ],
+   "reading_order": 7,
+   "text": "The mapping in Section 3.1 must satisfy the operand locations of its matrix instructions after reserving the workspace identified in Section 3.3. Each implementation therefore chooses a weight representation, an on-chip placement, and a schedule for any tiles that remain outside that placement. The resulting paths are summarized below.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e67"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    645,
+    2040,
+    1200,
+    2072
+   ],
+   "reading_order": 8,
+   "text": "Resident rows per CTA Streamed",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e68"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    237,
+    2101,
+    310,
+    2133
+   ],
+   "reading_order": 9,
+   "text": "Case",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e69"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    642,
+    2101,
+    1200,
+    2133
+   ],
+   "reading_order": 10,
+   "text": "RF SMEM TMEM per step",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e70"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    237,
+    2162,
+    687,
+    2195
+   ],
+   "reading_order": 11,
+   "text": "H100 int8, small B 768",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e71"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    791,
+    2163,
+    847,
+    2195
+   ],
+   "reading_order": 12,
+   "text": "384",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e72"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    990,
+    2163,
+    1009,
+    2195
+   ],
+   "reading_order": 13,
+   "text": "-",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e73"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1181,
+    2163,
+    1200,
+    2195
+   ],
+   "reading_order": 14,
+   "text": "-",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e74"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    237,
+    2204,
+    519,
+    2237
+   ],
+   "reading_order": 15,
+   "text": "H100 int8, large B",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e75"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    669,
+    2205,
+    687,
+    2237
+   ],
+   "reading_order": 16,
+   "text": "-",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e76"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    791,
+    2205,
+    847,
+    2237
+   ],
+   "reading_order": 17,
+   "text": "704",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e77"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    990,
+    2205,
+    1009,
+    2237
+   ],
+   "reading_order": 18,
+   "text": "-",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e78"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1144,
+    2205,
+    1200,
+    2237
+   ],
+   "reading_order": 19,
+   "text": "448",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e79"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    237,
+    2245,
+    512,
+    2278
+   ],
+   "reading_order": 20,
+   "text": "H100 int8, large V",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e80"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    669,
+    2246,
+    687,
+    2278
+   ],
+   "reading_order": 21,
+   "text": "-",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e81"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    791,
+    2246,
+    847,
+    2278
+   ],
+   "reading_order": 22,
+   "text": "704",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e82"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    990,
+    2246,
+    1009,
+    2278
+   ],
+   "reading_order": 23,
+   "text": "-",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e83"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1116,
+    2246,
+    1200,
+    2278
+   ],
+   "reading_order": 24,
+   "text": "1,216",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e84"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    237,
+    2287,
+    687,
+    2320
+   ],
+   "reading_order": 25,
+   "text": "B200 bf16, standard V 336",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e85"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    791,
+    2288,
+    847,
+    2320
+   ],
+   "reading_order": 26,
+   "text": "224",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e86"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    953,
+    2288,
+    1009,
+    2320
+   ],
+   "reading_order": 27,
+   "text": "480",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e87"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1181,
+    2288,
+    1200,
+    2320
+   ],
+   "reading_order": 28,
+   "text": "-",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e88"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    237,
+    2328,
+    520,
+    2362
+   ],
+   "reading_order": 29,
+   "text": "B200 bf16, large V",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e89"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    631,
+    2329,
+    687,
+    2362
+   ],
+   "reading_order": 30,
+   "text": "336",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e90"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    791,
+    2329,
+    847,
+    2362
+   ],
+   "reading_order": 31,
+   "text": "264",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e91"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    953,
+    2329,
+    1009,
+    2362
+   ],
+   "reading_order": 32,
+   "text": "440",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e92"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1144,
+    2329,
+    1200,
+    2362
+   ],
+   "reading_order": 33,
+   "text": "640",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e93"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    230,
+    2453,
+    1213,
+    2988
+   ],
+   "reading_order": 34,
+   "text": "H100 weight representation and execution. The standard bf16 projection occupies 77.8MB, already exceeding H100's 65.4MB aggregate register and shared-memory capacity before reserving execution workspace. Full residency therefore requires a one-byte weight format. Both int8 and FP8 provide this footprint, but allocate their bits differently. After per-row scaling, the inspected weight rows are dense and approximately bell-shaped, without the heavy tails that would require a wide exponent range (Figure 6). Int8 distributes its levels uniformly across the bounded row range, whereas FP8 E4M3 spends bits on exponent range and has",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e94"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2228,
+    597,
+    2245,
+    619
+   ],
+   "reading_order": 35,
+   "text": "1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e95"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1279,
+    782,
+    2262,
+    997
+   ],
+   "reading_order": 36,
+   "text": "Figure 6. Cumulative distributions of normalized weight magnitudes (band: two released 4B heads) and representable positive values (quantization levels). Left of the dashed line, E4M3 has finer spacing than int8 but places 75% of its levels in a region containing only 12-17% of the weights.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e96"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1281,
+    1086,
+    2261,
+    1271
+   ],
+   "reading_order": 37,
+   "text": "coarser spacing at the larger magnitudes that contribute most to projection error. We therefore store W in row-scaled int8, reducing the table to approximately 38.9MB before scale metadata and making full residency feasible.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e97"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1279,
+    1310,
+    2263,
+    1744
+   ],
+   "reading_order": 38,
+   "text": "To avoid dequantizing the resident weights at every step, we execute the projection with native int8 tensor-core instructions. These instructions require the latent operand to be int8 as well. Each request moves only one rank-256 latent per step, so carrying a second int8 vector adds little traffic. We spend this small extra traffic to retain more latent precision, encoding u in two int8 byte planes. The high plane qh encodes the coarse value, while the low plane ql encodes its residual at one 256th of the high-plane scale,",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e98"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1469,
+    1787,
+    2259,
+    1828
+   ],
+   "reading_order": 39,
+   "text": null,
+   "latex": "u\\simeq s_{h}q_{h}+s_{l}q_{l},\\quad\\quad s_{l}=s_{h}/{256}.",
+   "eq_number": "(5)",
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e99"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1281,
+    1868,
+    2157,
+    1908
+   ],
+   "reading_order": 40,
+   "text": "For a weight rowWi ≃ aiqi, the projection becomes",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e100"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    1479,
+    1941,
+    2259,
+    1988
+   ],
+   "reading_order": 41,
+   "text": null,
+   "latex": "W_{i}u\\simeq a_{i}\\left(s_{h}\\langle q_{i},q_{h}\\rangle+s_{l}\\langle q_{i},q_{l}\\rangle\\right).",
+   "eq_number": "(6)",
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e101"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1281,
+    2030,
+    2263,
+    2414
+   ],
+   "reading_order": 42,
+   "text": "Both dot products now use int8 tensor cores without expanding the weight tiles to floating point at each step. We place qh and ql in adjacent columns of the MMA operand, allowing the kernel to compute their projections together. Each request contributes one such column pair. The int8 dot products accumulate in int32, after which the epilogue applies the two scales, sums the results, and adds the base logits (Figure 7).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e102"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1280,
+    2453,
+    2263,
+    2788
+   ],
+   "reading_order": 43,
+   "text": "The resulting int8 operand tiles are split between registers and shared memory within each CTA's fixed shard. Register-resident tiles remain in mma.sync operand fragments; shared-memory tiles are loaded into operand registers when used. Both remain on chip across steps. The table above gives the row allocation after reserving execution workspace.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e103"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1281,
+    2851,
+    2263,
+    2988
+   ],
+   "reading_order": 44,
+   "text": "Partial residency on H100. When the H100 shard does not fit for a given batch size and vocabulary size, the im- plementation selects a partial-residency kernel. Both its",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e104"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    231,
+    861,
+    1206,
+    1145
+   ],
+   "reading_order": 1,
+   "text": "resident weights and the tiles delivered by TMA reside in shared memory, so the kernel uses wgmma to consume them there directly while keeping the latent in registers. Shared memory is divided between a fixed set of resident tiles and staging space that TMA refills at each step; both sets of tiles then follow the same wgmma path.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e105"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    229,
+    597,
+    1213,
+    766
+   ],
+   "reading_order": 2,
+   "text": "Figure 7. Vocabulary projection using int8 tensor cores on H100. Two int8 vectors represent the latent u and are multiplied by W together. Their scaled results are summed, added to the base logits, and rounded once to bf16.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e106"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    230,
+    1216,
+    1213,
+    1652
+   ],
+   "reading_order": 3,
+   "text": "B200 layouts. B200 adds tensor memory (TMEM) as an on-chip operand store accessed through the tcgen05 instruction family. Combining TMEM with register and shared-memory placement provides enough operand capacity to keep the standard-vocabulary projection in bf16. We divide each CTA's row shard among these three locations: TMEM-resident tiles use tcgen05, while the other tiles use mma.sync. The ownership of vocabulary rows remains unchanged.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e107"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    231,
+    1691,
+    1213,
+    1876
+   ],
+   "reading_order": 4,
+   "text": "For the larger vocabulary, B200 uses the same partialresidency organization as H100: a fixed subset of bf16 tiles remains on chip, while TMA stages the rest in shared memory at each step.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e108"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    231,
+    1943,
+    915,
+    1981
+   ],
+   "reading_order": 5,
+   "text": "4.2 Selection and State Advancement",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e109"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    230,
+    2023,
+    1206,
+    2208
+   ],
+   "reading_order": 6,
+   "text": "The projection leaves each CTA with scores only for the vocabulary rows it owns. Advancing the walk requires all CTAs to agree on one token and then materialize the state or latent consumed by the next projection.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e110"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    230,
+    2278,
+    1213,
+    2814
+   ],
+   "reading_order": 7,
+   "text": "Cross-CTA token selection. Each CTA first reduces its rows to a local score and token identifier. It packs them into a 64-bit key whose score bits preserve numerical order and whose inverted token bits break ties toward the smaller identifier. An integer maximum over these keys therefore implements the desired global selection. One thread in each CTA atomically updates the shared maximum and then atomically increments an arrival counter (Figure 8). The increment uses release ordering so that the key update precedes the CTA's arrival. The cooperative grid keeps every contributing CTA resident while they wait.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e111"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    230,
+    2853,
+    1206,
+    2988
+   ],
+   "reading_order": 8,
+   "text": "After contributing, each CTA waits until the arrival count reaches the number of participating CTAs and then reads the maximum key. Our H100 and B200 kernels combine these",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e112"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1280,
+    1106,
+    2261,
+    1642
+   ],
+   "reading_order": 9,
+   "text": "two operations by polling the aligned 16-byte {key, count} pair with one relaxed vector load. When a load returns the final count, the CTA uses the key returned by the same load, avoiding a dependent L2 round trip. This relies on behavior observed on both GPUs: the aligned load sees both fields from one L2 snapshot. PTX (NVIDIA Corporation, 2026) does not guarantee this property for vector loads. A portable implementation can instead poll the count with volatile loads until completion, execute an acquire fence, and then load the key separately. This increases measured walk latency by 6.7%.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e113"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1279,
+    780,
+    2261,
+    997
+   ],
+   "reading_order": 10,
+   "text": "Figure 8. Cross-CTA token selection. Each CTA scores its rows ❶, packs its local winner ❷, atomically updates the maximum key and arrival count ❸, waits for all CTAs ❹, and uses the common winner ❺. The {key, count} observation uses the hardware assumption stated in the text.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e114"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1281,
+    1730,
+    2257,
+    1917
+   ],
+   "reading_order": 11,
+   "text": "Greedy and stochastic selection. The final bf16 logits from the epilogue define the proposal distribution used by both selection and verification. Greedy requests pack these logits directly into the keys above.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e115"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1281,
+    1956,
+    2263,
+    2988
+   ],
+   "reading_order": 12,
+   "text": "For stochastic selection, we use two standard implementations of categorical sampling. Inverse-CDF sampling draws one uniform variate and locates it in the cumulative probability mass. Gumbel-max instead adds independent Gumbel noise to each log mass and selects the maximum, turning categorical sampling into a reduction. Batched sampling combines the two methods in two levels. Each eight-row group first produces a sample conditioned on that group, and a second sample selects one group according to its total probability mass. At the first level, one thread holds all eight logits, so inverse CDF needs only one uniform variate and a register-local prefix sum. Gumbel-max would generate and transform one variate per row. At the second level, group masses are distributed across threads and CTAs, so inverse CDF would require a global prefix scan. Gumbel-max over the log masses instead uses the same maximum reduction as greedy selection. The selected group returns its conditional sample, yielding a sample from the original categorical distribution. Philox (Salmon et al., 2011) counters key the noise by request, vocabulary row, step, and graph replay, so repeated graph executions draw fresh samples.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e116"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    231,
+    292,
+    1211,
+    479
+   ],
+   "reading_order": 1,
+   "text": "From the selected token to the next latent. AMarkov head maps the selected token directly to the next latent, so token selection is its only collective. DeLS-Spec and Domino instead follow",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e117"
+  },
+  {
+   "type": "equation",
+   "subtype": "display",
+   "bbox": [
+    415,
+    513,
+    1209,
+    616
+   ],
+   "reading_order": 2,
+   "text": null,
+   "latex": "\\begin{array}{l l}{{h_{k}=\\mathrm{GRO}(E[y_{k-1}],h_{k-1}),}}&{{}}\\\\ {{u_{k}=P_{k}(h_{k}),}}&{{}}&{{\\ell_{k}=b_{k}+W_{H}.}}\\end{array}",
+   "eq_number": "(7)",
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e118"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    231,
+    655,
+    1213,
+    791
+   ],
+   "reading_order": 3,
+   "text": "Here hk is the recurrent history, uk is the low-rank input to the vocabulary projection W, and Pk denotes the headspecific projection from one to the other.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e119"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    229,
+    831,
+    1213,
+    1314
+   ],
+   "reading_order": 4,
+   "text": "We precompute the GRU input contribution for every token and shard the recurrent matrix across CTAs. While token selection is in flight, each CTA computes the part that depends only on the previous hidden state. Once the token is known, it looks up the corresponding precomputed input and finishes its slice of the new hidden state. The following latent projection needs the complete hidden state, so the CTAs write their slices to a global-memory buffer and wait until all contributors have arrived. Every CTA then reads the complete hidden state.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e120"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    230,
+    1354,
+    1213,
+    2037
+   ],
+   "reading_order": 5,
+   "text": "The new hidden state must then be mapped to the latent consumed by the vocabulary projection. The matrix in Pk is also row-sharded, so each CTA produces only a slice. Every vocabulary-weight owner needs the complete latent to score its rows, so the CTAs write their latent slices to the buffer and synchronize a second time. Every weight owner then reads and quantizes the complete latent. The first gather therefore supplies the hidden state to the latent projection, and the second supplies the latent to the vocabulary projection. When an update matrix is small enough to replicate in every CTA, each CTA can compute the complete latent locally and needs no gather. The DSpark RNN instead produces latent slices and gathers them once. Figure 13b separates this state-update cost from the shared projection.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e121"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    231,
+    2076,
+    1213,
+    2261
+   ],
+   "reading_order": 6,
+   "text": "In SGLang (Zheng et al., 2024), the H100 Markov kernel replaces only the serial draft walk within the existing draftand-verify round; backbone execution and target verification remain unchanged.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e122"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    232,
+    2337,
+    597,
+    2382
+   ],
+   "reading_order": 7,
+   "text": "5 EVALUATION",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e123"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    231,
+    2423,
+    678,
+    2461
+   ],
+   "reading_order": 8,
+   "text": "5.1 Experimental Setup",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e124"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    228,
+    2501,
+    1211,
+    2787
+   ],
+   "reading_order": 9,
+   "text": "Platforms. We use NVIDIA H100 SXMGPUs (80GB, 132 SMs) and B200 GPUs (148 SMs) with CUDA 13. H100 is the primary platform, and each serving configuration runs on a single H100. The B200 experiments evaluate head execution only, with reference and optimized paths measured in separate B200 containers.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e125"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    231,
+    2851,
+    1212,
+    2988
+   ],
+   "reading_order": 10,
+   "text": "Workload. The main serving experiments use 3,030 prompts from nine math, code, and conversation datasets: GSM8K (Cobbe et al., 2021), MATH500 (Lightman",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e126"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1280,
+    294,
+    2263,
+    828
+   ],
+   "reading_order": 11,
+   "text": "et al., 2023), AIME25 (Dekoninck et al., 2026), Hu- manEval (Chen et al., 2021), MBPP (Austin et al., 2021), LiveCodeBench (Jain et al., 2024), MT-Bench (Zheng et al., 2023), Alpaca (Taori et al., 2023), and Arena-Hard-v2 (Li et al., 2024), with at most 500 prompts per dataset drawn with a fixed seed. We apply the Qwen3 chat template with thinking disabled, allow normal EOS termination, and cap generation at 2,048 new tokens. At concurrency C, the client keeps C requests in flight over one queue of all prompts. The Domino serving check and acceptance ex- periments use a fixed 20% per-dataset subset (605 prompts).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e127"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1280,
+    892,
+    2263,
+    1527
+   ],
+   "reading_order": 12,
+   "text": "Baselines and measurement. Markov serving compares client throughput against default SGLang, the same build with the optimized walk disabled. Both systems run back to back on the same GPU, and runs affected by one-time kernel compilation are discarded. Both include an upstream SGLang fix for draft-attention boundaries at batch sizes above one, which affects the 8B drafter. Markov head measurements use the fastest measured SGLang path per configuration. Recurrent-head references are SGLang's DSpark RNN module, the released DeLS-Spec graph runner, and SGLang's full-vocabulary Domino rollout with candidate pruning disabled. The Domino serving check uses this same full-vocabulary baseline.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e128"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1281,
+    1566,
+    2263,
+    1751
+   ],
+   "reading_order": 13,
+   "text": "Head-level measurements execute captured CUDA graphs and include the inputs and outputs required by the caller. Before each measurement, we flush L2 and refresh the base logits, excluding this preparation from the reported latency.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e129"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1281,
+    1819,
+    1673,
+    1856
+   ],
+   "reading_order": 14,
+   "text": "5.2 Serving Speedup",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e130"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1281,
+    1898,
+    2263,
+    2233
+   ],
+   "reading_order": 15,
+   "text": "Figure 9 reports throughput with Qwen3-4B-DSparkb16 (shreybirmiwal, 2026) and Qwen3-8B-Markovb16 (Wang et al., 2026). Gains peak at 12.3% and 8.6%, respectively. The optimized walk improves throughput in every measured configuration, but the gain decreases at high concurrency. Larger decode batches reduce the relative head-level advantage, as discussed in Section 5.3.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e131"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1280,
+    2272,
+    2263,
+    2706
+   ],
+   "reading_order": 16,
+   "text": "The gain also decreases when the target grows from 4B to 8B. The two configurations use the same vocabulary size, rank, and walk length, so the optimized head removes a similar amount of work. Target-model computation is more expensive for 8B, making the saved head time a smaller fraction of end-to-end generation. This single-GPU trend may reverse under tensor parallelism, where target computation is partitioned but the head remains replicated on each rank and can occupy a larger share of the critical path.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e132"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1281,
+    2773,
+    1741,
+    2811
+   ],
+   "reading_order": 17,
+   "text": "5.3 Head-Level Speedup",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e133"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1280,
+    2853,
+    2256,
+    2988
+   ],
+   "reading_order": 18,
+   "text": "Figure 10 measures the complete Markov head call while varying batch size, walk length, vocabulary, and sampling mode. Longer walks reuse the resident projection for more",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 7,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e134"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    231,
+    1098,
+    1213,
+    1235
+   ],
+   "reading_order": 1,
+   "text": "steps and therefore yield larger gains, reaching 11.6× at B = 1. Sampling adds epilogue work to both implementa- tions without changing this trend.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e135"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    229,
+    857,
+    1212,
+    980
+   ],
+   "reading_order": 2,
+   "text": "Figure 9. End-to-end throughput gains for Qwen3-4B and Qwen38B over default SGLang: block-16 Markov drafting on H100, using all 3,030 prompts.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e136"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    231,
+    1272,
+    1213,
+    1608
+   ],
+   "reading_order": 3,
+   "text": "For the standard-vocabulary panels, increasing B has two effects. Accumulators and per-request state leave less onchip capacity for resident weights, so more of the projection must be streamed. At the same time, each fetched weight serves more requests, increasing the arithmetic intensity of the reference projection. Both effects narrow the relative advantage of residency.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e137"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    229,
+    1647,
+    1213,
+    2181
+   ],
+   "reading_order": 4,
+   "text": "We additionally study the larger-vocabulary head from the Qwen3.6-27B DSpark checkpoint. Its 248,320-row vocabulary projection does not fit on chip even at B = 1, so the kernel retains a subset and fetches the rest at every step. This fixed transfer is about 41MB per step, independent of B, and limits the B = 1 speedup to 4.4× relative to the 127MB bf16 reference. As B grows, the transfer is amortized across requests while the reference's vocabularywide per-request work grows, increasing the speedup until computation and selection costs become significant at the largest batches.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e138"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    231,
+    2249,
+    495,
+    2286
+   ],
+   "reading_order": 5,
+   "text": "5.4 Ablations",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e139"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    230,
+    2326,
+    1213,
+    2662
+   ],
+   "reading_order": 6,
+   "text": "Fusion and residency. At V = 151,936 and B = 1, Figure 11 places three int8 implementations against SGLang: per-step kernels, a whole-walk kernel that streams the projection each step, and the resident whole-walk kernel. Fusion reduces the fitted per-step cost by 1.49×; retaining the weights reduces it by another 2.53×. Thus a single launch alone does not remove the repeated projection traffic.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e140"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    231,
+    2752,
+    1207,
+    2988
+   ],
+   "reading_order": 7,
+   "text": "RF/SMEM placement. The fully resident path keeps the same 72 weight tiles per CTA while varying their placement between the register file and shared memory. More RF tiles eliminate recurring shared-memory operand loads, but leave fewer registers for execution workspace and eventually",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e141"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1280,
+    294,
+    2263,
+    579
+   ],
+   "reading_order": 8,
+   "text": "cause spills. Figure 12 shows the resulting tradeoff. Per- step latency falls as tiles move into RF, reaches a shallow minimum at the 5:4 and 6:3 splits, and rises at either extreme. At 6:3, the additional RF-resident tiles consume the registers needed to double-buffer shared-memory operands, so the implementation uses a single buffer.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e142"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1281,
+    646,
+    1880,
+    683
+   ],
+   "reading_order": 9,
+   "text": "5.5 Different Serial Recurrences",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e143"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1280,
+    725,
+    2261,
+    1160
+   ],
+   "reading_order": 10,
+   "text": "Figure 13 evaluates how the execution structure changes when the selected token advances a recurrent state. We use released heads for DeLS-Spec and Domino. DSpark defines an RNN recurrence but does not release a trained checkpoint for it. Our DSpark RNN experiment therefore uses randomly initialized recurrent weights. The Markov head achieves 11.6× at γ = 16. At γ = 15, DSpark RNN, DeLS-Spec, and Domino achieve 8.9×, 8.2×, and 8.5×, respectively, against their full-vocabulary references.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e144"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1280,
+    1199,
+    2263,
+    1932
+   ],
+   "reading_order": 11,
+   "text": "Figure 13b shows that projection, epilogue, and token selection remain nearly unchanged across heads. The added cost follows the number of cross-CTA round trips. The fixed-latent probe communicates across CTAs only to select a token. Updating the recurrent state adds one gather for DSpark RNN and two for DeLS-Spec and Domino. Every gather publishes CTA-local slices, waits for all contributors, and then reads the assembled state through L2, so much of its cost comes from global synchronization and the L2 round trip rather than recurrent arithmetic. This explains why DeLS-Spec and Domino have nearly identical per-step latency despite different update equations: both perform three cross-CTA exchanges per step. Once the vocabulary projection is resident, these exchanges become the main remaining cost.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e145"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1280,
+    1971,
+    2263,
+    2106
+   ],
+   "reading_order": 12,
+   "text": "As a serving check for a recurrent head, the Qwen3-4B Domino round falls from 6.68 to 5.72ms against exact fullvocabulary SGLang.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e146"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1281,
+    2173,
+    1794,
+    2211
+   ],
+   "reading_order": 13,
+   "text": "5.6 B200 Capacity Regimes",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e147"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1280,
+    2253,
+    2263,
+    2538
+   ],
+   "reading_order": 14,
+   "text": "The B200 implementation tests the same organization with bf16 weights and a different set of operand-storage resources. The 152k projection is fully resident, while the 248k projection keeps about two-thirds of its rows on chip and streams the remainder. Figure 14 separates these capacity regimes.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e148"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1278,
+    2577,
+    2256,
+    2961
+   ],
+   "reading_order": 15,
+   "text": "B200's larger L2 also strengthens the reference path. The 152k projection fits comfortably in L2, allowing SGLang to reuse it after the first step. At 248k, our kernel streams only the nonresident portion, while SGLang processes the complete larger projection. Partial residency is therefore slower in absolute time than full residency, but retains a similar relative gain because the large-vocabulary reference is also slower.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 8,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e149"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    229,
+    1156,
+    2256,
+    1280
+   ],
+   "reading_order": 1,
+   "text": "Figure 10. Markov-head latency across batch sizes, walk lengths, and vocabularies on H100. Top: T = 0; bottom: T = 1. Latency uses a log scale; labels give speedup over the fastest measured SGLang path. The 152k path is fully resident at B ≤ 4 and partially resident above; the 248k path is always partially resident.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e150"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    229,
+    2045,
+    1211,
+    2216
+   ],
+   "reading_order": 2,
+   "text": "Figure 11. Separating fusion and residency gains on H100 (B = 1, V = 152k, greedy). Points measure complete calls; least-squares fits are labeled by their slopes in µs/step. The axis break spans 210-260 µs.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e151"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    231,
+    2350,
+    934,
+    2387
+   ],
+   "reading_order": 3,
+   "text": "5.7 Numerical Effects and Acceptance",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e152"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    230,
+    2429,
+    1213,
+    2764
+   ],
+   "reading_order": 4,
+   "text": "The H100 implementation changes the representation of the vocabulary projection. Consistent with Figure 6, row-scaled int8 gives 0.58% Frobenius weight error and 0.26% projection error across two released 4B heads (Cheng et al., 2026a; UIUC-SSAIL, 2026) and 4,096 sampled latents. E4M3 with the same per-row scaling gives 2.64% and 1.20%, respectively.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e153"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    231,
+    2803,
+    1213,
+    2988
+   ],
+   "reading_order": 5,
+   "text": "Figure 15 shows no systematic acceptance change across the two walk lengths and temperatures. Every estimate lies near zero, and every confidence interval includes zero. Quantization can therefore change individual draft proposals",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e154"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1280,
+    2155,
+    2243,
+    2191
+   ],
+   "reading_order": 6,
+   "text": "without measurably changing acceptance on this workload.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e155"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1279,
+    1880,
+    2261,
+    2051
+   ],
+   "reading_order": 7,
+   "text": "Figure 12. RF/SMEM placement tradeoff on H100 (B = 1, greedy), with 72 weight tiles per CTA. Points are per-step costs fitted from complete calls at γ = 1, 7, 16. Shading marks register spills.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e156"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1282,
+    2267,
+    1733,
+    2311
+   ],
+   "reading_order": 8,
+   "text": "6 RELATED WORK",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e157"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1280,
+    2353,
+    2263,
+    2988
+   ],
+   "reading_order": 9,
+   "text": "Speculative drafting and causal refinement. Blockwise decoding (Stern et al., 2018) and speculative sampling (Leviathan et al., 2023; Chen et al., 2023) reduce the cost of sequential target generation. Parallel drafting, including DFlash (Chen et al., 2026), shifts computation across proposed positions into a parallel backbone. DSpark (Cheng et al., 2026a), Domino (Huang et al., 2026), and DeLS-Spec (Zheng & Li, 2026) retain lightweight prefix-dependent refinement. Earlier dependenthead designs such as Hydra (Ankner et al., 2024) and ReDrafter (Cheng et al., 2024) also expose serial structure, but their weight matrices can exceed the on-chip capacity targeted by our design.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 9,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e158"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    227,
+    1172,
+    1213,
+    1432
+   ],
+   "reading_order": 1,
+   "text": "Figure 13. Latency and per-step breakdown across serial heads on H100 (B = 1, greedy). (a) Complete calls: Markov runs 16 steps, recurrent heads 15; labels give speedup over each head's reference. *DSpark RNN uses random recurrent weights. (b) Disjoint perstep timings, excluding entry cost. The fixed-latent probe repeats projection and selection with an unchanged latent.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e159"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    231,
+    1535,
+    1213,
+    2120
+   ],
+   "reading_order": 2,
+   "text": "Persistent execution and weight reuse. Persistent RNNs (Diamos et al., 2016) established the use of persistent GPU kernels to retain recurrent weights across time steps. Sparse Persistent RNNs (Zhu et al., 2018) and GRNN (Holmes et al., 2019) further explored on-chip recurrent execution. Our contribution builds on this established idea. The draft-head setting combines low-rank vocabulary projection with per-step discrete selection and optional sampling. Its implementationmust jointly account for batchdependent capacity and distributed state updates. We evaluate these requirements across multiple head structures and two GPU memory hierarchies.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e160"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    230,
+    2193,
+    1213,
+    2529
+   ],
+   "reading_order": 3,
+   "text": "Megakernels and execution abstractions. MPK (Cheng et al., 2026b) represents tensor programs as SM-level tasks and schedules them within persistent megakernels; Event Tensor (Jin et al., 2026) expresses dependencies for dynamic megakernel compilation. We focus on retaining a weight table over a specific data-dependent recurrence and measuring residency beyond fusion.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e161"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    231,
+    2602,
+    1213,
+    2988
+   ],
+   "reading_order": 4,
+   "text": "Serving and selection primitives. SGLang (Zheng et al., 2024) and vLLM (Kwon et al., 2023) provide the scheduling and memory-management context for efficient language- model serving. Our integration replaces a local draft-head execution path within that context. GPU sampling kernels in FlashInfer (Ye et al., 2025) and FlashSampling (Ruiz et al., 2026) optimize categorical selection. Here selection is also the synchronization boundary between dependent",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e162"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1281,
+    1829,
+    2263,
+    2014
+   ],
+   "reading_order": 5,
+   "text": "steps, so its placement inside the resident recurrence is cen- tral. The optimized head must expose the proposal distribu- tion actually used by selection to preserve exact speculative sampling.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e163"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1279,
+    917,
+    2256,
+    995
+   ],
+   "reading_order": 6,
+   "text": "Figure 14. B200 bf16 head latency under full (152k) and partial (248k) residency (B = 1, greedy).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e164"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1279,
+    1562,
+    2256,
+    1731
+   ],
+   "reading_order": 7,
+   "text": "Figure 15. Effect of int8 execution on Qwen3-4B draft acceptance length relative to default SGLang. Estimates pool runs across concurrency settings; lines give 95% prompt-cluster bootstrap intervals on 605 prompts.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e165"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1282,
+    2090,
+    1659,
+    2135
+   ],
+   "reading_order": 8,
+   "text": "7 CONCLUSION",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e166"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1281,
+    2178,
+    2263,
+    2562
+   ],
+   "reading_order": 9,
+   "text": "Serial draft heads combine a small evolving state with a large projection reused across dependent steps. WEIGHTS THAT STAY retains weight shards throughout the walk and advances the recurrence through GPU-side collectives, supporting Markov and recurrent heads with full or partial residency. Experiments show gains beyond fusion and higher serving throughput, demonstrating the value of aligning GPU execution with the lifetime of reusable weights.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e167"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1282,
+    2638,
+    1580,
+    2683
+   ],
+   "reading_order": 10,
+   "text": "REFERENCES",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e168"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1281,
+    2720,
+    2263,
+    2905
+   ],
+   "reading_order": 11,
+   "text": "Ankner, Z., Parthasarathy, R., Nrusimha, A., Rinard, C., Ragan-Kelley, J., and Brandon, W. Hydra: Sequentiallydependent draft heads for medusa decoding, 2024. URL https://arxiv.org/abs/2402.05109.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e169"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1281,
+    2952,
+    2261,
+    2988
+   ],
+   "reading_order": 12,
+   "text": "Austin, J., Odena, A., Nye, M., Bosma, M., Michalewski,",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 10,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e170"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    271,
+    294,
+    1211,
+    479
+   ],
+   "reading_order": 1,
+   "text": "H., Dohan, D., Jiang, E., Cai, C., Terry, M., Le, Q., and Sutton, C. Program synthesis with large language models, 2021. URL https://arxiv.org/abs/2108.0 7732.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e171"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    231,
+    529,
+    1218,
+    715
+   ],
+   "reading_order": 2,
+   "text": "Chen, C., Borgeaud, S., Irving, G., Lespiau, J.-B., Sifre, L., and Jumper, J. Accelerating large language model decoding with speculative sampling, 2023. URL https: //arxiv.org/abs/2302.01318.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e172"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    231,
+    765,
+    1207,
+    900
+   ],
+   "reading_order": 3,
+   "text": "Chen, J., Liang, Y., and Liu, Z. Dflash: Block diffusion for flash speculative decoding, 2026. URL https://ar xiv.org/abs/2602.06036.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e173"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    231,
+    951,
+    1213,
+    1734
+   ],
+   "reading_order": 4,
+   "text": "Chen, M., Tworek, J., Jun, H., Yuan, Q., de Oliveira Pinto, H. P., Kaplan, J., Edwards, H., Burda, Y., Joseph, N., Brockman, G., Ray, A., Puri, R., Krueger, G., Petrov, M., Khlaaf, H., Sastry, G., Mishkin, P., Chan, B., Gray, S., Ryder, N., Pavlov, M., Power, A., Kaiser, L., Bavarian, M., Winter, C., Tillet, P., Such, F. P., Cummings, D., Plappert, M., Chantzis, F., Barnes, E., Herbert-Voss, A., Guss, W. H., Nichol, A., Paino, A., Tezak, N., Tang, J., Babuschkin, I., Balaji, S., Jain, S., Saunders, W., Hesse, C., Carr, A. N., Leike, J., Achiam, J., Misra, V., Morikawa, E., Radford, A., Knight, M., Brundage, M., Murati, M., Mayer, K., Welinder, P., McGrew, B., Amodei, D., McCandlish, S., Sutskever, I., and Zaremba, W. Evaluating large language models trained on code, 2021. URL https://arxiv.org/abs/2107.0 3374.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e174"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    231,
+    1784,
+    1213,
+    2218
+   ],
+   "reading_order": 5,
+   "text": "Cheng, X., Yu, X., Shao, C., Li, J., Xiong, Y., Qian, Y., Zhu, J., Ma, S., Zhang, X., Ye, J., Chen, Q., Deng, C., Yu, J., Dai, D., Zhang, Z., Wei, Y., Tan, Y., Yang, W., Xu, R., Wu, Y., Xu, Z., Wang, X., Chen, M., Tian, R., Bi, X., Hao, Z., Chen, S., Cao, H., Zhang, W., Xu, A., Zhang, H., Zhao, D., and Liang, W. Dspark: Confidencescheduled speculative decoding with semi-autoregressive generation, 2026a. URL https://arxiv.org/ab s/2607.05147.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e175"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    231,
+    2269,
+    1213,
+    2753
+   ],
+   "reading_order": 6,
+   "text": "Cheng, X., Zhang, Z., Zhou, Y., Ji, J., Jiang, J., Zhao, Z., Xiao, Z., Ye, Z., Huang, Y., Lai, R., Jin, H., Hou, B., Wu, M., Dong, Y., Yip, A., Ye, Z., Wang, S., Yang, W., Miao, X., Chen, T., and Jia, Z. MPK: A compiler and runtime for Mega-Kernelizing tensor programs. In 20th USENIX Symposium on Operating Systems Design and Implementation (OSDI 26), pp. 1909-1926, Seattle, WA, July 2026b. USENIXAssociation. ISBN 978-1-93913355-7. URL https://www.usenix.org/confe rence/osdi26/presentation/cheng.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e176"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    231,
+    2803,
+    1213,
+    2988
+   ],
+   "reading_order": 7,
+   "text": "Cheng, Y., Zhang, A., Zhang, X., Wang, C., and Wang, Y. Recurrent drafter for fast speculative decoding in large language models, 2024. URL https://arxiv.org/ abs/2403.09919.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e177"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1281,
+    294,
+    2273,
+    529
+   ],
+   "reading_order": 8,
+   "text": "Cobbe, K., Kosaraju, V., Bavarian, M., Chen, M., Jun, H., Kaiser, L., Plappert, M., Tworek, J., Hilton, J., Nakano, R., Hesse, C., and Schulman, J. Training verifiers to solve math word problems, 2021. URL https://arxiv. org/abs/2110.14168.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e178"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1281,
+    574,
+    2263,
+    809
+   ],
+   "reading_order": 9,
+   "text": "Dekoninck, J., Jovanovi´c, N., Gehrunger, T., R¨ognvaldsson, K., Petrov, I., Sun, C., and Vechev, M. Beyond benchmarks: Matharena as an evaluation platform for mathematics with llms, 2026. URL https://arxiv.org/ abs/2605.00674.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e179"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1281,
+    854,
+    2261,
+    1288
+   ],
+   "reading_order": 10,
+   "text": "Diamos, G., Sengupta, S., Catanzaro, B., Chrzanowski, M., Coates, A., Elsen, E., Engel, J., Hannun, A., and Satheesh, S. Persistent rnns: Stashing recurrent weights on-chip. In Balcan, M. F. and Weinberger, K. Q. (eds.), Proceedings of The 33rd International Conference on Machine Learning, volume 48 of Proceedings of Machine Learning Research, pp. 2024-2033, New York, New York, USA, 20-22 Jun 2016. PMLR. URL https://proc eedings.mlr.press/v48/diamos16.html.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e180"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1281,
+    1334,
+    2263,
+    1668
+   ],
+   "reading_order": 11,
+   "text": "Holmes, C., Mawhirter, D., He, Y., Yan, F., and Wu, B. Grnn: Low-latency and scalable rnn inference on gpus. In Proceedings of the Fourteenth EuroSys Conference 2019, EuroSys '19, New York, NY, USA, 2019. Association for Computing Machinery. ISBN 9781450362818. doi: 10.1145/3302424.3303949. URL https://doi.or g/10.1145/3302424.3303949.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e181"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1281,
+    1713,
+    2263,
+    1898
+   ],
+   "reading_order": 12,
+   "text": "Huang, J., Zhang, Y., Zhang, Q., Lin, H., Xu, H., and Zhang, L. Domino: Decoupling causal modeling from autoregressive drafting in speculative decoding, 2026. URL https://arxiv.org/abs/2605.29707.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e182"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1281,
+    1944,
+    2263,
+    2179
+   ],
+   "reading_order": 13,
+   "text": "Jain, N., Han, K., Gu, A., Li, W.-D., Yan, F., Zhang, T., Wang, S., Solar-Lezama, A., Sen, K., and Stoica, I. Livecodebench: Holistic and contamination free evaluation of large language models for code, 2024. URL https://arxiv.org/abs/2403.07974.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e183"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1281,
+    2224,
+    2263,
+    2608
+   ],
+   "reading_order": 14,
+   "text": "Jin, H., Hou, B., Wang, G., Lai, R., Chen, J., Ye, Z., Cai, Y., Dong, Y., Cheng, X., Zhang, Z., Zhao, Y., Huang, Y., Yang, L., Jiang, J., Oliaro, G., Ji, J., Miao, X., Grover, V., Mowry, T. C., Jia, Z., and Chen, T. Event tensor: A unified abstraction for compiling dynamic megakernel. In Ninth Conference on Machine Learning and Systems, 2026. URL https://openreview.net/forum ?id=PJqFhAbUHa.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e184"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1281,
+    2654,
+    2263,
+    2988
+   ],
+   "reading_order": 15,
+   "text": "Kwon, W., Li, Z., Zhuang, S., Sheng, Y., Zheng, L., Yu, C. H., Gonzalez, J., Zhang, H., and Stoica, I. Efficient memory management for large language model serving with pagedattention. In Proceedings of the 29th Symposium on Operating Systems Principles, SOSP '23, pp. 611-626, New York, NY, USA, 2023. Association for Computing Machinery. ISBN 9798400702297. doi:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 11,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e185"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    269,
+    294,
+    1223,
+    379
+   ],
+   "reading_order": 1,
+   "text": "10.1145/3600006.3613165. URL https://doi. org/10.1145/3600006.3613165.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e186"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    231,
+    421,
+    1213,
+    855
+   ],
+   "reading_order": 2,
+   "text": "Leviathan, Y., Kalman, M., and Matias, Y. Fast inference from transformers via speculative decoding. In Krause, A., Brunskill, E., Cho, K., Engelhardt, B., Sabato, S., and Scarlett, J. (eds.), Proceedings of the 40th International Conference on Machine Learning, volume 202 of Proceedings of Machine Learning Research, pp. 19274-19286. PMLR, 23-29 Jul 2023. URL https://proceedings.mlr.press/v202/l eviathan23a.html.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e187"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    231,
+    896,
+    1211,
+    1131
+   ],
+   "reading_order": 3,
+   "text": "Li, T., Chiang, W.-L., Frick, E., Dunlap, L., Wu, T., Zhu, B., Gonzalez, J. E., and Stoica, I. From crowdsourced data to high-quality benchmarks: Arena-hard and benchbuilder pipeline, 2024. URL https://arxiv.org/abs/ 2406.11939.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e188"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    231,
+    1173,
+    1218,
+    1358
+   ],
+   "reading_order": 4,
+   "text": "Lightman, H., Kosaraju, V., Burda, Y., Edwards, H., Baker, B., Lee, T., Leike, J., Schulman, J., Sutskever, I., and Cobbe, K. Let's verify step by step, 2023. URL https: //arxiv.org/abs/2305.20050.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e189"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    231,
+    1399,
+    1213,
+    1634
+   ],
+   "reading_order": 5,
+   "text": "NVIDIA Corporation. Parallel thread execution ISA, version 9.3. CUDA Toolkit 13.3 documentation, 2026. URL https://docs.nvidia.com/cuda/archive /13.3.0/parallel-thread-execution/ind ex.html. Accessed: 2026-10-21.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e190"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    231,
+    1675,
+    1211,
+    1860
+   ],
+   "reading_order": 6,
+   "text": "Ruiz, T., Qin, Z., Zhang, Y., Shen, X., Zhong, Y., and Wang, M. Flashsampling: Fast and memory-efficient exact sampling, 2026. URL https://arxiv.org/ abs/2603.15854.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e191"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    231,
+    1902,
+    1218,
+    2286
+   ],
+   "reading_order": 7,
+   "text": "Salmon, J. K., Moraes, M. A., Dror, R. O., and Shaw, D. E. Parallel random numbers: as easy as 1, 2, 3. In Proceedings of 2011 International Conference for High Performance Computing, Networking, Storage and Analysis, SC '11, New York, NY, USA, 2011. Association for Computing Machinery. ISBN 9781450307710. doi: 10.1145/2063384.2063405. URL https: //doi.org/10.1145/2063384.2063405.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e192"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    231,
+    2327,
+    1207,
+    2513
+   ],
+   "reading_order": 8,
+   "text": "shreybirmiwal. Qwen3-4B-DSpark-b16. Hugging Face model checkpoint, 2026. URL https://huggingf ace.co/shreybirmiwal/Qwen3-4B-DSpar k-b16. Revision 7167dca92806.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e193"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    231,
+    2554,
+    1213,
+    2988
+   ],
+   "reading_order": 9,
+   "text": "Stern, M., Shazeer, N., and Uszkoreit, J. Blockwise parallel decoding for deep autoregressive models. In Bengio, S., Wallach, H., Larochelle, H., Grauman, K., Cesa-Bianchi, N., and Garnett, R. (eds.), Advances in Neural Information Processing Systems, volume 31. Curran Associates, Inc., 2018. URL https://proceedings.neurip s.cc/paper_files/paper/2018/file/c41 27b9194fe8562c64dc0f5bf2c93bc-Paper.p df.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e194"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1281,
+    294,
+    2263,
+    529
+   ],
+   "reading_order": 10,
+   "text": "Taori, R., Gulrajani, I., Zhang, T., Dubois, Y., Li, X., Guestrin, C., Liang, P., and Hashimoto, T. B. Stanford alpaca: An instruction-following llama model. https:// github.com/tatsu-lab/stanford_alpaca, 2023.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e195"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1281,
+    582,
+    2263,
+    767
+   ],
+   "reading_order": 11,
+   "text": "UIUC-SSAIL. Qwen3-4B-Markov-b16. Hugging Face model checkpoint, 2026. URL https://huggingf ace.co/UIUC-SSAIL/Qwen3-4B-Markov-b16. Revision 7542c9c2b27.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e196"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1281,
+    821,
+    2263,
+    1006
+   ],
+   "reading_order": 12,
+   "text": "Wang, Z., Wertheimer, D., Lim, Y. C. F., Srivatsa, M., Ganti, R. K., Zhang, M., and Wang, N. XPress: Parallel refinement for diffusion drafters in speculative decoding, 2026. URL https://arxiv.org/abs/2608.02438.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e197"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1281,
+    1060,
+    2261,
+    1294
+   ],
+   "reading_order": 13,
+   "text": "Ye, Z., Chen, L., Lai, R., Lin, W., Zhang, Y., Wang, S., Chen, T., Kasikci, B., Grover, V., Krishnamurthy, A., and Ceze, L. Flashinfer: Efficient and customizable attention engine for llm inference serving, 2025. URL https://arxiv.org/abs/2501.01005.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e198"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1281,
+    1348,
+    2258,
+    1483
+   ],
+   "reading_order": 14,
+   "text": "Zheng, H.-K. and Li, P. Dels-spec: Decoupled long-short contexts for parallel speculative drafting, 2026. URL https://arxiv.org/abs/2607.07409.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e199"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1281,
+    1537,
+    2268,
+    1772
+   ],
+   "reading_order": 15,
+   "text": "Zheng, L., Chiang, W.-L., Sheng, Y., Zhuang, S., Wu, Z., Zhuang, Y., Lin, Z., Li, Z., Li, D., Xing, E. P., Zhang, H., Gonzalez, J. E., and Stoica, I. Judging llm-as-a-judge with mt-bench and chatbot arena, 2023. URL https: //arxiv.org/abs/2306.05685.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e200"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1281,
+    1825,
+    2263,
+    2060
+   ],
+   "reading_order": 16,
+   "text": "Zheng, L., Yin, L., Xie, Z., Sun, C., Huang, J., Yu, C. H., Cao, S., Kozyrakis, C., Stoica, I., Gonzalez, J. E., Barrett, C., and Sheng, Y. Sglang: Efficient execution of structured language model programs, 2024. URL https://arxiv.org/abs/2312.07104.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e201"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1281,
+    2114,
+    2263,
+    2299
+   ],
+   "reading_order": 17,
+   "text": "Zhu, F., Pool, J., Andersch, M., Appleyard, J., and Xie, F. Sparse persistent rnns: Squeezing large recurrent networks on-chip, 2018. URL https://arxiv.org/ abs/1804.10223.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e202"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1282,
+    2416,
+    1811,
+    2461
+   ],
+   "reading_order": 18,
+   "text": "AI USAGE DISCLOSURE",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e203"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1279,
+    2504,
+    2263,
+    2988
+   ],
+   "reading_order": 19,
+   "text": "We used Anthropic Claude Code and OpenAI Codex itera- tively to assist with literature search and reference checking, experiment and ablation planning, code implementation and debugging, analysis of measured results, and manuscript drafting, restructuring, and revision. Code assistance cov- ered GPU kernels, benchmarking and profiling scripts, and data-analysis and plotting scripts. The tools also assisted with figure preparation and consistency checks among nota- tion, claims, and reported values. The reported performance results come from executed GPU experiments. The authors",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 12,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e204"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    231,
+    294,
+    1213,
+    479
+   ],
+   "reading_order": 1,
+   "text": "directed the work, retained final control over research deci- sions, and take responsibility for the experimental method- ology, validation of implementations and measurements, interpretation of results, references, and final manuscript.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 13,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e205"
+  }
+ ],
+ "preannotation": {
+  "tool": "docling (layout + text layer) + pix2tex (LaTeX)",
+  "version": "2.145.0",
+  "pix2tex_version": "0.1.4",
+  "date": "2026-11-16T03:03:19+00:00",
+  "options": {
+   "do_ocr": false,
+   "do_table_structure": false,
+   "do_formula_enrichment": false
+  },
+  "dpi": 300,
+  "pages_total": 13,
+  "pages_kept": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13
+  ],
+  "max_pages": 0,
+  "dropped_labels": {
+   "picture": 15,
+   "table": 1
+  },
+  "suspect_equations": [],
+  "status": "needs_human_correction"
+ }
+}

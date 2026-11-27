@@ -1,0 +1,6325 @@
+{
+ "arxiv_id": "2611.00332",
+ "metadata": {
+  "title": "Dataset and Experimental Testbed for Deep Learning-Based Bluetooth Device Fingerprinting",
+  "category": "eess.SP",
+  "queried_category": "cs",
+  "date": "2026-10-30T20:06:18+00:00",
+  "link": "https://arxiv.org/abs/2611.00332"
+ },
+ "split": "train",
+ "pages": [
+  {
+   "page_num": 1,
+   "image": "2611.00332_page_1.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 2,
+   "image": "2611.00332_page_2.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 3,
+   "image": "2611.00332_page_3.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 4,
+   "image": "2611.00332_page_4.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 5,
+   "image": "2611.00332_page_5.png",
+   "width": 2550,
+   "height": 3300
+  },
+  {
+   "page_num": 6,
+   "image": "2611.00332_page_6.png",
+   "width": 2550,
+   "height": 3300
+  }
+ ],
+ "entities": [
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    280,
+    232,
+    2270,
+    434
+   ],
+   "reading_order": 1,
+   "text": "Dataset and Experimental Testbed for Deep Learning-Based Bluetooth Device Fingerprinting",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e1"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    869,
+    514,
+    1681,
+    553
+   ],
+   "reading_order": 2,
+   "text": "Haytham Albousayri and Bechir Hamdaoui",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e2"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    486,
+    568,
+    2064,
+    600
+   ],
+   "reading_order": 3,
+   "text": "School of Electrical Engineering and Computer Science, Oregon State University, Corvallis, OR, USA",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e3"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    900,
+    612,
+    1637,
+    645
+   ],
+   "reading_order": 4,
+   "text": "Emails: {albousah, hamdaoui}@oregonstate.edu",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e4"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    768,
+    1250,
+    1673
+   ],
+   "reading_order": 5,
+   "text": "Abstract-AI-enabled wireless networks have emerged as vital components of future-generation wireless communication systems. Among various wireless architectures, Bluetooth Low Energy (BLE) networks have attracted significant research interest due to their widespread adoption and low cost. In these networks, deep learning (DL) models can be integrated directly into the physical-layer infrastructure to perform diverse tasks, including environment sensing, localization, radio frequency fingerprinting (RFFP), and signal denoising. While highly effective under their original training configurations, these DL models often fail significantly when deployed in unseen environmentssuch as different rooms, varying temperature conditions, or altered carrier frequencies. Addressing this limitation requires rigorous benchmarking of models and algorithms against unseen configurations to evaluate their generalization and robustness. To bridge this gap, this paper makes two key contributions: i) we introduce a comprehensive, large-scale wireless BLE dataset consisting of raw IQ transmissions from 31 distinct commercial devices captured across diverse days, locations, environments, temperatures, receiver hardware, and frequency channels; ii) we present a case study evaluating state-of-the-art techniques for domain-robust RFFP to advance real-world AI reliability.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e5"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1679,
+    1250,
+    1754
+   ],
+   "reading_order": 6,
+   "text": "Index Terms-RF dataset, RF fingerprinting, Integrated Sensing and Communication, Deep learning, Bluetooth Low Energy.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e6"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    565,
+    1839,
+    889,
+    1874
+   ],
+   "reading_order": 7,
+   "text": "I. INTRODUCTION",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e7"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1892,
+    1250,
+    2475
+   ],
+   "reading_order": 8,
+   "text": "As wireless research shifts away from traditional model-based paradigms toward data-driven solutions, deep learning (DL) has emerged as a cornerstone for signal analysis, channel estimation, and physical-layer intelligence. While offering very good precision, these DL models tend to suffer from a major drawback: a tendency to overfit to their specific training environments, severely limiting their generalization to unseen domains [1]-[6]. To ensure the robustness of these DL models, evaluations must look beyond the training domain by rigorously testing them against unseen conditions such as different temperatures, locations, and multipath environments, carrier frequencies, and receiver hardware.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e8"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2488,
+    1250,
+    2922
+   ],
+   "reading_order": 9,
+   "text": "In response to this need, this paper introduces a comprehensive, large-scale Radio Frequency (RF) dataset consisting of massive signal data captured from 31 distinct commercial transmitting Bluetooth devices using two Ettus USRP B210 software-defined radios (SDRs). The released dataset provides the wireless research community with a first-of-its-kind, multi-domain experimental benchmark designed specifically to study the effectiveness, resilience, and generalization capabilities of data-driven wireless techniques, spanning various",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e9"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    237,
+    2964,
+    1066,
+    2992
+   ],
+   "reading_order": 10,
+   "text": "This work is supported in part by NSF Award No. 2350214.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e10"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    766,
+    2346,
+    1151
+   ],
+   "reading_order": 11,
+   "text": "AI-driven wireless applications including deep learning-based integrated sensing and communication (ISAC) and physicallayer RF fingerprinting (RFFP). By accounting for diverse, real-world domain shifts-including operational temperature, wireless channel, physical environments, and receiver hardware heterogeneity-the collected dataset provides critical insights into how joint and individual variations affect datadriven frameworks in the Internet of Things (IoT) ecosystem.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e11"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1174,
+    2346,
+    1459
+   ],
+   "reading_order": 12,
+   "text": "Additionally, we study the impact of domain adaptation in RFFP. Specifically, we experimentally evaluate how changing transmitter locations and receiver hardware affects the performance of DL-based device identification systems. Further, our study provides a comprehensive evaluation against state-ofthe-art DL architectures and signal processing benchmarks.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e12"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1300,
+    1489,
+    2283,
+    1525
+   ],
+   "reading_order": 13,
+   "text": "A. What Distinguishes Our Dataset From Existing Ones?",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e13"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1554,
+    2346,
+    2536
+   ],
+   "reading_order": 14,
+   "text": "While most open-source RF benchmarks focus on Wi-Fi or LoRa [11], [12], publicly available Bluetooth datasets remain exceedingly limited. Existing open-source datasets either simply report high-level indicators such as Received Signal Strength Intensity (RSSI), or are restricted to a single experimental setup. In the field of RFFP for example, Uzundurukan et al. [7] released sampled raw passband Bluetooth Classic signals but only at a static collection environment. To introduce spatial variability, Jagannath et al. [2] captured raw IQbased unframed horizon across varied transmission distances and line-of-sight (LoS) configurations; however, their work omitted receiver-side variations and internal hardware thermal fluctuations. Kashani et al. [8] provided a framed IQ-based dataset. While their study captured signals across distinct physical locations, the evaluations remained constrained to a single macro-environment and a uniform receiver architecture. Parallel to these security datasets, recent BLE benchmarks target ISAC tasks. For example, Pereira et al. [9] use IQ-based features for human pose estimation, while Monteiro et al. [10] utilize shallow RSSI for localization.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e14"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2560,
+    2346,
+    2994
+   ],
+   "reading_order": 15,
+   "text": "Ultimately, most of these prior works suffer from a small number of transmitting devices and highly restricted deploy- ment setups, making it difficult to evaluate the scalability and real-world generalization of their trained model. Our work bridges these distinct gaps by introducing a comprehensive, publicly available BLE dataset that systematically spans exten- sive over-the-air channel configurations and hardware states. The proposed dataset captures transmissions across a dual- receiver framework, four distinct BLE data channels, and",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 1,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e15"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    647,
+    1250,
+    1081
+   ],
+   "reading_order": 1,
+   "text": "multiple physical environments under both wired and wireless deployment configurations. Crucially, our dataset explicitly logs high-fidelity signals synchronized with real-time temper- ature telemetry during active hardware warming-up phases, providing the research community with the multi-domain vari- ation necessary to evaluate robust wireless machine learning models. Table I summarizes the existing datasets in terms of number of devices and deployed domains, highlighting the novelty and importance of our work.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e16"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    579,
+    203,
+    1971,
+    239
+   ],
+   "reading_order": 2,
+   "text": "TABLE I: Comparison of publicly available Bluetooth RF fingerprinting datasets.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e17"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    239,
+    285,
+    346,
+    314
+   ],
+   "reading_order": 3,
+   "text": "Dataset",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e18"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    641,
+    277,
+    942,
+    321
+   ],
+   "reading_order": 4,
+   "text": "# Devices Frames",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e19"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    819,
+    277,
+    1288,
+    344
+   ],
+   "reading_order": 5,
+   "text": "Extracted Features Publicly",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e20"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1164,
+    314,
+    1295,
+    344
+   ],
+   "reading_order": 6,
+   "text": "Available",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e21"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1715,
+    269,
+    1921,
+    299
+   ],
+   "reading_order": 7,
+   "text": "Domain Shifts",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e22"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1336,
+    321,
+    2299,
+    347
+   ],
+   "reading_order": 8,
+   "text": "Location Time Environment Temperature Receiver (#) Channel",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e23"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    239,
+    374,
+    600,
+    400
+   ],
+   "reading_order": 9,
+   "text": "Uzundurukan et al. (2020) [7]",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e24"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    693,
+    372,
+    726,
+    401
+   ],
+   "reading_order": 10,
+   "text": "20",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e25"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    875,
+    375,
+    902,
+    394
+   ],
+   "reading_order": 11,
+   "text": "✓",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e26"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1044,
+    372,
+    1079,
+    401
+   ],
+   "reading_order": 12,
+   "text": "IQ",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e27"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1216,
+    375,
+    1243,
+    394
+   ],
+   "reading_order": 13,
+   "text": "✓",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e28"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1377,
+    371,
+    1533,
+    400
+   ],
+   "reading_order": 14,
+   "text": "✓ ×",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e29"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1661,
+    371,
+    1688,
+    400
+   ],
+   "reading_order": 15,
+   "text": "×",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e30"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1865,
+    371,
+    1892,
+    400
+   ],
+   "reading_order": 16,
+   "text": "×",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e31"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2038,
+    371,
+    2116,
+    401
+   ],
+   "reading_order": 17,
+   "text": "× (1)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e32"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2233,
+    371,
+    2261,
+    400
+   ],
+   "reading_order": 18,
+   "text": "×",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e33"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    239,
+    405,
+    558,
+    431
+   ],
+   "reading_order": 19,
+   "text": "Jagannath et al. (2023) [2]",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e34"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    693,
+    403,
+    726,
+    431
+   ],
+   "reading_order": 20,
+   "text": "10",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e35"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    875,
+    402,
+    902,
+    430
+   ],
+   "reading_order": 21,
+   "text": "×",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e36"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1044,
+    403,
+    1079,
+    431
+   ],
+   "reading_order": 22,
+   "text": "IQ",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e37"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1216,
+    406,
+    1243,
+    425
+   ],
+   "reading_order": 23,
+   "text": "✓",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e38"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1377,
+    406,
+    1534,
+    425
+   ],
+   "reading_order": 24,
+   "text": "✓ ✓",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e39"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1661,
+    402,
+    1688,
+    430
+   ],
+   "reading_order": 25,
+   "text": "×",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e40"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1865,
+    402,
+    1892,
+    430
+   ],
+   "reading_order": 26,
+   "text": "×",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e41"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2038,
+    402,
+    2116,
+    431
+   ],
+   "reading_order": 27,
+   "text": "× (1)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e42"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2233,
+    402,
+    2261,
+    430
+   ],
+   "reading_order": 28,
+   "text": "×",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e43"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    239,
+    436,
+    537,
+    461
+   ],
+   "reading_order": 29,
+   "text": "Kashani et al. (2024) [8]",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e44"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    693,
+    434,
+    726,
+    462
+   ],
+   "reading_order": 30,
+   "text": "13",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e45"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    875,
+    437,
+    902,
+    455
+   ],
+   "reading_order": 31,
+   "text": "✓",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e46"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1044,
+    434,
+    1079,
+    462
+   ],
+   "reading_order": 32,
+   "text": "IQ",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e47"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1216,
+    437,
+    1243,
+    455
+   ],
+   "reading_order": 33,
+   "text": "✓",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e48"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1377,
+    437,
+    1534,
+    455
+   ],
+   "reading_order": 34,
+   "text": "✓ ✓",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e49"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1661,
+    433,
+    1688,
+    461
+   ],
+   "reading_order": 35,
+   "text": "×",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e50"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1865,
+    433,
+    1892,
+    461
+   ],
+   "reading_order": 36,
+   "text": "×",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e51"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2038,
+    433,
+    2116,
+    462
+   ],
+   "reading_order": 37,
+   "text": "× (1)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e52"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2233,
+    437,
+    2261,
+    455
+   ],
+   "reading_order": 38,
+   "text": "✓",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e53"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    239,
+    467,
+    514,
+    492
+   ],
+   "reading_order": 39,
+   "text": "Pereira et al.(2026) [9]",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e54"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    701,
+    465,
+    718,
+    493
+   ],
+   "reading_order": 40,
+   "text": "4",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e55"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    875,
+    468,
+    902,
+    486
+   ],
+   "reading_order": 41,
+   "text": "✓",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e56"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1044,
+    465,
+    1079,
+    493
+   ],
+   "reading_order": 42,
+   "text": "IQ",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e57"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1216,
+    468,
+    1243,
+    486
+   ],
+   "reading_order": 43,
+   "text": "✓",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e58"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1377,
+    468,
+    1534,
+    486
+   ],
+   "reading_order": 44,
+   "text": "✓ ✓",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e59"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1661,
+    464,
+    1688,
+    492
+   ],
+   "reading_order": 45,
+   "text": "×",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e60"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1865,
+    464,
+    1892,
+    492
+   ],
+   "reading_order": 46,
+   "text": "×",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e61"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2038,
+    465,
+    2116,
+    493
+   ],
+   "reading_order": 47,
+   "text": "✓ (4)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e62"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2233,
+    468,
+    2261,
+    486
+   ],
+   "reading_order": 48,
+   "text": "✓",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e63"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    239,
+    498,
+    565,
+    523
+   ],
+   "reading_order": 49,
+   "text": "Monteiro et al. (2026) [10]",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e64"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    701,
+    495,
+    718,
+    524
+   ],
+   "reading_order": 50,
+   "text": "1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e65"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    865,
+    495,
+    912,
+    524
+   ],
+   "reading_order": 51,
+   "text": "NA",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e66"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1026,
+    495,
+    1096,
+    524
+   ],
+   "reading_order": 52,
+   "text": "RSSI",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e67"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1216,
+    499,
+    1243,
+    517
+   ],
+   "reading_order": 53,
+   "text": "✓",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e68"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1377,
+    499,
+    1534,
+    517
+   ],
+   "reading_order": 54,
+   "text": "✓ ✓",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e69"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1661,
+    494,
+    1688,
+    523
+   ],
+   "reading_order": 55,
+   "text": "×",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e70"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1865,
+    494,
+    1892,
+    523
+   ],
+   "reading_order": 56,
+   "text": "×",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e71"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2038,
+    495,
+    2116,
+    524
+   ],
+   "reading_order": 57,
+   "text": "✓ (6)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e72"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2233,
+    494,
+    2261,
+    523
+   ],
+   "reading_order": 58,
+   "text": "×",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e73"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    239,
+    550,
+    395,
+    576
+   ],
+   "reading_order": 59,
+   "text": "Our Dataset",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e74"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    693,
+    548,
+    726,
+    576
+   ],
+   "reading_order": 60,
+   "text": "31",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e75"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    875,
+    551,
+    902,
+    570
+   ],
+   "reading_order": 61,
+   "text": "✓",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e76"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1044,
+    548,
+    1079,
+    576
+   ],
+   "reading_order": 62,
+   "text": "IQ",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e77"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1216,
+    551,
+    1243,
+    570
+   ],
+   "reading_order": 63,
+   "text": "✓",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e78"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1377,
+    551,
+    1534,
+    570
+   ],
+   "reading_order": 64,
+   "text": "✓ ✓",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e79"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1661,
+    551,
+    1689,
+    570
+   ],
+   "reading_order": 65,
+   "text": "✓",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e80"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1865,
+    551,
+    1892,
+    570
+   ],
+   "reading_order": 66,
+   "text": "✓",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e81"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2038,
+    548,
+    2116,
+    576
+   ],
+   "reading_order": 67,
+   "text": "✓ (2)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e82"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2233,
+    551,
+    2261,
+    570
+   ],
+   "reading_order": 68,
+   "text": "✓",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e83"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    204,
+    1102,
+    704,
+    1137
+   ],
+   "reading_order": 69,
+   "text": "B. Our BLE Dataset in Brief",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e84"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1159,
+    1250,
+    1494
+   ],
+   "reading_order": 70,
+   "text": "Our RF dataset provides high-fidelity, time-domain IQ samples collected using an experimental IoT testbed consisting of 31 distinct commercial BLE transmitting devices and two Ettus USRP B210 software-defined radio (SDR) receivers. The raw received signals are downconverted and digitized to capture fine-grained physical-layer features. The recorded data are stored as raw binary IQ frames.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e85"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1510,
+    1250,
+    1745
+   ],
+   "reading_order": 71,
+   "text": "Our dataset consists of 16 distinct experimental scenarios (labeled D1 through D15, where D11 consists of D11-a/b), which are systematically summarized in Table II and can be downloaded at https://research.engr.oregonstate.edu/hamdaoui/ datasets. These setups are categorized into four scenarios:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e86"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    204,
+    1759,
+    1250,
+    1996
+   ],
+   "reading_order": 72,
+   "text": "Setup 1) Temperature-Aware Indoor Wireless (D1-D3): This scenario captures the hardware warm-up phase of the devices, featuring active temperature telemetry logging. Transmissions are received from different locations: 1.5m LoS (D1), 1.5m NLoS (D2), and 7.5m LoS (D3).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e87"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    204,
+    2008,
+    1250,
+    2245
+   ],
+   "reading_order": 73,
+   "text": "Setup 2) Multi-Channel Indoor Wired (D4-D8): This setup employs a coaxial wired connection in a stable thermal state. This setup spans four different RF channels (Ch1, 2, 14, and 32) using Rx1 (D4-D7), as well as a channelmatched receiver hardware shift using Rx2 (D8).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e88"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    204,
+    2257,
+    1250,
+    2643
+   ],
+   "reading_order": 74,
+   "text": "Setup 3) Multi-Receiver/Channel/Day Indoor Wireless (D9-D11): This scenario introduces over-the-air channel and receiver hardware variations at a fixed distance of 1.5m LoS under stable thermal conditions. Data is captured across different channels (Ch1 vs. Ch2) and receiver front-ends (Rx1 vs. Rx2). This setup also includes two measurement runs collected on different days under identical physical configurations to evaluate cross-day model generalization.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e89"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    204,
+    2656,
+    1250,
+    2842
+   ],
+   "reading_order": 75,
+   "text": "Setup 4) Multi-Distance Outdoor Wireless (D12-D15): Deployed in an outdoor environment, this setup captures transmissions across varying propagation distances (1m, 2m, 3m, and 1.5m LoS).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e90"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2859,
+    1250,
+    2994
+   ],
+   "reading_order": 76,
+   "text": "The rest of the paper is organized as follows. Section II describes the experimental testbed and hardware components. Section III presents the dataset collection procedures. Sec-",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e91"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2323,
+    854,
+    2346,
+    897
+   ],
+   "reading_order": 77,
+   "text": "Ch39",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e92"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1600,
+    1004,
+    2046,
+    1039
+   ],
+   "reading_order": 78,
+   "text": "Fig. 1: BLE channel map.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e93"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1089,
+    2346,
+    1274
+   ],
+   "reading_order": 79,
+   "text": "tion IV details the data preprocessing stage and stored format. Section V provides the results for a RFFP use case for the dataset. Section VI provides a discussion for other use cases. Section VII concludes the paper.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e94"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1582,
+    1313,
+    2064,
+    1348
+   ],
+   "reading_order": 80,
+   "text": "II. TESTBED DESCRIPTION",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e95"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1370,
+    2346,
+    1455
+   ],
+   "reading_order": 81,
+   "text": "This section introduces the BLE Physical-layer standard and details the hardware and software used to build our testbed.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e96"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1300,
+    1476,
+    2295,
+    1512
+   ],
+   "reading_order": 82,
+   "text": "A. Bluetooth Low Energy (BLE) Physical Layer Overview",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e97"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1534,
+    2346,
+    2566
+   ],
+   "reading_order": 83,
+   "text": "To contextualize the underlying signal characteristics captured in our dataset, we utilize the baseline LE 1M Uncoded PHY configuration as specified by the Bluetooth SIG. Operating within the 2.4GHz unlicensed ISM band (2400-2483.5MHz), BLE divides the spectrum into 40 RF channels spaced 2MHz apart, consisting of 3 primary advertising channels for discovery and 37 data channels for payload transfer [13], as shown in Figure 1. Standard deployments employ a Frequency-Hopping Spread Spectrum (FHSS) mechanism to pseudo-randomly hop across data channels to mitigate interference and fading. The LE 1M PHY operates at a symbol rate of 1Msym/s to deliver a raw data rate of 1Mbps using Gaussian Frequency Shift Keying (GFSK) modulation with a nominal modulation index of 0.5 and a bandwidth-bit period product (BT) of 0.5 [13]. Over the air, each generated physical-layer packet contains a sequential structure starting with an 8-bit alternating preamble (0xAA or 0x55) used by our preprocessing pipeline for arrival time synchronization, followed by a 32-bit Access Address for link filtering, a variable-length Protocol Data Unit (PDU) spanning 2 to 257 bytes of core payload, and a trailing 24-bit Cyclic Redundancy Check (CRC) for error detection.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e98"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1300,
+    2587,
+    1735,
+    2623
+   ],
+   "reading_order": 84,
+   "text": "B. Hardware Description",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e99"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2645,
+    2346,
+    2830
+   ],
+   "reading_order": 85,
+   "text": "Here, we describe the hardware components of the testbed. As shown in Figure 2, we use Tilt RF antennas for wireless transmissions and coaxial cables for wired connections. Specifics regarding the transmitter and receiver hardware follow.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e100"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1300,
+    2854,
+    1634,
+    2889
+   ],
+   "reading_order": 86,
+   "text": "1) Transmitter Side",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e101"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2908,
+    2346,
+    2994
+   ],
+   "reading_order": 87,
+   "text": "The testbed has 31 Seeed Studio XIAO IoT devicesmini-development boards based on the Espressif ESP32C3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 2,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e102"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    204,
+    756,
+    1250,
+    842
+   ],
+   "reading_order": 1,
+   "text": "Fig. 2: The BLE testbed consisting of 31 ESP32C3 transmitters and two USRP B210 receivers.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e103"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    478,
+    1054,
+    976,
+    1089
+   ],
+   "reading_order": 2,
+   "text": "Fig. 3: Designed BLE frame.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e104"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1139,
+    1250,
+    1523
+   ],
+   "reading_order": 3,
+   "text": "WiFi/BLE dual-mode transceiver, programmed to send BLE traffic with random payload on the data channels. To study the frequency hopping impact on the fingerprint and isolate it from the other factors, we hardcoded these chips to send the signals over 4 BLE frequency channels, Channel 1 (Ch1), Channel 2 (Ch2), Channel 14 (Ch14) and Channel 32 (Ch32), where each one of these channels is centered at 2.406GHz, 2.408GHz, 2.434GHz and 2.470GHz, respectively.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e105"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    204,
+    1545,
+    491,
+    1580
+   ],
+   "reading_order": 4,
+   "text": "2) Receiver Side",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e106"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1598,
+    1250,
+    2132
+   ],
+   "reading_order": 5,
+   "text": "Two Ettus Research USRP B210 software-defined radios are used to receive, down-convert and sample the signals coming from each of the 31 transmitters described above. While each transmitter periodically transmits traffic, the receiver continuously samples and records the baseband complex IQ signals across the entire time horizon. The front-end filter used by the receiver is set to 2MHz matching the bandwidth of the received signal, the sampling rate was set to 6MS/s. The central frequency of the receiver is manually selected to match the carrier of the transmitter, for example 2.406GHz is picked when collecting the data over Ch1, 2.406GHz, etc.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e107"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    204,
+    2151,
+    619,
+    2187
+   ],
+   "reading_order": 6,
+   "text": "C. Software Description",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e108"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    204,
+    2207,
+    539,
+    2242
+   ],
+   "reading_order": 7,
+   "text": "1) Transmitter Side",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e109"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2260,
+    1250,
+    2545
+   ],
+   "reading_order": 8,
+   "text": "We configured our ESP32-C3 boards using C programming language, for that, we used ESP-IDF extension on Visual Studio. Besides using the basic setup and firmware to successfully build and run the firmware, our code implementation can be found here https://research.engr.oregonstate.edu/hamdaoui/ datasets, which has the following core design ideas:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e110"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    204,
+    2560,
+    1250,
+    2795
+   ],
+   "reading_order": 9,
+   "text": "All devices were hardcoded with the same Physical address, that is 0x12:55:55:55:55:55. This is to ensure the trainable classifier uses the hardware impairments to identify devices rather than overfitting to the unique address assigned to each device by default.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e111"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    204,
+    2809,
+    1250,
+    2994
+   ],
+   "reading_order": 10,
+   "text": "To be able to send connection-less period advertisement over the data channels (instead of the dedicated advertisement channels), we set up an extended advertisement mode, where such condition is allowed. Moreover, the default extended",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e112"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1325,
+    594,
+    2320,
+    629
+   ],
+   "reading_order": 11,
+   "text": "Fig. 4: Device average temperature after powered-on [14].",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e113"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1338,
+    679,
+    2346,
+    814
+   ],
+   "reading_order": 12,
+   "text": "advertisement sends the traffic over all 37 data channels pseudo randomly; to control the transmission channel, we applied black listing to all channels except the target one.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e114"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    1300,
+    828,
+    2346,
+    1014
+   ],
+   "reading_order": 13,
+   "text": "For experiments reporting temperature, an internal sensor measurement is injected into the last two bytes of the link layer payload (shown in Figure 3), while the remaining bytes are configured to be either random or fixed.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e115"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1300,
+    1039,
+    1586,
+    1074
+   ],
+   "reading_order": 14,
+   "text": "2) Receiver Side",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e116"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1094,
+    2346,
+    1827
+   ],
+   "reading_order": 15,
+   "text": "We controlled the SDRs using an HP ZBook Power 15.6inch G10 Mobile Workstation running Ubuntu Linux. This host computer is equipped with a 13th Gen Intel Core i7 processor and 64 GB DDR5-5600 RAM; we selected Linux because we found it offers significantly better performance for SDR operations than Windows. To configure our USRP B210 SDR, we utilized GNU Radio, a Python-based graphical tool for real-time radio control and signal processing. After setting up the environment with the appropriate parameters (as detailed in Section II-B2), we executed our flowgraph to capture time-domain IQ signals and save them locally for subsequent cleaning and processing. Additionally, we integrated real-time visual plots of the time-domain IQ samples, frequency spectrum, and waterfall graphs to facilitate active troubleshooting during data collection.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e117"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1300,
+    1850,
+    1820,
+    1886
+   ],
+   "reading_order": 16,
+   "text": "D. Conventions and Notations",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e118"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1909,
+    2346,
+    2194
+   ],
+   "reading_order": 17,
+   "text": "Throughout this paper, the two receivers used are referred to as Rx1 and Rx2; IoT, device and transmitter (Tx) are used interchangeably; the term \"channel\" and BLE frequency channels are used interchangeably; the terms \"signal\" and \"frame\" are used interchangeably to refer to the sampled PHY layer baseband signal of BLE transmitters.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e119"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1314,
+    2235,
+    2332,
+    2270
+   ],
+   "reading_order": 18,
+   "text": "III. DATA COLLECTION AND EXPERIMENTAL SCENARIOS",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e120"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2293,
+    2346,
+    2677
+   ],
+   "reading_order": 19,
+   "text": "To thoroughly evaluate the resilience and domain generalization capabilities of deep learning-based RF fingerprinting models, we structured 15 data collections (D1-D15) around distinct experimental configurations. Each of these setups focuses on studying one or more domain shifts in isolation from all other domains. Table II summarizes these setups/datasets, and the following subsections provide a detailed explanation on how they were collected along with their potential applications.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e121"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1300,
+    2700,
+    2114,
+    2736
+   ],
+   "reading_order": 20,
+   "text": "A. Data Collection Under Varying Temperature",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e122"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2759,
+    2346,
+    2994
+   ],
+   "reading_order": 21,
+   "text": "Three experiments were done to investigate the dynamic behavior of IoT transmitter hardware impairments under op- erational thermal shifts. To track these hardware fluctuations precisely, each ESP32-C3 transmitter was configured to re- port its real-time internal temperature telemetry dynamically",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 3,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e123"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    882,
+    1250,
+    1465
+   ],
+   "reading_order": 1,
+   "text": "within the signal payload, as detailed in Section II. To cap- ture the full spectrum of the device’s thermal evolution— from a completely unpowered state to maximum opera- tional equilibrium—the receiver was initialized to continu- ously record the spectrum prior to powering on the ”cold- state” IoT transmitter. Once energized, the device remained continuously operational for a duration of 20 minutes, during which it periodically broadcasted BLE packets. The true, real- time temperature measurements were embedded within the final two bytes of the packet’s payload field. Figure 4, which shows the average device temperature vs time, suggests that devices experience warm-up during the first 6 minutes.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e124"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    380,
+    716,
+    565,
+    744
+   ],
+   "reading_order": 2,
+   "text": "(a) 1.5m LoS",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e125"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    690,
+    716,
+    901,
+    744
+   ],
+   "reading_order": 3,
+   "text": "(b) 1.5m NLoS",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e126"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1026,
+    716,
+    1211,
+    744
+   ],
+   "reading_order": 4,
+   "text": "(c) 7.5m LoS",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e127"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1408,
+    716,
+    1542,
+    744
+   ],
+   "reading_order": 5,
+   "text": "(d) Wired",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e128"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1678,
+    716,
+    2232,
+    744
+   ],
+   "reading_order": 6,
+   "text": "(e) Outdoor setup (different Tx locations)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e129"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    891,
+    781,
+    1659,
+    817
+   ],
+   "reading_order": 7,
+   "text": "Fig. 5: Different scenarios of data collection.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e130"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1482,
+    1250,
+    1966
+   ],
+   "reading_order": 8,
+   "text": "Moreover, we configured the remaining payload content of size 240 Bytes to be completely random for every transmission. To analyze the joint impact of thermal drift and spatial fading, this experiment was systematically repeated across three distinct over-the-air wireless propagation channels: a 1.5m LoS link, a 1.5m NLoS link, and a 7.5m LoS link characterized by a rich multipath environment, which are shown in Figures 5(a), 5(b) and 5(c), respectively. All signals for this setup were captured over Ch1 using Rx2, and the associated datasets are labeled as D1, D2 and D3 in Table II.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e131"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    204,
+    1988,
+    1155,
+    2023
+   ],
+   "reading_order": 9,
+   "text": "B. Data Collection Under Varying Frequency Channels",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e132"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2046,
+    1250,
+    2729
+   ],
+   "reading_order": 10,
+   "text": "This experiment focuses only on the impact of changing the frequency channel-or equivalently the center frequency of the carrier-on the estimated device fingerprints. For that, we collected six datasets, four under a wired setup as shown in Figure 5(d) that completely isolates the surrounding noise and interference. The four channels (Ch1, Ch2, Ch14 and Ch32) were used in this case. The other two datasets were under 1.5m LoS setup (shown in Figure 5(a)) using only Ch1 and Ch2. Since these experiments were meant to only focus on the channel impact excluding the receiver hardware and temperature variations, we only used Rx1 to capture these signals. And to mitigate the temperature dependency, we let all the devices warm-up for 6 minutes after being poweredon [14]. These datasets are summarized in Table II.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e133"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    204,
+    2751,
+    997,
+    2786
+   ],
+   "reading_order": 11,
+   "text": "C. Data Collection Across Different Receivers",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e134"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2809,
+    1250,
+    2994
+   ],
+   "reading_order": 12,
+   "text": "To study the impact of receiver hardware, we collected signals using both Rx1 and Rx2. We collected one dataset under the wired connection (as shown in Figure 5(d)) and another under the wireless 1.5m LoS setup (shown in Figure 5(a)). Signal",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e135"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    882,
+    2346,
+    1117
+   ],
+   "reading_order": 13,
+   "text": "collection was performed post warm-up (after a 6-minute wait) using only Ch1. The cross-receiver wired datasets are labeled D7 and D8, while the wireless datasets are D10 (corresponding to Rx1) as well as D11-a and D11-b (corresponding to Rx2 collected across two different days).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e136"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1136,
+    2346,
+    1478
+   ],
+   "reading_order": 14,
+   "text": "D. Data Collection Under Varying Environments/Locations Using only Rx1 and Ch1 and after device warm-up, we collected data on wireless outdoors setup across 4 different locations while keeping the receiver fixed as seen in Figure 5(e). These locations have the following Tx-Rx distances respectively: 1m, 2m, 3m, 1.5m, and their associated datasets are labeled as D12, D13, D14 and D15.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e137"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1452,
+    1513,
+    2194,
+    1549
+   ],
+   "reading_order": 15,
+   "text": "IV. DATASET FORMAT AND DESCRIPTION",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e138"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1569,
+    2346,
+    2168
+   ],
+   "reading_order": 16,
+   "text": "Captured baseband signals were preprocessed to remove the silence period and synchronize the signals. Packet synchronization was performed to align each signal by finding the optimal arrival index nstart using cross-correlation against the known BLE preamble: nstart = argmaxn ∣∣∣ ∑L-1 k=0 r[n+k] · p∗ [k]∣∣∣ , where r[n] is the raw received complex stream, p[k] is the local preamble reference sequence of length L, and (·)∗ denotes the complex conjugate. Following alignment, we kept the transient period of the BLE frame of size N = 91 samples (prior to the preamble). Retaining this region enables the utilization of transient-state and steady-state hardware characteristics, which is particularly used for RF fingerprinting tasks [7].",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e139"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2183,
+    2346,
+    2820
+   ],
+   "reading_order": 17,
+   "text": "The dataset is structured hierarchically by device cohort. For each device k ∈ {1, 2, . . . , 31}, the captured transmissions are organized into a uniform data matrix Xk ∈ CD×N , where D represents the total number of recorded packet bursts (frames) and N denotes the number of complex IQ samples per packet, stored as complex64 type. For experimental scenarios involving thermal measurements, each device profile additionally includes a synchronized temperature metadata vector Tk ∈ RD , where each element represents the realtime floating-point (float32 type) temperature measurement reported at the time of transmission. To ensure seamless integration with modern deep learning pipelines, both Xk and Tk are stored and distributed as native NumPy arrays.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e140"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2853,
+    2346,
+    2994
+   ],
+   "reading_order": 18,
+   "text": "V. USE CASE: DEVICE IDENTIFICATION VIA RFFP In this section, we use the collected datasets to assess the effectiveness of different RF fingerprinting (RFFP) feature",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 4,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e141"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1875,
+    1250,
+    2359
+   ],
+   "reading_order": 1,
+   "text": "extraction techniques and investigate their ability to generalize to changes in receiver hardware and transmitter location. To study the impact of location changes, we train our model on data collected at one location (D12) and evaluate its device identification performance on data collected across four different locations (D12–D15). Beyond spatial generalization, we also investigated how RFFP models overfit to the receiver hardware used to collect the training data; for this, we trained the model on data collected using Rx1 indoor (D9) and tested it on data collected using Rx2 indoor (D11-a), and vice versa.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e142"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    676,
+    203,
+    1874,
+    239
+   ],
+   "reading_order": 2,
+   "text": "TABLE II: Summary of the proposed BLE RF fingerprinting datasets.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e143"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    227,
+    277,
+    512,
+    314
+   ],
+   "reading_order": 3,
+   "text": "Dataset # Frames",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e144"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    392,
+    314,
+    495,
+    344
+   ],
+   "reading_order": 4,
+   "text": "/Device",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e145"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    553,
+    277,
+    700,
+    307
+   ],
+   "reading_order": 5,
+   "text": "# Samples",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e146"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    575,
+    291,
+    856,
+    344
+   ],
+   "reading_order": 6,
+   "text": "/Frame Payload",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e147"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    949,
+    277,
+    1047,
+    307
+   ],
+   "reading_order": 7,
+   "text": "Stable/",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e148"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    907,
+    314,
+    1089,
+    344
+   ],
+   "reading_order": 8,
+   "text": "Warming-up",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e149"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1140,
+    277,
+    1325,
+    307
+   ],
+   "reading_order": 9,
+   "text": "Temperature",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e150"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1170,
+    314,
+    1295,
+    344
+   ],
+   "reading_order": 10,
+   "text": "Included",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e151"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1689,
+    269,
+    2000,
+    299
+   ],
+   "reading_order": 11,
+   "text": "Collection Conditions",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e152"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1371,
+    321,
+    2323,
+    347
+   ],
+   "reading_order": 12,
+   "text": "Medium Environment Channel Receiver Location SNR (Avg)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e153"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    227,
+    372,
+    268,
+    400
+   ],
+   "reading_order": 13,
+   "text": "D1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e154"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    398,
+    372,
+    489,
+    400
+   ],
+   "reading_order": 14,
+   "text": "33,000",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e155"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    589,
+    372,
+    1082,
+    400
+   ],
+   "reading_order": 15,
+   "text": "4,096 Random Warming-up",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e156"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1219,
+    372,
+    1481,
+    400
+   ],
+   "reading_order": 16,
+   "text": "✓ Wireless",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e157"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1554,
+    372,
+    1655,
+    400
+   ],
+   "reading_order": 17,
+   "text": "Indoors",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e158"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1752,
+    372,
+    1807,
+    400
+   ],
+   "reading_order": 18,
+   "text": "Ch1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e159"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1900,
+    372,
+    1955,
+    400
+   ],
+   "reading_order": 19,
+   "text": "Rx2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e160"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2035,
+    372,
+    2316,
+    400
+   ],
+   "reading_order": 20,
+   "text": "1.5m L 28-30dB",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e161"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    227,
+    403,
+    268,
+    431
+   ],
+   "reading_order": 21,
+   "text": "D2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e162"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    398,
+    403,
+    489,
+    431
+   ],
+   "reading_order": 22,
+   "text": "33,000",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e163"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    589,
+    403,
+    1082,
+    431
+   ],
+   "reading_order": 23,
+   "text": "4,096 Random Warming-up",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e164"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1219,
+    403,
+    1481,
+    431
+   ],
+   "reading_order": 24,
+   "text": "✓ Wireless",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e165"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1554,
+    403,
+    1655,
+    431
+   ],
+   "reading_order": 25,
+   "text": "Indoors",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e166"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1752,
+    403,
+    1807,
+    431
+   ],
+   "reading_order": 26,
+   "text": "Ch1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e167"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1900,
+    403,
+    1955,
+    431
+   ],
+   "reading_order": 27,
+   "text": "Rx2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e168"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2023,
+    403,
+    2316,
+    431
+   ],
+   "reading_order": 28,
+   "text": "1.5m NL 18-22dB",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e169"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    227,
+    433,
+    268,
+    462
+   ],
+   "reading_order": 29,
+   "text": "D3",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e170"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    398,
+    433,
+    489,
+    462
+   ],
+   "reading_order": 30,
+   "text": "33,000",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e171"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    589,
+    433,
+    1082,
+    462
+   ],
+   "reading_order": 31,
+   "text": "4,096 Random Warming-up",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e172"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1219,
+    433,
+    1481,
+    462
+   ],
+   "reading_order": 32,
+   "text": "✓ Wireless",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e173"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1554,
+    433,
+    1655,
+    462
+   ],
+   "reading_order": 33,
+   "text": "Indoors",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e174"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1752,
+    433,
+    1807,
+    462
+   ],
+   "reading_order": 34,
+   "text": "Ch1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e175"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1900,
+    433,
+    1955,
+    462
+   ],
+   "reading_order": 35,
+   "text": "Rx2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e176"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2035,
+    433,
+    2316,
+    462
+   ],
+   "reading_order": 36,
+   "text": "7.5m L 16-19dB",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e177"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    227,
+    486,
+    268,
+    514
+   ],
+   "reading_order": 37,
+   "text": "D4",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e178"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    406,
+    486,
+    481,
+    514
+   ],
+   "reading_order": 38,
+   "text": "3,000",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e179"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    589,
+    486,
+    664,
+    514
+   ],
+   "reading_order": 39,
+   "text": "1,664",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e180"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    761,
+    486,
+    1091,
+    514
+   ],
+   "reading_order": 40,
+   "text": "Fixed Stable (6min)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e181"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1219,
+    485,
+    1246,
+    513
+   ],
+   "reading_order": 41,
+   "text": "×",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e182"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1383,
+    486,
+    1465,
+    514
+   ],
+   "reading_order": 42,
+   "text": "Wired",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e183"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1554,
+    486,
+    1655,
+    514
+   ],
+   "reading_order": 43,
+   "text": "Indoors",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e184"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1752,
+    486,
+    1807,
+    514
+   ],
+   "reading_order": 44,
+   "text": "Ch1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e185"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1900,
+    486,
+    1955,
+    514
+   ],
+   "reading_order": 45,
+   "text": "Rx1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e186"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2061,
+    486,
+    2108,
+    514
+   ],
+   "reading_order": 46,
+   "text": "NA",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e187"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2194,
+    540,
+    2316,
+    569
+   ],
+   "reading_order": 47,
+   "text": "40-50dB",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e188"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    227,
+    516,
+    268,
+    545
+   ],
+   "reading_order": 48,
+   "text": "D5",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e189"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    406,
+    516,
+    481,
+    545
+   ],
+   "reading_order": 49,
+   "text": "3,000",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e190"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    589,
+    516,
+    664,
+    545
+   ],
+   "reading_order": 50,
+   "text": "1,664",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e191"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    761,
+    516,
+    1091,
+    545
+   ],
+   "reading_order": 51,
+   "text": "Fixed Stable (6min)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e192"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1219,
+    515,
+    1246,
+    544
+   ],
+   "reading_order": 52,
+   "text": "×",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e193"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1383,
+    516,
+    1465,
+    545
+   ],
+   "reading_order": 53,
+   "text": "Wired",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e194"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1554,
+    516,
+    1655,
+    545
+   ],
+   "reading_order": 54,
+   "text": "Indoors",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e195"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1752,
+    516,
+    1807,
+    545
+   ],
+   "reading_order": 55,
+   "text": "Ch2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e196"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1900,
+    516,
+    1955,
+    545
+   ],
+   "reading_order": 56,
+   "text": "Rx1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e197"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2061,
+    516,
+    2108,
+    545
+   ],
+   "reading_order": 57,
+   "text": "NA",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e198"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    227,
+    547,
+    268,
+    575
+   ],
+   "reading_order": 58,
+   "text": "D6",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e199"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    406,
+    547,
+    481,
+    575
+   ],
+   "reading_order": 59,
+   "text": "3,000",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e200"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    589,
+    547,
+    664,
+    575
+   ],
+   "reading_order": 60,
+   "text": "1,664",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e201"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    761,
+    547,
+    1091,
+    575
+   ],
+   "reading_order": 61,
+   "text": "Fixed Stable (6min)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e202"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1219,
+    546,
+    1246,
+    574
+   ],
+   "reading_order": 62,
+   "text": "×",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e203"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1383,
+    547,
+    1465,
+    575
+   ],
+   "reading_order": 63,
+   "text": "Wired",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e204"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1554,
+    547,
+    1655,
+    575
+   ],
+   "reading_order": 64,
+   "text": "Indoors",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e205"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1744,
+    547,
+    1955,
+    575
+   ],
+   "reading_order": 65,
+   "text": "Ch14 Rx1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e206"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2061,
+    547,
+    2108,
+    575
+   ],
+   "reading_order": 66,
+   "text": "NA",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e207"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    227,
+    577,
+    268,
+    606
+   ],
+   "reading_order": 67,
+   "text": "D7",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e208"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    406,
+    577,
+    481,
+    606
+   ],
+   "reading_order": 68,
+   "text": "3,000",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e209"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    589,
+    577,
+    664,
+    606
+   ],
+   "reading_order": 69,
+   "text": "1,664",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e210"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    761,
+    577,
+    1091,
+    606
+   ],
+   "reading_order": 70,
+   "text": "Fixed Stable (6min)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e211"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1219,
+    576,
+    1246,
+    605
+   ],
+   "reading_order": 71,
+   "text": "×",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e212"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1383,
+    577,
+    1465,
+    606
+   ],
+   "reading_order": 72,
+   "text": "Wired",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e213"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1554,
+    577,
+    1655,
+    606
+   ],
+   "reading_order": 73,
+   "text": "Indoors",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e214"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1744,
+    577,
+    1955,
+    606
+   ],
+   "reading_order": 74,
+   "text": "Ch32 Rx1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e215"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2061,
+    577,
+    2108,
+    606
+   ],
+   "reading_order": 75,
+   "text": "NA",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e216"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    227,
+    608,
+    268,
+    636
+   ],
+   "reading_order": 76,
+   "text": "D8",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e217"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    406,
+    608,
+    481,
+    636
+   ],
+   "reading_order": 77,
+   "text": "3,000",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e218"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    589,
+    608,
+    664,
+    636
+   ],
+   "reading_order": 78,
+   "text": "1,664",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e219"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    761,
+    608,
+    1091,
+    636
+   ],
+   "reading_order": 79,
+   "text": "Fixed Stable (6min)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e220"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1219,
+    606,
+    1246,
+    635
+   ],
+   "reading_order": 80,
+   "text": "×",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e221"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1383,
+    608,
+    1465,
+    636
+   ],
+   "reading_order": 81,
+   "text": "Wired",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e222"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1554,
+    608,
+    1655,
+    636
+   ],
+   "reading_order": 82,
+   "text": "Indoors",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e223"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1752,
+    608,
+    1807,
+    636
+   ],
+   "reading_order": 83,
+   "text": "Ch1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e224"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1900,
+    608,
+    1955,
+    636
+   ],
+   "reading_order": 84,
+   "text": "Rx2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e225"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2061,
+    608,
+    2108,
+    636
+   ],
+   "reading_order": 85,
+   "text": "NA",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e226"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    227,
+    660,
+    268,
+    688
+   ],
+   "reading_order": 86,
+   "text": "D9",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e227"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    406,
+    660,
+    481,
+    688
+   ],
+   "reading_order": 87,
+   "text": "3,000",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e228"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    589,
+    660,
+    664,
+    688
+   ],
+   "reading_order": 88,
+   "text": "1,664",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e229"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    761,
+    660,
+    1091,
+    688
+   ],
+   "reading_order": 89,
+   "text": "Fixed Stable (6min)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e230"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1219,
+    659,
+    1481,
+    688
+   ],
+   "reading_order": 90,
+   "text": "× Wireless",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e231"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1554,
+    660,
+    1655,
+    688
+   ],
+   "reading_order": 91,
+   "text": "Indoors",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e232"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1752,
+    660,
+    1807,
+    688
+   ],
+   "reading_order": 92,
+   "text": "Ch1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e233"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1900,
+    660,
+    1955,
+    688
+   ],
+   "reading_order": 93,
+   "text": "Rx1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e234"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2035,
+    660,
+    2134,
+    688
+   ],
+   "reading_order": 94,
+   "text": "1.5m L",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e235"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2194,
+    701,
+    2316,
+    730
+   ],
+   "reading_order": 95,
+   "text": "28-30dB",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e236"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    227,
+    690,
+    284,
+    719
+   ],
+   "reading_order": 96,
+   "text": "D10",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e237"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    406,
+    690,
+    481,
+    719
+   ],
+   "reading_order": 97,
+   "text": "3,000",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e238"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    589,
+    690,
+    664,
+    719
+   ],
+   "reading_order": 98,
+   "text": "1,664",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e239"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    761,
+    690,
+    1091,
+    719
+   ],
+   "reading_order": 99,
+   "text": "Fixed Stable (6min)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e240"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1219,
+    689,
+    1481,
+    719
+   ],
+   "reading_order": 100,
+   "text": "× Wireless",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e241"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1554,
+    690,
+    1655,
+    719
+   ],
+   "reading_order": 101,
+   "text": "Indoors",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e242"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1752,
+    690,
+    1807,
+    719
+   ],
+   "reading_order": 102,
+   "text": "Ch2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e243"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1900,
+    690,
+    1955,
+    719
+   ],
+   "reading_order": 103,
+   "text": "Rx1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e244"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2035,
+    690,
+    2134,
+    719
+   ],
+   "reading_order": 104,
+   "text": "1.5m L",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e245"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    227,
+    721,
+    310,
+    749
+   ],
+   "reading_order": 105,
+   "text": "D11-a",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e246"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    406,
+    721,
+    481,
+    749
+   ],
+   "reading_order": 106,
+   "text": "3,000",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e247"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    589,
+    721,
+    664,
+    749
+   ],
+   "reading_order": 107,
+   "text": "1,664",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e248"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    761,
+    721,
+    1091,
+    749
+   ],
+   "reading_order": 108,
+   "text": "Fixed Stable (6min)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e249"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1219,
+    720,
+    1481,
+    749
+   ],
+   "reading_order": 109,
+   "text": "× Wireless",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e250"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1554,
+    721,
+    1655,
+    749
+   ],
+   "reading_order": 110,
+   "text": "Indoors",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e251"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1752,
+    721,
+    1807,
+    749
+   ],
+   "reading_order": 111,
+   "text": "Ch1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e252"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1900,
+    721,
+    1955,
+    749
+   ],
+   "reading_order": 112,
+   "text": "Rx2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e253"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2035,
+    721,
+    2134,
+    749
+   ],
+   "reading_order": 113,
+   "text": "1.5m L",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e254"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    227,
+    751,
+    312,
+    780
+   ],
+   "reading_order": 114,
+   "text": "D11-b",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e255"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    406,
+    751,
+    481,
+    780
+   ],
+   "reading_order": 115,
+   "text": "3,000",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e256"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    589,
+    751,
+    664,
+    780
+   ],
+   "reading_order": 116,
+   "text": "1,664",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e257"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    761,
+    751,
+    1091,
+    780
+   ],
+   "reading_order": 117,
+   "text": "Fixed Stable (6min)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e258"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1219,
+    750,
+    1481,
+    780
+   ],
+   "reading_order": 118,
+   "text": "× Wireless",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e259"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1554,
+    751,
+    1655,
+    780
+   ],
+   "reading_order": 119,
+   "text": "Indoors",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e260"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1752,
+    751,
+    1807,
+    780
+   ],
+   "reading_order": 120,
+   "text": "Ch1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e261"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1900,
+    751,
+    1955,
+    780
+   ],
+   "reading_order": 121,
+   "text": "Rx2",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e262"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2035,
+    751,
+    2134,
+    780
+   ],
+   "reading_order": 122,
+   "text": "1.5m L",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e263"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    227,
+    803,
+    284,
+    832
+   ],
+   "reading_order": 123,
+   "text": "D12",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e264"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    406,
+    803,
+    481,
+    832
+   ],
+   "reading_order": 124,
+   "text": "3,000",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e265"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    589,
+    803,
+    664,
+    832
+   ],
+   "reading_order": 125,
+   "text": "1,664",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e266"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    761,
+    803,
+    1099,
+    832
+   ],
+   "reading_order": 126,
+   "text": "Fixed Stable (10min)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e267"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1219,
+    802,
+    1807,
+    832
+   ],
+   "reading_order": 127,
+   "text": "× Wireless Outdoors Ch1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e268"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1900,
+    803,
+    1955,
+    832
+   ],
+   "reading_order": 128,
+   "text": "Rx1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e269"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2047,
+    803,
+    2122,
+    832
+   ],
+   "reading_order": 129,
+   "text": "1m L",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e270"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2194,
+    845,
+    2316,
+    873
+   ],
+   "reading_order": 130,
+   "text": "30-35dB",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e271"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    227,
+    834,
+    284,
+    862
+   ],
+   "reading_order": 131,
+   "text": "D13",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e272"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    406,
+    834,
+    481,
+    862
+   ],
+   "reading_order": 132,
+   "text": "3,000",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e273"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    589,
+    834,
+    664,
+    862
+   ],
+   "reading_order": 133,
+   "text": "1,664",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e274"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    761,
+    834,
+    1099,
+    862
+   ],
+   "reading_order": 134,
+   "text": "Fixed Stable (10min)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e275"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1219,
+    833,
+    1807,
+    862
+   ],
+   "reading_order": 135,
+   "text": "× Wireless Outdoors Ch1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e276"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1900,
+    834,
+    1955,
+    862
+   ],
+   "reading_order": 136,
+   "text": "Rx1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e277"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2047,
+    834,
+    2122,
+    862
+   ],
+   "reading_order": 137,
+   "text": "2m L",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e278"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    227,
+    864,
+    284,
+    893
+   ],
+   "reading_order": 138,
+   "text": "D14",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e279"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    406,
+    864,
+    481,
+    893
+   ],
+   "reading_order": 139,
+   "text": "3,000",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e280"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    589,
+    864,
+    664,
+    893
+   ],
+   "reading_order": 140,
+   "text": "1,664",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e281"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    761,
+    864,
+    1099,
+    893
+   ],
+   "reading_order": 141,
+   "text": "Fixed Stable (10min)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e282"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1219,
+    863,
+    1807,
+    893
+   ],
+   "reading_order": 142,
+   "text": "× Wireless Outdoors Ch1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e283"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1900,
+    864,
+    1955,
+    893
+   ],
+   "reading_order": 143,
+   "text": "Rx1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e284"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2047,
+    864,
+    2122,
+    893
+   ],
+   "reading_order": 144,
+   "text": "3m L",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e285"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    227,
+    895,
+    284,
+    923
+   ],
+   "reading_order": 145,
+   "text": "D15",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e286"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    406,
+    895,
+    481,
+    923
+   ],
+   "reading_order": 146,
+   "text": "3,000",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e287"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    589,
+    895,
+    664,
+    923
+   ],
+   "reading_order": 147,
+   "text": "1,664",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e288"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    761,
+    895,
+    1099,
+    923
+   ],
+   "reading_order": 148,
+   "text": "Fixed Stable (10min)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e289"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1219,
+    894,
+    1807,
+    923
+   ],
+   "reading_order": 149,
+   "text": "× Wireless Outdoors Ch1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e290"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1900,
+    895,
+    1955,
+    923
+   ],
+   "reading_order": 150,
+   "text": "Rx1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e291"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2035,
+    895,
+    2134,
+    923
+   ],
+   "reading_order": 151,
+   "text": "1.5m L",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e292"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    204,
+    985,
+    2346,
+    1071
+   ],
+   "reading_order": 152,
+   "text": "TABLE III: Average identification accuracy (%) for 31 devices (classes) of different NN architectures using different feature representations across testing domains, when the training domain is D12.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e293"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    237,
+    1159,
+    336,
+    1185
+   ],
+   "reading_order": 153,
+   "text": "Domain",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e294"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    267,
+    1101,
+    395,
+    1127
+   ],
+   "reading_order": 154,
+   "text": "Technique",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e295"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    546,
+    1102,
+    580,
+    1128
+   ],
+   "reading_order": 155,
+   "text": "IQ",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e296"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    832,
+    1102,
+    930,
+    1128
+   ],
+   "reading_order": 156,
+   "text": "PD [15]",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e297"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1139,
+    1102,
+    1258,
+    1128
+   ],
+   "reading_order": 157,
+   "text": "CLPS [3]",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e298"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1452,
+    1102,
+    1582,
+    1128
+   ],
+   "reading_order": 158,
+   "text": "DoLoS [4]",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e299"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1776,
+    1102,
+    1894,
+    1128
+   ],
+   "reading_order": 159,
+   "text": "Mbed [2]",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e300"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    2104,
+    1102,
+    2202,
+    1128
+   ],
+   "reading_order": 160,
+   "text": "EPS [5]",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e301"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    413,
+    1154,
+    2299,
+    1179
+   ],
+   "reading_order": 161,
+   "text": "CNN GRU LSTM TR. CNN GRU LSTM TR. CNN GRU LSTM TR. CNN GRU LSTM TR. CNN GRU LSTM TR. CNN GRU LSTM TR.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e302"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    291,
+    1204,
+    341,
+    1230
+   ],
+   "reading_order": 162,
+   "text": "D12",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e303"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    418,
+    1204,
+    2303,
+    1230
+   ],
+   "reading_order": 163,
+   "text": "99.7 99.7 99.8 99.7 99.8 99.9 99.8 99.9 99.8 99.8 99.8 99.8 99.8 99.8 99.8 99.9 99.3 99.5 99.2 99.6 98.8 98.8 98.9 98.7",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e304"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    291,
+    1234,
+    341,
+    1260
+   ],
+   "reading_order": 164,
+   "text": "D13",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e305"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    418,
+    1234,
+    2303,
+    1260
+   ],
+   "reading_order": 165,
+   "text": "96.4 95.8 95.4 95.6 98.1 98.6 98.6 98.5 92.1 90.8 91.6 91.2 95.2 93.7 94.8 95.1 84.5 86.7 84.8 86.8 80.8 79.8 81.1 79.4",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e306"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    291,
+    1264,
+    341,
+    1290
+   ],
+   "reading_order": 166,
+   "text": "D14",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e307"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    418,
+    1264,
+    2303,
+    1290
+   ],
+   "reading_order": 167,
+   "text": "77.9 77.0 73.4 75.5 90.7 90.5 90.9 90.2 57.5 58.4 60.3 56.9 66.3 67.9 66.5 67.2 53.3 51.9 51.1 52.9 48.7 49.1 49.3 48.1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e308"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    291,
+    1294,
+    341,
+    1320
+   ],
+   "reading_order": 168,
+   "text": "D15",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e309"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    418,
+    1294,
+    2303,
+    1320
+   ],
+   "reading_order": 169,
+   "text": "82.8 82.8 82.1 82.1 95.6 95.2 94.5 94.8 76.8 77.4 78.4 78.1 79.5 79.2 79.2 79.1 70.1 70.5 69.2 71.9 65.0 64.5 64.3 65.1",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e310"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    410,
+    1790,
+    1044,
+    1825
+   ],
+   "reading_order": 170,
+   "text": "Fig. 6: Online datasets organizations.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e311"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2410,
+    1250,
+    2994
+   ],
+   "reading_order": 171,
+   "text": "The RFFP feature extraction techniques used in this evaluation can be grouped into signal processing-based and DLbased. For the signal processing-based techniques, we investigated the following approaches: IQ [8], PD [15], CLPS [3], DoLoS [4], Mbed [2] and EPS [5]. For the DL-based techniques, these neural network (NN) architectures are evaluated: Convolutional Neural Network (CNN), Gated Recurrent Unit (GRU), Long Short-Term Memory (LSTM), and Transformer (TR.), following the same structure and hyperparameters in [14]. All K=31 devices (classes) and only the first N ′ = 512 time samples (out of N=1664) were utilized for classification. All results are reported under 3 random seeds.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e312"
+  },
+  {
+   "type": "text_block",
+   "subtype": "caption",
+   "bbox": [
+    1427,
+    1856,
+    2219,
+    1891
+   ],
+   "reading_order": 172,
+   "text": "Fig. 7: Cross-Receivers benchmark evaluation.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e313"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    1941,
+    2346,
+    2625
+   ],
+   "reading_order": 173,
+   "text": "Table III benchmarks the identification accuracy-defined as the total number of correctly classified signals by the total number of signals-for every combination of signal processing features and NN architectures. The table highlights that across all baselines, the choice of NN architecture tends to have less impact on the performance, offering only about ±2% accuracy gain. Another key observation is that across all baselines, testing under the same training domain (D12) achieves high accuracy; however, the performance degrades when testing is done over unseen domains. Averaging across these unseen domains and NN architectures, PD achieves the state of the art performance of 94.68%, IQ comes second with 84.73%, then DoLoS with 80.32%, then CLPS with 75.78%, then Mbed with 69.46%, and finally EPS with 64.61%.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e314"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    2649,
+    2346,
+    2934
+   ],
+   "reading_order": 174,
+   "text": "Figures 7(a-b) show the identification accuracy when the model is trained and cross tested on different receivers (i.e., using D9 and D11-a datasets), averaged across all seeds and NN setups. These results support our earlier findings on the generalization of PD, showing that the other techniques maintain the same performance order across unseen receivers.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e315"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1341,
+    2958,
+    2346,
+    2994
+   ],
+   "reading_order": 175,
+   "text": "In addition to the study of RF fingerprinting’s ability to",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 5,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e316"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    218,
+    1250,
+    354
+   ],
+   "reading_order": 1,
+   "text": "adapt to location changes and unseen receiver hardware, the datasets provide a benchmark for evaluating RFFP under other possible domain changes, including:",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e317"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    204,
+    375,
+    1250,
+    761
+   ],
+   "reading_order": 2,
+   "text": "Changes in thermal state. By utilizing datasets D1-D3 (which include the synchronized temperature vector Tk across a continuous warming-up curve), researchers can benchmark how severe thermal drift causes feature space misalignment. Models can be trained on stable, roomtemperature snapshots (D9) and cross-tested against active warming-up phases (D1) to evaluate classifier resilience to internal hardware heating.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e318"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    204,
+    774,
+    1250,
+    1011
+   ],
+   "reading_order": 3,
+   "text": "Changes in transmission environment. Evaluating model resilience under severe propagation environment shifts. For example, a classifier can be trained on indoor data (D9) and evaluated directly against outdoor open-field captures (D12-D15).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e319"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    204,
+    1023,
+    1250,
+    1260
+   ],
+   "reading_order": 4,
+   "text": "Changes in wireless channel. Investigating model stability across varying BLE frequencies. Researchers can optimize classifiers using a single channel (D4 on Ch1) and crosstest them across other channels (D5, D6, D7 on Ch2, Ch14, Ch32) to check for channel-invariant feature extraction.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e320"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    204,
+    1272,
+    1250,
+    1558
+   ],
+   "reading_order": 5,
+   "text": "Short- vs long-term fingerprint aging. Quantifying fingerprint decay and drift over explicit time intervals. Shortterm aging can be analyzed by cross-testing between the day1 and day2 of D11, while long-term aging can be evaluated by comparing D8 and D11 against the D1-D3 where there is around a year gap between the two sets.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e321"
+  },
+  {
+   "type": "text_block",
+   "subtype": "list_item",
+   "bbox": [
+    204,
+    1571,
+    1250,
+    1758
+   ],
+   "reading_order": 6,
+   "text": "Fine-grained open-set identification. Evaluates RFFP systems under open-set authentication scenarios where unauthorized or rogue devices attempt to impersonate legitimate transmitters [16].",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e322"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    370,
+    1792,
+    1084,
+    1827
+   ],
+   "reading_order": 7,
+   "text": "VI. BEYOND RFFP: OTHER USE CASES",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e323"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    204,
+    1846,
+    831,
+    1882
+   ],
+   "reading_order": 8,
+   "text": "A. Hardware Impairment Estimation",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e324"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    1902,
+    1250,
+    2734
+   ],
+   "reading_order": 9,
+   "text": "This dataset can also serve as a diagnostic utility for characterizing, modeling, and compensating for hardware-level distortions to optimize wideband receiver performance and link reliability. By pairing the complex IQ signal matrices with the synchronized temperature telemetry vectors (Tk) across the active warming-up curves in D1-D3, researchers can track how internal oscillator behavior, power amplifier responses, and IQ imbalances fluctuate dynamically as a function of thermal drift. This multi-domain data enables the design of advanced regression and calibration algorithms capable of tracking thermal frequency pulling and constellation warping. Furthermore, evaluating these imperfections across distinct RF channels (D4-D7) and dual-receiver architectures (D8) allows for comprehensive cross-channel consistency analysis, enabling the development of robust channel equalization techniques that preserve communication integrity under harsh operational and hardware stresses.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e325"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    204,
+    2753,
+    1076,
+    2789
+   ],
+   "reading_order": 10,
+   "text": "B. Integrated Sensing and Communications (ISAC)",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e326"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    204,
+    2809,
+    1250,
+    2994
+   ],
+   "reading_order": 11,
+   "text": "By integrating systematic spatial and environmental configura- tions alongside standard communication packets, this dataset offers a valuable framework for exploring joint location- sensing and data decoding. The structural inclusion of indoor",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e327"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    218,
+    2346,
+    453
+   ],
+   "reading_order": 12,
+   "text": "LoS propagation (D1), indoor non-LoS multipath conditions (D2, D3), and outdoor variable-distance tracks (D12–D15) provides the exact physical-layer channel diversity required to train machine learning models for environment profiling and link-type classification.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e328"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1655,
+    486,
+    1990,
+    522
+   ],
+   "reading_order": 13,
+   "text": "VII. CONCLUSION",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e329"
+  },
+  {
+   "type": "text_block",
+   "subtype": "paragraph",
+   "bbox": [
+    1300,
+    541,
+    2346,
+    825
+   ],
+   "reading_order": 14,
+   "text": "This paper presents a comprehensive BLE RF fingerprinting dataset spanning multiple experimental scenarios, specifically designed to enable thorough performance evaluations of AIdriven wireless techniques. This dataset is made publicly available to the research community to serve as a robust benchmark for developing RF domain adaptation frameworks.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e330"
+  },
+  {
+   "type": "text_block",
+   "subtype": "section_header",
+   "bbox": [
+    1707,
+    858,
+    1939,
+    894
+   ],
+   "reading_order": 15,
+   "text": "REFERENCES",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e331"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1317,
+    917,
+    2346,
+    1020
+   ],
+   "reading_order": 16,
+   "text": "B. Johnson, H. Albousayri, B. Hamdaoui, and L. Dunn, \"Domainadaptive device fingerprints for network access authentication through multifractal dimension representation,\" IEEE Network, 2025.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e332"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1317,
+    1029,
+    2346,
+    1132
+   ],
+   "reading_order": 17,
+   "text": "A. Jagannath and J. Jagannath, \"Embedding-assisted attentional deep learning for real-world rf fingerprinting of bluetooth,\" IEEE Transactions on Cognitive Communications and Networking, 2023.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e333"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1317,
+    1141,
+    2346,
+    1282
+   ],
+   "reading_order": 18,
+   "text": "P. Tang, G. Ding, Y. Xu, Y. Jiao, Y. Song, and G. Wei, \"Causal learning for robust specific emitter identification over unknown channel statistics,\" IEEE Transactions on Information Forensics and Security, vol. 19, pp. 5316-5329, 2024.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e334"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1317,
+    1291,
+    2346,
+    1394
+   ],
+   "reading_order": 19,
+   "text": "Y. Xing, A. Hu, J. Zhang, L. Peng, and X. Wang, \"Design of a channel robust radio frequency fingerprint identification scheme,\" IEEE Internet of Things Journal, vol. 10, no. 8, pp. 6946-6959, 2022.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e335"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1317,
+    1403,
+    2346,
+    1506
+   ],
+   "reading_order": 20,
+   "text": "A. Elmaghbub and B. Hamdaoui, \"Eps: distinguishable iq data representation for domain-adaptation learning of device fingerprints,\" arXiv preprint arXiv:2308.04467, 2023.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e336"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1317,
+    1515,
+    2346,
+    1655
+   ],
+   "reading_order": 21,
+   "text": "H. Albousayri, B. Hamdaoui, and W.-K. Wong, \"Neural network-driven estimation of hardware impairments for robust wireless device identification,\" in ICML 2025 Workshop on Machine Learning for Wireless Communication and Networks (ML4Wireless).",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e337"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1317,
+    1664,
+    2346,
+    1730
+   ],
+   "reading_order": 22,
+   "text": "E. Uzundurukan, Y. Dalveren, and A. Kara, \"A database for the radio frequency fingerprinting of bluetooth devices,\" Data, p. 55, 2020.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e338"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1317,
+    1739,
+    2346,
+    1880
+   ],
+   "reading_order": 23,
+   "text": "S. Kashani, S. M. Sherazi, A. Khokhar, S. W. Kim, and F. NaitAbdesselam, \"Radio frequency fingerprinting in wbans using complexvalued convolutional neural networks,\" in 2024 International Wireless Communications and Mobile Computing (IWCMC). IEEE, 2024.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e339"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1317,
+    1888,
+    2346,
+    1992
+   ],
+   "reading_order": 24,
+   "text": "I. Pereira, G. Peron, M. Monteiro, G. Brante, O. Rayel, G. Moritz, and R. Souza, \"Ble 5.1 pose dataset,\" 2026. [Online]. Available: https://dx.doi.org/10.21227/1s6a- tv49",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e340"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    2001,
+    2346,
+    2141
+   ],
+   "reading_order": 25,
+   "text": "M. E. P. Monteiro, A. B. Dos Santos, G. D. S. Peron, O. K. Rayel, and E. N. Dos Santos, \"Deep learning for bluetooth low energy indoor positioning: A comparative analysis of fingerprinting accuracy and generalization to unseen locations,\" IEEE Access, vol. 14, 2026.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e341"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    2150,
+    2346,
+    2253
+   ],
+   "reading_order": 26,
+   "text": "A. Elmaghbub and B. Hamdaoui, \"Comprehensive rf dataset collection and release: A deep learning-based device fingerprinting use case,\" in 2021 IEEE Globecom Workshops (GC Wkshps). IEEE, 2021, pp. 1-7.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e342"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    2262,
+    2346,
+    2365
+   ],
+   "reading_order": 27,
+   "text": "S. Hanna, S. Karunaratne, and D. Cabric, \"Wisig: A large-scale wifi signal dataset for receiver and channel agnostic rf fingerprinting,\" IEEE Access, vol. 10, pp. 22808-22818, 2022.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e343"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    2374,
+    2346,
+    2515
+   ],
+   "reading_order": 28,
+   "text": "\"Bluetooth core specification version 6.0,\" Bluetooth Special Interest Group, Tech. Rep., 2023, accessed: February 03, 2025. [Online]. Available: https://www.bluetooth.com/specifications/ bluetooth-core-specification/",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e344"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    2524,
+    2346,
+    2664
+   ],
+   "reading_order": 29,
+   "text": "H. Albousayri and B. Hamdaoui, \"Characterizing and mitigating the effects of device temperature on rf fingerprinting accuracy,\" in 2026 17th International Conference on Network of the Future (NoF). IEEE, 2026.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e345"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    2673,
+    2346,
+    2814
+   ],
+   "reading_order": 30,
+   "text": "H. Albousayri, B. Hamdaoui, W.-K. Wong, and N. Basha, \"Bluetooth fingerprint identification under domain shift through transient phase derivative,\" in 2025 IEEE Conference on Communications and Network Security (CNS). IEEE, 2025, pp. 1-9.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e346"
+  },
+  {
+   "type": "text_block",
+   "subtype": "reference",
+   "bbox": [
+    1300,
+    2822,
+    2346,
+    2963
+   ],
+   "reading_order": 31,
+   "text": "H. Albousayri and B. Hamdaoui, \"Replicating the signature: Unsupervised targeted impersonation attack on rf fingerprinting,\" in 2026 23rd Annual International Conference on Privacy, Security and Trust (PST). IEEE, 2026, pp. 1-10.",
+   "latex": null,
+   "eq_number": null,
+   "page_num": 6,
+   "annotation_source": "semi-automatic",
+   "annotator_id": null,
+   "entity_id": "e347"
+  }
+ ],
+ "preannotation": {
+  "tool": "docling (layout + text layer) + pix2tex (LaTeX)",
+  "version": "2.145.0",
+  "pix2tex_version": "0.1.4",
+  "date": "2026-11-16T01:46:24+00:00",
+  "options": {
+   "do_ocr": false,
+   "do_table_structure": false,
+   "do_formula_enrichment": false
+  },
+  "dpi": 300,
+  "pages_total": 6,
+  "pages_kept": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "max_pages": 0,
+  "dropped_labels": {
+   "table": 3,
+   "picture": 11
+  },
+  "suspect_equations": [],
+  "status": "needs_human_correction"
+ }
+}
