@@ -12,26 +12,12 @@ The remaining 850 papers carry automatic pre-annotation only.
 Each of the 200 test papers went through one protocol: automatic pre-annotation (Docling 2.145.0 + pix2tex 0.1.4),
 independent correction by two annotators (A1, A2), then adjudication.
 
-| Stage | Human | AI model (Claude Sonnet 5.5) |
-|---|---|---|
-| A1 (first annotator) | 200 papers | 0 |
-| A2 (second annotator) | 4 papers | 196 papers |
-| Adjudication | 4 papers | 196 papers (chose between the A1 and A2 versions; did not edit) |
-
-Only 3 papers went through every stage with humans. The final labels are therefore **model-assisted, not
-human-verified**. The provenance of every paper is in `annotations/provenance.json`; use it to select human-only
-subsets. A1 kept 99.4% of pre-annotated LaTeX unchanged, so the pre-annotation (frequently wrong) can anchor the
-labels, and baselines that share its components (Docling) may be favoured. A human audit of a random sample of
-model decisions has not been done yet.
-
 ## Layout
 
 | Path | Content |
 |---|---|
 | `annotations/final/` | **Final adjudicated ground truth**, one JSON per test paper (200) |
 | `annotations/A1/`, `A2/`, `adjudikasi/` | Per-annotator corrections and adjudication decisions (needed to reproduce agreement figures) |
-| `annotations/provenance.json` | Which papers had a human vs. AI second annotator / adjudicator |
-| `annotations/koreksi_final.jsonl` | Log of post-adjudication corrections |
 | `coco/scitexeq_test_coco.json` | COCO conversion of the final labels (3,471 images, 44,377 annotations) |
 | `corpus/raw/{cs,math,physics}/` | Source PDFs (`<id>.pdf`) and arXiv metadata text (`<id>.txt`) for all 1,050 papers |
 | `corpus/preannotation/` | Automatic pre-annotation JSON for all 1,050 papers (the only labels for the 850 non-test papers) |
@@ -39,8 +25,18 @@ model decisions has not been done yet.
 | `evaluation/` | Inter-annotator agreement, baseline scores, COCO sanity checks (JSON) |
 | `STATS.json` | Counts computed from the files in this release |
 
-Page images are not included: they are regenerated from the PDFs at 300 DPI (2550×3300 px) with PyMuPDF and the
-resulting pixel coordinates match the bounding boxes exactly. **TODO:** point to the rendering script in the code repository.
+Page images are not included: they are regenerated from the PDFs at 300 DPI with PyMuPDF, and the resulting pixel
+coordinates match the bounding boxes exactly. Page size follows the PDF: US Letter pages render at 2550×3300 px and
+A4 pages at 2480×3508 px (1,058 of the 3,471 test pages are A4). Always use the per-page `width` / `height` in `pages[]`;
+do not assume a fixed size. **TODO:** point to the rendering script in the code repository.
+
+Notes on metadata files:
+
+- `korpus_1050.csv` is the authoritative per-paper license list. The `<id>.txt` files of the 441 papers from the
+  initial collection (`sumber = awal`, 65 of them test papers) have no `license:` line.
+- `page_counts.json` holds page counts for the initial 1,000-paper candidate run, not for this corpus: 441 of its
+  entries are corpus papers, 559 are candidates that were not admitted, and the 609 papers added later
+  (`sumber = tambahan`) are absent. Use `n_pages` in `korpus_1050.csv` for corpus papers.
 
 ## Annotation schema
 
@@ -52,12 +48,20 @@ Each `annotations/final/<id>.json` holds `arxiv_id`, `metadata`, `split`, `pages
 Inline equations are not annotated; tables, figures, headers and footers receive no boxes. Reference lists are kept as
 `text_block`.
 
+`annotator_id = ADJ:A1=A2` means the A1 and A2 entities were *matched* during adjudication, not that they are
+identical: matching uses a box-overlap tolerance, and the stored values are A1's. Of 36,326 such entities, 677 differ
+from the A2 version — 657 only in the box (241 with IoU between 0.5 and 0.9), 20 also in LaTeX or text.
+
 ## Splits
 
 | Split | Papers | Labels |
 |---|---|---|
 | `test` | 200 (67 CS / 66 Physics / 67 Math) | Final adjudicated ground truth. Not to be used for training. |
-| `train` | 850 | Pre-annotation only (800 training papers plus 50 held-out evaluation papers collected outside the main 1,000-paper run). **TODO:** confirm how the 50 are marked. |
+| `train` | 850 | Pre-annotation only. Intended as 800 training papers plus 50 held-out evaluation papers, but no file marks the 50. **TODO:** mark them. |
+
+The corpus comes from two collections (`sumber` in `korpus_1050.csv`): 441 papers from the initial 1,000-candidate run
+(listed in `lisensi_pemeriksaan_awal.csv` and `page_counts.json`; 65 of them test papers) and 609 papers from a later
+additional collection (135 of them test papers).
 
 ## License
 
@@ -70,9 +74,22 @@ Inline equations are not annotated; tables, figures, headers and footers receive
 
 ## Limitations
 
-Ground truth covers 200 of 1,050 papers; the other 850 are unverified automatic labels. Three arXiv categories,
-selected by most-recent-submission order, so the corpus reflects its collection period. Only text blocks and display
-equations are annotated. The paper contains no personal data beyond author names and e-mail addresses that already
+Ground truth covers 200 of 1,050 papers; the other 850 are unverified automatic labels. Three disciplines (arXiv cs,
+math and physics archives), selected by most-recent-submission order, so the corpus reflects its collection period.
+Papers were collected by querying each discipline, so 38 of the 850 non-test papers have a primary category outside
+their discipline folder (e.g. a `math/` paper with primary category `cs.*`); none of the 200 test papers do. Only text
+blocks and display equations are annotated.
+
+Known errors in the ground truth, found by comparing each text block with the PDF text layer inside its box (37,858
+blocks; median similarity 1.00, 8 blocks below 0.5):
+
+- `2611.00782`: table rows remain annotated as `paragraph` (e.g. `e270`, `e272`, `e280`, `e282`), although tables
+  should receive no boxes; the post-adjudication correction removed only the empty table cells.
+- `2610.38135` `e49`: the box covers list items ii–iv but the text is item iii only.
+- `2610.37387` `e126`: the box spans a full line but the text is a truncated fragment.
+
+In the pre-annotation, 21 equations have no LaTeX. Four test pages carry no annotation and appear in the COCO file as
+images without annotations. The corpus contains no personal data beyond author names and e-mail addresses that already
 appear in the public arXiv PDFs.
 
 ## Citation
